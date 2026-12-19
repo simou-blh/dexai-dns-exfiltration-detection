@@ -13,7 +13,7 @@ from dashboard import monitor, ui
 
 TITLES = {"ATTACK": "▲ UNDER ATTACK", "REVIEW": "◆ REVIEW NEEDED", "SAFE": "● SAFE", "NONE": "○ NO DECISIONS YET"}
 DEMO = {"Safe": "SAFE", "Attack": "ATTACK", "Review": "REVIEW"}
-COLOURS = {"blue": ui.CYAN, "aqua": "#7fd3e3", "red": ui.STATUS["MALICIOUS"], "amber": ui.STATUS["REVIEW"], "ink": ui.INK, "muted": ui.MUTED, "surface": ui.SURFACE}   # blue: queries, aqua: answers
+COLOURS = {"blue": ui.CYAN, "aqua": "#7fd3e3", "red": ui.STATUS["MALICIOUS"], "amber": ui.STATUS["REVIEW"], "orange": ui.ORANGE, "ink": ui.INK, "muted": ui.MUTED, "surface": ui.SURFACE}   # blue: queries, aqua: answers, orange: the brick wall
 
 _scene = st.components.v2.component("dexai_network_background", html="<span hidden></span>",
                                     js=(Path(__file__).parent / "assets" / "network_bg.js").read_text(encoding="utf-8"))

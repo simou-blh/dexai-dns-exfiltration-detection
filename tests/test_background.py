@@ -1,6 +1,7 @@
 """The scene behind the dashboard: which state it shows, and what it must never show. The drawing itself is checked in a browser."""
 import json
 import random
+import re
 from pathlib import Path
 
 import pytest
@@ -84,6 +85,14 @@ def test_the_state_follows_the_chosen_live_log(shown, monkeypatch, tmp_path):
 def test_the_layer_cannot_take_clicks_or_run_text_from_outside():
     assert JS.count("pointer-events:none") >= 2 and "prefers-reduced-motion" in JS and "document.hidden" in JS
     assert not [x for x in ("innerHTML", "eval(", "fetch(", "XMLHttpRequest", "import(", "WebSocket") if x in JS]
+
+
+def test_the_scene_tells_the_dry_run_story():
+    drawn = JS.split('"')[1::2]
+    assert {"hosts", "switch", "DNS resolver", "DEXAI", "detector", "firewall", "blocks nothing", "infected host", "attacker", "?"} <= set(drawn)
+    assert "Under attack" not in JS and "keydown" not in JS       # the badge is a part of the page, and the scene has no controls
+    used = set(re.findall(r"\bcol\.(\w+)", JS))
+    assert used <= set(background.COLOURS), "a colour is missing"
 
 
 def stale(monkeypatch):

@@ -146,3 +146,6 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - Neutral dark look, scene moved to the page margins, state badge in the page, legend on the Overview, tests that the state follows real decisions. No model, protocol or capture file changed.
 - Scene layout of 19b11ec restored; the neutral look, the badge and the state logic stay.
 - Text is readable in place (small pills, lighter smoked cards) and the scene is not dimmed. Plain descriptions, "How to read this", three steps, state legend and KPI hints added; three tests. No model, protocol or capture file changed.
+
+## New network scene (2026-12-20)
+- Background redrawn after the owner's reference: racks, switches, workstations, brick firewall, hooded attackers, dense in the margins and at the bottom edge, sparse behind the page. State logic unchanged. No model, protocol or capture file changed.

@@ -279,3 +279,11 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - `ui.SOFT` is the second text colour of the page. `ui.MUTED` belongs to the scene: changing it changes the scene.
 - New: a plain description and a closed "How to read this" on every page (`ui.guide`), three steps on the Overview (`ui.steps`), a legend of the four states, and hints on the KPI cards (`ui.kpis`, fourth value) for mouse and keyboard.
 - Contrast was measured on screenshots, as the text colour against the pixels behind it, on seven pages with DEMO Off, Safe, Attack and Review at 1920x1080 and 1366x768. Nothing measured was under WCAG AA (4.5:1, or 3:1 for large text). Tables are drawn on a canvas and were not measured. Moving names were sampled, not followed through a whole cycle.
+
+## 34. New network scene (2026-12-20)
+- The scene was redrawn after the owner's reference page (isometric racks, small workstations, brick wall, hooded attacker). The reference was not at `dashboard/assets/network_bg_reference.html`; it was found as `cyber-network-v2.html` in the owner's downloads folder. It is not in the repository.
+- Its shapes are drawn on the existing canvas, not as SVG: the still parts are painted once for each state and only packets, lights and labels move. 30 frames a second, the pause of a hidden tab and the still picture with reduced motion are as before.
+- Story: hosts > switches > DNS resolver (three racks) > DEXAI > firewall > attacker. In the reference the attacker sends and the wall stops the packets. Here the data leaves and passes through the wall, because DEXAI is dry-run; the wall says "blocks nothing".
+- Places (`plan`): left margin for hosts, switches and resolver; bottom edge for more hosts; right margin for DEXAI, firewall and attacker. Only three faint wires cross the page column. No label is drawn inside it; coded names travel there as plain packets.
+- `INTENSITY = 0.5` is the strength of the still parts (0.6 in the attack state). Packets and labels are stronger. Up to 40 workstations, 36 at 1366x768.
+- The browser check can read `labels`, `column()` and `count()` from `window.__dexaiNetworkBackground`.
