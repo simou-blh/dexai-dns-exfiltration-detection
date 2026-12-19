@@ -41,7 +41,7 @@ def shap_bar(values, key):
     fig = go.Figure(go.Bar(x=v.values, y=[words(f) for f in v.index], orientation="h", marker_color=[ui.ORANGE if x > 0 else ui.CYAN for x in v],
                            text=[f"{x:+.2f}" for x in v], textposition="outside", cliponaxis=False, hovertemplate="%{y}: %{x:+.3f}<extra></extra>"))
     low, high = min(0, v.min()), max(0, v.max())
-    fig.update_xaxes(range=[low - .25 * (high - low) * (low < 0), high + .25 * (high - low)])      # room for the numbers beside the bars
+    fig.update_xaxes(range=[low - .45 * (high - low) * (low < 0), high + .45 * (high - low)])      # room for the numbers beside the bars
     ui.chart(fig, key, height=90 + 30 * len(v), x="SHAP value", y="")
 
 
@@ -60,7 +60,7 @@ def page_explainability():
         else:
             st.caption("From the recorded demonstration. v3 alerts only when both layers are high. Each is a Logistic Regression, so SHAP is exact; values are averaged over the seeds that alert. Right of 0 pushes toward MALICIOUS.")
             i = fast[st.selectbox("Incident", range(len(fast)), format_func=lambda k: f"{fast[k]['host']} and {fast[k]['domain']}")]
-            left, right = st.columns([3, 2])
+            left, right = st.columns(2)
             with left:
                 st.markdown("**Name layer**")
                 shap_bar(i["evidence"]["v3"]["name_shap"], "shap-name")
