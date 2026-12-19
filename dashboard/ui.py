@@ -4,14 +4,16 @@ import html
 import streamlit as st
 
 BASE, SURFACE, INK, MUTED, GRID = "#07090e", "#0d1117", "#e9edf3", "#9aa4b5", "rgba(154,164,181,0.13)"
+SOFT = "#bec7d4"       # second text colour of the page; MUTED is the one of the scene
 CYAN, ORANGE, VIOLET = "#1a9fba", "#e76624", "#7f6ae0"       # series colours, checked for colour-blind readers on SURFACE
 STATUS = {"MALICIOUS": "#dc3c3d", "REVIEW": "#fbb315", "BENIGN": "#0aac23"}
 MARK = {"MALICIOUS": "▲", "REVIEW": "◆", "BENIGN": "●"}       # a decision is never shown by colour alone
 
 CSS = """
 <style>
-/* Neutral and nearly black. Colour comes from the scene, from the state (--dx-accent) and from the data only. */
-:root { --dx-accent: #1a9fba; --dx-line: rgba(255,255,255,.085); --dx-card: rgba(11,14,20,.80); --dx-radius: 14px; --dx-gap: 14px; }
+/* Text stays readable where it stands: cards are smoked glass, text outside a card has its own small pill. The scene is never dimmed and the gaps stay clear.
+   Neutral and nearly black. Colour comes from the scene, from the state (--dx-accent) and from the data only. */
+:root { --dx-accent: #1a9fba; --dx-line: rgba(255,255,255,.085); --dx-card: rgba(11,14,20,.66); --dx-pill: rgba(7,9,14,.62); --dx-soft: #bec7d4; --dx-radius: 14px; --dx-gap: 14px; }
 html[data-dx-state="ATTACK"] { --dx-accent: #dc3c3d; }
 html[data-dx-state="REVIEW"] { --dx-accent: #fbb315; }
 [data-testid="stAppViewContainer"], #dexai-net-bg { background: linear-gradient(180deg, #0a0d14, #05070b); }
@@ -23,35 +25,66 @@ html.dx-net .stApp, html.dx-net [data-testid="stAppViewContainer"], html.dx-net 
 h1, h2, h3 { letter-spacing: -.01em; }
 
 [class*="st-key-glass"], .dx-card, [data-testid="stExpander"] details {
-  background: var(--dx-card); border: 1px solid var(--dx-line); border-radius: var(--dx-radius); backdrop-filter: blur(6px); }
+  background: var(--dx-card); border: 1px solid var(--dx-line); border-radius: var(--dx-radius); backdrop-filter: blur(7px); }
 [class*="st-key-glass"], .dx-card { box-shadow: 0 8px 26px rgba(0,0,0,.34); }
 [class*="st-key-glass"] { padding: 1.1rem 1.2rem 1.2rem; }
 .dx-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--dx-gap); margin: 0 0 1rem; }   /* Streamlit pulls the next element up by 1rem */
 .dx-card { padding: 1rem 1.2rem; }
-.dx-label { color: #9aa4b5; font-size: .82rem; }
+.dx-label { color: var(--dx-soft); font-size: .82rem; }
 .dx-value { color: #e9edf3; font-size: 1.55rem; font-weight: 650; line-height: 1.3; }
-.dx-note { color: #9aa4b5; font-size: .8rem; line-height: 1.4; }
-.dx-hero h1 { margin: 0; padding: 0; font-size: 2rem; }
-.dx-hero p { color: #9aa4b5; margin: .2rem 0 1.1rem; max-width: 75ch; }
+.dx-note { color: var(--dx-soft); font-size: .8rem; line-height: 1.4; }
+.dx-hero { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; margin-bottom: 1rem; }
+.dx-hero h1 { margin: 0; padding: .1rem .7rem .2rem; font-size: 2rem; line-height: 1.25; }
+.dx-hero p { color: #e9edf3; margin: 0; padding: .25rem .7rem .3rem; max-width: 80ch; }
 .dx-badge { display: inline-block; padding: .12rem .6rem; border-radius: 999px; font-size: .78rem; color: #e9edf3;
-  border: 1px solid var(--dx-line); background: rgba(11,14,20,.80); margin-right: .35rem; }
-[data-testid="stAlertContainer"] { background: var(--dx-card); border: 1px solid var(--dx-line); border-radius: var(--dx-radius); }
+  border: 1px solid var(--dx-line); margin: 0 .35rem .35rem 0; }
+[data-testid="stAlertContainer"] { background: var(--dx-card); border: 1px solid var(--dx-line); border-left: 3px solid currentColor; border-radius: var(--dx-radius); backdrop-filter: blur(7px); }
+[data-testid="stAlertContainer"] p { color: #e9edf3; }   /* the kind of message is in the bar on the left */
 [data-testid="stImage"] img { border-radius: 10px; filter: brightness(.86); }
 [data-testid="stBaseButton-primary"] { color: #05070b; }
 
 /* The state: a part of the page, above the title. */
 .st-key-state-bar { min-height: 2rem; gap: 0; }
 .dx-state { display: inline-flex; flex-wrap: wrap; gap: 0 .6rem; align-items: baseline; padding: .22rem .85rem; border-radius: 999px; font-size: .8rem;
-  color: #e9edf3; background: rgba(11,14,20,.88); border: 1px solid var(--dx-mark, #9aa4b5); }
+  color: #e9edf3; border: 1px solid var(--dx-mark, var(--dx-soft)); }
 .dx-state strong { letter-spacing: .02em; }
-.dx-state span { color: #9aa4b5; }
+.dx-state span { color: var(--dx-soft); }
 .dx-state[data-state="SAFE"] { --dx-mark: #0aac23; }
 .dx-state[data-state="REVIEW"] { --dx-mark: #fbb315; }
 .dx-state[data-state="ATTACK"] { --dx-mark: #dc3c3d; animation: dx-pulse 1.8s ease-in-out infinite; }
 @keyframes dx-pulse { 50% { box-shadow: 0 0 0 4px rgba(220,60,61,.24), 0 0 18px rgba(220,60,61,.45); } }
 @media (prefers-reduced-motion: reduce) { .dx-state { animation: none !important; } }
-.dx-legend { color: #9aa4b5; font-size: .84rem; margin: 0 0 1rem; }
-.dx-legend b { font-weight: 400; margin-right: .3rem; }
+.dx-legend { color: var(--dx-soft); font-size: .84rem; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .35rem; }
+.dx-legend span { padding: .12rem .65rem; border-radius: 10px; }
+.dx-legend b { color: #e9edf3; font-weight: 600; }
+
+/* Text outside a card: a dark pill that hugs it. */
+.dx-hero h1, .dx-hero p, .dx-badge, .dx-state, .dx-legend span,
+[data-testid="stMain"] :is([data-testid="stCaptionContainer"], [data-testid="stHeading"], [data-testid="stCheckbox"]):not([class*="st-key-glass"] *, [data-testid="stExpander"] *),
+[data-testid="stMain"] [role="tab"] { background: var(--dx-pill); backdrop-filter: blur(5px); }
+.dx-hero h1, .dx-hero p { border-radius: 10px; }
+.dx-hero [data-testid="stHeaderActionElements"] { display: none; }
+[data-testid="stMain"] :is([data-testid="stCaptionContainer"], [data-testid="stHeading"], [data-testid="stCheckbox"]):not([class*="st-key-glass"] *, [data-testid="stExpander"] *) {
+  width: fit-content; max-width: 100%; padding: .2rem .65rem; border-radius: 10px; }
+[data-testid="stMain"] [role="tab"] { padding: .25rem .75rem; border-radius: 10px 10px 0 0; }
+[data-testid="stMain"] [data-testid="stCaptionContainer"], [data-testid="stMain"] [data-testid="stCaptionContainer"] * { color: var(--dx-soft); opacity: 1; }   /* Streamlit fades captions to 60% */
+h1, h2, h3, .dx-label, .dx-value, .dx-state, .dx-badge, .dx-legend, .dx-step strong, [data-testid="stMain"] [role="tab"], [data-testid="stMain"] [data-testid="stWidgetLabel"] { text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+
+/* Three steps, and the small question mark with a hint (mouse, keyboard or touch). */
+.dx-steps { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 0 .6rem; align-items: center; margin: 0 0 1rem; }
+.dx-steps > i { font-style: normal; color: #e9edf3; background: var(--dx-pill); border-radius: 999px; padding: 0 .45rem; }
+.dx-step { display: grid; grid-template-columns: auto 1fr; gap: 0 .8rem; align-items: center; height: 100%; }
+.dx-step em { font-style: normal; font-weight: 700; width: 2rem; height: 2rem; line-height: 1.9rem; text-align: center; border-radius: 50%; color: #e9edf3; border: 1px solid var(--dx-accent); }
+.dx-step strong, .dx-step .dx-note { display: block; }
+.dx-step strong { color: #e9edf3; }
+@media (max-width: 900px) { .dx-steps { grid-template-columns: 1fr; gap: .4rem; } .dx-steps > i { justify-self: center; transform: rotate(90deg); } }
+.dx-card { position: relative; }
+.dx-card:has(.dx-tip:hover), .dx-card:has(.dx-tip:focus) { z-index: 20; }
+.dx-tip { display: inline-block; width: 1.05rem; height: 1.05rem; line-height: 1rem; margin-left: .35rem; text-align: center; font-size: .7rem; border-radius: 50%; border: 1px solid var(--dx-soft); color: #e9edf3; cursor: help; }
+.dx-tip:focus-visible { outline: 2px solid #e9edf3; outline-offset: 2px; }
+.dx-tip::after { content: attr(data-tip); display: none; position: absolute; left: 0; right: 0; top: calc(100% + 6px); padding: .6rem .8rem; border-radius: 10px; text-align: left;
+  font-size: .82rem; line-height: 1.45; color: #e9edf3; background: #12161e; border: 1px solid rgba(255,255,255,.2); box-shadow: 0 8px 26px rgba(0,0,0,.5); text-shadow: none; }
+.dx-tip:hover::after, .dx-tip:focus::after { display: block; }
 
 /* Navigation: neutral, with a thin bar in the colour of the state. */
 .st-key-page, .st-key-page [data-testid="stRadio"] { width: 100% !important; }
@@ -60,7 +93,7 @@ h1, h2, h3 { letter-spacing: -.01em; }
 .st-key-page [role="radiogroup"] label { width: 100%; padding: .48rem .85rem; border-radius: 8px; box-shadow: inset 0 0 0 0 var(--dx-accent); transition: box-shadow .25s, background .25s; }
 .st-key-page [role="radiogroup"] label :not(:has(p)):not(p):not(p *):not(input) { display: none; }
 .st-key-page [role="radiogroup"] label:hover { background: rgba(255,255,255,.04); }
-.st-key-page [role="radiogroup"] label:focus-within { outline: 2px solid #9aa4b5; outline-offset: -2px; }
+.st-key-page [role="radiogroup"] label:focus-within { outline: 2px solid var(--dx-soft); outline-offset: -2px; }
 .st-key-page [role="radiogroup"] label:has(input:checked) { background: rgba(255,255,255,.065); box-shadow: inset 3px 0 0 0 var(--dx-accent); }
 </style>
 """
@@ -78,10 +111,27 @@ def hero(title, text):
     st.markdown(f'<div class="dx-hero"><h1>{esc(title)}</h1><p>{esc(text)}</p></div>', unsafe_allow_html=True)
 
 
+def guide(*lines):
+    """"How to read this": short, closed until it is wanted."""
+    with st.expander("How to read this"):
+        st.markdown("\n".join(f"- {x}" for x in lines))
+
+
+def tip(text):
+    """A question mark with a hint."""
+    return f'<span class="dx-tip" tabindex="0" role="note" aria-label="{esc(text)}" data-tip="{esc(text)}">?</span>' if text else ""
+
+
+def steps(items):
+    """items: (title, text), shown as 1 > 2 > 3."""
+    cards = "<i>→</i>".join(f'<div class="dx-card dx-step"><em>{n}</em><div><strong>{esc(a)}</strong><span class="dx-note">{esc(b)}</span></div></div>' for n, (a, b) in enumerate(items, 1))
+    st.markdown(f'<div class="dx-steps">{cards}</div>', unsafe_allow_html=True)
+
+
 def kpis(items):
-    """items: (label, value, note)."""
-    cards = "".join(f'<div class="dx-card"><div class="dx-label">{esc(a)}</div><div class="dx-value">{esc(b)}</div><div class="dx-note">{esc(c)}</div></div>'
-                    for a, b, c in items)
+    """items: (label, value, note, hint). The hint is optional: what the number means in plain words."""
+    cards = "".join(f'<div class="dx-card"><div class="dx-label">{esc(a)}{tip("".join(h))}</div><div class="dx-value">{esc(b)}</div><div class="dx-note">{esc(c)}</div></div>'
+                    for a, b, c, *h in items)
     st.markdown(f'<div class="dx-row">{cards}</div>', unsafe_allow_html=True)
 
 
@@ -95,8 +145,10 @@ def state_badge(state, title, note):
 
 
 def legend():
-    marks = "".join(f'<b style="color:{STATUS[d]}">{MARK[d]}</b>' for d in MARK)
-    st.markdown(f'<p class="dx-legend">{marks} Background follows the latest detector decisions: MALICIOUS &gt; REVIEW &gt; SAFE</p>', unsafe_allow_html=True)
+    states = (("MALICIOUS", "UNDER ATTACK", "at least one MALICIOUS decision"), ("REVIEW", "REVIEW NEEDED", "unsure, not an alert"), ("BENIGN", "SAFE", "no alert, which is not proof"))
+    marks = "".join(f'<span><i style="color:{STATUS[d]};font-style:normal">{MARK[d]}</i> <b>{a}</b> {b}</span>' for d, a, b in states)
+    st.markdown(f'<div class="dx-legend">{marks}<span>○ <b>NO DECISIONS YET</b> nothing scored</span>'
+                "<span>Background follows the latest detector decisions: MALICIOUS &gt; REVIEW &gt; SAFE</span></div>", unsafe_allow_html=True)
 
 
 def glass(key):
@@ -105,11 +157,11 @@ def glass(key):
 
 def chart(fig, key, height=340, x=None, y=None, percent=False):
     """One look for every chart."""
-    fig.update_layout(height=height, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(5,7,11,.55)", font={"color": INK, "size": 13},
+    fig.update_layout(height=height, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(5,7,11,.2)", font={"color": INK, "size": 13},
                       margin={"l": 10, "r": 10, "t": 30, "b": 10}, bargap=.3, bargroupgap=.06, barcornerradius=4,
                       legend={"orientation": "h", "y": 1.12, "x": 0, "title": None}, hoverlabel={"bgcolor": SURFACE, "font_color": INK})
-    fig.update_xaxes(automargin=True, gridcolor=GRID, zeroline=False, tickfont_color=MUTED, title_font_color=MUTED)
-    fig.update_yaxes(automargin=True, gridcolor=GRID, zeroline=False, tickfont_color=MUTED, title_font_color=MUTED)
+    fig.update_xaxes(automargin=True, gridcolor=GRID, zeroline=False, tickfont_color=SOFT, title_font_color=SOFT)
+    fig.update_yaxes(automargin=True, gridcolor=GRID, zeroline=False, tickfont_color=SOFT, title_font_color=SOFT)
     if x is not None:
         fig.update_xaxes(title=x)
     if y is not None:

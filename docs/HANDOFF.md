@@ -272,3 +272,10 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - Scene: at the owner's request the layout of commit 19b11ec was restored the same day (the version with all nodes in the margins is in 35403e0). Only its colours are new. The smoked cards (80% dark, 6 px blur) dim the scene more than the cards of 19b11ec did. Moving names and wires can pass behind text that has no card.
 - The state badge is a part of the page, above the title (`background.place`, `ui.state_badge`).
 - With DEMO Off the state was checked through the real upload control and the real frozen detectors: recorded demonstration UNDER ATTACK, ordinary CSV SAFE, REVIEW-only CSV REVIEW. Both CSV files are SYNTHETIC and made by `tests/test_background.py`. These tests are skipped where the frozen detectors are not stored.
+
+## 33. Dashboard: readable text over a visible scene (2026-12-19)
+- Owner's rule: no large dark panel and no dimming of the scene. `assets/network_bg.js` was not changed; the gaps between the cards and the margins stay clear.
+- Text outside a card has its own small dark pill (62%, 5 px blur): badge, title, description, chips, legend, tabs, captions. Cards, alerts and expanders are smoked glass at 66% with 7 px blur. This replaces the 80% cards of section 32.
+- `ui.SOFT` is the second text colour of the page. `ui.MUTED` belongs to the scene: changing it changes the scene.
+- New: a plain description and a closed "How to read this" on every page (`ui.guide`), three steps on the Overview (`ui.steps`), a legend of the four states, and hints on the KPI cards (`ui.kpis`, fourth value) for mouse and keyboard.
+- Contrast was measured on screenshots, as the text colour against the pixels behind it, on seven pages with DEMO Off, Safe, Attack and Review at 1920x1080 and 1366x768. Nothing measured was under WCAG AA (4.5:1, or 3:1 for large text). Tables are drawn on a canvas and were not measured. Moving names were sampled, not followed through a whole cycle.

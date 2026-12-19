@@ -39,14 +39,18 @@ def percent(d, columns, digits=1):
 def shap_bar(values, key):
     v = pd.Series(values).sort_values()
     fig = go.Figure(go.Bar(x=v.values, y=[words(f) for f in v.index], orientation="h", marker_color=[ui.ORANGE if x > 0 else ui.CYAN for x in v],
-                           text=[f"{x:+.2f}" for x in v], textposition="auto", hovertemplate="%{y}: %{x:+.3f}<extra></extra>"))
+                           text=[f"{x:+.2f}" for x in v], textposition="outside", cliponaxis=False, hovertemplate="%{y}: %{x:+.3f}<extra></extra>"))
+    low, high = min(0, v.min()), max(0, v.max())
+    fig.update_xaxes(range=[low - .25 * (high - low) * (low < 0), high + .25 * (high - low)])      # room for the numbers beside the bars
     ui.chart(fig, key, height=90 + 30 * len(v), x="SHAP value", y="")
 
 
 # ---- Explainability
 
 def page_explainability():
-    ui.hero("Explainability", "Why a detector decided. SHAP explains the behaviour of the model; it is not evidence of a cause.")
+    ui.hero("Explainability", "Why did a detector raise an alert? These charts show which signs pushed it toward or away from an alert. They explain the behaviour of the model; this is not evidence of a cause.")
+    ui.guide("**SHAP** splits one decision into parts, one for each sign that the model looks at.", "**Orange bars, right of 0**, push toward MALICIOUS. **Cyan bars, left of 0**, push away from it.",
+             "A longer bar had more influence on this decision.", "v6 is a plain counting rule, so it can be read directly.")
     a, b, c = st.tabs(["v3: SHAP of an alert", "v6: a rule you can read", "First name models"])
     with a, ui.glass("shap"):
         v = demo()
@@ -89,7 +93,10 @@ def page_explainability():
 # ---- Reliability
 
 def page_reliability():
-    ui.hero("Reliability", "How far a confidence value can be trusted, and what the project does when it is unsure.")
+    ui.hero("Reliability", "Can we trust the model when it says it is sure? And what happens when it is not?")
+    ui.guide("**Calibration**: if a model says 90%, it should be right about 90 times in 100. The error (ECE or Brier) should be low.",
+             "**REVIEW**: the model may hold back instead of guessing. Answering fewer cases usually means fewer errors.",
+             "**Conformal**: a method with a coverage guarantee, which holds only while new traffic is like the calibration data.")
     st.info("These studies use the first name models. v3 and v6 give a rule margin, not a calibrated probability: no probability is claimed for them.")
     a, b, c = st.tabs(["Calibration", "REVIEW (selective)", "Conformal (policy C)"])
     with a, ui.glass("calibration"):
@@ -98,7 +105,7 @@ def page_reliability():
             st.warning("SYNTHETIC stress on features, not real traffic.")
             x, y = st.columns(2)
             kind = x.radio("Stress", ["noise", "mimicry"], horizontal=True)
-            metric = y.selectbox("Metric (lower is better)", ["ece", "brier"])
+            metric = y.selectbox("Metric (lower is better)", ["ece", "brier"], help="Both measure how far the stated confidence is from what really happens.")
             d = cal[(cal["scenario"] == "clean") | cal["scenario"].str.startswith(kind)].copy()
             d["level"] = [0.0 if s == "clean" else float(s.split("_")[1]) for s in d["scenario"]]
             model = x.selectbox("Model", sorted(d["model"].unique()))
@@ -138,7 +145,7 @@ def blind_tests():
     b = table("final_blind_tests")
     if b is not None:
         with ui.glass("blind"):
-            st.subheader("Every test on independent data")
+            st.subheader("Every test on independent data", help="found: higher is better. fpr, the false positives: lower is better.")
             st.dataframe(percent(b, ["found", "fpr"], 2), hide_index=True)
             st.caption("found = share of names, or of tunnels with at least one alert (see unit); these two must not be compared. fpr = share of benign names, or of benign windows or hours. "
                        "Korving-F has no benign traffic.")
@@ -182,10 +189,10 @@ def capacity():
     steady = c[c["strategy"] != "burst"].groupby(["method", "site"])[["bytes_words", "bytes_long_names"]].max().reset_index()
     burst = c[c["strategy"] == "burst"].iloc[0]
     six, five = (steady[steady["method"] == m].set_index("site")["bytes_long_names"] / 1000 for m in ("v6", "v5"))
-    ui.kpis([("Steady tunnel under v6", f"{six.min():.0f} to {six.max():.0f} KB", "a day, one domain, longest possible names"),
-             ("The same under v5", f"{five.min():.0f} to {five.max():.0f} KB", "a day"),
-             ("Burst that v6 misses", f"{burst['bytes_long_names'] / 1000:.0f} KB", "a day: 3 active hours in every 6"),
-             ("Burst, names made of words", f"{burst['bytes_words'] / 1000:.1f} KB", "a day")])
+    ui.kpis([("Steady tunnel under v6", f"{six.min():.0f} to {six.max():.0f} KB", "a day, one domain, longest possible names", "The most data that a constant hidden channel could move in a day without an alert from v6. Lower is better."),
+             ("The same under v5", f"{five.min():.0f} to {five.max():.0f} KB", "a day", "The same measure for the older detector v5."),
+             ("Burst that v6 misses", f"{burst['bytes_long_names'] / 1000:.0f} KB", "a day: 3 active hours in every 6", "v6 needs several high hours. A channel that works in short bursts stays under that."),
+             ("Burst, names made of words", f"{burst['bytes_words'] / 1000:.1f} KB", "a day", "The same burst when the names are made of ordinary words, which carry less data.")])
     with ui.glass("capacity"):
         st.subheader("Most bytes a day without an alert, steady tunnel")
         fig = go.Figure([go.Bar(name=m, x=x.index, y=x.values, marker_color=k, text=[f"{v:.0f} KB" for v in x], textposition="outside", cliponaxis=False)
@@ -247,7 +254,9 @@ def earlier():
 
 
 def page_results():
-    ui.hero("Results", "All blind tests, the two final detectors, what an attacker can still do, and what the numbers do not show.")
+    ui.hero("Results", "How well the detectors did, how much an attacker could still hide, and what the numbers do not show.")
+    ui.guide("**Blind tests** are the strongest evidence: the data was not used to build the detector.", "**found** should be high and **fpr** (false positives) should be low.",
+             "**Attacker capacity** is how much data could still leave in a day without an alert. Lower is better.", "Read **Honest limits** before you quote a number.")
     for tab, show in zip(st.tabs(["Blind tests", "v3 + v6", "Attacker capacity", "Honest limits", "Earlier studies"]), (blind_tests, both_detectors, capacity, limits, earlier)):
         with tab:
             show()

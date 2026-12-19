@@ -110,7 +110,7 @@ def source(page):
     """The traffic both pages look at."""
     names = [DEMO, LIVE, UPLOAD]
     with ui.glass(f"source-{page}"):
-        pick = st.radio("Traffic", names, horizontal=True, key=f"source_{page}", index=names.index(st.session_state.get("source", DEMO)))
+        pick = st.radio("Traffic", names, horizontal=True, help="The background and both traffic pages follow this choice.", key=f"source_{page}", index=names.index(st.session_state.get("source", DEMO)))
         st.session_state["source"] = pick
         if pick == DEMO:
             v = demo()
@@ -156,11 +156,12 @@ def total(v, decision):
 
 
 def numbers(v):
-    ui.kpis([("Queries", f"{v['queries']:,}", f"{v['hours']} hours with traffic"),
-             (f"{ui.MARK['MALICIOUS']} MALICIOUS", f"{total(v, 'MALICIOUS'):,}", "decisions, not queries"),
-             (f"{ui.MARK['REVIEW']} REVIEW", f"{total(v, 'REVIEW'):,}", "unsure; never an alert"),
-             (f"{ui.MARK['BENIGN']} BENIGN", f"{total(v, 'BENIGN'):,}", "not proof that the traffic is clean"),
-             ("Limit of v6", f"{v['limit']:.0f} names" if v["limit"] else "none", "per day and domain, learned from this traffic" if v["v6"] == "active" else v["v6"])])
+    ui.kpis([("Queries", f"{v['queries']:,}", f"{v['hours']} hours with traffic", "How many times a computer asked DNS for a name in this traffic."),
+             (f"{ui.MARK['MALICIOUS']} MALICIOUS", f"{total(v, 'MALICIOUS'):,}", "decisions, not queries", "The detector sees a hidden channel. One tunnel gives many decisions, so this is not the number of attacks."),
+             (f"{ui.MARK['REVIEW']} REVIEW", f"{total(v, 'REVIEW'):,}", "unsure; never an alert", "Close to the limit. A person may look at it, but no alert is raised."),
+             (f"{ui.MARK['BENIGN']} BENIGN", f"{total(v, 'BENIGN'):,}", "not proof that the traffic is clean", "The rule found nothing suspicious here. Some tricks are known to escape it: see Results, Honest limits."),
+             ("Limit of v6", f"{v['limit']:.0f} names" if v["limit"] else "none", "per day and domain, learned from this traffic" if v["v6"] == "active" else v["v6"],
+              "A domain with more rarely repeated names than this in 24 hours is suspicious to v6. It alerts only if this lasts for several hours.")])
 
 
 def flagged_by_hour(v, key):
@@ -181,10 +182,10 @@ def monitor_body(v, key):
     numbers(v)
     st.caption(v["note"])
     with ui.glass(f"hours-{key}"):
-        st.subheader("MALICIOUS and REVIEW decisions per hour")
+        st.subheader("MALICIOUS and REVIEW decisions per hour", help="Each bar counts decisions, not queries. BENIGN decisions are left out.")
         flagged_by_hour(v, f"hours-{key}")
     with ui.glass(f"rows-{key}"):
-        st.subheader("Decisions")
+        st.subheader("Decisions", help="One row for each domain and period. Confidence is the margin of the rule, not a probability.")
         r = v["rows"]
         if r is None:
             st.caption("The demonstration file keeps incidents only. They are on the page Alerts & Hosts.")
@@ -202,7 +203,10 @@ def monitor_body(v, key):
 
 
 def page_live():
-    ui.hero("Live Monitor", "The frozen detectors v3 (fast tunnels) and v6 (slow tunnels) on DNS names and times. Research prototype: it watches, it never blocks.")
+    ui.hero("Live Monitor", "Choose some DNS traffic and see what the two detectors decide about it, hour by hour. It only watches. It never blocks anything.")
+    ui.guide("Choose the traffic first. The **recorded demo** is a recording with SYNTHETIC tunnels placed in it, not live traffic.",
+             "**MALICIOUS**: the detector sees a hidden channel. **REVIEW**: it is unsure, and this is never an alert. **BENIGN**: nothing suspicious was found, which is not proof.",
+             "One decision covers one domain during one minute (v3) or one day (v6). It is not one query.", "In the chart, tall bars show the hours to look at first.")
     pick, v = source("live")
     if pick == LIVE and v is not None:
         @st.fragment(run_every="20s")
@@ -253,7 +257,9 @@ def incident_card(i, n):
 
 
 def page_alerts():
-    ui.hero("Alerts & Hosts", "Which host, which domain, why, and what a person could do next.")
+    ui.hero("Alerts & Hosts", "Which computer (host) contacted which suspicious domain, why it was flagged, and what a person could check next.")
+    ui.guide("An **incident** groups the alerts of one host and one domain that are close in time.", "Start with hosts that **both detectors** name, at the top of the table.",
+             "Open an incident to see the reasons and suggested checks. Example rules are text: nothing is run.", "An alert can be wrong. Content networks and security products can look like a hidden channel.")
     st.error("DRY-RUN. Recommendations only. Nothing is blocked and no command is executed. REVIEW never alerts.")
     _, v = source("alerts")
     if v is None:
@@ -265,15 +271,15 @@ def page_alerts():
             st.dataframe(pd.DataFrame({"host": list(names), "address or source": list(names.values())}), hide_index=True)
             st.caption("Addresses group the queries. They are never a model feature.")
     hosts = at.rank_hosts(found)
-    ui.kpis([("Hosts to check", len(hosts), "with at least one incident"), ("Incidents", len(found), f"same host and domain, less than {at.GAP_H} hours apart"),
-             ("Both detectors agree", int((hosts["detectors"] > 1).sum()) if len(hosts) else 0, "hosts; look at these first"),
-             ("REVIEW decisions", f"{total(v, 'REVIEW'):,}", "shown, never alerted")])
+    ui.kpis([("Hosts to check", len(hosts), "with at least one incident", "Computers or sources with at least one MALICIOUS decision."), ("Incidents", len(found), f"same host and domain, less than {at.GAP_H} hours apart", "Alerts about the same computer and the same domain are counted once when they are close in time."),
+             ("Both detectors agree", int((hosts["detectors"] > 1).sum()) if len(hosts) else 0, "hosts; look at these first", "Computers named by v3 and by v6. Two different methods agree, so start here."),
+             ("REVIEW decisions", f"{total(v, 'REVIEW'):,}", "shown, never alerted", "The detector was unsure. These do not open an incident.")])
     st.caption(v["note"])
     if not found:
         st.success("No incident. This does not prove that the traffic is clean.")
         return
     with ui.glass("hosts"):
-        st.subheader("Hosts by time")
+        st.subheader("Hosts by time", help="Each mark is an hour with at least one alert for this host. Circle: v3. Diamond: v6.")
         host_chart(v)
         st.dataframe(hosts.rename(columns={"first_h": "first alert (hour)"}).round(1), hide_index=True)
         st.caption("Order: number of detectors that agree, then number of alerts. This is a rule for reading, not a probability of infection.")

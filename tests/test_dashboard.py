@@ -67,6 +67,25 @@ def test_names_from_traffic_are_escaped(monkeypatch):
     assert not any(t in "".join(shown) for t in ("<script>", "<img", "<b>", "<i>", "<u>"))
 
 
+@pytest.mark.parametrize("page", PAGES)
+def test_every_page_says_how_to_read_it(page):
+    at = open_page(page)
+    assert [e.label for e in at.main.expander].count("How to read this") == 1
+
+
+def test_a_hint_is_escaped_and_reachable_by_keyboard(monkeypatch):
+    shown = []
+    monkeypatch.setattr(ui.st, "markdown", lambda x, **k: shown.append(x))
+    ui.kpis([("a", "b", "c", 'x" onclick="y'), ("a", "b", "c")])
+    ui.steps([("<b>", "<u>")])
+    assert shown[0].count('tabindex="0"') == 1 and 'onclick="' not in shown[0] and "<b>" not in shown[1] and "<u>" not in shown[1]
+
+
+def test_the_legend_explains_every_state():
+    shown = text(open_page("Overview"))
+    assert not [w for w in ("UNDER ATTACK", "REVIEW NEEDED", "SAFE", "NO DECISIONS YET", "A person decides") if w not in shown]
+
+
 def test_the_dashboard_stays_on_this_computer():
     config = (APP.parents[1] / ".streamlit" / "config.toml").read_text(encoding="utf-8")
     assert "gatherUsageStats = false" in config and 'address = "localhost"' in config
