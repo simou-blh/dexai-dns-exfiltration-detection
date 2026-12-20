@@ -85,8 +85,26 @@ def v3_tools():
         .sort_values(["target_met", "worst_tunnels_alerted", "tunnels"], ascending=False)
 
 
+def belgrade():
+    """Belgrade ISP dataset (real ISP traffic, blind): benign false positives and recall per
+    attack domain. Reads the committed blind_belgrade_isp tables; changes no number."""
+    det = {"v3": "v3, both layers (AND)", "v6": "v6, persistence"}
+    unit = {"v3": "60-second window", "v6": "source-domain-hour"}
+    out = []
+    ben = read("blind_belgrade_isp_benign").set_index("detector")
+    for d in ("v6", "v3"):
+        pct = float(ben.loc[d, "fpr_malicious_pct"])
+        out.append(["Belgrade ISP", "yes", det[d], "benign", ben.loc[d, "unit"], np.nan, pct / 100,
+                    f"false positives {pct:.2f}%, {'under' if pct < 1 else 'over'} 1% target"])
+    tools = read("blind_belgrade_isp_tools")
+    for r in tools.itertuples():
+        verdict = "blind recall (MALICIOUS)" if r.detector == "v3" else f"blind recall (MALICIOUS); {r.mal_or_review_pct:.1f}% incl. REVIEW"
+        out.append(["Belgrade ISP", "yes", det[r.detector], r.domain, unit[r.detector], float(r.malicious_pct) / 100, np.nan, verdict])
+    return out
+
+
 def main():
-    b = pd.DataFrame(ufu() + korving() + bubnov() + tu() + dnstunnel() + graphtunnel(), columns=COLUMNS)
+    b = pd.DataFrame(ufu() + korving() + bubnov() + tu() + dnstunnel() + graphtunnel() + belgrade(), columns=COLUMNS)
     b.round(4).to_csv(OUT_DIR / "final_blind_tests.csv", index=False)
     v = v3_tools()
     v.round(4).to_csv(OUT_DIR / "final_v3_tools.csv", index=False)

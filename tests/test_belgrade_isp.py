@@ -1,5 +1,5 @@
-"""Unit test for the Ziza blind-test row parser. Needs no raw data (the dataset is not in Git)."""
-from src.experiments.blind_ziza import parse
+"""Unit test for the Belgrade ISP blind-test row parser. Needs no raw data (not in Git)."""
+from src.experiments.blind_belgrade_isp import parse
 
 
 def test_parse_milliseconds_benign():

@@ -99,6 +99,22 @@ Un détecteur ne gagne un titre qu'ici. Source : `results/tables/final_blind_tes
 | Korving-F | par requête | iodine | 20,8–20,9 % des noms | pas de bénin | — | **échec** |
 | Korving-F | par requête | dns2tcp | 1,0–2,9 % des noms | pas de bénin | — | **échec** |
 | DNSTunnel2026 | v3 | SmoothFlow | — | — | — | **non notable (noms masqués)** |
+| FAI réel (Univ. de Belgrade) | **v6 (persistance)** | 3 domaines attaquants | dnsresearch.ml 91,7 % | **0,48 %** (860 781 unités) | <1 % | **atteint** |
+| FAI réel (Univ. de Belgrade) | v3 (deux couches) | 3 domaines attaquants | dnsresearch.ml 93,6 % | **1,34 %** (600 776 fenêtres) | <1 % | **manqué (FA)** |
+
+**Jeu de données d'un FAI réel (Université de Belgrade).** Le système final v3+v6 a été noté
+une seule fois, à l'aveugle, sur un trafic réel d'un fournisseur d'accès : 35 074 151 requêtes
+sur ≈26 heures, 35 989 clients, l'exfiltration confinée à trois domaines attaquants. Fausses
+alertes bénignes (heures notées) : **v6 0,48 %** par source-domaine-heure (objectif <1 %,
+atteint) ; **v3 1,34 %** par fenêtre de 60 s (manqué — les requêtes machine de listes de blocage
+du FAI trompent la couche des noms). Rappel par domaine (MALVEILLANT, fenêtre v3 / unité v6) :
+dnsresearch.ml 93,6 % / 91,7 % ; e5.sk 60,7 % / 13,8 % ; mcafee.com 53,1 % / 11,0 %. La variante
+à faible entropie (fichier d'attaque seul) échappe en grande partie à la couche des noms
+(v3 32,6 %) et n'est reprise que par le volume (v6 85,7 % MALVEILLANT-ou-REVIEW). *Provenance :*
+DNS Exfiltration Dataset, University of Belgrade, Mendeley Data V3, 2023,
+doi:10.17632/c4n7fckkz3.3, CC BY 4.0 ; article compagnon doi:10.1007/s10207-023-00723-w.
+Jamais redistribué ; l'étiquette n'est pas déductible de l'IP, et v3+v6 n'utilisent ni le
+domaine ni l'IP comme caractéristique.
 
 **Lecture.** « Noms » et « tunnels » sont des unités différentes : on peut rater la plupart
 des noms d'un tunnel et quand même le repérer. L'échec sur Korving-F s'explique par la

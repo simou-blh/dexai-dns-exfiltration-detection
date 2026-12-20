@@ -1,17 +1,19 @@
-# Blind-test protocol — Žiža et al. DNS Exfiltration Dataset
+# Blind-test protocol — Belgrade ISP dataset
 
 **Status: written and committed BEFORE any scoring of this dataset.** It fixes the detector,
 the data handling, the units, and the targets in advance. The detector is the frozen final
 system v3+v6; nothing is trained, tuned, re-selected, or threshold-changed on this data.
 
+> **Renamed after scoring.** This dataset and its files were renamed to "Belgrade ISP dataset"
+> (folder `belgrade_isp`, tables `blind_belgrade_isp_*`) after the one-time scoring. No result,
+> threshold or number changed; only names changed.
+
 ## 1. Dataset and citation
 
-- **Žiža, K., Tadić, P., Vuletić, P. — "DNS Exfiltration Dataset".** Mendeley Data, v3,
-  2023-07-11. DOI **10.17632/c4n7fckkz3.3**. Licence **CC BY 4.0**.
-- Companion paper: Žiža, Tadić, Vuletić, *DNS exfiltration detection in the presence of
-  adversarial attacks and modified exfiltrator behaviour*, Int. J. Inf. Secur. (2023),
-  doi 10.1007/s10207-023-00723-w.
-- **Not redistributed.** Raw files live in `data/raw/ziza/` (git-ignored). Only count/rate
+- **DNS Exfiltration Dataset, University of Belgrade, Mendeley Data V3, 2023,
+  doi:10.17632/c4n7fckkz3.3, CC BY 4.0.**
+- Companion paper: doi:10.1007/s10207-023-00723-w.
+- **Not redistributed.** Raw files live in `data/raw/belgrade_isp/` (git-ignored). Only count/rate
   tables are committed. SHA-256 verified on download: `dataset.csv`
   `f1bacba18d109f9f7017f08b7e14a8cf591c9d57b8c4ba79f50f3c657403cdec`, `dataset_modified.csv`
   `1d10d1c0b66cd9178781de0de65c8f36684aaac6db44fdaaaabb3c7bbf3cc9a8`.
@@ -102,8 +104,8 @@ The label must not be recoverable from identity alone:
 
 ## 8. Outputs
 
-Count/rate tables only, under `results/tables/`: `blind_ziza_benign.csv`,
-`blind_ziza_tools.csv`, `blind_ziza_review.csv`, `blind_ziza_modified.csv`, and a short
-`blind_ziza_summary.csv`. **No raw data, no name, no address is committed.** The test is run
-once; the scoring code is `src.experiments.blind_ziza` (new, non-frozen), run under
+Count/rate tables only, under `results/tables/`: `blind_belgrade_isp_benign.csv`,
+`blind_belgrade_isp_tools.csv`, `blind_belgrade_isp_review.csv`, `blind_belgrade_isp_modified.csv`, and a short
+`blind_belgrade_isp_summary.csv`. **No raw data, no name, no address is committed.** The test is run
+once; the scoring code is `src.experiments.blind_belgrade_isp` (new, non-frozen), run under
 `python -I`.

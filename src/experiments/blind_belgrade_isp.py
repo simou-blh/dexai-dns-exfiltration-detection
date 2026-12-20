@@ -1,13 +1,15 @@
-"""Blind test of the frozen final system v3+v6 on the Ziza et al. DNS Exfiltration Dataset.
+"""Blind test of the frozen final system v3+v6 on the Belgrade ISP dataset
+(DNS Exfiltration Dataset, University of Belgrade, Mendeley Data V3, 2023,
+doi:10.17632/c4n7fckkz3.3, CC BY 4.0).
 
-Protocol: docs/blind_test_protocol_ziza.md (committed before this ran). Nothing is trained,
-tuned or threshold-changed here; the detectors reproduce their frozen references through
-src.live.engine, which stops if a frozen file changed. The raw data is never written out;
-only count/rate tables under results/tables/blind_ziza_*.csv are produced.
+Protocol: docs/blind_test_protocol_belgrade_isp.md (committed before this ran). Nothing is
+trained, tuned or threshold-changed here; the detectors reproduce their frozen references
+through src.live.engine, which stops if a frozen file changed. The raw data is never written
+out; only count/rate tables under results/tables/blind_belgrade_isp_*.csv are produced.
 
 Untrusted input: run under python -I.
 
-    python -I scripts/run_isolated.py src.experiments.blind_ziza
+    python -I scripts/run_isolated.py src.experiments.blind_belgrade_isp
 """
 import csv
 import shutil
@@ -22,9 +24,9 @@ from src.live.engine import detectors, score
 from src.v5.core import baseline_hours
 from src.v6 import core
 
-ZIZA = ROOT / "data" / "raw" / "ziza"
-SHARDS = ZIZA / "_shards"
-MAIN, MOD = ZIZA / "dataset.csv", ZIZA / "dataset_modified.csv"
+BELGRADE = ROOT / "data" / "raw" / "belgrade_isp"
+SHARDS = BELGRADE / "_shards"
+MAIN, MOD = BELGRADE / "dataset.csv", BELGRADE / "dataset_modified.csv"
 ATTACK_DOMS = ("e5.sk", "dnsresearch.ml", "mcafee.com")
 K = 48                                                   # benign shards, by hash(user_ip)
 MAL, REV = "MALICIOUS", "REVIEW"
@@ -168,25 +170,25 @@ def main():
         {"detector": "v6", "unit": "source-domain-hour", **v6, "fpr_malicious_pct": round(100 * v6["malicious"] / v6["units"], 4) if v6["units"] else 0.0,
          "review_pct": round(100 * v6["review"] / v6["units"], 4) if v6["units"] else 0.0, "target_met": (v6["units"] and v6["malicious"] / v6["units"] < 0.01)},
     ])
-    benign.to_csv(OUT_DIR / "blind_ziza_benign.csv", index=False)
+    benign.to_csv(OUT_DIR / "blind_belgrade_isp_benign.csv", index=False)
     review = pd.DataFrame([clients | {"clients_alert_pct": round(100 * clients["clients_alerted"] / clients["clients_judged"], 4) if clients["clients_judged"] else 0.0}])
-    review.to_csv(OUT_DIR / "blind_ziza_review.csv", index=False)
+    review.to_csv(OUT_DIR / "blind_belgrade_isp_review.csv", index=False)
 
     tools = score_attack(det, atk, t0, scored_from, level, "dataset.csv")
     tools = tools[tools["domain"].isin(ATTACK_DOMS)].sort_values(["domain", "detector"])
-    tools.to_csv(OUT_DIR / "blind_ziza_tools.csv", index=False)
+    tools.to_csv(OUT_DIR / "blind_belgrade_isp_tools.csv", index=False)
 
     # dataset_modified.csv has no header; columns 0..4 = user_ip,domain,timestamp,attack,request
     mod = pd.read_csv(MOD, header=None, dtype=str, keep_default_na=False)
     modf = pd.DataFrame({"ts": mod.iloc[:, 2].astype("int64"), "src": mod.iloc[:, 0], "name": mod.iloc[:, 4]})
     t0m = float(modf["ts"].min())
     modrows = score_attack(det, modf, t0m, 0, level, "dataset_modified.csv", scored_only=False)
-    modrows.to_csv(OUT_DIR / "blind_ziza_modified.csv", index=False)
+    modrows.to_csv(OUT_DIR / "blind_belgrade_isp_modified.csv", index=False)
 
     summary = pd.concat([
         benign.assign(part="benign_fp")[["part", "detector", "unit", "units", "malicious", "fpr_malicious_pct", "target_met"]],
     ], ignore_index=True)
-    summary.to_csv(OUT_DIR / "blind_ziza_summary.csv", index=False)
+    summary.to_csv(OUT_DIR / "blind_belgrade_isp_summary.csv", index=False)
 
     print("\n=== benign false positives (scored hours) ===")
     print(benign.to_string(index=False))
@@ -197,7 +199,7 @@ def main():
     print("\n=== dataset_modified.csv (attack only) ===")
     print(modrows.to_string(index=False))
     shutil.rmtree(SHARDS, ignore_errors=True)
-    print("\nblind_ziza done; shards removed")
+    print("\nblind_belgrade_isp done; shards removed")
 
 
 if __name__ == "__main__":

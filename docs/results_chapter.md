@@ -100,6 +100,46 @@ Target: 80% of each tool's tunnels alerted in every fold, false positives under 
 All misses happen when CIC is the held-out network, because the thresholds then come from
 two busier networks. Five of eight tools meet the target in every fold.
 
+### 4.1 Belgrade ISP dataset (real ISP traffic, blind)
+
+The frozen v3+v6 was scored once, blind, on a real ISP capture — 35,074,151 queries over
+≈26 hours from 35,989 clients, with exfiltration confined to three attacker domains. The
+protocol was fixed before scoring (`docs/blind_test_protocol_belgrade_isp.md`); nothing was
+trained or threshold-changed. v6 set its limit from this network's own first-half baseline
+(its frozen procedure). Benign false positives are measured on the benign traffic only, and
+recall on the attack traffic only; the scored half is the last 14 hours.
+
+**Benign false positives (scored hours).**
+
+| detector | unit | units | alerts | FP rate | target <1% |
+|---|---|---|---|---|---|
+| v6 | source-domain-hour | 860,781 | 4,126 | **0.48%** | **met** |
+| v3 | 60-second window | 600,776 | 8,070 | **1.34%** | **missed** |
+
+Combined, **1.01%** of the 27,535 judgeable benign clients raised at least one alert, at
+**0.03 REVIEW per client per day**. v3's miss is its known weakness: the ISP's benign traffic
+is full of long machine-generated DNS-blocklist look-ups that the name layer mistakes for
+tunnels; v6's persistence rule holds under the 1% target.
+
+**Tunnel recall, per attack domain** (scored hours; domain is the tool proxy — the dataset
+documents the tools as iodine and DNSExfiltrator, mapping inferred):
+
+| domain (clients) | v3 window MALICIOUS | v6 unit MALICIOUS | v6 MALICIOUS-or-REVIEW |
+|---|---|---|---|
+| `dnsresearch.ml` (2) | 93.6% | 91.7% | 100% |
+| `e5.sk` (140) | 60.7% | 13.8% | 15.9% |
+| `mcafee.com` (91) | 53.1% | 11.0% | 16.2% |
+
+The separate low-entropy variant (attack-only, `dataset_modified`) largely evades the name
+layer (v3 32.6% of windows) and is recovered mostly by volume/persistence (v6 42.9%
+MALICIOUS, 85.7% MALICIOUS-or-REVIEW). *Source:* `results/tables/blind_belgrade_isp_*.csv`.
+*Provenance:* DNS Exfiltration Dataset, University of Belgrade, Mendeley Data V3, 2023,
+doi:10.17632/c4n7fckkz3.3, CC BY 4.0; companion paper doi:10.1007/s10207-023-00723-w. Not
+redistributed. *Caveat:* `e5.sk` and `mcafee.com` attack traffic is spread across 100+
+clients (not single-host tunnels), so their lower recall likely reflects partly tunnel-like
+traffic; the label is not recoverable from client IP, and v3+v6 never use domain or IP as a
+feature.
+
 ## 5. Attacker capacity
 
 How much an attacker can move without an alert, under the final system (v6), in bytes per

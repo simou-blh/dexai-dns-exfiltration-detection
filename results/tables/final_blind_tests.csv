@@ -19,3 +19,11 @@ Tu et al.,yes,count of distinct names,"cobaltstrike, det, dnsshell, ozymandns",t
 DNSTunnel2026,not scored,"v3, both layers (AND)",SmoothFlow,tunnels,,,not testable: published names are masked
 GraphTunnel,yes,"v3, both layers (AND)","10 tools, 3 of them new",tunnels,0.9583,0.0038,target met
 GraphTunnel,yes,"v5, 24-hour count of never-repeated names","10 tools, 3 of them new",tunnels,1.0,0.0111,target missed (FPR limit 1%)
+Belgrade ISP,yes,"v6, persistence",benign,source-domain-hour,,0.0048,"false positives 0.48%, under 1% target"
+Belgrade ISP,yes,"v3, both layers (AND)",benign,60-second window,,0.0134,"false positives 1.34%, over 1% target"
+Belgrade ISP,yes,"v3, both layers (AND)",dnsresearch.ml,60-second window,0.9364,,blind recall (MALICIOUS)
+Belgrade ISP,yes,"v6, persistence",dnsresearch.ml,source-domain-hour,0.9167,,blind recall (MALICIOUS); 100.0% incl. REVIEW
+Belgrade ISP,yes,"v3, both layers (AND)",e5.sk,60-second window,0.6068,,blind recall (MALICIOUS)
+Belgrade ISP,yes,"v6, persistence",e5.sk,source-domain-hour,0.1375,,blind recall (MALICIOUS); 15.9% incl. REVIEW
+Belgrade ISP,yes,"v3, both layers (AND)",mcafee.com,60-second window,0.5312,,blind recall (MALICIOUS)
+Belgrade ISP,yes,"v6, persistence",mcafee.com,source-domain-hour,0.1099,,blind recall (MALICIOUS); 16.2% incl. REVIEW

@@ -57,7 +57,7 @@ Not a blind test. Slow and word-based tunnels are SYNTHETIC. UFU benign traffic 
 |---|---|---|
 | Petrov et al., Domainator (github.com/dreamingdust/domainator-dataset, ARES 2025) | none found; request drafted | best attack set: Saitama, RogueRobin, Symbiote, pcaps; no benign traffic |
 | TI-2016 (doi:10.21227/9ync-vv09) | not visible, IEEE login | best benign set: campus, 4,000 hosts, 10 days, about 85 GB |
-| Žiža et al. v4 (doi:10.17632/c4n7fckkz3.4) | CC BY 4.0 | ISP traffic, tunnel with random waits; readable names not confirmed |
+| Belgrade ISP dataset, v4 (doi:10.17632/c4n7fckkz3.4) | CC BY 4.0 | ISP traffic, tunnel with random waits; readable names not confirmed |
 | GraphTunnel | none found | a few more tools |
 | Kaggle, Daumel | to confirm | built from other pcaps, may overlap training data |
 

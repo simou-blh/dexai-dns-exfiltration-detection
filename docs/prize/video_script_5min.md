@@ -70,6 +70,15 @@ vingt-quatre détectés, pour seulement zéro virgule trente-huit pour cent de f
 alertes. Objectif atteint — à l'aveugle. C'est, à notre connaissance, ce qui distingue
 DEXAI : un détecteur qui tient encore quand le trafic change. »
 
+**À l'écran :** un second test, sur trafic réel — « jeu de données d'un FAI réel (Université
+de Belgrade) », 35 millions de requêtes, badge « FA v6 : 0,48 % ».
+
+**Narration :**
+« Et nous l'avons confirmé sur du vrai trafic : un jeu de données d'un FAI réel, l'Université
+de Belgrade, trente-cinq millions de requêtes. À l'aveugle, la couche lente garde moins d'un
+demi pour cent de fausses alertes et repère plus de neuf tunnels sur dix du principal outil.
+Pas un laboratoire — un vrai réseau. »
+
 ### Scène 6 — Ce que nous ne cachons pas (3:35–4:20)
 
 **À l'écran :** une liste honnête — Tu et al. : 10/11 tunnels mais 11,4 % de fausses

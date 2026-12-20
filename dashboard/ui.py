@@ -10,10 +10,9 @@ STATUS = {"MALICIOUS": "#dc3c3d", "REVIEW": "#fbb315", "BENIGN": "#0aac23"}
 MARK = {"MALICIOUS": "▲", "REVIEW": "◆", "BENIGN": "●"}       # a decision is never shown by colour alone
 
 # Display names for datasets. Only maps names that differ from how they are shown; everything
-# else is shown under its own name. The Žiža et al. dataset is shown as "Belgrade ISP dataset";
-# the full author citation stays in the docs reference lists and the licence/provenance notes.
-DATASET_LABELS = {"Žiža et al.": "Belgrade ISP dataset", "Ziza et al.": "Belgrade ISP dataset",
-                  "Žiža": "Belgrade ISP dataset", "Ziza": "Belgrade ISP dataset"}
+# else is shown under its own name. The provenance note and references give title, institution
+# and DOI.
+DATASET_LABELS = {"Belgrade ISP": "Belgrade ISP dataset"}
 
 
 def dataset_label(name):

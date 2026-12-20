@@ -20,7 +20,7 @@ Benign traffic matters too. If every tool comes from a different dataset with it
 | Korving-F dns-tunnel-dataset (TalTech, 2022/2023) | iodine, dns2tcp, dnscat2 (several encodings, 4 DNS servers) | MIT per README badge; LICENSE file not retrieved | pcap (port 53), DNS server query logs (.log, .json), asciinema | Yes (pcap and server logs); length/truncation not stated | Yes, per scenario folder | **Best candidate** (no benign traffic stated) |
 | DNS-Tunnel-Datasets (Gao et al., GraphTunnel, IEEE TIFS 2024) | dnscat2, dnspot, iodine, DNS-shell, tuns; held-out set: tcp-over-dns, CobaltStrike, dns2tcp, ozymandns; AndIodine (Android) | **None found** (README asks for citation only) | pcap (large files split) | Yes (pcap); truncation not stated | Folders by tool group; per-tool split inside not described | **Strong, but licence unclear** |
 | DNS Tunneling Queries for Binary Classification (Bubnov, Mendeley 2019) | dns2tcp, dnscapy, iodine, tuns | CC BY 4.0 | Labelled domain names (file format not visible) | Yes; full or cut not stated | **Not stated** (labels are 0/1 only) | Only if tool labels exist |
-| DNS Exfiltration Dataset (Ziza, Vuletic, Tadic, Belgrade; Mendeley v4) | DNSExfiltrator, iodine; separate file with a **modified DNSExfiltrator** (random timing, lower entropy) | CC BY 4.0 | CSV (dataset.csv, dataset_modified.csv), about 35 million aggregated records | **Not stated** (features from "textual characteristics of the request") | Not stated | Only if raw names are included |
+| DNS Exfiltration Dataset, University of Belgrade (Belgrade ISP dataset; Mendeley) | DNSExfiltrator, iodine; separate file with a **modified DNSExfiltrator** (random timing, lower entropy) | CC BY 4.0 | CSV (dataset.csv, dataset_modified.csv), about 35 million aggregated records | **Not stated** (features from "textual characteristics of the request") | Not stated | Only if raw names are included |
 | DNS Threats Dataset (Palau et al., CTU / Zenodo 10.5281/zenodo.6508640) | iodine, dnscat2, dnsExfiltrator (8,000 tunnel domains) | Not stated on the CTU page | gzipped CSV, classes benign / DGA / tunnelling | Domain names, per README; truncation not stated | **No** (class only) | Weak |
 | BCCC-CIC-Bell-DNS-2024 (Shafi, Habibi Lashkari, Mohanty, 2024) | None named; derived from CIC-Bell-DNS-2021 and CIC-Bell-DNS-EXF-2021 | Not stated; request form | CSV features from ALFlowLyzer | Not stated | No | **No**: derived from our main dataset, not independent |
 | CIRA-CIC-DoHBrw-2020 (MontazeriShatoori et al., 2020) | dns2tcp, dnscat2, iodine over DoH | Redistribution allowed with citation | pcap and CSV (28 statistical features) | **No**: names sent inside TLS-encrypted HTTPS | Per tool and resolver | **No** for name features |
@@ -51,7 +51,7 @@ Already in use: CIC-Bell-DNS-EXF-2021 (DNSExfiltrator; redistribution allowed wi
 - The tool of each name is not stated. Without it, the data can only serve as one more test set, not as a leave-one-tool-out split.
 
 ### DNS Exfiltration Dataset (Belgrade)
-- Source: https://data.mendeley.com/datasets/c4n7fckkz3/4, CC BY 4.0; paper: Ziza, Tadic, Vuletic, Int. J. Inf. Secur. 2023, doi 10.1007/s10207-023-00723-w (behind a login; not read).
+- Source: https://data.mendeley.com/datasets/c4n7fckkz3/4, CC BY 4.0; companion paper doi:10.1007/s10207-023-00723-w (behind a login; not read).
 - Over 50 million requests recorded on an ISP DNS server (addresses anonymised), aggregated to about 35 million records; DNSExfiltrator and iodine in `dataset.csv`; a modified DNSExfiltrator (random waiting times, lower entropy) in `dataset_modified.csv`.
 - It is not known whether the raw names are in the CSV. If they are, this is the only candidate with a real "DNSExfiltrator variant" and real ISP benign traffic. **The file description must be checked first.**
 
@@ -118,7 +118,7 @@ Nothing was downloaded or saved. GitHub metadata came from the public API; Mende
 |---|---|---|
 | Petrov et al., Domainator (github.com/dreamingdust/domainator-dataset, ARES 2025) | none found; request drafted, not sent | attack traffic: Saitama, RogueRobin, Symbiote, pcaps; no benign traffic |
 | TI-2016 (doi:10.21227/9ync-vv09) | not visible, IEEE login needed | benign campus traffic, 4,000 hosts, 10 days, about 85 GB |
-| Žiža et al. v4 (doi:10.17632/c4n7fckkz3.4) | CC BY 4.0 | ISP traffic, tunnel with random waits; readable names not confirmed |
+| Belgrade ISP dataset, v4 (doi:10.17632/c4n7fckkz3.4) | CC BY 4.0 | ISP traffic, tunnel with random waits; readable names not confirmed |
 | GraphTunnel | none found | a few more tools |
 | Kaggle, Daumel | to confirm | built from other pcaps, may overlap training data |
 

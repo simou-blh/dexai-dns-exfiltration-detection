@@ -61,7 +61,9 @@ def page_about():
     with b, ui.glass("data"):
         st.subheader("Data")
         st.markdown("- CIC-Bell-DNS-EXF-2021, Canadian Institute for Cybersecurity\n- UFU-Do53-EXF, Borges and Miani\n- Korving-F\n- Bubnov v2\n"
-                    "- Tu et al. tunnel captures and campus traffic\n- GraphTunnel, Gao et al., IEEE TIFS 2024\n\nFull citations and licences are in the docs folder. "
+                    "- Tu et al. tunnel captures and campus traffic\n- GraphTunnel, Gao et al., IEEE TIFS 2024\n"
+                    "- Belgrade ISP dataset: DNS Exfiltration Dataset, University of Belgrade, Mendeley Data V3, 2023, doi:10.17632/c4n7fckkz3.3, CC BY 4.0\n"
+                    "\nFull citations and licences are in the docs folder. "
                     "Third-party captures are never redistributed, and no trained model is published.")
         st.subheader("Rules of the project")
         st.markdown("- Monitor only what you own or are allowed to monitor.\n- Nothing is executed or blocked.\n- SYNTHETIC data is always labelled.\n"
