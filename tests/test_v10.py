@@ -79,6 +79,11 @@ def test_limits_hold_in_every_network():
     assert core.levels(np.array([0.8]), 0.7, 0.9).tolist() == [core.ALERT]           # the limit of REVIEW never lies above the other
 
 
+def test_a_limit_that_cannot_be_measured_silences_the_layer():
+    a = core.limit({"x": np.full(5, np.inf), "y": RNG.random(50)}, 0.0005)
+    assert (core.levels(np.array([0.0, 1.0, 1e300]), a, core.limit({"x": np.full(5, np.inf)}, 0.005)) == core.NO).all()
+
+
 def test_additive_never_lowers_v3_or_v6():
     L = np.array(list(product((core.NO, core.WEAK, core.ALERT), repeat=3)))
     rank = {core.BENIGN: 0, core.REVIEW: 1, core.MALICIOUS: 2}

@@ -1,0 +1,314 @@
+{
+  "added_fpr_allowed": 0.001,
+  "features": [
+    "labels_same",
+    "encoded"
+  ],
+  "candidates": 24,
+  "final": {
+    "config": 4,
+    "label": "structure, regression, 0.05% of units, 8 names",
+    "added_fpr": 0.000672,
+    "malicious": 0.676943,
+    "malicious_v3_v6": 0.58826,
+    "passed": true
+  },
+  "outer": {
+    "CIC": {
+      "iodine": {
+        "config": 6,
+        "label": "structure, trees, 0.00% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.568536,
+        "malicious_v3_v6": 0.568536,
+        "passed": true
+      },
+      "dns2tcp": {
+        "config": 2,
+        "label": "structure, regression, 0.02% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.580408,
+        "malicious_v3_v6": 0.570686,
+        "passed": true
+      },
+      "dnscat2": {
+        "config": 5,
+        "label": "structure, regression, 0.05% of units, 16 names",
+        "added_fpr": 0.0,
+        "malicious": 0.643226,
+        "malicious_v3_v6": 0.568003,
+        "passed": true
+      },
+      "DNSExfiltrator": {
+        "config": 5,
+        "label": "structure, regression, 0.05% of units, 16 names",
+        "added_fpr": 0.0,
+        "malicious": 0.642083,
+        "malicious_v3_v6": 0.56686,
+        "passed": true
+      },
+      "cobaltstrike": {
+        "config": 5,
+        "label": "structure, regression, 0.05% of units, 16 names",
+        "added_fpr": 0.0,
+        "malicious": 0.644317,
+        "malicious_v3_v6": 0.569095,
+        "passed": true
+      },
+      "dnsshell": {
+        "config": 5,
+        "label": "structure, regression, 0.05% of units, 16 names",
+        "added_fpr": 0.0,
+        "malicious": 0.642254,
+        "malicious_v3_v6": 0.567031,
+        "passed": true
+      },
+      "ozymandns": {
+        "config": 0,
+        "label": "structure, regression, 0.00% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.570295,
+        "malicious_v3_v6": 0.569253,
+        "passed": true
+      },
+      "det": {
+        "config": 5,
+        "label": "structure, regression, 0.05% of units, 16 names",
+        "added_fpr": 0.0,
+        "malicious": 0.643365,
+        "malicious_v3_v6": 0.568142,
+        "passed": true
+      },
+      "-": {
+        "config": 4,
+        "label": "structure, regression, 0.05% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.58722,
+        "malicious_v3_v6": 0.568973,
+        "passed": true
+      }
+    },
+    "UFU": {
+      "iodine": {
+        "config": 0,
+        "label": "structure, regression, 0.00% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.608594,
+        "malicious_v3_v6": 0.608594,
+        "passed": true
+      },
+      "dns2tcp": {
+        "config": 0,
+        "label": "structure, regression, 0.00% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.611885,
+        "malicious_v3_v6": 0.611885,
+        "passed": true
+      },
+      "dnscat2": {
+        "config": 0,
+        "label": "structure, regression, 0.00% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.608895,
+        "malicious_v3_v6": 0.608895,
+        "passed": true
+      },
+      "DNSExfiltrator": {
+        "config": 0,
+        "label": "structure, regression, 0.00% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.606918,
+        "malicious_v3_v6": 0.606918,
+        "passed": true
+      },
+      "cobaltstrike": {
+        "config": 0,
+        "label": "structure, regression, 0.00% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.608677,
+        "malicious_v3_v6": 0.608677,
+        "passed": true
+      },
+      "dnsshell": {
+        "config": 0,
+        "label": "structure, regression, 0.00% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.607089,
+        "malicious_v3_v6": 0.607089,
+        "passed": true
+      },
+      "ozymandns": {
+        "config": 0,
+        "label": "structure, regression, 0.00% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.609311,
+        "malicious_v3_v6": 0.609311,
+        "passed": true
+      },
+      "det": {
+        "config": 0,
+        "label": "structure, regression, 0.00% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.6082,
+        "malicious_v3_v6": 0.6082,
+        "passed": true
+      },
+      "-": {
+        "config": 0,
+        "label": "structure, regression, 0.00% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.609167,
+        "malicious_v3_v6": 0.609167,
+        "passed": true
+      }
+    },
+    "Tu": {
+      "iodine": {
+        "config": 4,
+        "label": "structure, regression, 0.05% of units, 8 names",
+        "added_fpr": 0.000672,
+        "malicious": 0.588734,
+        "malicious_v3_v6": 0.574816,
+        "passed": true
+      },
+      "dns2tcp": {
+        "config": 4,
+        "label": "structure, regression, 0.05% of units, 8 names",
+        "added_fpr": 0.000672,
+        "malicious": 0.586926,
+        "malicious_v3_v6": 0.578107,
+        "passed": true
+      },
+      "dnscat2": {
+        "config": 4,
+        "label": "structure, regression, 0.05% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.590077,
+        "malicious_v3_v6": 0.575117,
+        "passed": true
+      },
+      "DNSExfiltrator": {
+        "config": 4,
+        "label": "structure, regression, 0.05% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.5881,
+        "malicious_v3_v6": 0.573141,
+        "passed": true
+      },
+      "cobaltstrike": {
+        "config": 4,
+        "label": "structure, regression, 0.05% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.589859,
+        "malicious_v3_v6": 0.574899,
+        "passed": true
+      },
+      "dnsshell": {
+        "config": 4,
+        "label": "structure, regression, 0.05% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.588271,
+        "malicious_v3_v6": 0.573311,
+        "passed": true
+      },
+      "ozymandns": {
+        "config": 4,
+        "label": "structure, regression, 0.05% of units, 8 names",
+        "added_fpr": 0.000672,
+        "malicious": 0.582716,
+        "malicious_v3_v6": 0.575534,
+        "passed": true
+      },
+      "det": {
+        "config": 4,
+        "label": "structure, regression, 0.05% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.589382,
+        "malicious_v3_v6": 0.574423,
+        "passed": true
+      },
+      "-": {
+        "config": 4,
+        "label": "structure, regression, 0.05% of units, 8 names",
+        "added_fpr": 0.0,
+        "malicious": 0.588989,
+        "malicious_v3_v6": 0.575389,
+        "passed": true
+      }
+    },
+    "GraphTunnel": {
+      "iodine": {
+        "config": 5,
+        "label": "structure, regression, 0.05% of units, 16 names",
+        "added_fpr": 0.0,
+        "malicious": 0.654869,
+        "malicious_v3_v6": 0.585199,
+        "passed": true
+      },
+      "dns2tcp": {
+        "config": 5,
+        "label": "structure, regression, 0.05% of units, 16 names",
+        "added_fpr": 0.0,
+        "malicious": 0.652674,
+        "malicious_v3_v6": 0.586559,
+        "passed": true
+      },
+      "dnscat2": {
+        "config": 5,
+        "label": "structure, regression, 0.05% of units, 16 names",
+        "added_fpr": 0.0,
+        "malicious": 0.654429,
+        "malicious_v3_v6": 0.584366,
+        "passed": true
+      },
+      "DNSExfiltrator": {
+        "config": 5,
+        "label": "structure, regression, 0.05% of units, 16 names",
+        "added_fpr": 0.0,
+        "malicious": 0.653275,
+        "malicious_v3_v6": 0.583212,
+        "passed": true
+      },
+      "cobaltstrike": {
+        "config": 5,
+        "label": "structure, regression, 0.05% of units, 16 names",
+        "added_fpr": 0.0,
+        "malicious": 0.654191,
+        "malicious_v3_v6": 0.584128,
+        "passed": true
+      },
+      "dnsshell": {
+        "config": 5,
+        "label": "structure, regression, 0.05% of units, 16 names",
+        "added_fpr": 0.0,
+        "malicious": 0.653873,
+        "malicious_v3_v6": 0.58381,
+        "passed": true
+      },
+      "ozymandns": {
+        "config": 5,
+        "label": "structure, regression, 0.05% of units, 16 names",
+        "added_fpr": 0.0,
+        "malicious": 0.648318,
+        "malicious_v3_v6": 0.586032,
+        "passed": true
+      },
+      "det": {
+        "config": 5,
+        "label": "structure, regression, 0.05% of units, 16 names",
+        "added_fpr": 0.0,
+        "malicious": 0.656095,
+        "malicious_v3_v6": 0.586032,
+        "passed": true
+      },
+      "-": {
+        "config": 5,
+        "label": "structure, regression, 0.05% of units, 16 names",
+        "added_fpr": 0.0,
+        "malicious": 0.653274,
+        "malicious_v3_v6": 0.585827,
+        "passed": true
+      }
+    }
+  }
+}

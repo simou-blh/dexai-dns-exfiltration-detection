@@ -68,6 +68,8 @@ class Bench10(Bench):
             m = self.names[c] >= least
             X.append(self.matrix(c, v3_fold(c, held), tool, encoded)[m])
             g.append(np.full(m.sum(), c, dtype=object))
+        if not sum(map(len, X[1:])):
+            return None                                          # no benign example: CIC alone has no window with 16 names
         g, y = np.concatenate(g), np.r_[np.ones(len(X[0])), np.zeros(sum(map(len, X[1:])))]
         return core.MODELS[kind]().fit(np.vstack(X), y, la.balanced_weights(g, y))
 
@@ -75,14 +77,20 @@ class Bench10(Bench):
         """Highest score of every unit."""
         k = self.names[who] >= least
         size = len((self.tunnels if who == "tunnels" else self.benign[who]).units)
+        if not k.any():
+            return np.full(size, -np.inf)
         return core.unit_max(self.unit[who][k], model.score(self.matrix(who, net, tool, encoded)[k]), size)
 
     def _limits(self, S, held, tool, encoded, kind, least):
-        """Network of S -> score of its scored units from a model that did not see it."""
+        """Network of S -> score of its scored units from a model that did not see it. Without such a model the limit is infinite: the layer stays silent."""
         out = {}
         for c in S:
             rest = tuple(n for n in S if n != c)
-            m = self.best(c, self.model(rest, held, tool, encoded, kind, least), v3_fold(c, held), tool, encoded, least)
+            model = self.model(rest, held, tool, encoded, kind, least)
+            if model is None:
+                out[c] = np.full(self.benign[c].scored.sum(), np.inf)
+                continue
+            m = self.best(c, model, v3_fold(c, held), tool, encoded, least)
             m[self.white(c, rest)] = -np.inf
             out[c] = m[self.benign[c].scored]
         return out
