@@ -1,5 +1,7 @@
 # Plan of detector v8
 
+**Outcome: v8 does not beat v3+v6, because of false positives on GraphTunnel. v3+v6 stays final.** Result in section 9; sections 1 to 8 are as committed before the tests.
+
 Written on 2026-12-20, after the amendment ([blind_test_protocol_v8.md](blind_test_protocol_v8.md)) and **before any v8 code was run**. v3, v5, v6, v7, their results and protocols do not change; v8 is separate code in `src/v8/` that calls them. The own-traffic capture is not opened.
 
 **Everything here is development, not blind.** The design answers the failure of v7 on these same four networks ([v7_plan.md](v7_plan.md), section 8).
@@ -57,3 +59,30 @@ Otherwise v3+v6 stays final, and the report says so.
 - Slow tools and steady words: no change.
 - False positives added: 0 to 0.1 points in CIC, UFU and Tu. GraphTunnel decides: its wildcard names are random, and a character model may call them encoded even when they are short. **v3+v6 alone already had 48 false alarms in 4,871 units there, and 49 is above 1%. So a single added alert on GraphTunnel fails condition 1.**
 - I put the chance that all four conditions hold at one in four.
+
+## 9. Result (development, not blind; outer test run once, raw results in commit d2fbb47)
+**Checks:** 7 of 16 variants pass, all with windows of 10 minutes and all narrowly (worst length rho 0.68 to 0.70, limit 0.70). The 5-minute variants follow name length on GraphTunnel. 84 of 192 candidates were left.
+
+**Selection:** whenever GraphTunnel is one of the three networks used to choose, **no candidate** stays within 0.1 points of added false positives. The fallback of section 6 then takes the strictest one: score 0.999, 10 minutes, floor 80. Only with GraphTunnel held out does a sensitive one pass: score 0.5, new names, floor 8.
+
+| Network held out | False positives: v3+v6 | v8 | Detection: v3+v6 | v8 | Tool bursts: v3+v6 | v8 |
+|---|---|---|---|---|---|---|
+| CIC | 0.03% | 0.03% | 51% | 53% | 2% | 2% |
+| UFU | 0.17% | 0.17% | 66% | 68% | 43% | 43% |
+| Tu | 0.90% | 0.90% | 56% | 57% | 34% | 39% |
+| GraphTunnel | 0.98% | **5.30%** | 66% | 76% | 52% | 98% |
+| Mean | 0.52% | 1.60% | **60%** | **64%** | 33% | 45% |
+
+Conditions of section 7: detection holds (+3.7 points), no set loses, the checks pass, **false positives fail**. So v8 does not beat v3+v6.
+
+**Why, looked at afterwards; nothing was changed because of it:**
+- The idea was that the names of a wildcard test are random but short and would not look encoded. In GraphTunnel they are long: 41 characters at the median, against 9 in its other traffic. The name model of v3 scores 87% of them at 0.5 or more and 39% at 0.999 or more.
+- Of the 235 wildcard units, 231 hold at least 12 names over 0.5 within 10 minutes, and 125 hold 40 over 0.999. By name and by count they are the same thing as a burst tunnel.
+- The limit per source cannot help there: the source of the wildcard test has no baseline in the data. The same is true for most scored units of UFU, where a source often starts after the first 24 hours; they only have the floor.
+- With the strict choice, 80 encoded names in 10 minutes are needed. A burst of 4 per minute has 40 names. So the hole stays open in three of the four networks.
+- **The method does separate bursts from the traffic of CIC, UFU and Tu:** the candidate with score 0.5, new names and floor 8 finds 96% of the tool bursts in development and adds at most 0.04 points of false positives there. This was read after the result and **leaves out the traffic that contradicts it**, so it is a lead, not a result.
+- Bursts of ordinary words: 1%, unchanged, as expected.
+
+**Expectations:** right that GraphTunnel decides, about word bursts, slow tools and steady words. Wrong about tool bursts (50 to 80% expected, 45% found) except on GraphTunnel.
+
+**What it means for the two blind tests:** the frozen v8 is the strict one. I now expect it to add almost nothing to v3+v6 on the own traffic, and to miss the 70% target in the lab unless a tool sends well over 80 encoded names in 10 minutes. The targets and the written expectations of the amendment do not change.

@@ -699,6 +699,26 @@ Error analysis: `docs/v7_error_analysis.md`. Plan, expectations and result: `doc
 
 Source: `results/tables/v7_outer_benign.csv` and `v7_outer_tunnels.csv` (raw), `v7_summary.csv`, `v7_verdict.json`, `v7_checks.csv`, `v7_inner.csv`, `v7_selection.json`, `v7_errors_*.csv`.
 
+### 5.24 Detector v8: counting only names that look encoded (development test; does not beat v3+v6)
+Plan, expectations and result: `docs/v8_plan.md`. Nothing here is blind: v8 was designed after the failure of v7 on the same networks.
+
+**Method.** The burst layer counts, per source and domain in 10 minutes, only names that the v3 name model scores over a cutoff. Each source has its own limit from its first 24 hours, above a global floor. The decision is additive: the layer can add MALICIOUS or REVIEW and never lowers v3 or v6. Cutoff and floor are chosen on the other networks, the choice was locked, and the outer test ran once on tunnels with new seeds.
+
+| Network held out | False positives: v3+v6 | v8 | Detection: v3+v6 | v8 |
+|---|---|---|---|---|
+| CIC | 0.03% | 0.03% | 51% | 53% |
+| UFU | 0.17% | 0.17% | 66% | 68% |
+| Tu | 0.90% | 0.90% | 56% | 57% |
+| GraphTunnel | 0.98% | **5.30%** | 66% | 76% |
+| Mean | 0.52% | 1.60% | 60% | 64% |
+
+- **v8 detects 3.7 points more and fails on false positives (5.30% on GraphTunnel, limit 1%). v3+v6 stays final.**
+- The wildcard names in GraphTunnel are not short: 41 characters at the median, and 87% of them look encoded to the name model. Neither the count nor the name tells them from a burst tunnel.
+- Where GraphTunnel helps to choose the limits, they become so strict (80 encoded names in 10 minutes) that most bursts pass. Where it does not, 98% of the SYNTHETIC tool bursts are found and the wildcard traffic is called too.
+- Bursts of 5 to 10 minutes remain a known hole of the final detectors.
+
+Source: `results/tables/v8_outer_benign.csv` and `v8_outer_tunnels.csv` (raw), `v8_summary.csv`, `v8_verdict.json`, `v8_checks.csv`, `v8_inner.csv`, `v8_selection.json`.
+
 ## 6. Hypotheses
 | | Verdict | Evidence |
 |---|---|---|

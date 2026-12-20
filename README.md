@@ -61,6 +61,7 @@ Instead of forcing every DNS observation into *benign* or *malicious*, DEXAI add
 16. **Detector v3 passed its first blind test.** On the same data it alerts 23 of 24 tunnels of ten tools with 0.38% false positives (limit: 2%). These tunnels are fast, and the benign traffic comes from a script. v3 still cannot see slow tunnels.
 17. **Asking for persistence lowers false alarms but opens a door.** Detector v6 also counts names that are repeated a few times, and alerts only after four high hours in six. In development it keeps false positives under 1% on all four networks and finds 49 to 100% of SYNTHETIC tunnels built to escape v5. In exchange it misses short tunnels, and bursts of up to three hours can carry about 396 KB a day unseen. Its blind test, on the owner's own traffic, is not done yet.
 18. **A third layer for short bursts did not help.** Detector v7 looks at 5-minute windows and sends disagreements to REVIEW. In development it detects 45% of the tunnels on average, against 60% for v3 and v6 together, so v3 and v6 stay final. Tunnels that speak for only 5 to 10 minutes are still mostly missed.
+19. **Counting only names that look encoded did not close that hole.** Detector v8 adds such a count and never lowers an alert of v3 or v6. In development it detects 64% of the tunnels on average against 60%, but with 5.3% false positives on GraphTunnel, whose harmless "wildcard" names are long and random. v3 and v6 stay final.
 
 ### Final results (models frozen 2026-12-19)
 

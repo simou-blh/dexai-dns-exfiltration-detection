@@ -298,3 +298,12 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - No step failed twice. Mistakes found on the way: names shared by two development tunnels counted as already seen (found by the checks, before the selection); the regression would have trained on the outer bursts (found before the outer test, now a test).
 - Bubnov was not used: it has no times. Record types and answer sizes are in `results/tables/v7_records.csv`.
 - If someone continues: the hole is bursts of 5 to 10 minutes. Counting alone cannot tell them from the wildcard test in GraphTunnel. Record types could, where a log has them.
+
+## 36. Detector v8 (2026-12-20): does not beat v3+v6
+- **v3+v6 stays final.** v8 = v3 + v6 + a count of names that look encoded (10 minutes, limit per source, floor), additive. Detection 64% against 60%, false positives 5.30% on GraphTunnel. Report 5.24, plan and result in `docs/v8_plan.md`.
+- Amendment: `docs/blind_test_protocol_v8.md`; section 6 lists the frozen files. v7, its results and its amendment are unchanged.
+- **When the capture is finished, four steps:** the first two of section 35, then `python -I scripts/run_isolated.py src.v8.own` once, commit `blind_own_v8.csv` and `blind_own_v8_tunnels.csv`, then the summary and the interpretation. The script refuses to run before the tables of v3, v5, v6 and v7 are committed.
+- **The Docker lab does not exist yet.** It needs its own protocol, committed before the first run. The amendment only fixes what counts as a burst tunnel and the 70% target. The lab traffic needs a loader; `src.v8.final.FinalV8.levels` takes times, sources and names.
+- Order of the code: `src.v8.encoded benign_1 ... benign_11 tunnels_dev outer8` (about 20 minutes), `src.v8.checks`, `src.v8.select`, `src.v8.outer`, `src.v8.summary`. It reads the tables of v7 in `data/processed/v7/`.
+- Nothing failed twice. One crash in the checks (read-only array) was fixed before any number was seen. A slow recount of 192 cells agreed with the tables.
+- If someone continues: names and counts cannot tell the wildcard test of GraphTunnel from a burst tunnel. Whether such scripted traffic should count as ordinary benign traffic is a decision for the owner, to be written down before the next detector, not after.

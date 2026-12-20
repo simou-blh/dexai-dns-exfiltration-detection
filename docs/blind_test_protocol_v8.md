@@ -35,4 +35,18 @@ Both are reported as pass or fail, each on its own. v8 is called successful only
 - **Bursts made of ordinary words stay missed**, because such names do not look encoded. v8 is not built for them.
 
 ## 6. Frozen files of v8
-Not frozen yet.
+Frozen on 2026-12-20, before the capture was read and before any lab traffic existed. v8 did not beat v3 + v6 in development (docs/v8_plan.md, section 9), so by section 1 both scores are information only. Targets and expectations stay as written. Its own configuration: names scoring 0.999 or more, 10 minutes, above the 99% level of the source and at least 80 names. The frozen files of v7 (its amendment, section 5) and of the main protocol are checked too.
+
+Scoring of the own traffic, once, after the raw tables of v3, v5, v6 and v7 are committed: `python -I scripts/run_isolated.py src.v8.own`. With `--check-only` it does not read the capture.
+
+| File | git blob id |
+|---|---|
+| `src/v8/core.py` | `05538bf2aa555c137c548ce87ecbebb91ea15f79` |
+| `src/v8/bench.py` | `455fba4970e323d3fce761c7aec0a2d913d66fb8` |
+| `src/v8/encoded.py` | `7c1abb22b97cad0a864f5243d3c10d343918e10f` |
+| `src/v8/checks.py` | `85c607c2a35a71fa95c42d4b06eb86d5d91fbb21` |
+| `src/v8/select.py` | `f9e5cc40e6ff1a9a1cd53d84b499f782b5236a13` |
+| `src/v8/final.py` | `fc6e4308b52d926072b8ac5b6646c2d17b3f511d` |
+| `src/v8/own.py` | `5356ebd2ae852c2c93c2285e1209386c83f6f0da` |
+| `results/tables/v8_checks.csv` | `852f2b7cda39bafb6f9b94114fb7f9c88b62e380` |
+| `results/tables/v8_selection.json` | `4d4203b501459b133e3816befe3d708389928c3e` |

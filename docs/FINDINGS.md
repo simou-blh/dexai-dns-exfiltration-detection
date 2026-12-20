@@ -81,6 +81,10 @@ On GraphTunnel the frozen v3 alerts 23 of 24 tunnels of ten tools, with the same
 v3 and v6 both miss most tunnels that speak for only 5 to 10 minutes. Detector v7 added a layer for them and sent disagreements to REVIEW. In the development test it detects 45% of the tunnels on average, against 60% for v3 and v6 together, and it passes the 1% false-alarm limit on one network (1.36%). Harmless "wildcard" look-ups have the same shape as a burst tunnel when one only counts new names. Short bursts are still a hole.
 Source: report section 5.23, `results/tables/v7_summary.csv` and `v7_verdict.json`.
 
+**19. Counting only names that look encoded did not close the hole either.**
+Detector v8 adds such a count to v3 and v6 and never lowers their alerts. In the development test it detects 64% of the tunnels on average, against 60%, but calls 5.3% of the benign traffic of GraphTunnel malicious (limit: 1%). The harmless "wildcard" names there are long and random, so they look encoded too. v3 and v6 stay the final detectors.
+Source: report section 5.24, `results/tables/v8_summary.csv` and `v8_verdict.json`.
+
 ## Final summary (models frozen 2026-12-19)
 Three values: Logistic Regression / Random Forest / XGBoost.
 
