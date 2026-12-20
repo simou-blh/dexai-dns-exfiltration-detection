@@ -1,0 +1,9 @@
+feature,rho_worst,rho_site,place_worst,place_pair,auc_recorded_CIC,auc_recorded_UFU,auc_recorded_Tu,auc_recorded_GraphTunnel,auc_bursts_CIC,auc_bursts_UFU,auc_bursts_Tu,auc_bursts_GraphTunnel,result
+length_same,0.788,UFU,0.879,GraphTunnel/Tu,0.696,0.825,0.793,0.951,0.548,0.623,0.626,0.909,follows name length
+labels_same,0.386,Tu daily,0.524,GraphTunnel/UFU,0.703,0.656,0.609,0.585,0.548,0.329,0.392,0.409,passes
+shape_same,0.448,GraphTunnel,0.938,GraphTunnel/UFU,0.185,0.079,0.141,0.563,0.354,0.16,0.259,0.751,tells networks apart
+alphabet,0.838,UFU,0.894,GraphTunnel/Tu,0.849,0.766,0.792,0.598,0.603,0.414,0.467,0.239,follows name length
+counter,0.117,Tu ALEXA,0.92,GraphTunnel/UFU,0.76,0.979,0.706,0.595,0.619,0.837,0.622,0.563,tells networks apart
+shared,0.883,UFU,0.597,GraphTunnel/UFU,0.203,0.297,0.339,0.282,0.209,0.281,0.375,0.309,follows name length; not higher for tunnels
+log_new,0.469,GraphTunnel,0.958,GraphTunnel/Tu,0.998,0.728,0.999,0.864,0.972,0.455,0.981,0.286,tells networks apart
+encoded,0.433,GraphTunnel,0.869,GraphTunnel/UFU,0.995,0.994,0.916,0.677,0.993,0.991,0.913,0.493,passes
