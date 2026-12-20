@@ -89,7 +89,8 @@ def test_the_layer_cannot_take_clicks_or_run_text_from_outside():
 
 def test_the_scene_tells_the_dry_run_story():
     drawn = JS.split('"')[1::2]
-    assert {"DNS resolver", "DEXAI", "firewall", "blocks nothing", "infected host", "attacker", "?"} <= set(drawn)
+    assert {"DNS resolver", "DEXAI", "blocks nothing", "infected host", "attacker", "?", "lab, pending"} <= set(drawn)
+    assert "firewall \u00b7" in JS                                 # each wall is labelled "firewall \u00b7 <detector>"
     assert "Under attack" not in JS and "keydown" not in JS       # the badge is a part of the page, and the scene has no controls
     used = set(re.findall(r"\bcol\.(\w+)", JS))
     assert used <= set(background.COLOURS), "a colour is missing"
@@ -107,7 +108,7 @@ def broken(monkeypatch):
 
 
 def empty(monkeypatch):
-    monkeypatch.setattr(monitor, "latest", lambda: (None, "live log"))
+    monkeypatch.setattr(monitor, "latest", lambda: (None, "live log", None))
 
 
 @pytest.mark.parametrize("lookup", [stale, broken, empty])
@@ -172,4 +173,4 @@ def test_both_detectors_count_for_the_state(monkeypatch, decisions, state):
 
 
 def test_the_overview_explains_the_background(shown):
-    assert any("Background follows the latest detector decisions: MALICIOUS &gt; REVIEW &gt; SAFE" in m.value for m in app().main.markdown)
+    assert any("Background colour follows the latest decisions" in m.value for m in app().main.markdown)

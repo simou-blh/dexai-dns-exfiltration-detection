@@ -7,42 +7,34 @@ from dashboard.study import table
 
 
 def page_overview():
-    ui.hero("DEXAI", "Some attackers hide stolen data inside DNS, the system that turns website names into addresses. DEXAI looks for that, explains each alert, and says when it is unsure. Research prototype, defensive use only.")
-    ui.badges("v3: fast tunnels", "v6: slow tunnels", "models frozen", "dry-run only")
-    ui.legend()
+    ui.hero("DEXAI", "Attackers can hide stolen data inside DNS; DEXAI watches the names computers look up, flags the hidden channels, explains each alert and says when it is unsure.")
+    ui.guide("**v3** finds fast tunnels, **v6** finds slow ones. Both models are frozen and this is a dry-run: nothing is ever blocked.",
+             "Background colour follows the latest decisions: ▲ **UNDER ATTACK** (a MALICIOUS decision) > ◆ **REVIEW NEEDED** (unsure) > ● **SAFE** (no alert) > ○ **NO DECISIONS YET**.",
+             "**Found** is the share of hidden channels (tunnels) that raised at least one alert. Higher is better.",
+             "**False alarms** are harmless traffic that raised an alert. Lower is better.",
+             "**Blind test** means the data was never used to build the detector: the strongest evidence here.")
+    b = table("final_blind_tests")
+    if b is None:
+        return
+    bel = ui.dataset_label("Belgrade ISP")
+    g = b[(b["dataset"] == "GraphTunnel") & b["detector"].str.startswith("v3")].iloc[0]
+    v6fp = b[(b["dataset"] == "Belgrade ISP") & b["detector"].str.startswith("v6") & b["fpr"].notna()].iloc[0]
+    ui.kpis([("v3 tunnels found", f"{g['found']:.0%}", "GraphTunnel blind, 24 lab tunnels", "Of 24 hidden channels made in a laboratory and never seen before, the share v3 alerted on. Higher is better."),
+             ("v3 false alarms", f"{g['fpr']:.2%}", "GraphTunnel blind, limit 2%", "How often v3 alerted on harmless laboratory traffic. Lower is better. The limit was fixed before the test."),
+             ("v6 false alarms", f"{v6fp['fpr']:.2%}", f"{bel}, real ISP traffic", "How often v6 alerted on a day of harmless traffic from a real network, never seen before. Lower is better."),
+             ("Lab tunnel flagged", "100%", f"{bel}, counting REVIEW", "The one laboratory tunnel hidden in the real-ISP traffic was flagged every day, once unsure decisions are counted.")])
     ui.steps([("Watch", "Read the names that computers ask DNS for, and when."), ("Judge", "Two frozen detectors look for hidden data: v3 fast, v6 slow."),
               ("A person decides", "DEXAI explains and suggests. It blocks nothing.")])
-    ui.guide("**Found** is the share of hidden channels (tunnels) that raised at least one alert. Higher is better.",
-             "**False positives** are harmless traffic that raised an alert. Lower is better.",
-             "**Blind test** means the data was never used to build the detector. **Development** means it was, so the number is less strong evidence.",
-             "**SYNTHETIC** means we generated the traffic ourselves. No real attack was ever scored.")
-    b, s = table("final_blind_tests"), table("v6_summary")
-    if b is None or s is None:
-        return
-    g = b[(b["dataset"] == "GraphTunnel") & b["detector"].str.startswith("v3")].iloc[0]
-    ui.kpis([("v3 blind test: tunnels found", f"{g['found']:.1%}", "GraphTunnel, 24 laboratory tunnels", "Of 24 hidden channels made in a laboratory and never seen before, the share that v3 alerted on. Higher is better."),
-             ("v3 blind test: false positives", f"{g['fpr']:.2%}", "of benign 60-second windows, limit 2%", "How often v3 raised an alert on harmless traffic. Lower is better. The limit was fixed before the test."),
-             ("v6 development: slow tunnels found", f"{s['tunnels_v6'].min():.0%} to {s['tunnels_v6'].max():.0%}", "four networks, SYNTHETIC tunnels, target 80%", "Lowest and highest result over four networks. The target is missed where the number is under 80%. Not a blind test."),
-             ("v6 development: false positives", f"{s['fpr_v6'].min():.2%} to {s['fpr_v6'].max():.2%}", "of domains and hours, limit 1%", "Lowest and highest share of harmless domains and hours with an alert. Lower is better. Not a blind test."),
-             ("Blind test on own traffic", "open", "protocol locked, not scored", "The last test uses ordinary traffic of the project owner. The rules are fixed in advance and there is no result yet.")])
-    left, right = st.columns([3, 2])
-    with left, ui.glass("tests"):
-        st.subheader("False alarms in the blind tests", help="Only the tests that used whole tunnels. Each bar is the share of harmless traffic that raised an alert.")
-        d = b[(b["unit"] == "tunnels") & b["fpr"].notna() & ~b["detector"].str.startswith(("count", "v2, volume"))]
-        x = [f"{r.detector.split(',')[0]} on {ui.dataset_label(r.dataset)}" for r in d.itertuples()]
+    with ui.glass("tests"):
+        st.subheader("False alarms in the blind tests", help="The final detectors only (v3, v6) on the two blind datasets. Each bar is the share of harmless traffic that raised an alert.")
+        d = b[b["dataset"].isin(["GraphTunnel", "Belgrade ISP"]) & b["fpr"].notna() & b["detector"].str.startswith(("v3", "v6"))]
+        x = [f"{r.detector.split(',')[0]} · {ui.dataset_label(r.dataset)}" for r in d.itertuples()]
         fig = go.Figure(go.Bar(x=d["fpr"], y=x, orientation="h", marker_color=ui.CYAN, text=[f"{v:.2%}" for v in d["fpr"]], textposition="outside", cliponaxis=False,
                                hovertemplate="%{y}: %{x:.2%}<extra></extra>"))
-        fig.update_xaxes(range=[0, 1.18 * d["fpr"].max()])
-        ui.chart(fig, "overview", height=230, x="", y="", percent="x")
-        st.caption("Lower is better. Limits: v2 1%, v3 2%, v5 1%. v2 and v3 count windows, v5 counts domains and hours, so v5 cannot be compared directly.")
-    with right, ui.glass("how"):
-        st.subheader("How each detector decides", help="Both detectors are frozen: they are not changed after a result is seen.")
-        st.markdown("1. Group the queries by source and domain. The source is never a model feature.\n"
-                    "2. **v3** looks at one minute: do the names look coded, **and** is the volume unusual?\n"
-                    "3. **v6** looks at 24 hours: too many rarely repeated names, for several hours?\n"
-                    "4. **MALICIOUS** opens an incident. **REVIEW** means unsure and never alerts. **BENIGN** is everything else.\n"
-                    "5. A person decides. DEXAI blocks nothing.")
-    st.warning("These detectors miss known tricks, such as short bursts and small sets of repeated names. See Results, Honest limits.")
+        fig.update_xaxes(range=[0, 1.25 * d["fpr"].max()])
+        ui.chart(fig, "overview", height=240, x="", y="", percent="x")
+        st.caption("Lower is better. GraphTunnel is laboratory traffic; the Belgrade ISP dataset is a day of real traffic. v3 counts 60-second windows, v6 counts domain-hours, so the two are not the same unit.")
+    st.warning("These detectors miss known tricks, such as short bursts and small sets of repeated names, and every tunnel tested so far was from a laboratory. See Results, Honest limits.")
 
 
 def page_about():

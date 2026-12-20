@@ -140,15 +140,22 @@ def source(page):
 
 
 def latest():
-    """({decision: number}, name) of the traffic chosen on the two pages, for the scene behind the dashboard. Draws nothing."""
+    """({decision: number}, name, {detector: raised MALICIOUS}) of the traffic chosen on the two pages, for the scene behind the dashboard. Draws nothing.
+    The per-detector map tells the scene which firewall to turn red; it is None for a live log, where only the totals are kept."""
     pick = st.session_state.get("source", DEMO)
     if pick == LIVE:
         labels = log.labels()
         label = st.session_state.get("label") or (labels[0] if labels else None)
         f = log.folder(label) / "status.json" if label else None
-        return (json.loads(f.read_text(encoding="utf-8"))["decisions"], f"live log {label}") if f and f.exists() else (None, "live log")
+        if f and f.exists():
+            return json.loads(f.read_text(encoding="utf-8"))["decisions"], f"live log {label}", None
+        return None, "live log", None
     v = st.session_state.get("upload") if pick == UPLOAD else demo()
-    return {d: total(v, d) for d in ui.MARK} if v else None, "uploaded file" if pick == UPLOAD else "recorded traffic, not live"
+    where = "uploaded file" if pick == UPLOAD else "recorded traffic, not live"
+    if not v:
+        return None, where, None
+    mal = {det: c.get("MALICIOUS", 0) > 0 for det, c in v["decisions"].items()}
+    return {d: total(v, d) for d in ui.MARK}, where, mal
 
 
 def total(v, decision):

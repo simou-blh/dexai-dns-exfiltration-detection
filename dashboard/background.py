@@ -13,7 +13,8 @@ from dashboard import monitor, ui
 
 TITLES = {"ATTACK": "▲ UNDER ATTACK", "REVIEW": "◆ REVIEW NEEDED", "SAFE": "● SAFE", "NONE": "○ NO DECISIONS YET"}
 DEMO = {"Safe": "SAFE", "Attack": "ATTACK", "Review": "REVIEW"}
-COLOURS = {"blue": ui.CYAN, "aqua": "#7fd3e3", "red": ui.STATUS["MALICIOUS"], "amber": ui.STATUS["REVIEW"], "orange": ui.ORANGE, "ink": ui.INK, "muted": ui.MUTED, "surface": ui.SURFACE}   # blue: queries, aqua: answers, orange: the brick wall
+WALLS = ("v3", "v6", "v11")   # one firewall per detector; v11 is the lab testbed, not yet run
+COLOURS = {"blue": ui.CYAN, "aqua": "#7fd3e3", "red": ui.STATUS["MALICIOUS"], "amber": ui.STATUS["REVIEW"], "orange": ui.ORANGE, "grey": "#737d8c", "ink": ui.INK, "muted": ui.MUTED, "surface": ui.SURFACE}   # blue: queries, aqua: answers, orange: the brick wall, grey: a wall whose detector has not run
 
 _scene = st.components.v2.component("dexai_network_background", html="<span hidden></span>",
                                     js=(Path(__file__).parent / "assets" / "network_bg.js").read_text(encoding="utf-8"))
@@ -30,22 +31,33 @@ def state_of(counts):
 
 
 def current():
-    """(counts, name) of the traffic shown. The scene is decoration: if the lookup fails, it shows NO DECISIONS YET and the reason goes to the console only."""
+    """(counts, name, {detector: raised MALICIOUS}) of the traffic shown. The scene is decoration: if the lookup fails, it shows NO DECISIONS YET and the reason goes to the console only."""
     try:
-        counts, where = monitor.latest()
+        counts, where, mal = monitor.latest()
         state_of(counts)
-        return counts, where
+        return counts, where, mal
     except Exception:
         logging.getLogger(__name__).warning("The background state could not be read. If the code has changed, restart the dashboard.", exc_info=True)
-        return None, "state not available"
+        return None, "state not available", None
 
 
-def message(demo, counts, where):
-    """What the scene and its badge show. A DEMO view always says that it is one."""
+def walls_of(demo, mal):
+    """One entry per firewall: its detector and whether that detector decided MALICIOUS in the current data. v11 is the lab testbed, so it stays pending."""
     if demo in DEMO:
-        return {"state": DEMO[demo], "title": f"DEMO: {TITLES[DEMO[demo]]}", "note": "presentation view, not real decisions"}
+        red = DEMO[demo] == "ATTACK"
+        fired = {"v3": red, "v6": red}
+    else:
+        fired = mal or {}
+    return [{"label": d, "pending": True} if d == "v11" else {"label": d, "red": bool(fired.get(d))} for d in WALLS]
+
+
+def message(demo, counts, where, mal=None):
+    """What the scene and its badge show. A DEMO view always says that it is one."""
+    walls = walls_of(demo, mal)
+    if demo in DEMO:
+        return {"state": DEMO[demo], "title": f"DEMO: {TITLES[DEMO[demo]]}", "note": "presentation view, not real decisions", "walls": walls}
     s = state_of(counts)
-    return {"state": s, "title": TITLES[s], "note": {"ATTACK": "alert raised, nothing blocked", "REVIEW": "unsure, not an alert", "SAFE": "no alert", "NONE": "nothing scored"}[s] + f" · {where}"}
+    return {"state": s, "title": TITLES[s], "note": {"ATTACK": "alert raised, nothing blocked", "REVIEW": "unsure, not an alert", "SAFE": "no alert", "NONE": "nothing scored"}[s] + f" · {where}", "walls": walls}
 
 
 def switch():
@@ -67,6 +79,6 @@ def mount(slot):
     def scene():
         m = message(st.session_state.get("demo_state"), *current())
         ui.state_badge(m["state"], m["title"], m["note"])
-        _scene(data={"state": m["state"], "colours": COLOURS}, key="network-background", height=1)
+        _scene(data={"state": m["state"], "colours": COLOURS, "walls": m["walls"]}, key="network-background", height=1)
     with slot:
         scene()

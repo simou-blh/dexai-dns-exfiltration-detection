@@ -228,7 +228,7 @@ function create() {
   const ctx = canvas.getContext("2d")
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)")
   const weight = { SAFE: 1, ATTACK: 0, REVIEW: 0 }
-  let target = "SAFE", col = null, frame = 0, last = 0, clock = 0, leaving = 0
+  let target = "SAFE", col = null, walls = [], wallsKey = "", frame = 0, last = 0, clock = 0, leaving = 0
   let W = 0, H = 0, dpr = 1, N = null, made = "", still = {}, halos = {}
 
   function layout() {
@@ -279,7 +279,7 @@ function create() {
     halo(g, N.roots.hub, 620 * K, col.blue, 0.42)                // the lights of the reference: network, wall, attacker
     halo(g, N.walls[0], 230 * K, col.orange, 0.2)
     halo(g, N.walls[1], 260 * K, col.orange, 0.2)
-    if (light) halo(g, N.foe, 430 * K, light, attack ? 0.6 : 0.42)
+    if (light) halo(g, N.foe, (attack ? 240 : 360) * K, light, attack ? 0.28 : 0.4)   // under attack the red is a thin glow, not a broad wash
     for (let x = N.left; x < W; x += 48) trace(g, [[x, 0], [x, H]], css(node, 0.06), 1)
     for (let y = 0; y < H; y += 48) trace(g, [[N.left, y], [W, y]], css(node, 0.06), 1)
     trace(g, [N.walls[0], N.walls[1], N.walls[2], [N.walls[2][0], H]], css(col.orange, 0.4), 1.4, [3, 9])   // the perimeter
@@ -288,8 +288,8 @@ function create() {
     for (const p of N.links) trace(g, p, css(node, 0.5), 1.3)
     for (const p of [...N.wires, ...N.exit.slice(0, 2), ...N.gates.map((r) => r.points)]) trace(g, p, css(node, 0.75), 2)
     if (attack) {
-      trace(g, N.leak.points, css(col.red, 0.28), 9)
-      trace(g, N.leak.points, css(col.red), 2.6)
+      trace(g, N.leak.points, css(col.red, 0.16), 5)
+      trace(g, N.leak.points, css(col.red), 2.2)
     }
     if (review) trace(g, N.exit[2], css(col.amber), 2.6, [9, 8])   // a possible link that nobody has confirmed: no packet is ever drawn on it
 
@@ -299,13 +299,16 @@ function create() {
       attacker(g, ...p, s, foeColour, attack || (review && !i))
     })
     g.globalAlpha = 1
-    N.walls.forEach((p, i) => wall(g, ...p, (i ? 118 : 84) * K, col.orange))   // the same in every state: they stop nothing here
+    N.walls.forEach((p, i) => {                                  // one detector per wall; red only where that detector decided MALICIOUS; v11 is the lab, not yet run
+      const info = walls[i] || {}
+      wall(g, ...p, (i ? 118 : 84) * K, info.red ? col.red : info.pending ? col.grey : col.orange)
+    })
 
     g.globalAlpha = attack ? 0.8 : 1
     ;[...N.hosts].sort((a, b) => a.p[1] - b.p[1]).forEach((h) => { if (!attack || h !== N.hosts[0]) workstation(g, ...h.p, h.s, tone(h.shade)) })
     g.globalAlpha = 1
     if (attack) {
-      halo(g, N.hosts[0].p, 62 * K, col.red, 0.8)
+      halo(g, N.hosts[0].p, 62 * K, col.red, 0.45)
       workstation(g, ...N.hosts[0].p, N.hosts[0].s * 1.15, col.red)
     }
     for (const k of "ABCDEF") switchbox(g, ...N.roots[k], 0.6 * K, node)
@@ -392,19 +395,23 @@ function create() {
 
     const [dx, dy] = N.detector, signal = mix(mix(col.aqua, col.red, wa), col.amber, wr), victim = N.hosts[0]
     if (wa > 0.01) {                                             // the tunnel: packets leave through DNS, and nothing stops them
-      halo(ctx, victim.p, 52 * K, col.red, 0.5 * pulse * wa)
-      halo(ctx, N.detector, 90 * K, col.red, 0.45 * pulse * wa)
-      halo(ctx, N.foe, 110 * K, col.red, 0.3 * pulse * wa)
+      halo(ctx, victim.p, 44 * K, col.red, 0.28 * pulse * wa)
+      halo(ctx, N.detector, 72 * K, col.red, 0.26 * pulse * wa)
+      halo(ctx, N.foe, 92 * K, col.red, 0.18 * pulse * wa)
       if (!reduced.matches) { const k = (t * 0.55) % 1; hexagon(ctx, dx, dy, (38 + 28 * k) * K, css(col.red, 0.6 * wa * (1 - k))) }
       for (let i = 0; i < 20; i++) { const k = (t / 14 + i / 20) % 1; packet(along(N.leak, k), col.red, 0.95 * wa * Math.min(1, k * 20, (1 - k) * 20), r0 * 1.15) }
     }
 
     // Labels on the key nodes only.
-    const px = small ? 11 : 13, bright = (c) => mix(c, [255, 255, 255], 0.3), [wx, wy] = N.walls[0], over = wy - 61 * K - 12   // above the nodes: the cards of the page start below them
+    const px = small ? 11 : 13, bright = (c) => mix(c, [255, 255, 255], 0.3)
     words("DNS resolver", N.dns[0], N.dns[1] - 54 * K - 12, bright(col.muted), 0.85, px)
     words("DEXAI", dx, dy, signal, 1, 16 * K, 700)
-    words("firewall", wx, over, bright(col.muted), 0.85, px)
-    words("blocks nothing", wx, over - px - 3, bright(col.red), wa, px - 1, 600)
+    N.walls.forEach((p, i) => {                                   // each wall carries its detector, written below the wall so it stays clear of the top-right toolbar
+      const info = walls[i] || {}, below = p[1] + (i ? 118 : 84) * K * 0.625 + px + 6
+      words(`firewall · ${info.label || ""}`, p[0], below, info.red ? bright(col.red) : bright(col.muted), 0.85, px)
+      if (info.pending) words("lab, pending", p[0], below + px + 3, bright(col.muted), 0.85, px - 1, 600)
+      else words("blocks nothing", p[0], below + px + 3, bright(col.red), Math.max(wa, info.red ? 1 : 0), px - 1, 600)
+    })
     words("attacker", N.foe[0], N.foe[1] + 58 * N.foes[0][1] + 12, mix(mix(bright(col.muted), bright(col.red), wa), col.amber, wr), 0.7 + 0.3 * Math.max(wa, wr), px)
     words("infected host", victim.p[0], victim.p[1] + 62 * victim.s + 11, bright(col.red), wa, 11, 600)
     words("▲ alert raised", dx, dy - 38 * K - 13, bright(col.red), wa, px + 1, 700)
@@ -448,6 +455,15 @@ function create() {
       ctx.fillText(text, x, y + 0.5)
       ctx.globalAlpha = 1
     })
+
+    // A soft dark lens over the content column: the scene stays bright in the side margins and dims to about a third behind the text.
+    const cx = N.left + (W - N.left) / 2, cy = H / 2, span = W - N.left
+    const lens = ctx.createRadialGradient(cx, cy, Math.min(span, H) * 0.1, cx, cy, Math.max(span, H) * 0.62)
+    lens.addColorStop(0, css(DARK, 0.42))
+    lens.addColorStop(0.55, css(DARK, 0.26))
+    lens.addColorStop(1, css(DARK, 0))
+    ctx.fillStyle = lens
+    ctx.fillRect(N.left, 0, span, H)
   }
 
   function settle(dt) {
@@ -496,6 +512,8 @@ function create() {
     update(data) {
       clearTimeout(leaving)
       col = Object.fromEntries(Object.entries(data.colours).map(([k, v]) => [k, rgb(v)]))
+      const key = JSON.stringify(data.walls || [])
+      if (key !== wallsKey) { wallsKey = key; walls = data.walls || []; still = {} }   // a wall's colour follows its detector, so a new decision redraws the still picture
       target = data.state in weight ? data.state : "SAFE"
       document.documentElement.dataset.dxState = data.state     // the accent colour of the page (ui.CSS)
       follow()

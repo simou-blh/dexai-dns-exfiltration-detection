@@ -28,7 +28,7 @@ def text(at):
 
 
 @pytest.mark.parametrize("page,words", [
-    ("Overview", ["v3 blind test", "Blind test on own traffic", "blocks nothing"]),
+    ("Overview", ["GraphTunnel blind", "blocks nothing", "miss known tricks", "Honest limits"]),
     ("Live Monitor", ["never blocks", "not a probability", "Do not start this while the 48-hour capture runs"]),
     ("Alerts & Hosts", ["DRY-RUN", "Nothing is blocked", "REVIEW never alerts", "NOT EXECUTED", "5 of 6 tunnels"]),
     ("Explainability", ["not evidence of a cause", "needs no SHAP"]),
