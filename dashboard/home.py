@@ -29,7 +29,7 @@ def page_overview():
     with left, ui.glass("tests"):
         st.subheader("False alarms in the blind tests", help="Only the tests that used whole tunnels. Each bar is the share of harmless traffic that raised an alert.")
         d = b[(b["unit"] == "tunnels") & b["fpr"].notna() & ~b["detector"].str.startswith(("count", "v2, volume"))]
-        x = [f"{r.detector.split(',')[0]} on {r.dataset}" for r in d.itertuples()]
+        x = [f"{r.detector.split(',')[0]} on {ui.dataset_label(r.dataset)}" for r in d.itertuples()]
         fig = go.Figure(go.Bar(x=d["fpr"], y=x, orientation="h", marker_color=ui.CYAN, text=[f"{v:.2%}" for v in d["fpr"]], textposition="outside", cliponaxis=False,
                                hovertemplate="%{y}: %{x:.2%}<extra></extra>"))
         fig.update_xaxes(range=[0, 1.18 * d["fpr"].max()])

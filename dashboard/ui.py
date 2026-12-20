@@ -9,6 +9,17 @@ CYAN, ORANGE, VIOLET = "#1a9fba", "#e76624", "#7f6ae0"       # series colours, c
 STATUS = {"MALICIOUS": "#dc3c3d", "REVIEW": "#fbb315", "BENIGN": "#0aac23"}
 MARK = {"MALICIOUS": "▲", "REVIEW": "◆", "BENIGN": "●"}       # a decision is never shown by colour alone
 
+# Display names for datasets. Only maps names that differ from how they are shown; everything
+# else is shown under its own name. The Žiža et al. dataset is shown as "Belgrade ISP dataset";
+# the full author citation stays in the docs reference lists and the licence/provenance notes.
+DATASET_LABELS = {"Žiža et al.": "Belgrade ISP dataset", "Ziza et al.": "Belgrade ISP dataset",
+                  "Žiža": "Belgrade ISP dataset", "Ziza": "Belgrade ISP dataset"}
+
+
+def dataset_label(name):
+    """The display name of a dataset; identity for datasets already shown under their own name."""
+    return DATASET_LABELS.get(str(name), str(name))
+
 CSS = """
 <style>
 /* Text stays readable where it stands: cards are smoked glass, text outside a card has its own small pill. The scene is never dimmed and the gaps stay clear.
