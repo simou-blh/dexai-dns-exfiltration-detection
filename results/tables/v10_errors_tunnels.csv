@@ -1,0 +1,61 @@
+tool,set,cell,net,tunnels,missed,name_percentile,volume_percentile,why_v3,why_v6
+dns2tcp,recorded,recorded,CIC,38,15,0.9758,1.0,names look normal 14; volume looks normal 1; names and volume look normal 1,active in fewer than 4 hours 37
+dns2tcp,recorded,recorded,GraphTunnel,38,0,0.9893,1.0,-,active in fewer than 3 hours 37
+dns2tcp,recorded,recorded,Tu,38,0,1.0,1.0,-,active in fewer than 6 hours 38
+dns2tcp,recorded,recorded,UFU,38,0,0.9756,1.0,-,active in fewer than 6 hours 38
+dns2tcp,slow tools,1_per_10min,CIC,38,0,0.4514,0.5354,no minute with 5 queries 36; names and volume look normal 2,-
+dns2tcp,slow tools,1_per_10min,GraphTunnel,38,0,0.4727,0.7225,no minute with 5 queries 36; names and volume look normal 2,-
+dns2tcp,slow tools,1_per_10min,Tu,38,0,0.4479,0.218,no minute with 5 queries 36; names and volume look normal 2,-
+dns2tcp,slow tools,1_per_10min,UFU,38,0,0.087,0.0,no minute with 5 queries 36; names and volume look normal 2,-
+dns2tcp,slow tools,1_per_min,CIC,38,13,0.8303,0.6372,names and volume look normal 37; no minute with 5 queries 1,"active in fewer than 4 hours 11; over the limit, but not for long enough 2"
+dns2tcp,slow tools,1_per_min,GraphTunnel,38,6,0.8695,0.7741,names and volume look normal 37; no minute with 5 queries 1,"over the limit, but not for long enough 5; active in fewer than 3 hours 1"
+dns2tcp,slow tools,1_per_min,Tu,38,16,0.8768,0.7281,names and volume look normal 36; no minute with 5 queries 1; volume looks normal 1,active in fewer than 6 hours 16
+dns2tcp,slow tools,1_per_min,UFU,38,16,0.9305,0.9119,names and volume look normal 37; no minute with 5 queries 1,active in fewer than 6 hours 16
+dns2tcp,tool bursts,10 per min,CIC,38,38,0.9707,0.7215,names and volume look normal 34; volume looks normal 4,active in fewer than 4 hours 38
+dns2tcp,tool bursts,10 per min,GraphTunnel,38,0,0.9799,0.8816,-,"over the limit, but not for long enough 22; active in fewer than 3 hours 14"
+dns2tcp,tool bursts,10 per min,Tu,38,0,1.0,0.8812,-,active in fewer than 6 hours 38
+dns2tcp,tool bursts,10 per min,UFU,38,0,0.9854,0.9855,-,active in fewer than 6 hours 38
+dns2tcp,tool bursts,4 per min,CIC,38,38,0.9701,0.6358,names and volume look normal 37; no minute with 5 queries 1,active in fewer than 4 hours 38
+dns2tcp,tool bursts,4 per min,GraphTunnel,38,35,0.9795,0.7693,names and volume look normal 37; no minute with 5 queries 1,"over the limit, but not for long enough 35"
+dns2tcp,tool bursts,4 per min,Tu,38,38,0.9994,0.6511,volume looks normal 34; names and volume look normal 3; no minute with 5 queries 1,active in fewer than 6 hours 38
+dns2tcp,tool bursts,4 per min,UFU,38,38,0.9692,0.9119,names and volume look normal 37; no minute with 5 queries 1,active in fewer than 6 hours 38
+dnsshell,recorded,recorded,CIC,3,2,0.8409,0.9995,names look normal 1; names and volume look normal 1,active in fewer than 4 hours 3
+dnsshell,recorded,recorded,GraphTunnel,3,1,0.9798,1.0,names and volume look normal 1,active in fewer than 3 hours 3
+dnsshell,recorded,recorded,Tu,3,0,0.8788,1.0,-,active in fewer than 6 hours 3
+dnsshell,recorded,recorded,UFU,3,0,1.0,1.0,-,active in fewer than 6 hours 3
+dnsshell,slow tools,1_per_10min,CIC,3,0,,,no minute with 5 queries 3,-
+dnsshell,slow tools,1_per_10min,GraphTunnel,3,0,,,no minute with 5 queries 3,-
+dnsshell,slow tools,1_per_10min,Tu,3,0,,,no minute with 5 queries 3,-
+dnsshell,slow tools,1_per_10min,UFU,3,0,,,no minute with 5 queries 3,-
+dnsshell,slow tools,1_per_min,CIC,3,0,0.9787,0.6362,names and volume look normal 2; volume looks normal 1,-
+dnsshell,slow tools,1_per_min,GraphTunnel,3,0,0.8424,0.8046,names and volume look normal 3,-
+dnsshell,slow tools,1_per_min,Tu,3,0,0.8733,0.8307,names and volume look normal 1,-
+dnsshell,slow tools,1_per_min,UFU,3,0,0.9668,0.9339,names and volume look normal 3,-
+dnsshell,tool bursts,10 per min,CIC,3,2,0.9941,0.9666,names and volume look normal 1; volume looks normal 1,active in fewer than 4 hours 3
+dnsshell,tool bursts,10 per min,GraphTunnel,3,1,0.9796,0.945,names and volume look normal 1,"over the limit, but not for long enough 2"
+dnsshell,tool bursts,10 per min,Tu,3,1,0.9994,0.9491,volume looks normal 1,active in fewer than 6 hours 3
+dnsshell,tool bursts,10 per min,UFU,3,1,0.9933,0.9891,volume looks normal 1,active in fewer than 6 hours 3
+dnsshell,tool bursts,4 per min,CIC,3,3,0.849,0.6362,names and volume look normal 2; volume looks normal 1,active in fewer than 4 hours 3
+dnsshell,tool bursts,4 per min,GraphTunnel,3,3,0.977,0.8044,names and volume look normal 2; volume looks normal 1,"over the limit, but not for long enough 3"
+dnsshell,tool bursts,4 per min,Tu,3,0,0.8728,0.8299,-,active in fewer than 6 hours 3
+dnsshell,tool bursts,4 per min,UFU,3,3,0.9832,0.9339,names and volume look normal 2; volume looks normal 1,active in fewer than 6 hours 3
+ozymandns,recorded,recorded,CIC,3,2,0.971,1.0,names look normal 2,active in fewer than 4 hours 3
+ozymandns,recorded,recorded,GraphTunnel,3,0,0.9817,1.0,-,active in fewer than 3 hours 3
+ozymandns,recorded,recorded,Tu,3,0,1.0,1.0,-,active in fewer than 6 hours 3
+ozymandns,recorded,recorded,UFU,3,0,0.9726,1.0,-,active in fewer than 6 hours 3
+ozymandns,slow tools,1_per_10min,CIC,3,0,,,no minute with 5 queries 3,-
+ozymandns,slow tools,1_per_10min,GraphTunnel,3,0,,,no minute with 5 queries 3,-
+ozymandns,slow tools,1_per_10min,Tu,3,0,,,no minute with 5 queries 3,-
+ozymandns,slow tools,1_per_10min,UFU,3,0,,,no minute with 5 queries 3,-
+ozymandns,slow tools,1_per_min,CIC,3,0,0.702,0.6461,names and volume look normal 3,-
+ozymandns,slow tools,1_per_min,GraphTunnel,3,0,0.853,0.8205,names and volume look normal 3,-
+ozymandns,slow tools,1_per_min,Tu,3,0,0.8778,0.8099,names and volume look normal 2; volume looks normal 1,-
+ozymandns,slow tools,1_per_min,UFU,3,0,0.892,0.9339,names and volume look normal 3,-
+ozymandns,tool bursts,10 per min,CIC,3,3,0.9633,0.8519,names and volume look normal 3,active in fewer than 4 hours 3
+ozymandns,tool bursts,10 per min,GraphTunnel,3,0,0.9773,0.9601,-,"over the limit, but not for long enough 2"
+ozymandns,tool bursts,10 per min,Tu,3,0,0.9992,0.9519,-,active in fewer than 6 hours 3
+ozymandns,tool bursts,10 per min,UFU,3,0,0.9756,0.9891,-,active in fewer than 6 hours 3
+ozymandns,tool bursts,4 per min,CIC,3,3,0.9637,0.6461,names and volume look normal 3,active in fewer than 4 hours 3
+ozymandns,tool bursts,4 per min,GraphTunnel,3,3,0.9772,0.821,names and volume look normal 3,"over the limit, but not for long enough 3"
+ozymandns,tool bursts,4 per min,Tu,3,3,0.9989,0.8099,volume looks normal 2; names and volume look normal 1,active in fewer than 6 hours 3
+ozymandns,tool bursts,4 per min,UFU,3,3,0.9647,0.9339,names and volume look normal 3,active in fewer than 6 hours 3
