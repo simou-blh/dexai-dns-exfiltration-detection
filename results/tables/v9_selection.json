@@ -1,0 +1,478 @@
+{
+  "added_fpr_allowed": 0.001,
+  "review_per_source_day_allowed": 5.0,
+  "candidates": 80,
+  "final": {
+    "config": 12,
+    "label": "score >= 0.5, 10 min, new names, floor 8",
+    "added_fpr": 0.000205,
+    "flagged": 0.906896,
+    "malicious": 0.644439,
+    "per_day": 597.333333,
+    "flagged_v3_v6": 0.885466,
+    "review_limit_impossible_in": [
+      "GraphTunnel"
+    ],
+    "passed": true
+  },
+  "outer": {
+    "CIC": {
+      "iodine": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.905244,
+        "malicious": 0.625686,
+        "per_day": 648.0,
+        "flagged_v3_v6": 0.880979,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "dns2tcp": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.905317,
+        "malicious": 0.627035,
+        "per_day": 648.0,
+        "flagged_v3_v6": 0.880979,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "dnscat2": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.905244,
+        "malicious": 0.625609,
+        "per_day": 648.0,
+        "flagged_v3_v6": 0.880979,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "DNSExfiltrator": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.905244,
+        "malicious": 0.624701,
+        "per_day": 648.0,
+        "flagged_v3_v6": 0.880979,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "cobaltstrike": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.906038,
+        "malicious": 0.627693,
+        "per_day": 648.0,
+        "flagged_v3_v6": 0.882963,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "dnsshell": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.90617,
+        "malicious": 0.627693,
+        "per_day": 648.0,
+        "flagged_v3_v6": 0.880979,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "ozymandns": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.90617,
+        "malicious": 0.633248,
+        "per_day": 648.0,
+        "flagged_v3_v6": 0.880979,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "det": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.905244,
+        "malicious": 0.624915,
+        "per_day": 648.0,
+        "flagged_v3_v6": 0.880979,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "-": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.905492,
+        "malicious": 0.626989,
+        "per_day": 648.0,
+        "flagged_v3_v6": 0.880907,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      }
+    },
+    "UFU": {
+      "iodine": {
+        "config": 0,
+        "label": "score >= 0.5, 10 min, floor 8",
+        "added_fpr": 0.000448,
+        "flagged": 0.927725,
+        "malicious": 0.65958,
+        "per_day": 533.333333,
+        "flagged_v3_v6": 0.899469,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "dns2tcp": {
+        "config": 0,
+        "label": "score >= 0.5, 10 min, floor 8",
+        "added_fpr": 0.000448,
+        "flagged": 0.927798,
+        "malicious": 0.661367,
+        "per_day": 533.333333,
+        "flagged_v3_v6": 0.899542,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "dnscat2": {
+        "config": 0,
+        "label": "score >= 0.5, 10 min, floor 8",
+        "added_fpr": 0.000448,
+        "flagged": 0.927725,
+        "malicious": 0.660197,
+        "per_day": 533.333333,
+        "flagged_v3_v6": 0.899469,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "DNSExfiltrator": {
+        "config": 0,
+        "label": "score >= 0.5, 10 min, floor 8",
+        "added_fpr": 0.000448,
+        "flagged": 0.927725,
+        "malicious": 0.658595,
+        "per_day": 533.333333,
+        "flagged_v3_v6": 0.899682,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "cobaltstrike": {
+        "config": 0,
+        "label": "score >= 0.5, 10 min, floor 8",
+        "added_fpr": 0.000448,
+        "flagged": 0.928121,
+        "malicious": 0.661189,
+        "per_day": 533.333333,
+        "flagged_v3_v6": 0.901056,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "dnsshell": {
+        "config": 0,
+        "label": "score >= 0.5, 10 min, floor 8",
+        "added_fpr": 0.000448,
+        "flagged": 0.92865,
+        "malicious": 0.661586,
+        "per_day": 533.333333,
+        "flagged_v3_v6": 0.900394,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "ozymandns": {
+        "config": 0,
+        "label": "score >= 0.5, 10 min, floor 8",
+        "added_fpr": 0.000448,
+        "flagged": 0.92865,
+        "malicious": 0.667142,
+        "per_day": 533.333333,
+        "flagged_v3_v6": 0.899469,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "det": {
+        "config": 0,
+        "label": "score >= 0.5, 10 min, floor 8",
+        "added_fpr": 0.000448,
+        "flagged": 0.927725,
+        "malicious": 0.658808,
+        "per_day": 533.333333,
+        "flagged_v3_v6": 0.899469,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "-": {
+        "config": 0,
+        "label": "score >= 0.5, 10 min, floor 8",
+        "added_fpr": 0.000448,
+        "flagged": 0.927936,
+        "malicious": 0.660949,
+        "per_day": 533.333333,
+        "flagged_v3_v6": 0.899723,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      }
+    },
+    "Tu": {
+      "iodine": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.928816,
+        "malicious": 0.631432,
+        "per_day": 765.333333,
+        "flagged_v3_v6": 0.924032,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "dns2tcp": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.928816,
+        "malicious": 0.633219,
+        "per_day": 765.333333,
+        "flagged_v3_v6": 0.924105,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "dnscat2": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.928816,
+        "malicious": 0.632049,
+        "per_day": 765.333333,
+        "flagged_v3_v6": 0.924032,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "DNSExfiltrator": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.928816,
+        "malicious": 0.630446,
+        "per_day": 765.333333,
+        "flagged_v3_v6": 0.924246,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "cobaltstrike": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.929213,
+        "malicious": 0.633041,
+        "per_day": 765.333333,
+        "flagged_v3_v6": 0.925222,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "dnsshell": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.928816,
+        "malicious": 0.633438,
+        "per_day": 765.333333,
+        "flagged_v3_v6": 0.924958,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "ozymandns": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.928816,
+        "malicious": 0.638993,
+        "per_day": 765.333333,
+        "flagged_v3_v6": 0.924032,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "det": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.928816,
+        "malicious": 0.63066,
+        "per_day": 765.333333,
+        "flagged_v3_v6": 0.924032,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      },
+      "-": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 0.000205,
+        "flagged": 0.928852,
+        "malicious": 0.632801,
+        "per_day": 765.333333,
+        "flagged_v3_v6": 0.924503,
+        "review_limit_impossible_in": [
+          "GraphTunnel"
+        ],
+        "passed": true
+      }
+    },
+    "GraphTunnel": {
+      "iodine": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 6.4e-05,
+        "flagged": 0.901772,
+        "malicious": 0.634467,
+        "per_day": 1.931305,
+        "flagged_v3_v6": 0.874442,
+        "review_limit_impossible_in": [],
+        "passed": true
+      },
+      "dns2tcp": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 6.4e-05,
+        "flagged": 0.901845,
+        "malicious": 0.634865,
+        "per_day": 1.931305,
+        "flagged_v3_v6": 0.874515,
+        "review_limit_impossible_in": [],
+        "passed": true
+      },
+      "dnscat2": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 6.4e-05,
+        "flagged": 0.901772,
+        "malicious": 0.633696,
+        "per_day": 1.931305,
+        "flagged_v3_v6": 0.874442,
+        "review_limit_impossible_in": [],
+        "passed": true
+      },
+      "DNSExfiltrator": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 6.4e-05,
+        "flagged": 0.901772,
+        "malicious": 0.633482,
+        "per_day": 1.931305,
+        "flagged_v3_v6": 0.874656,
+        "review_limit_impossible_in": [],
+        "passed": true
+      },
+      "cobaltstrike": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 6.4e-05,
+        "flagged": 0.902566,
+        "malicious": 0.63568,
+        "per_day": 1.931305,
+        "flagged_v3_v6": 0.876426,
+        "review_limit_impossible_in": [],
+        "passed": true
+      },
+      "dnsshell": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 6.4e-05,
+        "flagged": 0.902698,
+        "malicious": 0.635548,
+        "per_day": 1.931305,
+        "flagged_v3_v6": 0.874442,
+        "review_limit_impossible_in": [],
+        "passed": true
+      },
+      "ozymandns": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 6.4e-05,
+        "flagged": 0.902698,
+        "malicious": 0.642029,
+        "per_day": 1.931305,
+        "flagged_v3_v6": 0.874442,
+        "review_limit_impossible_in": [],
+        "passed": true
+      },
+      "det": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 6.4e-05,
+        "flagged": 0.901772,
+        "malicious": 0.633696,
+        "per_day": 1.931305,
+        "flagged_v3_v6": 0.874442,
+        "review_limit_impossible_in": [],
+        "passed": true
+      },
+      "-": {
+        "config": 12,
+        "label": "score >= 0.5, 10 min, new names, floor 8",
+        "added_fpr": 6.4e-05,
+        "flagged": 0.902019,
+        "malicious": 0.635464,
+        "per_day": 1.931305,
+        "flagged_v3_v6": 0.874649,
+        "review_limit_impossible_in": [],
+        "passed": true
+      }
+    }
+  }
+}
