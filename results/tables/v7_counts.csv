@@ -1,0 +1,12 @@
+stream,site,capture,queries,names_in_windows,windows_60,windows_300,windows_600
+benign_1,CIC,all,172694,3348,904,329,348
+benign_2,UFU,File01_Do53_Benign,2200350,933,4916,995,505
+benign_3,UFU,File02_Do53_Benign,2201219,84057,6029,1147,694
+benign_4,UFU,File03_Do53_Benign,2201178,5099,7301,8572,20046
+benign_5,UFU,File04_Do53_Benign,2201221,5101,7404,8255,19490
+benign_6,UFU,File05_Do53_Benign,2201384,5098,7415,8037,19042
+benign_7,UFU,File06_Do53_Benign,7234682,774465,30484,5650,2841
+benign_8,Tu ALEXA,ALEXA,68710,9021,1313,4865,4036
+benign_9,Tu daily,daily,798393,7530,27995,20297,18632
+benign_10,GraphTunnel,normal,1006247,47293,3815,799,993
+benign_11,GraphTunnel,wildcard,373570,125659,515,295,273

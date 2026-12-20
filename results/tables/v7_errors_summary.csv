@@ -1,0 +1,185 @@
+set,net,group,tunnels,v3,v6,both_miss,why_v3,why_v6
+recorded,CIC,DNSExfiltrator,13,1.0,0.462,0.0,-,active in fewer than 4 hours
+recorded,CIC,cobaltstrike,7,1.0,0.0,0.0,-,active in fewer than 4 hours
+recorded,CIC,det,1,1.0,0.0,0.0,-,active in fewer than 4 hours
+recorded,CIC,dns2tcp,38,0.579,0.026,0.395,names look normal,active in fewer than 4 hours
+recorded,CIC,dnscat2,24,0.833,0.125,0.042,volume looks normal,active in fewer than 4 hours
+recorded,CIC,dnspot,1,1.0,0.0,0.0,-,active in fewer than 4 hours
+recorded,CIC,dnsshell,3,0.333,0.0,0.667,names and volume look normal,active in fewer than 4 hours
+recorded,CIC,iodine,144,0.84,0.0,0.16,names look normal,active in fewer than 4 hours
+recorded,CIC,ozymandns,3,0.333,0.0,0.667,names look normal,active in fewer than 4 hours
+recorded,CIC,tcp-over-dns,2,1.0,0.5,0.0,-,active in fewer than 4 hours
+recorded,CIC,tuns,1,0.0,0.0,1.0,names look normal,active in fewer than 4 hours
+recorded,GraphTunnel,DNSExfiltrator,13,1.0,0.462,0.0,-,active in fewer than 3 hours
+recorded,GraphTunnel,cobaltstrike,7,1.0,0.143,0.0,-,active in fewer than 3 hours
+recorded,GraphTunnel,det,1,1.0,1.0,0.0,-,-
+recorded,GraphTunnel,dns2tcp,38,1.0,0.026,0.0,-,active in fewer than 3 hours
+recorded,GraphTunnel,dnscat2,24,1.0,0.167,0.0,-,active in fewer than 3 hours
+recorded,GraphTunnel,dnspot,1,1.0,1.0,0.0,-,-
+recorded,GraphTunnel,dnsshell,3,0.667,0.0,0.333,names and volume look normal,active in fewer than 3 hours
+recorded,GraphTunnel,iodine,144,1.0,0.007,0.0,-,active in fewer than 3 hours
+recorded,GraphTunnel,ozymandns,3,1.0,0.0,0.0,-,active in fewer than 3 hours
+recorded,GraphTunnel,tcp-over-dns,2,1.0,1.0,0.0,-,-
+recorded,GraphTunnel,tuns,1,1.0,0.0,0.0,-,active in fewer than 3 hours
+recorded,Tu,DNSExfiltrator,13,1.0,0.308,0.0,-,active in fewer than 6 hours
+recorded,Tu,cobaltstrike,7,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,Tu,det,1,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,Tu,dns2tcp,38,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,Tu,dnscat2,24,1.0,0.125,0.0,-,active in fewer than 6 hours
+recorded,Tu,dnspot,1,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,Tu,dnsshell,3,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,Tu,iodine,144,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,Tu,ozymandns,3,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,Tu,tcp-over-dns,2,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,Tu,tuns,1,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,UFU,DNSExfiltrator,13,1.0,0.308,0.0,-,active in fewer than 6 hours
+recorded,UFU,cobaltstrike,7,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,UFU,det,1,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,UFU,dns2tcp,38,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,UFU,dnscat2,24,1.0,0.125,0.0,-,active in fewer than 6 hours
+recorded,UFU,dnspot,1,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,UFU,dnsshell,3,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,UFU,iodine,144,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,UFU,ozymandns,3,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,UFU,tcp-over-dns,2,1.0,0.0,0.0,-,active in fewer than 6 hours
+recorded,UFU,tuns,1,0.0,0.0,1.0,names look normal,active in fewer than 6 hours
+slow tools,CIC,DNSExfiltrator,26,0.0,1.0,0.0,names and volume look normal,-
+slow tools,CIC,cobaltstrike,14,0.0,1.0,0.0,names and volume look normal,-
+slow tools,CIC,det,2,0.0,1.0,0.0,names and volume look normal,-
+slow tools,CIC,dns2tcp,76,0.0,0.829,0.171,names and volume look normal,active in fewer than 4 hours
+slow tools,CIC,dnscat2,48,0.0,0.979,0.021,names and volume look normal,active in fewer than 4 hours
+slow tools,CIC,dnspot,2,0.0,1.0,0.0,names and volume look normal,-
+slow tools,CIC,dnsshell,6,0.0,1.0,0.0,no minute with 5 queries,-
+slow tools,CIC,iodine,288,0.0,1.0,0.0,names and volume look normal,-
+slow tools,CIC,ozymandns,6,0.0,1.0,0.0,names and volume look normal,-
+slow tools,CIC,tcp-over-dns,4,0.0,1.0,0.0,names and volume look normal,-
+slow tools,CIC,tuns,2,0.0,1.0,0.0,names and volume look normal,-
+slow tools,GraphTunnel,DNSExfiltrator,26,0.0,1.0,0.0,names and volume look normal,-
+slow tools,GraphTunnel,cobaltstrike,14,0.0,1.0,0.0,names and volume look normal,-
+slow tools,GraphTunnel,det,2,0.0,1.0,0.0,names and volume look normal,-
+slow tools,GraphTunnel,dns2tcp,76,0.0,0.921,0.079,names and volume look normal,"over the limit, but not for long enough"
+slow tools,GraphTunnel,dnscat2,48,0.0,1.0,0.0,names and volume look normal,-
+slow tools,GraphTunnel,dnspot,2,0.0,1.0,0.0,names and volume look normal,-
+slow tools,GraphTunnel,dnsshell,6,0.0,1.0,0.0,names and volume look normal,-
+slow tools,GraphTunnel,iodine,288,0.0,1.0,0.0,names and volume look normal,-
+slow tools,GraphTunnel,ozymandns,6,0.0,1.0,0.0,names and volume look normal,-
+slow tools,GraphTunnel,tcp-over-dns,4,0.0,1.0,0.0,names and volume look normal,-
+slow tools,GraphTunnel,tuns,2,0.0,1.0,0.0,names and volume look normal,-
+slow tools,Tu,DNSExfiltrator,26,0.0,1.0,0.0,volume looks normal,-
+slow tools,Tu,cobaltstrike,14,0.0,0.929,0.071,names and volume look normal,too few different names
+slow tools,Tu,det,2,0.0,1.0,0.0,no minute with 5 queries,-
+slow tools,Tu,dns2tcp,76,0.0,0.789,0.211,names and volume look normal,active in fewer than 6 hours
+slow tools,Tu,dnscat2,48,0.0,0.917,0.083,no minute with 5 queries,active in fewer than 6 hours
+slow tools,Tu,dnspot,2,0.5,1.0,0.0,no minute with 5 queries,-
+slow tools,Tu,dnsshell,6,0.333,1.0,0.0,no minute with 5 queries,-
+slow tools,Tu,iodine,288,0.0,1.0,0.0,no minute with 5 queries,-
+slow tools,Tu,ozymandns,6,0.0,1.0,0.0,no minute with 5 queries,-
+slow tools,Tu,tcp-over-dns,4,0.5,1.0,0.0,no minute with 5 queries,-
+slow tools,Tu,tuns,2,0.5,1.0,0.0,no minute with 5 queries,-
+slow tools,UFU,DNSExfiltrator,26,0.0,1.0,0.0,names and volume look normal,-
+slow tools,UFU,cobaltstrike,14,0.0,1.0,0.0,names and volume look normal,-
+slow tools,UFU,det,2,0.0,1.0,0.0,names and volume look normal,-
+slow tools,UFU,dns2tcp,76,0.0,0.789,0.211,names and volume look normal,active in fewer than 6 hours
+slow tools,UFU,dnscat2,48,0.0,0.917,0.083,names and volume look normal,active in fewer than 6 hours
+slow tools,UFU,dnspot,2,0.0,1.0,0.0,names and volume look normal,-
+slow tools,UFU,dnsshell,6,0.0,1.0,0.0,names and volume look normal,-
+slow tools,UFU,iodine,288,0.0,1.0,0.0,names and volume look normal,-
+slow tools,UFU,ozymandns,6,0.0,1.0,0.0,names and volume look normal,-
+slow tools,UFU,tcp-over-dns,4,0.0,1.0,0.0,names and volume look normal,-
+slow tools,UFU,tuns,2,0.0,1.0,0.0,names and volume look normal,-
+tool bursts,CIC,DNSExfiltrator,26,0.0,0.0,1.0,names and volume look normal,active in fewer than 4 hours
+tool bursts,CIC,cobaltstrike,14,0.0,0.0,1.0,names and volume look normal,active in fewer than 4 hours
+tool bursts,CIC,det,2,0.0,0.0,1.0,names and volume look normal,active in fewer than 4 hours
+tool bursts,CIC,dns2tcp,76,0.0,0.0,1.0,names and volume look normal,active in fewer than 4 hours
+tool bursts,CIC,dnscat2,48,0.0,0.0,1.0,names and volume look normal,active in fewer than 4 hours
+tool bursts,CIC,dnspot,2,0.0,0.0,1.0,names and volume look normal,active in fewer than 4 hours
+tool bursts,CIC,dnsshell,6,0.167,0.0,0.833,names and volume look normal,active in fewer than 4 hours
+tool bursts,CIC,iodine,288,0.0,0.0,1.0,names and volume look normal,active in fewer than 4 hours
+tool bursts,CIC,ozymandns,6,0.0,0.0,1.0,names and volume look normal,active in fewer than 4 hours
+tool bursts,CIC,tcp-over-dns,4,0.0,0.0,1.0,names and volume look normal,active in fewer than 4 hours
+tool bursts,CIC,tuns,2,0.0,0.0,1.0,names and volume look normal,active in fewer than 4 hours
+tool bursts,GraphTunnel,DNSExfiltrator,26,0.5,0.115,0.5,names and volume look normal,"over the limit, but not for long enough"
+tool bursts,GraphTunnel,cobaltstrike,14,0.429,0.214,0.429,names and volume look normal,"over the limit, but not for long enough"
+tool bursts,GraphTunnel,det,2,0.5,0.0,0.5,names and volume look normal,"over the limit, but not for long enough"
+tool bursts,GraphTunnel,dns2tcp,76,0.5,0.066,0.461,names and volume look normal,"over the limit, but not for long enough"
+tool bursts,GraphTunnel,dnscat2,48,0.5,0.083,0.479,names and volume look normal,"over the limit, but not for long enough"
+tool bursts,GraphTunnel,dnspot,2,0.5,0.0,0.5,names and volume look normal,"over the limit, but not for long enough"
+tool bursts,GraphTunnel,dnsshell,6,0.333,0.167,0.667,names and volume look normal,"over the limit, but not for long enough"
+tool bursts,GraphTunnel,iodine,288,0.5,0.094,0.444,names and volume look normal,"over the limit, but not for long enough"
+tool bursts,GraphTunnel,ozymandns,6,0.5,0.167,0.5,names and volume look normal,"over the limit, but not for long enough"
+tool bursts,GraphTunnel,tcp-over-dns,4,0.5,0.0,0.5,names and volume look normal,"over the limit, but not for long enough"
+tool bursts,GraphTunnel,tuns,2,0.5,0.0,0.5,names and volume look normal,"over the limit, but not for long enough"
+tool bursts,Tu,DNSExfiltrator,26,0.192,0.0,0.808,volume looks normal,active in fewer than 6 hours
+tool bursts,Tu,cobaltstrike,14,0.071,0.0,0.929,volume looks normal,active in fewer than 6 hours
+tool bursts,Tu,det,2,0.0,0.0,1.0,volume looks normal,active in fewer than 6 hours
+tool bursts,Tu,dns2tcp,76,0.5,0.0,0.5,volume looks normal,active in fewer than 6 hours
+tool bursts,Tu,dnscat2,48,0.188,0.0,0.812,volume looks normal,active in fewer than 6 hours
+tool bursts,Tu,dnspot,2,0.5,0.0,0.5,volume looks normal,active in fewer than 6 hours
+tool bursts,Tu,dnsshell,6,0.833,0.0,0.167,volume looks normal,active in fewer than 6 hours
+tool bursts,Tu,iodine,288,0.101,0.0,0.899,volume looks normal,active in fewer than 6 hours
+tool bursts,Tu,ozymandns,6,0.5,0.0,0.5,volume looks normal,active in fewer than 6 hours
+tool bursts,Tu,tcp-over-dns,4,0.5,0.0,0.5,volume looks normal,active in fewer than 6 hours
+tool bursts,Tu,tuns,2,0.5,0.0,0.5,volume looks normal,active in fewer than 6 hours
+tool bursts,UFU,DNSExfiltrator,26,0.5,0.0,0.5,names and volume look normal,active in fewer than 6 hours
+tool bursts,UFU,cobaltstrike,14,0.357,0.0,0.643,names and volume look normal,active in fewer than 6 hours
+tool bursts,UFU,det,2,0.5,0.0,0.5,names and volume look normal,active in fewer than 6 hours
+tool bursts,UFU,dns2tcp,76,0.5,0.0,0.5,names and volume look normal,active in fewer than 6 hours
+tool bursts,UFU,dnscat2,48,0.5,0.0,0.5,names and volume look normal,active in fewer than 6 hours
+tool bursts,UFU,dnspot,2,0.5,0.0,0.5,names and volume look normal,active in fewer than 6 hours
+tool bursts,UFU,dnsshell,6,0.333,0.0,0.667,names and volume look normal,active in fewer than 6 hours
+tool bursts,UFU,iodine,288,0.5,0.0,0.5,names and volume look normal,active in fewer than 6 hours
+tool bursts,UFU,ozymandns,6,0.5,0.0,0.5,names and volume look normal,active in fewer than 6 hours
+tool bursts,UFU,tcp-over-dns,4,0.5,0.0,0.5,names and volume look normal,active in fewer than 6 hours
+tool bursts,UFU,tuns,2,0.0,0.0,1.0,names and volume look normal,active in fewer than 6 hours
+recorded,CIC,recorded,237,0.797,0.046,0.186,names look normal,active in fewer than 4 hours
+recorded,GraphTunnel,recorded,237,0.996,0.072,0.004,names and volume look normal,active in fewer than 3 hours
+recorded,Tu,recorded,237,1.0,0.03,0.0,-,active in fewer than 6 hours
+recorded,UFU,recorded,237,0.996,0.03,0.004,names look normal,active in fewer than 6 hours
+slow tools,CIC,1_per_10min,237,0.0,1.0,0.0,no minute with 5 queries,-
+slow tools,CIC,1_per_min,237,0.0,0.941,0.059,names and volume look normal,active in fewer than 4 hours
+slow tools,GraphTunnel,1_per_10min,237,0.0,1.0,0.0,no minute with 5 queries,-
+slow tools,GraphTunnel,1_per_min,237,0.0,0.975,0.025,names and volume look normal,"over the limit, but not for long enough"
+slow tools,Tu,1_per_10min,237,0.0,0.996,0.004,no minute with 5 queries,too few different names
+slow tools,Tu,1_per_min,237,0.025,0.916,0.084,names and volume look normal,active in fewer than 6 hours
+slow tools,UFU,1_per_10min,237,0.0,1.0,0.0,no minute with 5 queries,-
+slow tools,UFU,1_per_min,237,0.0,0.916,0.084,names and volume look normal,active in fewer than 6 hours
+tool bursts,CIC,10 per min,237,0.004,0.0,0.996,names and volume look normal,active in fewer than 4 hours
+tool bursts,CIC,4 per min,237,0.0,0.0,1.0,names and volume look normal,active in fewer than 4 hours
+tool bursts,GraphTunnel,10 per min,237,0.992,0.097,0.004,names and volume look normal,"over the limit, but not for long enough"
+tool bursts,GraphTunnel,4 per min,237,0.0,0.089,0.911,names and volume look normal,"over the limit, but not for long enough"
+tool bursts,Tu,10 per min,237,0.384,0.0,0.616,volume looks normal,active in fewer than 6 hours
+tool bursts,Tu,4 per min,237,0.013,0.0,0.987,volume looks normal,active in fewer than 6 hours
+tool bursts,UFU,10 per min,237,0.983,0.0,0.017,names and volume look normal,active in fewer than 6 hours
+tool bursts,UFU,4 per min,237,0.0,0.0,1.0,names and volume look normal,active in fewer than 6 hours
+word bursts,CIC,10 per min,80,0.0,0.0,1.0,names and volume look normal,active in fewer than 4 hours
+word bursts,CIC,2 per min,80,0.0,0.0,1.0,names and volume look normal,active in fewer than 4 hours
+word bursts,CIC,4 per min,80,0.0,0.0,1.0,names and volume look normal,active in fewer than 4 hours
+word bursts,GraphTunnel,10 per min,80,0.0,0.05,0.95,names and volume look normal,active in fewer than 3 hours
+word bursts,GraphTunnel,2 per min,80,0.0,0.0,1.0,names and volume look normal,active in fewer than 3 hours
+word bursts,GraphTunnel,4 per min,80,0.0,0.038,0.962,names and volume look normal,active in fewer than 3 hours
+word bursts,Tu,10 per min,80,0.038,0.0,0.962,names and volume look normal,active in fewer than 6 hours
+word bursts,Tu,2 per min,80,0.0,0.0,1.0,names and volume look normal,active in fewer than 6 hours
+word bursts,Tu,4 per min,80,0.0,0.0,1.0,names and volume look normal,active in fewer than 6 hours
+word bursts,UFU,10 per min,80,0.0,0.0,1.0,names and volume look normal,active in fewer than 6 hours
+word bursts,UFU,2 per min,80,0.0,0.0,1.0,names and volume look normal,active in fewer than 6 hours
+word bursts,UFU,4 per min,80,0.0,0.0,1.0,names and volume look normal,active in fewer than 6 hours
+"words, steady",CIC,once,60,0.0,1.0,0.0,no minute with 5 queries,-
+"words, steady",CIC,set_16,60,0.0,0.0,1.0,no minute with 5 queries,too few different names
+"words, steady",CIC,set_64,60,0.0,1.0,0.0,no minute with 5 queries,-
+"words, steady",CIC,three_times,60,0.0,1.0,0.0,no minute with 5 queries,-
+"words, steady",CIC,twice,60,0.0,1.0,0.0,no minute with 5 queries,-
+"words, steady",GraphTunnel,once,60,0.0,1.0,0.0,no minute with 5 queries,-
+"words, steady",GraphTunnel,set_16,60,0.0,0.0,1.0,no minute with 5 queries,too few different names
+"words, steady",GraphTunnel,set_64,60,0.0,1.0,0.0,no minute with 5 queries,-
+"words, steady",GraphTunnel,three_times,60,0.0,1.0,0.0,no minute with 5 queries,-
+"words, steady",GraphTunnel,twice,60,0.0,1.0,0.0,no minute with 5 queries,-
+"words, steady",Tu,once,60,0.0,1.0,0.0,no minute with 5 queries,-
+"words, steady",Tu,set_16,60,0.0,0.0,1.0,no minute with 5 queries,too few different names
+"words, steady",Tu,set_64,60,0.0,0.017,0.983,no minute with 5 queries,too few different names
+"words, steady",Tu,three_times,60,0.0,0.667,0.333,no minute with 5 queries,too few different names
+"words, steady",Tu,twice,60,0.0,0.717,0.283,no minute with 5 queries,"over the limit, but not for long enough"
+"words, steady",UFU,once,60,0.0,1.0,0.0,no minute with 5 queries,-
+"words, steady",UFU,set_16,60,0.0,1.0,0.0,no minute with 5 queries,-
+"words, steady",UFU,set_64,60,0.0,1.0,0.0,no minute with 5 queries,-
+"words, steady",UFU,three_times,60,0.0,1.0,0.0,no minute with 5 queries,-
+"words, steady",UFU,twice,60,0.0,1.0,0.0,no minute with 5 queries,-
