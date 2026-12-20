@@ -94,10 +94,14 @@ def tables(ts, src, names, domain_of=None):
     else:
         dom, domains = np.asarray(domain_of), None
     wins, pairs, n = [], [], 0
+    item, owner = code, np.arange(len(uniq))
+    if domain_of is not None:                                    # every tunnel is alone: the same name in another tunnel is another name
+        item, seen = pd.factorize(src * len(uniq) + code)
+        owner = seen % len(uniq)
     for length in LENGTHS:
-        w, p = windows(ts, src, dom, code, length)
+        w, p = windows(ts, src, dom, item, length)
         wins.append(w)
-        pairs.append(pd.DataFrame({"window": p["window"] + n, "sub": sub[p["name"]], "n_names": 1}))
+        pairs.append(pd.DataFrame({"window": p["window"] + n, "sub": sub[owner[p["name"]]], "n_names": 1}))
         n += len(w)
     ev = pd.DataFrame({"ts": ts, "src": src, "name": uniq[code]})
     keys = window_keys(ev, 0.0)

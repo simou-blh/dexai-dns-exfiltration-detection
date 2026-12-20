@@ -21,6 +21,23 @@ Per source, registered domain and window of 5 or 10 minutes with at least 5 quer
 
 **Shortcut check:** out if |Spearman rho| with the mean name length is 0.7 or more on the benign traffic of any site. **Leak check:** out if it tells two benign networks apart with an AUC of 0.9 or more (it would know the place, not the attack), or if tunnels score higher in one network and lower in another. A feature that is missing in a network or in the capture log cannot be in v7. CIC has no record types and the own-traffic log has neither types nor sizes, so **those two are measured, not used**. No address, no clock time, no name length.
 
+**Result of the checks (2026-12-20, before the selection; `results/tables/v7_checks.csv`, code `src/v7/checks.py`):**
+
+| Feature | Worst length rho | Worst place AUC | Result |
+|---|---|---|---|
+| `log_new`, 5 min | 0.67 | 0.89 | passes, narrowly |
+| `log_new`, 10 min | 0.61 | 0.93 | out: tells networks apart |
+| `new_ratio`, 5 and 10 min | 0.62 | 0.96 | out: tells networks apart |
+| `name_layer`, 5 and 10 min | 0.99 | 0.91 | out: follows name length on UFU, which has few domains |
+| `rhythm`, 5 min | 0.76 | 0.67 | out: follows name length |
+| `rhythm`, 10 min | 0.40 | 0.67 | passes; no use without a 10-minute count |
+| `rhythm`, 6 h | 0.37 | 0.79 | passes |
+| Record types, answer size | 0.43 | 0.51 | pass, but missing in CIC and in the own log |
+
+So the burst layer has windows of 5 minutes, reads no names, and has two scores: the count, or a regression of the count and the 6-hour rhythm. **36 candidates are left of the 108.** The share of unusual record types is the strongest single feature (AUC 0.95 against every benign network that has types), because these benign networks ask almost only for A, AAAA, PTR and HTTPS. A network with mail servers would not look like that. `rhythm` is partly circular on tunnels with SYNTHETIC timing, whose jitter is my choice; on recorded tunnels its AUC is 0.85 to 0.98.
+
+A first run of these checks was thrown away: names shared by two development tunnels were counted as already seen. Every tunnel now stands alone; the benign numbers did not change.
+
 ## 3. The burst layer
 One score per window, highest window per unit. Three candidates: the count of new names; the lower of two percentiles (name layer, count), as in v3; a logistic regression on the features that pass. It learns from recorded tunnels and tool bursts, never from word tunnels. Domains on the whitelist of the other networks are never called.
 
@@ -32,12 +49,12 @@ Each layer says NO, WEAK or ALERT, and whether it could look at the unit at all:
 2. an ALERT becomes REVIEW when every other layer that could look says NO;
 3. an ALERT becomes REVIEW when any layer that could look says NO.
 
-WEAK alone is REVIEW. v3 alerts with 3 of 5 seeds, WEAK with 1 or 2. Candidates in total: 2 lengths x 3 scores x 2 (local level) x 3 alphas x 3 rules = 108.
+WEAK alone is REVIEW. v3 alerts with 3 of 5 seeds, WEAK with 1 or 2. Candidates in total: 2 lengths x 3 scores x 2 (local level) x 3 alphas x 3 rules = 108, of which 36 remain after the checks (1 length, 2 scores).
 
 ## 5. Selection
 For each held-out network, and in it for each held-out tool: candidates are judged on the other three networks, the tunnels of that tool left out. First, under 0.8% of benign units MALICIOUS in every one of them; then the highest mean detection over the five sets; then fewest false positives. The table and the choice are committed before the outer test.
 
-Known small leaks, accepted: when v3 is judged inside the selection on CIC, UFU or Tu, its models saw the network held out outside, because v3 cannot be trained on one network; this touches only the choice among the 108. The regression scores the names of each training tool with models that had seen the held-out tool. Neither touches a limit.
+Known small leaks, accepted: when v3 is judged inside the selection on CIC, UFU or Tu, its models saw the network held out outside, because v3 cannot be trained on one network; this touches only the choice among the candidates, no limit.
 
 ## 6. Outer test
 Once, with new seeds: every network held out, with and without each tool. Raw counts are committed before they are read. Also reported: v3, v6, v3+v6 (either one alerts), the burst layer alone, and all three with rule 1.

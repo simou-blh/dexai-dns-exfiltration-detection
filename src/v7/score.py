@@ -3,7 +3,8 @@
 votes.parquet: for every 60-second window, how many of the five seeds of v3 alert, per fold
 (held-out network, held-out tool), and the two percentiles of v3 (mean of the seeds).
 layers.parquet: for every window of 5 or 10 minutes, the name layer of v3 (mean of the seeds),
-per set of training networks, held-out tool and configuration.
+per set of training networks, held-out tool and configuration. Only the checks read it; it is
+not made for the outer tunnels.
 A benign stream is only scored by models that never saw its network. Nothing is fitted here.
 
 Run from the project root:  python -m src.v7.score benign_1 benign_2 ...
@@ -73,6 +74,10 @@ def score_block(win, pairs, subs, net, tools):
 
 def score(folder_name):
     win, pairs, names = (read(folder_name, x) for x in ("windows", "pairs", "names"))
+    if folder_name == "tunnels_outer":
+        win = win[win["length"] == 60]                           # the last rows of the table
+        pairs, first = pairs[pairs["window"] >= win.index[0]], win.index[0]
+        pairs, win = pairs.assign(window=pairs["window"] - first), win.reset_index(drop=True)
     net, out = win["net"].iloc[0] if "net" in win else None, []
     tool = win["id"].map(read(folder_name, "meta").set_index("id")["tool"]).fillna(NONE) if "id" in win else None
     for tools, rows in blocks(win, pairs, tool):
@@ -81,13 +86,13 @@ def score(folder_name):
         p = pairs[at[pairs["window"]] >= 0]
         used, sub = np.unique(p["sub"], return_inverse=True)
         out.append(score_block(win.iloc[rows], p.assign(window=at[p["window"]], sub=sub), names["sub"].iloc[used].tolist(), net, tools))
-    for x, file in zip(zip(*out), ("votes", "layers")):
+    for x, file in reversed(list(zip(zip(*out), ("votes", "layers")))):      # votes last: they mark the folder as done
         pd.concat(x).sort_index().to_parquet(folder() / folder_name / f"{file}.parquet")
 
 
 if __name__ == "__main__":
     for part in sys.argv[1:]:
-        if not (folder() / part / "layers.parquet").exists():
+        if not (folder() / part / "votes.parquet").exists():
             begin = time.time()
             score(part)
             print(f"{part}: {time.time() - begin:.0f} s", flush=True)

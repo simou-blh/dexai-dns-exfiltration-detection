@@ -1,0 +1,16 @@
+feature,per,rho_worst,rho_site,place_worst,auc_recorded_CIC,auc_synthetic_CIC,auc_recorded_UFU,auc_synthetic_UFU,auc_recorded_Tu,auc_synthetic_Tu,auc_recorded_GraphTunnel,auc_synthetic_GraphTunnel,result
+log_new,5 min,0.666,GraphTunnel,0.89,0.999,0.998,0.978,0.858,0.999,0.996,0.962,0.75,passes
+new_ratio,5 min,0.62,UFU,0.949,0.986,0.991,0.999,1.0,0.999,1.0,0.96,0.965,tells networks apart
+name_layer,5 min,0.899,UFU,0.799,0.999,0.999,0.997,0.998,0.988,0.981,0.878,0.768,follows name length
+rhythm,5 min,0.763,UFU,0.674,0.72,0.993,0.607,0.996,0.604,0.902,0.601,0.939,follows name length
+log_new,10 min,0.609,GraphTunnel,0.925,0.999,0.998,0.993,0.963,0.999,0.997,0.978,0.815,tells networks apart
+new_ratio,10 min,0.478,GraphTunnel,0.959,0.983,0.987,0.999,1.0,0.999,1.0,0.966,0.971,tells networks apart
+name_layer,10 min,0.99,UFU,0.914,0.999,0.999,0.999,1.0,0.99,0.983,0.895,0.822,follows name length; tells networks apart
+rhythm,10 min,0.402,UFU,0.674,0.753,0.993,0.7,0.992,0.662,0.939,0.646,0.954,passes
+rhythm_6h,6 h,0.371,CIC,0.789,0.976,0.83,0.976,0.721,0.852,0.639,0.975,0.893,passes
+share_txt,10 min,0.009,Tu daily,0.5,,,0.731,,0.731,,0.731,,missing in CIC
+share_null,10 min,0.0,GraphTunnel,0.5,,,0.524,,0.524,,0.524,,missing in CIC
+share_cname,10 min,0.001,Tu daily,0.5,,,0.702,,0.702,,0.702,,missing in CIC
+share_mx_srv,10 min,0.088,Tu daily,0.503,,,0.705,,0.703,,0.705,,missing in CIC
+share_other,10 min,0.079,Tu daily,0.503,,,0.948,,0.947,,0.948,,missing in CIC
+answer_bytes,10 min,0.427,GraphTunnel,0.506,,,,,0.827,,0.784,,"missing in CIC, UFU"
