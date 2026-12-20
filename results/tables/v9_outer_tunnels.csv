@@ -1,0 +1,1701 @@
+set,tool,cell,tunnels,malicious,review,net,held_tool,method
+one tool burst,iodine,10 per min,144,0.0,0.0,CIC,iodine,v3
+one tool burst,iodine,4 per min,144,0.0,0.0,CIC,iodine,v3
+recorded,iodine,recorded,144,121.0,1.0,CIC,iodine,v3
+slow tools,iodine,1_per_10min,144,0.0,0.0,CIC,iodine,v3
+slow tools,iodine,1_per_min,144,0.0,0.0,CIC,iodine,v3
+tool bursts,iodine,10 per min,144,0.0,0.0,CIC,iodine,v3
+tool bursts,iodine,4 per min,144,0.0,0.0,CIC,iodine,v3
+one tool burst,iodine,10 per min,144,0.0,144.0,CIC,iodine,v6
+one tool burst,iodine,4 per min,144,0.0,144.0,CIC,iodine,v6
+recorded,iodine,recorded,144,0.0,144.0,CIC,iodine,v6
+slow tools,iodine,1_per_10min,144,144.0,0.0,CIC,iodine,v6
+slow tools,iodine,1_per_min,144,144.0,0.0,CIC,iodine,v6
+tool bursts,iodine,10 per min,144,0.0,144.0,CIC,iodine,v6
+tool bursts,iodine,4 per min,144,0.0,144.0,CIC,iodine,v6
+one tool burst,iodine,10 per min,144,0.0,144.0,CIC,iodine,v3+v6
+one tool burst,iodine,4 per min,144,0.0,144.0,CIC,iodine,v3+v6
+recorded,iodine,recorded,144,121.0,23.0,CIC,iodine,v3+v6
+slow tools,iodine,1_per_10min,144,144.0,0.0,CIC,iodine,v3+v6
+slow tools,iodine,1_per_min,144,144.0,0.0,CIC,iodine,v3+v6
+tool bursts,iodine,10 per min,144,0.0,144.0,CIC,iodine,v3+v6
+tool bursts,iodine,4 per min,144,0.0,144.0,CIC,iodine,v3+v6
+one tool burst,iodine,10 per min,144,0.0,144.0,CIC,iodine,v9
+one tool burst,iodine,4 per min,144,0.0,144.0,CIC,iodine,v9
+recorded,iodine,recorded,144,121.0,23.0,CIC,iodine,v9
+slow tools,iodine,1_per_10min,144,144.0,0.0,CIC,iodine,v9
+slow tools,iodine,1_per_min,144,144.0,0.0,CIC,iodine,v9
+tool bursts,iodine,10 per min,144,144.0,0.0,CIC,iodine,v9
+tool bursts,iodine,4 per min,144,142.0,2.0,CIC,iodine,v9
+one tool burst,iodine,10 per min,144,0.0,144.0,CIC,iodine,burst layer
+one tool burst,iodine,4 per min,144,0.0,144.0,CIC,iodine,burst layer
+recorded,iodine,recorded,144,0.0,144.0,CIC,iodine,burst layer
+slow tools,iodine,1_per_10min,144,0.0,0.0,CIC,iodine,burst layer
+slow tools,iodine,1_per_min,144,127.0,17.0,CIC,iodine,burst layer
+tool bursts,iodine,10 per min,144,144.0,0.0,CIC,iodine,burst layer
+tool bursts,iodine,4 per min,144,142.0,2.0,CIC,iodine,burst layer
+one tool burst,dns2tcp,10 per min,38,0.0,0.0,CIC,dns2tcp,v3
+one tool burst,dns2tcp,4 per min,38,0.0,0.0,CIC,dns2tcp,v3
+recorded,dns2tcp,recorded,38,22.0,0.0,CIC,dns2tcp,v3
+slow tools,dns2tcp,1_per_10min,38,0.0,0.0,CIC,dns2tcp,v3
+slow tools,dns2tcp,1_per_min,38,0.0,0.0,CIC,dns2tcp,v3
+tool bursts,dns2tcp,10 per min,38,0.0,0.0,CIC,dns2tcp,v3
+tool bursts,dns2tcp,4 per min,38,0.0,0.0,CIC,dns2tcp,v3
+one tool burst,dns2tcp,10 per min,38,0.0,38.0,CIC,dns2tcp,v6
+one tool burst,dns2tcp,4 per min,38,0.0,37.0,CIC,dns2tcp,v6
+recorded,dns2tcp,recorded,38,1.0,37.0,CIC,dns2tcp,v6
+slow tools,dns2tcp,1_per_10min,38,38.0,0.0,CIC,dns2tcp,v6
+slow tools,dns2tcp,1_per_min,38,25.0,13.0,CIC,dns2tcp,v6
+tool bursts,dns2tcp,10 per min,38,0.0,38.0,CIC,dns2tcp,v6
+tool bursts,dns2tcp,4 per min,38,0.0,38.0,CIC,dns2tcp,v6
+one tool burst,dns2tcp,10 per min,38,0.0,38.0,CIC,dns2tcp,v3+v6
+one tool burst,dns2tcp,4 per min,38,0.0,37.0,CIC,dns2tcp,v3+v6
+recorded,dns2tcp,recorded,38,23.0,15.0,CIC,dns2tcp,v3+v6
+slow tools,dns2tcp,1_per_10min,38,38.0,0.0,CIC,dns2tcp,v3+v6
+slow tools,dns2tcp,1_per_min,38,25.0,13.0,CIC,dns2tcp,v3+v6
+tool bursts,dns2tcp,10 per min,38,0.0,38.0,CIC,dns2tcp,v3+v6
+tool bursts,dns2tcp,4 per min,38,0.0,38.0,CIC,dns2tcp,v3+v6
+one tool burst,dns2tcp,10 per min,38,0.0,38.0,CIC,dns2tcp,v9
+one tool burst,dns2tcp,4 per min,38,0.0,38.0,CIC,dns2tcp,v9
+recorded,dns2tcp,recorded,38,23.0,15.0,CIC,dns2tcp,v9
+slow tools,dns2tcp,1_per_10min,38,38.0,0.0,CIC,dns2tcp,v9
+slow tools,dns2tcp,1_per_min,38,28.0,10.0,CIC,dns2tcp,v9
+tool bursts,dns2tcp,10 per min,38,36.0,2.0,CIC,dns2tcp,v9
+tool bursts,dns2tcp,4 per min,38,37.0,1.0,CIC,dns2tcp,v9
+one tool burst,dns2tcp,10 per min,38,0.0,38.0,CIC,dns2tcp,burst layer
+one tool burst,dns2tcp,4 per min,38,0.0,34.0,CIC,dns2tcp,burst layer
+recorded,dns2tcp,recorded,38,0.0,38.0,CIC,dns2tcp,burst layer
+slow tools,dns2tcp,1_per_10min,38,0.0,0.0,CIC,dns2tcp,burst layer
+slow tools,dns2tcp,1_per_min,38,24.0,14.0,CIC,dns2tcp,burst layer
+tool bursts,dns2tcp,10 per min,38,36.0,2.0,CIC,dns2tcp,burst layer
+tool bursts,dns2tcp,4 per min,38,37.0,1.0,CIC,dns2tcp,burst layer
+one tool burst,dnscat2,10 per min,24,0.0,0.0,CIC,dnscat2,v3
+one tool burst,dnscat2,4 per min,24,0.0,0.0,CIC,dnscat2,v3
+recorded,dnscat2,recorded,24,20.0,0.0,CIC,dnscat2,v3
+slow tools,dnscat2,1_per_10min,24,0.0,0.0,CIC,dnscat2,v3
+slow tools,dnscat2,1_per_min,24,0.0,0.0,CIC,dnscat2,v3
+tool bursts,dnscat2,10 per min,24,0.0,0.0,CIC,dnscat2,v3
+tool bursts,dnscat2,4 per min,24,0.0,0.0,CIC,dnscat2,v3
+one tool burst,dnscat2,10 per min,24,0.0,24.0,CIC,dnscat2,v6
+one tool burst,dnscat2,4 per min,24,0.0,24.0,CIC,dnscat2,v6
+recorded,dnscat2,recorded,24,3.0,21.0,CIC,dnscat2,v6
+slow tools,dnscat2,1_per_10min,24,24.0,0.0,CIC,dnscat2,v6
+slow tools,dnscat2,1_per_min,24,22.0,2.0,CIC,dnscat2,v6
+tool bursts,dnscat2,10 per min,24,0.0,24.0,CIC,dnscat2,v6
+tool bursts,dnscat2,4 per min,24,0.0,24.0,CIC,dnscat2,v6
+one tool burst,dnscat2,10 per min,24,0.0,24.0,CIC,dnscat2,v3+v6
+one tool burst,dnscat2,4 per min,24,0.0,24.0,CIC,dnscat2,v3+v6
+recorded,dnscat2,recorded,24,23.0,1.0,CIC,dnscat2,v3+v6
+slow tools,dnscat2,1_per_10min,24,24.0,0.0,CIC,dnscat2,v3+v6
+slow tools,dnscat2,1_per_min,24,22.0,2.0,CIC,dnscat2,v3+v6
+tool bursts,dnscat2,10 per min,24,0.0,24.0,CIC,dnscat2,v3+v6
+tool bursts,dnscat2,4 per min,24,0.0,24.0,CIC,dnscat2,v3+v6
+one tool burst,dnscat2,10 per min,24,0.0,24.0,CIC,dnscat2,v9
+one tool burst,dnscat2,4 per min,24,0.0,24.0,CIC,dnscat2,v9
+recorded,dnscat2,recorded,24,23.0,1.0,CIC,dnscat2,v9
+slow tools,dnscat2,1_per_10min,24,24.0,0.0,CIC,dnscat2,v9
+slow tools,dnscat2,1_per_min,24,22.0,2.0,CIC,dnscat2,v9
+tool bursts,dnscat2,10 per min,24,24.0,0.0,CIC,dnscat2,v9
+tool bursts,dnscat2,4 per min,24,24.0,0.0,CIC,dnscat2,v9
+one tool burst,dnscat2,10 per min,24,0.0,24.0,CIC,dnscat2,burst layer
+one tool burst,dnscat2,4 per min,24,0.0,24.0,CIC,dnscat2,burst layer
+recorded,dnscat2,recorded,24,1.0,23.0,CIC,dnscat2,burst layer
+slow tools,dnscat2,1_per_10min,24,0.0,0.0,CIC,dnscat2,burst layer
+slow tools,dnscat2,1_per_min,24,1.0,23.0,CIC,dnscat2,burst layer
+tool bursts,dnscat2,10 per min,24,24.0,0.0,CIC,dnscat2,burst layer
+tool bursts,dnscat2,4 per min,24,24.0,0.0,CIC,dnscat2,burst layer
+one tool burst,DNSExfiltrator,10 per min,13,0.0,0.0,CIC,DNSExfiltrator,v3
+one tool burst,DNSExfiltrator,4 per min,13,0.0,0.0,CIC,DNSExfiltrator,v3
+recorded,DNSExfiltrator,recorded,13,13.0,0.0,CIC,DNSExfiltrator,v3
+slow tools,DNSExfiltrator,1_per_10min,13,0.0,0.0,CIC,DNSExfiltrator,v3
+slow tools,DNSExfiltrator,1_per_min,13,0.0,0.0,CIC,DNSExfiltrator,v3
+tool bursts,DNSExfiltrator,10 per min,13,0.0,0.0,CIC,DNSExfiltrator,v3
+tool bursts,DNSExfiltrator,4 per min,13,0.0,0.0,CIC,DNSExfiltrator,v3
+one tool burst,DNSExfiltrator,10 per min,13,0.0,13.0,CIC,DNSExfiltrator,v6
+one tool burst,DNSExfiltrator,4 per min,13,0.0,12.0,CIC,DNSExfiltrator,v6
+recorded,DNSExfiltrator,recorded,13,6.0,7.0,CIC,DNSExfiltrator,v6
+slow tools,DNSExfiltrator,1_per_10min,13,13.0,0.0,CIC,DNSExfiltrator,v6
+slow tools,DNSExfiltrator,1_per_min,13,13.0,0.0,CIC,DNSExfiltrator,v6
+tool bursts,DNSExfiltrator,10 per min,13,0.0,13.0,CIC,DNSExfiltrator,v6
+tool bursts,DNSExfiltrator,4 per min,13,0.0,13.0,CIC,DNSExfiltrator,v6
+one tool burst,DNSExfiltrator,10 per min,13,0.0,13.0,CIC,DNSExfiltrator,v3+v6
+one tool burst,DNSExfiltrator,4 per min,13,0.0,12.0,CIC,DNSExfiltrator,v3+v6
+recorded,DNSExfiltrator,recorded,13,13.0,0.0,CIC,DNSExfiltrator,v3+v6
+slow tools,DNSExfiltrator,1_per_10min,13,13.0,0.0,CIC,DNSExfiltrator,v3+v6
+slow tools,DNSExfiltrator,1_per_min,13,13.0,0.0,CIC,DNSExfiltrator,v3+v6
+tool bursts,DNSExfiltrator,10 per min,13,0.0,13.0,CIC,DNSExfiltrator,v3+v6
+tool bursts,DNSExfiltrator,4 per min,13,0.0,13.0,CIC,DNSExfiltrator,v3+v6
+one tool burst,DNSExfiltrator,10 per min,13,0.0,13.0,CIC,DNSExfiltrator,v9
+one tool burst,DNSExfiltrator,4 per min,13,0.0,13.0,CIC,DNSExfiltrator,v9
+recorded,DNSExfiltrator,recorded,13,13.0,0.0,CIC,DNSExfiltrator,v9
+slow tools,DNSExfiltrator,1_per_10min,13,13.0,0.0,CIC,DNSExfiltrator,v9
+slow tools,DNSExfiltrator,1_per_min,13,13.0,0.0,CIC,DNSExfiltrator,v9
+tool bursts,DNSExfiltrator,10 per min,13,13.0,0.0,CIC,DNSExfiltrator,v9
+tool bursts,DNSExfiltrator,4 per min,13,13.0,0.0,CIC,DNSExfiltrator,v9
+one tool burst,DNSExfiltrator,10 per min,13,0.0,13.0,CIC,DNSExfiltrator,burst layer
+one tool burst,DNSExfiltrator,4 per min,13,0.0,13.0,CIC,DNSExfiltrator,burst layer
+recorded,DNSExfiltrator,recorded,13,0.0,13.0,CIC,DNSExfiltrator,burst layer
+slow tools,DNSExfiltrator,1_per_10min,13,0.0,0.0,CIC,DNSExfiltrator,burst layer
+slow tools,DNSExfiltrator,1_per_min,13,0.0,13.0,CIC,DNSExfiltrator,burst layer
+tool bursts,DNSExfiltrator,10 per min,13,13.0,0.0,CIC,DNSExfiltrator,burst layer
+tool bursts,DNSExfiltrator,4 per min,13,13.0,0.0,CIC,DNSExfiltrator,burst layer
+one tool burst,cobaltstrike,10 per min,7,0.0,0.0,CIC,cobaltstrike,v3
+one tool burst,cobaltstrike,4 per min,7,0.0,0.0,CIC,cobaltstrike,v3
+recorded,cobaltstrike,recorded,7,7.0,0.0,CIC,cobaltstrike,v3
+slow tools,cobaltstrike,1_per_10min,7,0.0,0.0,CIC,cobaltstrike,v3
+slow tools,cobaltstrike,1_per_min,7,0.0,0.0,CIC,cobaltstrike,v3
+tool bursts,cobaltstrike,10 per min,7,0.0,0.0,CIC,cobaltstrike,v3
+tool bursts,cobaltstrike,4 per min,7,0.0,0.0,CIC,cobaltstrike,v3
+one tool burst,cobaltstrike,10 per min,7,0.0,7.0,CIC,cobaltstrike,v6
+one tool burst,cobaltstrike,4 per min,7,0.0,6.0,CIC,cobaltstrike,v6
+recorded,cobaltstrike,recorded,7,0.0,7.0,CIC,cobaltstrike,v6
+slow tools,cobaltstrike,1_per_10min,7,7.0,0.0,CIC,cobaltstrike,v6
+slow tools,cobaltstrike,1_per_min,7,7.0,0.0,CIC,cobaltstrike,v6
+tool bursts,cobaltstrike,10 per min,7,0.0,7.0,CIC,cobaltstrike,v6
+tool bursts,cobaltstrike,4 per min,7,0.0,7.0,CIC,cobaltstrike,v6
+one tool burst,cobaltstrike,10 per min,7,0.0,7.0,CIC,cobaltstrike,v3+v6
+one tool burst,cobaltstrike,4 per min,7,0.0,6.0,CIC,cobaltstrike,v3+v6
+recorded,cobaltstrike,recorded,7,7.0,0.0,CIC,cobaltstrike,v3+v6
+slow tools,cobaltstrike,1_per_10min,7,7.0,0.0,CIC,cobaltstrike,v3+v6
+slow tools,cobaltstrike,1_per_min,7,7.0,0.0,CIC,cobaltstrike,v3+v6
+tool bursts,cobaltstrike,10 per min,7,0.0,7.0,CIC,cobaltstrike,v3+v6
+tool bursts,cobaltstrike,4 per min,7,0.0,7.0,CIC,cobaltstrike,v3+v6
+one tool burst,cobaltstrike,10 per min,7,0.0,7.0,CIC,cobaltstrike,v9
+one tool burst,cobaltstrike,4 per min,7,0.0,7.0,CIC,cobaltstrike,v9
+recorded,cobaltstrike,recorded,7,7.0,0.0,CIC,cobaltstrike,v9
+slow tools,cobaltstrike,1_per_10min,7,7.0,0.0,CIC,cobaltstrike,v9
+slow tools,cobaltstrike,1_per_min,7,7.0,0.0,CIC,cobaltstrike,v9
+tool bursts,cobaltstrike,10 per min,7,6.0,1.0,CIC,cobaltstrike,v9
+tool bursts,cobaltstrike,4 per min,7,6.0,1.0,CIC,cobaltstrike,v9
+one tool burst,cobaltstrike,10 per min,7,0.0,6.0,CIC,cobaltstrike,burst layer
+one tool burst,cobaltstrike,4 per min,7,0.0,6.0,CIC,cobaltstrike,burst layer
+recorded,cobaltstrike,recorded,7,0.0,7.0,CIC,cobaltstrike,burst layer
+slow tools,cobaltstrike,1_per_10min,7,0.0,0.0,CIC,cobaltstrike,burst layer
+slow tools,cobaltstrike,1_per_min,7,2.0,3.0,CIC,cobaltstrike,burst layer
+tool bursts,cobaltstrike,10 per min,7,6.0,0.0,CIC,cobaltstrike,burst layer
+tool bursts,cobaltstrike,4 per min,7,6.0,0.0,CIC,cobaltstrike,burst layer
+one tool burst,dnsshell,10 per min,3,0.0,0.0,CIC,dnsshell,v3
+one tool burst,dnsshell,4 per min,3,0.0,0.0,CIC,dnsshell,v3
+recorded,dnsshell,recorded,3,1.0,0.0,CIC,dnsshell,v3
+slow tools,dnsshell,1_per_10min,3,0.0,0.0,CIC,dnsshell,v3
+slow tools,dnsshell,1_per_min,3,0.0,0.0,CIC,dnsshell,v3
+tool bursts,dnsshell,10 per min,3,1.0,0.0,CIC,dnsshell,v3
+tool bursts,dnsshell,4 per min,3,0.0,0.0,CIC,dnsshell,v3
+one tool burst,dnsshell,10 per min,3,0.0,3.0,CIC,dnsshell,v6
+one tool burst,dnsshell,4 per min,3,0.0,2.0,CIC,dnsshell,v6
+recorded,dnsshell,recorded,3,0.0,3.0,CIC,dnsshell,v6
+slow tools,dnsshell,1_per_10min,3,3.0,0.0,CIC,dnsshell,v6
+slow tools,dnsshell,1_per_min,3,3.0,0.0,CIC,dnsshell,v6
+tool bursts,dnsshell,10 per min,3,0.0,3.0,CIC,dnsshell,v6
+tool bursts,dnsshell,4 per min,3,0.0,3.0,CIC,dnsshell,v6
+one tool burst,dnsshell,10 per min,3,0.0,3.0,CIC,dnsshell,v3+v6
+one tool burst,dnsshell,4 per min,3,0.0,2.0,CIC,dnsshell,v3+v6
+recorded,dnsshell,recorded,3,1.0,2.0,CIC,dnsshell,v3+v6
+slow tools,dnsshell,1_per_10min,3,3.0,0.0,CIC,dnsshell,v3+v6
+slow tools,dnsshell,1_per_min,3,3.0,0.0,CIC,dnsshell,v3+v6
+tool bursts,dnsshell,10 per min,3,1.0,2.0,CIC,dnsshell,v3+v6
+tool bursts,dnsshell,4 per min,3,0.0,3.0,CIC,dnsshell,v3+v6
+one tool burst,dnsshell,10 per min,3,0.0,3.0,CIC,dnsshell,v9
+one tool burst,dnsshell,4 per min,3,0.0,3.0,CIC,dnsshell,v9
+recorded,dnsshell,recorded,3,1.0,2.0,CIC,dnsshell,v9
+slow tools,dnsshell,1_per_10min,3,3.0,0.0,CIC,dnsshell,v9
+slow tools,dnsshell,1_per_min,3,3.0,0.0,CIC,dnsshell,v9
+tool bursts,dnsshell,10 per min,3,2.0,1.0,CIC,dnsshell,v9
+tool bursts,dnsshell,4 per min,3,2.0,1.0,CIC,dnsshell,v9
+one tool burst,dnsshell,10 per min,3,0.0,2.0,CIC,dnsshell,burst layer
+one tool burst,dnsshell,4 per min,3,0.0,2.0,CIC,dnsshell,burst layer
+recorded,dnsshell,recorded,3,0.0,2.0,CIC,dnsshell,burst layer
+slow tools,dnsshell,1_per_10min,3,0.0,0.0,CIC,dnsshell,burst layer
+slow tools,dnsshell,1_per_min,3,0.0,1.0,CIC,dnsshell,burst layer
+tool bursts,dnsshell,10 per min,3,2.0,0.0,CIC,dnsshell,burst layer
+tool bursts,dnsshell,4 per min,3,2.0,0.0,CIC,dnsshell,burst layer
+one tool burst,ozymandns,10 per min,3,0.0,0.0,CIC,ozymandns,v3
+one tool burst,ozymandns,4 per min,3,0.0,0.0,CIC,ozymandns,v3
+recorded,ozymandns,recorded,3,1.0,0.0,CIC,ozymandns,v3
+slow tools,ozymandns,1_per_10min,3,0.0,0.0,CIC,ozymandns,v3
+slow tools,ozymandns,1_per_min,3,0.0,0.0,CIC,ozymandns,v3
+tool bursts,ozymandns,10 per min,3,0.0,0.0,CIC,ozymandns,v3
+tool bursts,ozymandns,4 per min,3,0.0,0.0,CIC,ozymandns,v3
+one tool burst,ozymandns,10 per min,3,0.0,3.0,CIC,ozymandns,v6
+one tool burst,ozymandns,4 per min,3,0.0,3.0,CIC,ozymandns,v6
+recorded,ozymandns,recorded,3,0.0,3.0,CIC,ozymandns,v6
+slow tools,ozymandns,1_per_10min,3,3.0,0.0,CIC,ozymandns,v6
+slow tools,ozymandns,1_per_min,3,3.0,0.0,CIC,ozymandns,v6
+tool bursts,ozymandns,10 per min,3,0.0,3.0,CIC,ozymandns,v6
+tool bursts,ozymandns,4 per min,3,0.0,3.0,CIC,ozymandns,v6
+one tool burst,ozymandns,10 per min,3,0.0,3.0,CIC,ozymandns,v3+v6
+one tool burst,ozymandns,4 per min,3,0.0,3.0,CIC,ozymandns,v3+v6
+recorded,ozymandns,recorded,3,1.0,2.0,CIC,ozymandns,v3+v6
+slow tools,ozymandns,1_per_10min,3,3.0,0.0,CIC,ozymandns,v3+v6
+slow tools,ozymandns,1_per_min,3,3.0,0.0,CIC,ozymandns,v3+v6
+tool bursts,ozymandns,10 per min,3,0.0,3.0,CIC,ozymandns,v3+v6
+tool bursts,ozymandns,4 per min,3,0.0,3.0,CIC,ozymandns,v3+v6
+one tool burst,ozymandns,10 per min,3,0.0,3.0,CIC,ozymandns,v9
+one tool burst,ozymandns,4 per min,3,0.0,3.0,CIC,ozymandns,v9
+recorded,ozymandns,recorded,3,1.0,2.0,CIC,ozymandns,v9
+slow tools,ozymandns,1_per_10min,3,3.0,0.0,CIC,ozymandns,v9
+slow tools,ozymandns,1_per_min,3,3.0,0.0,CIC,ozymandns,v9
+tool bursts,ozymandns,10 per min,3,1.0,2.0,CIC,ozymandns,v9
+tool bursts,ozymandns,4 per min,3,1.0,2.0,CIC,ozymandns,v9
+one tool burst,ozymandns,10 per min,3,0.0,2.0,CIC,ozymandns,burst layer
+one tool burst,ozymandns,4 per min,3,0.0,2.0,CIC,ozymandns,burst layer
+recorded,ozymandns,recorded,3,0.0,3.0,CIC,ozymandns,burst layer
+slow tools,ozymandns,1_per_10min,3,0.0,0.0,CIC,ozymandns,burst layer
+slow tools,ozymandns,1_per_min,3,1.0,0.0,CIC,ozymandns,burst layer
+tool bursts,ozymandns,10 per min,3,1.0,1.0,CIC,ozymandns,burst layer
+tool bursts,ozymandns,4 per min,3,1.0,1.0,CIC,ozymandns,burst layer
+one tool burst,det,10 per min,1,0.0,0.0,CIC,det,v3
+one tool burst,det,4 per min,1,0.0,0.0,CIC,det,v3
+recorded,det,recorded,1,1.0,0.0,CIC,det,v3
+slow tools,det,1_per_10min,1,0.0,0.0,CIC,det,v3
+slow tools,det,1_per_min,1,0.0,0.0,CIC,det,v3
+tool bursts,det,10 per min,1,0.0,0.0,CIC,det,v3
+tool bursts,det,4 per min,1,0.0,0.0,CIC,det,v3
+one tool burst,det,10 per min,1,0.0,1.0,CIC,det,v6
+one tool burst,det,4 per min,1,0.0,1.0,CIC,det,v6
+recorded,det,recorded,1,0.0,1.0,CIC,det,v6
+slow tools,det,1_per_10min,1,1.0,0.0,CIC,det,v6
+slow tools,det,1_per_min,1,1.0,0.0,CIC,det,v6
+tool bursts,det,10 per min,1,0.0,1.0,CIC,det,v6
+tool bursts,det,4 per min,1,0.0,1.0,CIC,det,v6
+one tool burst,det,10 per min,1,0.0,1.0,CIC,det,v3+v6
+one tool burst,det,4 per min,1,0.0,1.0,CIC,det,v3+v6
+recorded,det,recorded,1,1.0,0.0,CIC,det,v3+v6
+slow tools,det,1_per_10min,1,1.0,0.0,CIC,det,v3+v6
+slow tools,det,1_per_min,1,1.0,0.0,CIC,det,v3+v6
+tool bursts,det,10 per min,1,0.0,1.0,CIC,det,v3+v6
+tool bursts,det,4 per min,1,0.0,1.0,CIC,det,v3+v6
+one tool burst,det,10 per min,1,0.0,1.0,CIC,det,v9
+one tool burst,det,4 per min,1,0.0,1.0,CIC,det,v9
+recorded,det,recorded,1,1.0,0.0,CIC,det,v9
+slow tools,det,1_per_10min,1,1.0,0.0,CIC,det,v9
+slow tools,det,1_per_min,1,1.0,0.0,CIC,det,v9
+tool bursts,det,10 per min,1,1.0,0.0,CIC,det,v9
+tool bursts,det,4 per min,1,1.0,0.0,CIC,det,v9
+one tool burst,det,10 per min,1,0.0,1.0,CIC,det,burst layer
+one tool burst,det,4 per min,1,0.0,1.0,CIC,det,burst layer
+recorded,det,recorded,1,0.0,1.0,CIC,det,burst layer
+slow tools,det,1_per_10min,1,0.0,0.0,CIC,det,burst layer
+slow tools,det,1_per_min,1,0.0,1.0,CIC,det,burst layer
+tool bursts,det,10 per min,1,1.0,0.0,CIC,det,burst layer
+tool bursts,det,4 per min,1,1.0,0.0,CIC,det,burst layer
+one tool burst,dnspot,10 per min,1,0.0,0.0,CIC,-,v3
+one tool burst,dnspot,4 per min,1,0.0,0.0,CIC,-,v3
+one tool burst,tcp-over-dns,10 per min,2,0.0,0.0,CIC,-,v3
+one tool burst,tcp-over-dns,4 per min,2,0.0,0.0,CIC,-,v3
+one tool burst,tuns,10 per min,1,0.0,0.0,CIC,-,v3
+one tool burst,tuns,4 per min,1,0.0,0.0,CIC,-,v3
+recorded,dnspot,recorded,1,1.0,0.0,CIC,-,v3
+recorded,tcp-over-dns,recorded,2,2.0,0.0,CIC,-,v3
+recorded,tuns,recorded,1,0.0,0.0,CIC,-,v3
+slow tools,dnspot,1_per_10min,1,0.0,0.0,CIC,-,v3
+slow tools,dnspot,1_per_min,1,0.0,0.0,CIC,-,v3
+slow tools,tcp-over-dns,1_per_10min,2,0.0,0.0,CIC,-,v3
+slow tools,tcp-over-dns,1_per_min,2,0.0,0.0,CIC,-,v3
+slow tools,tuns,1_per_10min,1,0.0,0.0,CIC,-,v3
+slow tools,tuns,1_per_min,1,0.0,0.0,CIC,-,v3
+tool bursts,dnspot,10 per min,1,0.0,0.0,CIC,-,v3
+tool bursts,dnspot,4 per min,1,0.0,0.0,CIC,-,v3
+tool bursts,tcp-over-dns,10 per min,2,0.0,0.0,CIC,-,v3
+tool bursts,tcp-over-dns,4 per min,2,0.0,0.0,CIC,-,v3
+tool bursts,tuns,10 per min,1,0.0,0.0,CIC,-,v3
+tool bursts,tuns,4 per min,1,0.0,0.0,CIC,-,v3
+word bursts,-,10 per min,80,0.0,0.0,CIC,-,v3
+word bursts,-,2 per min,80,0.0,0.0,CIC,-,v3
+word bursts,-,4 per min,80,0.0,0.0,CIC,-,v3
+"words, steady",-,once,60,0.0,0.0,CIC,-,v3
+"words, steady",-,set_16,60,0.0,0.0,CIC,-,v3
+"words, steady",-,set_64,60,0.0,0.0,CIC,-,v3
+"words, steady",-,three_times,60,0.0,0.0,CIC,-,v3
+"words, steady",-,twice,60,0.0,0.0,CIC,-,v3
+one tool burst,dnspot,10 per min,1,0.0,1.0,CIC,-,v6
+one tool burst,dnspot,4 per min,1,0.0,1.0,CIC,-,v6
+one tool burst,tcp-over-dns,10 per min,2,0.0,2.0,CIC,-,v6
+one tool burst,tcp-over-dns,4 per min,2,0.0,0.0,CIC,-,v6
+one tool burst,tuns,10 per min,1,0.0,1.0,CIC,-,v6
+one tool burst,tuns,4 per min,1,0.0,1.0,CIC,-,v6
+recorded,dnspot,recorded,1,0.0,1.0,CIC,-,v6
+recorded,tcp-over-dns,recorded,2,1.0,1.0,CIC,-,v6
+recorded,tuns,recorded,1,0.0,1.0,CIC,-,v6
+slow tools,dnspot,1_per_10min,1,1.0,0.0,CIC,-,v6
+slow tools,dnspot,1_per_min,1,1.0,0.0,CIC,-,v6
+slow tools,tcp-over-dns,1_per_10min,2,2.0,0.0,CIC,-,v6
+slow tools,tcp-over-dns,1_per_min,2,2.0,0.0,CIC,-,v6
+slow tools,tuns,1_per_10min,1,1.0,0.0,CIC,-,v6
+slow tools,tuns,1_per_min,1,1.0,0.0,CIC,-,v6
+tool bursts,dnspot,10 per min,1,0.0,1.0,CIC,-,v6
+tool bursts,dnspot,4 per min,1,0.0,1.0,CIC,-,v6
+tool bursts,tcp-over-dns,10 per min,2,0.0,2.0,CIC,-,v6
+tool bursts,tcp-over-dns,4 per min,2,0.0,2.0,CIC,-,v6
+tool bursts,tuns,10 per min,1,0.0,1.0,CIC,-,v6
+tool bursts,tuns,4 per min,1,0.0,1.0,CIC,-,v6
+word bursts,-,10 per min,80,0.0,80.0,CIC,-,v6
+word bursts,-,2 per min,80,0.0,20.0,CIC,-,v6
+word bursts,-,4 per min,80,0.0,60.0,CIC,-,v6
+"words, steady",-,once,60,60.0,0.0,CIC,-,v6
+"words, steady",-,set_16,60,0.0,0.0,CIC,-,v6
+"words, steady",-,set_64,60,60.0,0.0,CIC,-,v6
+"words, steady",-,three_times,60,60.0,0.0,CIC,-,v6
+"words, steady",-,twice,60,60.0,0.0,CIC,-,v6
+one tool burst,dnspot,10 per min,1,0.0,1.0,CIC,-,v3+v6
+one tool burst,dnspot,4 per min,1,0.0,1.0,CIC,-,v3+v6
+one tool burst,tcp-over-dns,10 per min,2,0.0,2.0,CIC,-,v3+v6
+one tool burst,tcp-over-dns,4 per min,2,0.0,0.0,CIC,-,v3+v6
+one tool burst,tuns,10 per min,1,0.0,1.0,CIC,-,v3+v6
+one tool burst,tuns,4 per min,1,0.0,1.0,CIC,-,v3+v6
+recorded,dnspot,recorded,1,1.0,0.0,CIC,-,v3+v6
+recorded,tcp-over-dns,recorded,2,2.0,0.0,CIC,-,v3+v6
+recorded,tuns,recorded,1,0.0,1.0,CIC,-,v3+v6
+slow tools,dnspot,1_per_10min,1,1.0,0.0,CIC,-,v3+v6
+slow tools,dnspot,1_per_min,1,1.0,0.0,CIC,-,v3+v6
+slow tools,tcp-over-dns,1_per_10min,2,2.0,0.0,CIC,-,v3+v6
+slow tools,tcp-over-dns,1_per_min,2,2.0,0.0,CIC,-,v3+v6
+slow tools,tuns,1_per_10min,1,1.0,0.0,CIC,-,v3+v6
+slow tools,tuns,1_per_min,1,1.0,0.0,CIC,-,v3+v6
+tool bursts,dnspot,10 per min,1,0.0,1.0,CIC,-,v3+v6
+tool bursts,dnspot,4 per min,1,0.0,1.0,CIC,-,v3+v6
+tool bursts,tcp-over-dns,10 per min,2,0.0,2.0,CIC,-,v3+v6
+tool bursts,tcp-over-dns,4 per min,2,0.0,2.0,CIC,-,v3+v6
+tool bursts,tuns,10 per min,1,0.0,1.0,CIC,-,v3+v6
+tool bursts,tuns,4 per min,1,0.0,1.0,CIC,-,v3+v6
+word bursts,-,10 per min,80,0.0,80.0,CIC,-,v3+v6
+word bursts,-,2 per min,80,0.0,20.0,CIC,-,v3+v6
+word bursts,-,4 per min,80,0.0,60.0,CIC,-,v3+v6
+"words, steady",-,once,60,60.0,0.0,CIC,-,v3+v6
+"words, steady",-,set_16,60,0.0,0.0,CIC,-,v3+v6
+"words, steady",-,set_64,60,60.0,0.0,CIC,-,v3+v6
+"words, steady",-,three_times,60,60.0,0.0,CIC,-,v3+v6
+"words, steady",-,twice,60,60.0,0.0,CIC,-,v3+v6
+one tool burst,dnspot,10 per min,1,0.0,1.0,CIC,-,v9
+one tool burst,dnspot,4 per min,1,0.0,1.0,CIC,-,v9
+one tool burst,tcp-over-dns,10 per min,2,0.0,2.0,CIC,-,v9
+one tool burst,tcp-over-dns,4 per min,2,0.0,2.0,CIC,-,v9
+one tool burst,tuns,10 per min,1,0.0,1.0,CIC,-,v9
+one tool burst,tuns,4 per min,1,0.0,1.0,CIC,-,v9
+recorded,dnspot,recorded,1,1.0,0.0,CIC,-,v9
+recorded,tcp-over-dns,recorded,2,2.0,0.0,CIC,-,v9
+recorded,tuns,recorded,1,0.0,1.0,CIC,-,v9
+slow tools,dnspot,1_per_10min,1,1.0,0.0,CIC,-,v9
+slow tools,dnspot,1_per_min,1,1.0,0.0,CIC,-,v9
+slow tools,tcp-over-dns,1_per_10min,2,2.0,0.0,CIC,-,v9
+slow tools,tcp-over-dns,1_per_min,2,2.0,0.0,CIC,-,v9
+slow tools,tuns,1_per_10min,1,1.0,0.0,CIC,-,v9
+slow tools,tuns,1_per_min,1,1.0,0.0,CIC,-,v9
+tool bursts,dnspot,10 per min,1,1.0,0.0,CIC,-,v9
+tool bursts,dnspot,4 per min,1,1.0,0.0,CIC,-,v9
+tool bursts,tcp-over-dns,10 per min,2,2.0,0.0,CIC,-,v9
+tool bursts,tcp-over-dns,4 per min,2,2.0,0.0,CIC,-,v9
+tool bursts,tuns,10 per min,1,1.0,0.0,CIC,-,v9
+tool bursts,tuns,4 per min,1,0.0,1.0,CIC,-,v9
+word bursts,-,10 per min,80,0.0,80.0,CIC,-,v9
+word bursts,-,2 per min,80,0.0,20.0,CIC,-,v9
+word bursts,-,4 per min,80,0.0,60.0,CIC,-,v9
+"words, steady",-,once,60,60.0,0.0,CIC,-,v9
+"words, steady",-,set_16,60,0.0,0.0,CIC,-,v9
+"words, steady",-,set_64,60,60.0,0.0,CIC,-,v9
+"words, steady",-,three_times,60,60.0,0.0,CIC,-,v9
+"words, steady",-,twice,60,60.0,0.0,CIC,-,v9
+one tool burst,dnspot,10 per min,1,0.0,1.0,CIC,-,burst layer
+one tool burst,dnspot,4 per min,1,0.0,1.0,CIC,-,burst layer
+one tool burst,tcp-over-dns,10 per min,2,0.0,2.0,CIC,-,burst layer
+one tool burst,tcp-over-dns,4 per min,2,0.0,2.0,CIC,-,burst layer
+one tool burst,tuns,10 per min,1,0.0,1.0,CIC,-,burst layer
+one tool burst,tuns,4 per min,1,0.0,0.0,CIC,-,burst layer
+recorded,dnspot,recorded,1,0.0,1.0,CIC,-,burst layer
+recorded,tcp-over-dns,recorded,2,0.0,2.0,CIC,-,burst layer
+recorded,tuns,recorded,1,0.0,1.0,CIC,-,burst layer
+slow tools,dnspot,1_per_10min,1,0.0,0.0,CIC,-,burst layer
+slow tools,dnspot,1_per_min,1,0.0,1.0,CIC,-,burst layer
+slow tools,tcp-over-dns,1_per_10min,2,0.0,0.0,CIC,-,burst layer
+slow tools,tcp-over-dns,1_per_min,2,0.0,2.0,CIC,-,burst layer
+slow tools,tuns,1_per_10min,1,0.0,0.0,CIC,-,burst layer
+slow tools,tuns,1_per_min,1,0.0,0.0,CIC,-,burst layer
+tool bursts,dnspot,10 per min,1,1.0,0.0,CIC,-,burst layer
+tool bursts,dnspot,4 per min,1,1.0,0.0,CIC,-,burst layer
+tool bursts,tcp-over-dns,10 per min,2,2.0,0.0,CIC,-,burst layer
+tool bursts,tcp-over-dns,4 per min,2,2.0,0.0,CIC,-,burst layer
+tool bursts,tuns,10 per min,1,1.0,0.0,CIC,-,burst layer
+tool bursts,tuns,4 per min,1,0.0,1.0,CIC,-,burst layer
+word bursts,-,10 per min,80,0.0,0.0,CIC,-,burst layer
+word bursts,-,2 per min,80,0.0,0.0,CIC,-,burst layer
+word bursts,-,4 per min,80,0.0,0.0,CIC,-,burst layer
+"words, steady",-,once,60,0.0,0.0,CIC,-,burst layer
+"words, steady",-,set_16,60,0.0,0.0,CIC,-,burst layer
+"words, steady",-,set_64,60,0.0,0.0,CIC,-,burst layer
+"words, steady",-,three_times,60,0.0,0.0,CIC,-,burst layer
+"words, steady",-,twice,60,0.0,0.0,CIC,-,burst layer
+one tool burst,iodine,10 per min,144,144.0,0.0,UFU,iodine,v3
+one tool burst,iodine,4 per min,144,0.0,0.0,UFU,iodine,v3
+recorded,iodine,recorded,144,144.0,0.0,UFU,iodine,v3
+slow tools,iodine,1_per_10min,144,0.0,0.0,UFU,iodine,v3
+slow tools,iodine,1_per_min,144,0.0,0.0,UFU,iodine,v3
+tool bursts,iodine,10 per min,144,144.0,0.0,UFU,iodine,v3
+tool bursts,iodine,4 per min,144,0.0,0.0,UFU,iodine,v3
+one tool burst,iodine,10 per min,144,0.0,144.0,UFU,iodine,v6
+one tool burst,iodine,4 per min,144,0.0,144.0,UFU,iodine,v6
+recorded,iodine,recorded,144,0.0,144.0,UFU,iodine,v6
+slow tools,iodine,1_per_10min,144,144.0,0.0,UFU,iodine,v6
+slow tools,iodine,1_per_min,144,144.0,0.0,UFU,iodine,v6
+tool bursts,iodine,10 per min,144,0.0,144.0,UFU,iodine,v6
+tool bursts,iodine,4 per min,144,0.0,144.0,UFU,iodine,v6
+one tool burst,iodine,10 per min,144,144.0,0.0,UFU,iodine,v3+v6
+one tool burst,iodine,4 per min,144,0.0,144.0,UFU,iodine,v3+v6
+recorded,iodine,recorded,144,144.0,0.0,UFU,iodine,v3+v6
+slow tools,iodine,1_per_10min,144,144.0,0.0,UFU,iodine,v3+v6
+slow tools,iodine,1_per_min,144,144.0,0.0,UFU,iodine,v3+v6
+tool bursts,iodine,10 per min,144,144.0,0.0,UFU,iodine,v3+v6
+tool bursts,iodine,4 per min,144,0.0,144.0,UFU,iodine,v3+v6
+one tool burst,iodine,10 per min,144,144.0,0.0,UFU,iodine,v9
+one tool burst,iodine,4 per min,144,0.0,144.0,UFU,iodine,v9
+recorded,iodine,recorded,144,144.0,0.0,UFU,iodine,v9
+slow tools,iodine,1_per_10min,144,144.0,0.0,UFU,iodine,v9
+slow tools,iodine,1_per_min,144,144.0,0.0,UFU,iodine,v9
+tool bursts,iodine,10 per min,144,144.0,0.0,UFU,iodine,v9
+tool bursts,iodine,4 per min,144,142.0,2.0,UFU,iodine,v9
+one tool burst,iodine,10 per min,144,0.0,144.0,UFU,iodine,burst layer
+one tool burst,iodine,4 per min,144,0.0,144.0,UFU,iodine,burst layer
+recorded,iodine,recorded,144,0.0,144.0,UFU,iodine,burst layer
+slow tools,iodine,1_per_10min,144,0.0,0.0,UFU,iodine,burst layer
+slow tools,iodine,1_per_min,144,126.0,18.0,UFU,iodine,burst layer
+tool bursts,iodine,10 per min,144,144.0,0.0,UFU,iodine,burst layer
+tool bursts,iodine,4 per min,144,142.0,2.0,UFU,iodine,burst layer
+one tool burst,dns2tcp,10 per min,38,38.0,0.0,UFU,dns2tcp,v3
+one tool burst,dns2tcp,4 per min,38,0.0,0.0,UFU,dns2tcp,v3
+recorded,dns2tcp,recorded,38,38.0,0.0,UFU,dns2tcp,v3
+slow tools,dns2tcp,1_per_10min,38,0.0,0.0,UFU,dns2tcp,v3
+slow tools,dns2tcp,1_per_min,38,0.0,0.0,UFU,dns2tcp,v3
+tool bursts,dns2tcp,10 per min,38,38.0,0.0,UFU,dns2tcp,v3
+tool bursts,dns2tcp,4 per min,38,0.0,0.0,UFU,dns2tcp,v3
+one tool burst,dns2tcp,10 per min,38,0.0,38.0,UFU,dns2tcp,v6
+one tool burst,dns2tcp,4 per min,38,0.0,38.0,UFU,dns2tcp,v6
+recorded,dns2tcp,recorded,38,0.0,38.0,UFU,dns2tcp,v6
+slow tools,dns2tcp,1_per_10min,38,38.0,0.0,UFU,dns2tcp,v6
+slow tools,dns2tcp,1_per_min,38,22.0,16.0,UFU,dns2tcp,v6
+tool bursts,dns2tcp,10 per min,38,0.0,38.0,UFU,dns2tcp,v6
+tool bursts,dns2tcp,4 per min,38,0.0,38.0,UFU,dns2tcp,v6
+one tool burst,dns2tcp,10 per min,38,38.0,0.0,UFU,dns2tcp,v3+v6
+one tool burst,dns2tcp,4 per min,38,0.0,38.0,UFU,dns2tcp,v3+v6
+recorded,dns2tcp,recorded,38,38.0,0.0,UFU,dns2tcp,v3+v6
+slow tools,dns2tcp,1_per_10min,38,38.0,0.0,UFU,dns2tcp,v3+v6
+slow tools,dns2tcp,1_per_min,38,22.0,16.0,UFU,dns2tcp,v3+v6
+tool bursts,dns2tcp,10 per min,38,38.0,0.0,UFU,dns2tcp,v3+v6
+tool bursts,dns2tcp,4 per min,38,0.0,38.0,UFU,dns2tcp,v3+v6
+one tool burst,dns2tcp,10 per min,38,38.0,0.0,UFU,dns2tcp,v9
+one tool burst,dns2tcp,4 per min,38,0.0,38.0,UFU,dns2tcp,v9
+recorded,dns2tcp,recorded,38,38.0,0.0,UFU,dns2tcp,v9
+slow tools,dns2tcp,1_per_10min,38,38.0,0.0,UFU,dns2tcp,v9
+slow tools,dns2tcp,1_per_min,38,28.0,10.0,UFU,dns2tcp,v9
+tool bursts,dns2tcp,10 per min,38,38.0,0.0,UFU,dns2tcp,v9
+tool bursts,dns2tcp,4 per min,38,34.0,4.0,UFU,dns2tcp,v9
+one tool burst,dns2tcp,10 per min,38,0.0,38.0,UFU,dns2tcp,burst layer
+one tool burst,dns2tcp,4 per min,38,0.0,31.0,UFU,dns2tcp,burst layer
+recorded,dns2tcp,recorded,38,0.0,38.0,UFU,dns2tcp,burst layer
+slow tools,dns2tcp,1_per_10min,38,0.0,0.0,UFU,dns2tcp,burst layer
+slow tools,dns2tcp,1_per_min,38,23.0,13.0,UFU,dns2tcp,burst layer
+tool bursts,dns2tcp,10 per min,38,36.0,2.0,UFU,dns2tcp,burst layer
+tool bursts,dns2tcp,4 per min,38,34.0,4.0,UFU,dns2tcp,burst layer
+one tool burst,dnscat2,10 per min,24,24.0,0.0,UFU,dnscat2,v3
+one tool burst,dnscat2,4 per min,24,0.0,0.0,UFU,dnscat2,v3
+recorded,dnscat2,recorded,24,24.0,0.0,UFU,dnscat2,v3
+slow tools,dnscat2,1_per_10min,24,0.0,0.0,UFU,dnscat2,v3
+slow tools,dnscat2,1_per_min,24,0.0,0.0,UFU,dnscat2,v3
+tool bursts,dnscat2,10 per min,24,24.0,0.0,UFU,dnscat2,v3
+tool bursts,dnscat2,4 per min,24,0.0,0.0,UFU,dnscat2,v3
+one tool burst,dnscat2,10 per min,24,0.0,24.0,UFU,dnscat2,v6
+one tool burst,dnscat2,4 per min,24,0.0,24.0,UFU,dnscat2,v6
+recorded,dnscat2,recorded,24,3.0,21.0,UFU,dnscat2,v6
+slow tools,dnscat2,1_per_10min,24,24.0,0.0,UFU,dnscat2,v6
+slow tools,dnscat2,1_per_min,24,20.0,4.0,UFU,dnscat2,v6
+tool bursts,dnscat2,10 per min,24,0.0,24.0,UFU,dnscat2,v6
+tool bursts,dnscat2,4 per min,24,0.0,24.0,UFU,dnscat2,v6
+one tool burst,dnscat2,10 per min,24,24.0,0.0,UFU,dnscat2,v3+v6
+one tool burst,dnscat2,4 per min,24,0.0,24.0,UFU,dnscat2,v3+v6
+recorded,dnscat2,recorded,24,24.0,0.0,UFU,dnscat2,v3+v6
+slow tools,dnscat2,1_per_10min,24,24.0,0.0,UFU,dnscat2,v3+v6
+slow tools,dnscat2,1_per_min,24,20.0,4.0,UFU,dnscat2,v3+v6
+tool bursts,dnscat2,10 per min,24,24.0,0.0,UFU,dnscat2,v3+v6
+tool bursts,dnscat2,4 per min,24,0.0,24.0,UFU,dnscat2,v3+v6
+one tool burst,dnscat2,10 per min,24,24.0,0.0,UFU,dnscat2,v9
+one tool burst,dnscat2,4 per min,24,0.0,24.0,UFU,dnscat2,v9
+recorded,dnscat2,recorded,24,24.0,0.0,UFU,dnscat2,v9
+slow tools,dnscat2,1_per_10min,24,24.0,0.0,UFU,dnscat2,v9
+slow tools,dnscat2,1_per_min,24,20.0,4.0,UFU,dnscat2,v9
+tool bursts,dnscat2,10 per min,24,24.0,0.0,UFU,dnscat2,v9
+tool bursts,dnscat2,4 per min,24,24.0,0.0,UFU,dnscat2,v9
+one tool burst,dnscat2,10 per min,24,0.0,24.0,UFU,dnscat2,burst layer
+one tool burst,dnscat2,4 per min,24,0.0,24.0,UFU,dnscat2,burst layer
+recorded,dnscat2,recorded,24,1.0,23.0,UFU,dnscat2,burst layer
+slow tools,dnscat2,1_per_10min,24,0.0,0.0,UFU,dnscat2,burst layer
+slow tools,dnscat2,1_per_min,24,0.0,24.0,UFU,dnscat2,burst layer
+tool bursts,dnscat2,10 per min,24,24.0,0.0,UFU,dnscat2,burst layer
+tool bursts,dnscat2,4 per min,24,24.0,0.0,UFU,dnscat2,burst layer
+one tool burst,DNSExfiltrator,10 per min,13,13.0,0.0,UFU,DNSExfiltrator,v3
+one tool burst,DNSExfiltrator,4 per min,13,0.0,0.0,UFU,DNSExfiltrator,v3
+recorded,DNSExfiltrator,recorded,13,13.0,0.0,UFU,DNSExfiltrator,v3
+slow tools,DNSExfiltrator,1_per_10min,13,0.0,0.0,UFU,DNSExfiltrator,v3
+slow tools,DNSExfiltrator,1_per_min,13,0.0,0.0,UFU,DNSExfiltrator,v3
+tool bursts,DNSExfiltrator,10 per min,13,13.0,0.0,UFU,DNSExfiltrator,v3
+tool bursts,DNSExfiltrator,4 per min,13,0.0,0.0,UFU,DNSExfiltrator,v3
+one tool burst,DNSExfiltrator,10 per min,13,0.0,13.0,UFU,DNSExfiltrator,v6
+one tool burst,DNSExfiltrator,4 per min,13,0.0,13.0,UFU,DNSExfiltrator,v6
+recorded,DNSExfiltrator,recorded,13,4.0,9.0,UFU,DNSExfiltrator,v6
+slow tools,DNSExfiltrator,1_per_10min,13,13.0,0.0,UFU,DNSExfiltrator,v6
+slow tools,DNSExfiltrator,1_per_min,13,13.0,0.0,UFU,DNSExfiltrator,v6
+tool bursts,DNSExfiltrator,10 per min,13,0.0,13.0,UFU,DNSExfiltrator,v6
+tool bursts,DNSExfiltrator,4 per min,13,0.0,13.0,UFU,DNSExfiltrator,v6
+one tool burst,DNSExfiltrator,10 per min,13,13.0,0.0,UFU,DNSExfiltrator,v3+v6
+one tool burst,DNSExfiltrator,4 per min,13,0.0,13.0,UFU,DNSExfiltrator,v3+v6
+recorded,DNSExfiltrator,recorded,13,13.0,0.0,UFU,DNSExfiltrator,v3+v6
+slow tools,DNSExfiltrator,1_per_10min,13,13.0,0.0,UFU,DNSExfiltrator,v3+v6
+slow tools,DNSExfiltrator,1_per_min,13,13.0,0.0,UFU,DNSExfiltrator,v3+v6
+tool bursts,DNSExfiltrator,10 per min,13,13.0,0.0,UFU,DNSExfiltrator,v3+v6
+tool bursts,DNSExfiltrator,4 per min,13,0.0,13.0,UFU,DNSExfiltrator,v3+v6
+one tool burst,DNSExfiltrator,10 per min,13,13.0,0.0,UFU,DNSExfiltrator,v9
+one tool burst,DNSExfiltrator,4 per min,13,0.0,13.0,UFU,DNSExfiltrator,v9
+recorded,DNSExfiltrator,recorded,13,13.0,0.0,UFU,DNSExfiltrator,v9
+slow tools,DNSExfiltrator,1_per_10min,13,13.0,0.0,UFU,DNSExfiltrator,v9
+slow tools,DNSExfiltrator,1_per_min,13,13.0,0.0,UFU,DNSExfiltrator,v9
+tool bursts,DNSExfiltrator,10 per min,13,13.0,0.0,UFU,DNSExfiltrator,v9
+tool bursts,DNSExfiltrator,4 per min,13,13.0,0.0,UFU,DNSExfiltrator,v9
+one tool burst,DNSExfiltrator,10 per min,13,0.0,13.0,UFU,DNSExfiltrator,burst layer
+one tool burst,DNSExfiltrator,4 per min,13,0.0,13.0,UFU,DNSExfiltrator,burst layer
+recorded,DNSExfiltrator,recorded,13,0.0,13.0,UFU,DNSExfiltrator,burst layer
+slow tools,DNSExfiltrator,1_per_10min,13,0.0,0.0,UFU,DNSExfiltrator,burst layer
+slow tools,DNSExfiltrator,1_per_min,13,0.0,13.0,UFU,DNSExfiltrator,burst layer
+tool bursts,DNSExfiltrator,10 per min,13,13.0,0.0,UFU,DNSExfiltrator,burst layer
+tool bursts,DNSExfiltrator,4 per min,13,13.0,0.0,UFU,DNSExfiltrator,burst layer
+one tool burst,cobaltstrike,10 per min,7,5.0,0.0,UFU,cobaltstrike,v3
+one tool burst,cobaltstrike,4 per min,7,0.0,0.0,UFU,cobaltstrike,v3
+recorded,cobaltstrike,recorded,7,7.0,0.0,UFU,cobaltstrike,v3
+slow tools,cobaltstrike,1_per_10min,7,0.0,0.0,UFU,cobaltstrike,v3
+slow tools,cobaltstrike,1_per_min,7,0.0,0.0,UFU,cobaltstrike,v3
+tool bursts,cobaltstrike,10 per min,7,5.0,0.0,UFU,cobaltstrike,v3
+tool bursts,cobaltstrike,4 per min,7,0.0,0.0,UFU,cobaltstrike,v3
+one tool burst,cobaltstrike,10 per min,7,0.0,7.0,UFU,cobaltstrike,v6
+one tool burst,cobaltstrike,4 per min,7,0.0,6.0,UFU,cobaltstrike,v6
+recorded,cobaltstrike,recorded,7,0.0,7.0,UFU,cobaltstrike,v6
+slow tools,cobaltstrike,1_per_10min,7,7.0,0.0,UFU,cobaltstrike,v6
+slow tools,cobaltstrike,1_per_min,7,7.0,0.0,UFU,cobaltstrike,v6
+tool bursts,cobaltstrike,10 per min,7,0.0,7.0,UFU,cobaltstrike,v6
+tool bursts,cobaltstrike,4 per min,7,0.0,7.0,UFU,cobaltstrike,v6
+one tool burst,cobaltstrike,10 per min,7,5.0,2.0,UFU,cobaltstrike,v3+v6
+one tool burst,cobaltstrike,4 per min,7,0.0,6.0,UFU,cobaltstrike,v3+v6
+recorded,cobaltstrike,recorded,7,7.0,0.0,UFU,cobaltstrike,v3+v6
+slow tools,cobaltstrike,1_per_10min,7,7.0,0.0,UFU,cobaltstrike,v3+v6
+slow tools,cobaltstrike,1_per_min,7,7.0,0.0,UFU,cobaltstrike,v3+v6
+tool bursts,cobaltstrike,10 per min,7,5.0,2.0,UFU,cobaltstrike,v3+v6
+tool bursts,cobaltstrike,4 per min,7,0.0,7.0,UFU,cobaltstrike,v3+v6
+one tool burst,cobaltstrike,10 per min,7,5.0,2.0,UFU,cobaltstrike,v9
+one tool burst,cobaltstrike,4 per min,7,0.0,6.0,UFU,cobaltstrike,v9
+recorded,cobaltstrike,recorded,7,7.0,0.0,UFU,cobaltstrike,v9
+slow tools,cobaltstrike,1_per_10min,7,7.0,0.0,UFU,cobaltstrike,v9
+slow tools,cobaltstrike,1_per_min,7,7.0,0.0,UFU,cobaltstrike,v9
+tool bursts,cobaltstrike,10 per min,7,6.0,1.0,UFU,cobaltstrike,v9
+tool bursts,cobaltstrike,4 per min,7,6.0,1.0,UFU,cobaltstrike,v9
+one tool burst,cobaltstrike,10 per min,7,0.0,6.0,UFU,cobaltstrike,burst layer
+one tool burst,cobaltstrike,4 per min,7,0.0,5.0,UFU,cobaltstrike,burst layer
+recorded,cobaltstrike,recorded,7,0.0,7.0,UFU,cobaltstrike,burst layer
+slow tools,cobaltstrike,1_per_10min,7,0.0,0.0,UFU,cobaltstrike,burst layer
+slow tools,cobaltstrike,1_per_min,7,2.0,3.0,UFU,cobaltstrike,burst layer
+tool bursts,cobaltstrike,10 per min,7,6.0,0.0,UFU,cobaltstrike,burst layer
+tool bursts,cobaltstrike,4 per min,7,6.0,0.0,UFU,cobaltstrike,burst layer
+one tool burst,dnsshell,10 per min,3,2.0,0.0,UFU,dnsshell,v3
+one tool burst,dnsshell,4 per min,3,0.0,0.0,UFU,dnsshell,v3
+recorded,dnsshell,recorded,3,3.0,0.0,UFU,dnsshell,v3
+slow tools,dnsshell,1_per_10min,3,0.0,0.0,UFU,dnsshell,v3
+slow tools,dnsshell,1_per_min,3,0.0,0.0,UFU,dnsshell,v3
+tool bursts,dnsshell,10 per min,3,2.0,0.0,UFU,dnsshell,v3
+tool bursts,dnsshell,4 per min,3,0.0,0.0,UFU,dnsshell,v3
+one tool burst,dnsshell,10 per min,3,0.0,3.0,UFU,dnsshell,v6
+one tool burst,dnsshell,4 per min,3,0.0,3.0,UFU,dnsshell,v6
+recorded,dnsshell,recorded,3,0.0,3.0,UFU,dnsshell,v6
+slow tools,dnsshell,1_per_10min,3,3.0,0.0,UFU,dnsshell,v6
+slow tools,dnsshell,1_per_min,3,3.0,0.0,UFU,dnsshell,v6
+tool bursts,dnsshell,10 per min,3,0.0,3.0,UFU,dnsshell,v6
+tool bursts,dnsshell,4 per min,3,0.0,3.0,UFU,dnsshell,v6
+one tool burst,dnsshell,10 per min,3,2.0,1.0,UFU,dnsshell,v3+v6
+one tool burst,dnsshell,4 per min,3,0.0,3.0,UFU,dnsshell,v3+v6
+recorded,dnsshell,recorded,3,3.0,0.0,UFU,dnsshell,v3+v6
+slow tools,dnsshell,1_per_10min,3,3.0,0.0,UFU,dnsshell,v3+v6
+slow tools,dnsshell,1_per_min,3,3.0,0.0,UFU,dnsshell,v3+v6
+tool bursts,dnsshell,10 per min,3,2.0,1.0,UFU,dnsshell,v3+v6
+tool bursts,dnsshell,4 per min,3,0.0,3.0,UFU,dnsshell,v3+v6
+one tool burst,dnsshell,10 per min,3,2.0,1.0,UFU,dnsshell,v9
+one tool burst,dnsshell,4 per min,3,0.0,3.0,UFU,dnsshell,v9
+recorded,dnsshell,recorded,3,3.0,0.0,UFU,dnsshell,v9
+slow tools,dnsshell,1_per_10min,3,3.0,0.0,UFU,dnsshell,v9
+slow tools,dnsshell,1_per_min,3,3.0,0.0,UFU,dnsshell,v9
+tool bursts,dnsshell,10 per min,3,3.0,0.0,UFU,dnsshell,v9
+tool bursts,dnsshell,4 per min,3,2.0,1.0,UFU,dnsshell,v9
+one tool burst,dnsshell,10 per min,3,0.0,2.0,UFU,dnsshell,burst layer
+one tool burst,dnsshell,4 per min,3,0.0,2.0,UFU,dnsshell,burst layer
+recorded,dnsshell,recorded,3,0.0,3.0,UFU,dnsshell,burst layer
+slow tools,dnsshell,1_per_10min,3,0.0,0.0,UFU,dnsshell,burst layer
+slow tools,dnsshell,1_per_min,3,0.0,1.0,UFU,dnsshell,burst layer
+tool bursts,dnsshell,10 per min,3,2.0,1.0,UFU,dnsshell,burst layer
+tool bursts,dnsshell,4 per min,3,2.0,0.0,UFU,dnsshell,burst layer
+one tool burst,ozymandns,10 per min,3,3.0,0.0,UFU,ozymandns,v3
+one tool burst,ozymandns,4 per min,3,0.0,0.0,UFU,ozymandns,v3
+recorded,ozymandns,recorded,3,3.0,0.0,UFU,ozymandns,v3
+slow tools,ozymandns,1_per_10min,3,0.0,0.0,UFU,ozymandns,v3
+slow tools,ozymandns,1_per_min,3,0.0,0.0,UFU,ozymandns,v3
+tool bursts,ozymandns,10 per min,3,3.0,0.0,UFU,ozymandns,v3
+tool bursts,ozymandns,4 per min,3,0.0,0.0,UFU,ozymandns,v3
+one tool burst,ozymandns,10 per min,3,0.0,3.0,UFU,ozymandns,v6
+one tool burst,ozymandns,4 per min,3,0.0,3.0,UFU,ozymandns,v6
+recorded,ozymandns,recorded,3,0.0,3.0,UFU,ozymandns,v6
+slow tools,ozymandns,1_per_10min,3,3.0,0.0,UFU,ozymandns,v6
+slow tools,ozymandns,1_per_min,3,3.0,0.0,UFU,ozymandns,v6
+tool bursts,ozymandns,10 per min,3,0.0,3.0,UFU,ozymandns,v6
+tool bursts,ozymandns,4 per min,3,0.0,3.0,UFU,ozymandns,v6
+one tool burst,ozymandns,10 per min,3,3.0,0.0,UFU,ozymandns,v3+v6
+one tool burst,ozymandns,4 per min,3,0.0,3.0,UFU,ozymandns,v3+v6
+recorded,ozymandns,recorded,3,3.0,0.0,UFU,ozymandns,v3+v6
+slow tools,ozymandns,1_per_10min,3,3.0,0.0,UFU,ozymandns,v3+v6
+slow tools,ozymandns,1_per_min,3,3.0,0.0,UFU,ozymandns,v3+v6
+tool bursts,ozymandns,10 per min,3,3.0,0.0,UFU,ozymandns,v3+v6
+tool bursts,ozymandns,4 per min,3,0.0,3.0,UFU,ozymandns,v3+v6
+one tool burst,ozymandns,10 per min,3,3.0,0.0,UFU,ozymandns,v9
+one tool burst,ozymandns,4 per min,3,0.0,3.0,UFU,ozymandns,v9
+recorded,ozymandns,recorded,3,3.0,0.0,UFU,ozymandns,v9
+slow tools,ozymandns,1_per_10min,3,3.0,0.0,UFU,ozymandns,v9
+slow tools,ozymandns,1_per_min,3,3.0,0.0,UFU,ozymandns,v9
+tool bursts,ozymandns,10 per min,3,3.0,0.0,UFU,ozymandns,v9
+tool bursts,ozymandns,4 per min,3,1.0,2.0,UFU,ozymandns,v9
+one tool burst,ozymandns,10 per min,3,0.0,2.0,UFU,ozymandns,burst layer
+one tool burst,ozymandns,4 per min,3,0.0,2.0,UFU,ozymandns,burst layer
+recorded,ozymandns,recorded,3,0.0,3.0,UFU,ozymandns,burst layer
+slow tools,ozymandns,1_per_10min,3,0.0,0.0,UFU,ozymandns,burst layer
+slow tools,ozymandns,1_per_min,3,1.0,0.0,UFU,ozymandns,burst layer
+tool bursts,ozymandns,10 per min,3,1.0,1.0,UFU,ozymandns,burst layer
+tool bursts,ozymandns,4 per min,3,1.0,1.0,UFU,ozymandns,burst layer
+one tool burst,det,10 per min,1,1.0,0.0,UFU,det,v3
+one tool burst,det,4 per min,1,0.0,0.0,UFU,det,v3
+recorded,det,recorded,1,1.0,0.0,UFU,det,v3
+slow tools,det,1_per_10min,1,0.0,0.0,UFU,det,v3
+slow tools,det,1_per_min,1,0.0,0.0,UFU,det,v3
+tool bursts,det,10 per min,1,1.0,0.0,UFU,det,v3
+tool bursts,det,4 per min,1,0.0,0.0,UFU,det,v3
+one tool burst,det,10 per min,1,0.0,1.0,UFU,det,v6
+one tool burst,det,4 per min,1,0.0,1.0,UFU,det,v6
+recorded,det,recorded,1,0.0,1.0,UFU,det,v6
+slow tools,det,1_per_10min,1,1.0,0.0,UFU,det,v6
+slow tools,det,1_per_min,1,1.0,0.0,UFU,det,v6
+tool bursts,det,10 per min,1,0.0,1.0,UFU,det,v6
+tool bursts,det,4 per min,1,0.0,1.0,UFU,det,v6
+one tool burst,det,10 per min,1,1.0,0.0,UFU,det,v3+v6
+one tool burst,det,4 per min,1,0.0,1.0,UFU,det,v3+v6
+recorded,det,recorded,1,1.0,0.0,UFU,det,v3+v6
+slow tools,det,1_per_10min,1,1.0,0.0,UFU,det,v3+v6
+slow tools,det,1_per_min,1,1.0,0.0,UFU,det,v3+v6
+tool bursts,det,10 per min,1,1.0,0.0,UFU,det,v3+v6
+tool bursts,det,4 per min,1,0.0,1.0,UFU,det,v3+v6
+one tool burst,det,10 per min,1,1.0,0.0,UFU,det,v9
+one tool burst,det,4 per min,1,0.0,1.0,UFU,det,v9
+recorded,det,recorded,1,1.0,0.0,UFU,det,v9
+slow tools,det,1_per_10min,1,1.0,0.0,UFU,det,v9
+slow tools,det,1_per_min,1,1.0,0.0,UFU,det,v9
+tool bursts,det,10 per min,1,1.0,0.0,UFU,det,v9
+tool bursts,det,4 per min,1,1.0,0.0,UFU,det,v9
+one tool burst,det,10 per min,1,0.0,1.0,UFU,det,burst layer
+one tool burst,det,4 per min,1,0.0,1.0,UFU,det,burst layer
+recorded,det,recorded,1,0.0,1.0,UFU,det,burst layer
+slow tools,det,1_per_10min,1,0.0,0.0,UFU,det,burst layer
+slow tools,det,1_per_min,1,0.0,1.0,UFU,det,burst layer
+tool bursts,det,10 per min,1,1.0,0.0,UFU,det,burst layer
+tool bursts,det,4 per min,1,1.0,0.0,UFU,det,burst layer
+one tool burst,dnspot,10 per min,1,1.0,0.0,UFU,-,v3
+one tool burst,dnspot,4 per min,1,0.0,0.0,UFU,-,v3
+one tool burst,tcp-over-dns,10 per min,2,2.0,0.0,UFU,-,v3
+one tool burst,tcp-over-dns,4 per min,2,0.0,0.0,UFU,-,v3
+one tool burst,tuns,10 per min,1,0.0,0.0,UFU,-,v3
+one tool burst,tuns,4 per min,1,0.0,0.0,UFU,-,v3
+recorded,dnspot,recorded,1,1.0,0.0,UFU,-,v3
+recorded,tcp-over-dns,recorded,2,2.0,0.0,UFU,-,v3
+recorded,tuns,recorded,1,0.0,0.0,UFU,-,v3
+slow tools,dnspot,1_per_10min,1,0.0,0.0,UFU,-,v3
+slow tools,dnspot,1_per_min,1,0.0,0.0,UFU,-,v3
+slow tools,tcp-over-dns,1_per_10min,2,0.0,0.0,UFU,-,v3
+slow tools,tcp-over-dns,1_per_min,2,0.0,0.0,UFU,-,v3
+slow tools,tuns,1_per_10min,1,0.0,0.0,UFU,-,v3
+slow tools,tuns,1_per_min,1,0.0,0.0,UFU,-,v3
+tool bursts,dnspot,10 per min,1,1.0,0.0,UFU,-,v3
+tool bursts,dnspot,4 per min,1,0.0,0.0,UFU,-,v3
+tool bursts,tcp-over-dns,10 per min,2,2.0,0.0,UFU,-,v3
+tool bursts,tcp-over-dns,4 per min,2,0.0,0.0,UFU,-,v3
+tool bursts,tuns,10 per min,1,0.0,0.0,UFU,-,v3
+tool bursts,tuns,4 per min,1,0.0,0.0,UFU,-,v3
+word bursts,-,10 per min,80,0.0,0.0,UFU,-,v3
+word bursts,-,2 per min,80,0.0,0.0,UFU,-,v3
+word bursts,-,4 per min,80,0.0,0.0,UFU,-,v3
+"words, steady",-,once,60,0.0,0.0,UFU,-,v3
+"words, steady",-,set_16,60,0.0,0.0,UFU,-,v3
+"words, steady",-,set_64,60,0.0,0.0,UFU,-,v3
+"words, steady",-,three_times,60,0.0,0.0,UFU,-,v3
+"words, steady",-,twice,60,0.0,0.0,UFU,-,v3
+one tool burst,dnspot,10 per min,1,0.0,1.0,UFU,-,v6
+one tool burst,dnspot,4 per min,1,0.0,1.0,UFU,-,v6
+one tool burst,tcp-over-dns,10 per min,2,0.0,2.0,UFU,-,v6
+one tool burst,tcp-over-dns,4 per min,2,0.0,2.0,UFU,-,v6
+one tool burst,tuns,10 per min,1,0.0,1.0,UFU,-,v6
+one tool burst,tuns,4 per min,1,0.0,1.0,UFU,-,v6
+recorded,dnspot,recorded,1,0.0,1.0,UFU,-,v6
+recorded,tcp-over-dns,recorded,2,0.0,2.0,UFU,-,v6
+recorded,tuns,recorded,1,0.0,1.0,UFU,-,v6
+slow tools,dnspot,1_per_10min,1,1.0,0.0,UFU,-,v6
+slow tools,dnspot,1_per_min,1,1.0,0.0,UFU,-,v6
+slow tools,tcp-over-dns,1_per_10min,2,2.0,0.0,UFU,-,v6
+slow tools,tcp-over-dns,1_per_min,2,2.0,0.0,UFU,-,v6
+slow tools,tuns,1_per_10min,1,1.0,0.0,UFU,-,v6
+slow tools,tuns,1_per_min,1,1.0,0.0,UFU,-,v6
+tool bursts,dnspot,10 per min,1,0.0,1.0,UFU,-,v6
+tool bursts,dnspot,4 per min,1,0.0,1.0,UFU,-,v6
+tool bursts,tcp-over-dns,10 per min,2,0.0,2.0,UFU,-,v6
+tool bursts,tcp-over-dns,4 per min,2,0.0,2.0,UFU,-,v6
+tool bursts,tuns,10 per min,1,0.0,1.0,UFU,-,v6
+tool bursts,tuns,4 per min,1,0.0,1.0,UFU,-,v6
+word bursts,-,10 per min,80,0.0,80.0,UFU,-,v6
+word bursts,-,2 per min,80,0.0,60.0,UFU,-,v6
+word bursts,-,4 per min,80,0.0,80.0,UFU,-,v6
+"words, steady",-,once,60,60.0,0.0,UFU,-,v6
+"words, steady",-,set_16,60,60.0,0.0,UFU,-,v6
+"words, steady",-,set_64,60,60.0,0.0,UFU,-,v6
+"words, steady",-,three_times,60,60.0,0.0,UFU,-,v6
+"words, steady",-,twice,60,60.0,0.0,UFU,-,v6
+one tool burst,dnspot,10 per min,1,1.0,0.0,UFU,-,v3+v6
+one tool burst,dnspot,4 per min,1,0.0,1.0,UFU,-,v3+v6
+one tool burst,tcp-over-dns,10 per min,2,2.0,0.0,UFU,-,v3+v6
+one tool burst,tcp-over-dns,4 per min,2,0.0,2.0,UFU,-,v3+v6
+one tool burst,tuns,10 per min,1,0.0,1.0,UFU,-,v3+v6
+one tool burst,tuns,4 per min,1,0.0,1.0,UFU,-,v3+v6
+recorded,dnspot,recorded,1,1.0,0.0,UFU,-,v3+v6
+recorded,tcp-over-dns,recorded,2,2.0,0.0,UFU,-,v3+v6
+recorded,tuns,recorded,1,0.0,1.0,UFU,-,v3+v6
+slow tools,dnspot,1_per_10min,1,1.0,0.0,UFU,-,v3+v6
+slow tools,dnspot,1_per_min,1,1.0,0.0,UFU,-,v3+v6
+slow tools,tcp-over-dns,1_per_10min,2,2.0,0.0,UFU,-,v3+v6
+slow tools,tcp-over-dns,1_per_min,2,2.0,0.0,UFU,-,v3+v6
+slow tools,tuns,1_per_10min,1,1.0,0.0,UFU,-,v3+v6
+slow tools,tuns,1_per_min,1,1.0,0.0,UFU,-,v3+v6
+tool bursts,dnspot,10 per min,1,1.0,0.0,UFU,-,v3+v6
+tool bursts,dnspot,4 per min,1,0.0,1.0,UFU,-,v3+v6
+tool bursts,tcp-over-dns,10 per min,2,2.0,0.0,UFU,-,v3+v6
+tool bursts,tcp-over-dns,4 per min,2,0.0,2.0,UFU,-,v3+v6
+tool bursts,tuns,10 per min,1,0.0,1.0,UFU,-,v3+v6
+tool bursts,tuns,4 per min,1,0.0,1.0,UFU,-,v3+v6
+word bursts,-,10 per min,80,0.0,80.0,UFU,-,v3+v6
+word bursts,-,2 per min,80,0.0,60.0,UFU,-,v3+v6
+word bursts,-,4 per min,80,0.0,80.0,UFU,-,v3+v6
+"words, steady",-,once,60,60.0,0.0,UFU,-,v3+v6
+"words, steady",-,set_16,60,60.0,0.0,UFU,-,v3+v6
+"words, steady",-,set_64,60,60.0,0.0,UFU,-,v3+v6
+"words, steady",-,three_times,60,60.0,0.0,UFU,-,v3+v6
+"words, steady",-,twice,60,60.0,0.0,UFU,-,v3+v6
+one tool burst,dnspot,10 per min,1,1.0,0.0,UFU,-,v9
+one tool burst,dnspot,4 per min,1,0.0,1.0,UFU,-,v9
+one tool burst,tcp-over-dns,10 per min,2,2.0,0.0,UFU,-,v9
+one tool burst,tcp-over-dns,4 per min,2,0.0,2.0,UFU,-,v9
+one tool burst,tuns,10 per min,1,0.0,1.0,UFU,-,v9
+one tool burst,tuns,4 per min,1,0.0,1.0,UFU,-,v9
+recorded,dnspot,recorded,1,1.0,0.0,UFU,-,v9
+recorded,tcp-over-dns,recorded,2,2.0,0.0,UFU,-,v9
+recorded,tuns,recorded,1,0.0,1.0,UFU,-,v9
+slow tools,dnspot,1_per_10min,1,1.0,0.0,UFU,-,v9
+slow tools,dnspot,1_per_min,1,1.0,0.0,UFU,-,v9
+slow tools,tcp-over-dns,1_per_10min,2,2.0,0.0,UFU,-,v9
+slow tools,tcp-over-dns,1_per_min,2,2.0,0.0,UFU,-,v9
+slow tools,tuns,1_per_10min,1,1.0,0.0,UFU,-,v9
+slow tools,tuns,1_per_min,1,1.0,0.0,UFU,-,v9
+tool bursts,dnspot,10 per min,1,1.0,0.0,UFU,-,v9
+tool bursts,dnspot,4 per min,1,1.0,0.0,UFU,-,v9
+tool bursts,tcp-over-dns,10 per min,2,2.0,0.0,UFU,-,v9
+tool bursts,tcp-over-dns,4 per min,2,2.0,0.0,UFU,-,v9
+tool bursts,tuns,10 per min,1,1.0,0.0,UFU,-,v9
+tool bursts,tuns,4 per min,1,0.0,1.0,UFU,-,v9
+word bursts,-,10 per min,80,0.0,80.0,UFU,-,v9
+word bursts,-,2 per min,80,0.0,60.0,UFU,-,v9
+word bursts,-,4 per min,80,0.0,80.0,UFU,-,v9
+"words, steady",-,once,60,60.0,0.0,UFU,-,v9
+"words, steady",-,set_16,60,60.0,0.0,UFU,-,v9
+"words, steady",-,set_64,60,60.0,0.0,UFU,-,v9
+"words, steady",-,three_times,60,60.0,0.0,UFU,-,v9
+"words, steady",-,twice,60,60.0,0.0,UFU,-,v9
+one tool burst,dnspot,10 per min,1,0.0,1.0,UFU,-,burst layer
+one tool burst,dnspot,4 per min,1,0.0,1.0,UFU,-,burst layer
+one tool burst,tcp-over-dns,10 per min,2,0.0,2.0,UFU,-,burst layer
+one tool burst,tcp-over-dns,4 per min,2,0.0,2.0,UFU,-,burst layer
+one tool burst,tuns,10 per min,1,0.0,1.0,UFU,-,burst layer
+one tool burst,tuns,4 per min,1,0.0,0.0,UFU,-,burst layer
+recorded,dnspot,recorded,1,0.0,1.0,UFU,-,burst layer
+recorded,tcp-over-dns,recorded,2,0.0,2.0,UFU,-,burst layer
+recorded,tuns,recorded,1,0.0,1.0,UFU,-,burst layer
+slow tools,dnspot,1_per_10min,1,0.0,0.0,UFU,-,burst layer
+slow tools,dnspot,1_per_min,1,0.0,1.0,UFU,-,burst layer
+slow tools,tcp-over-dns,1_per_10min,2,0.0,0.0,UFU,-,burst layer
+slow tools,tcp-over-dns,1_per_min,2,0.0,2.0,UFU,-,burst layer
+slow tools,tuns,1_per_10min,1,0.0,0.0,UFU,-,burst layer
+slow tools,tuns,1_per_min,1,0.0,0.0,UFU,-,burst layer
+tool bursts,dnspot,10 per min,1,1.0,0.0,UFU,-,burst layer
+tool bursts,dnspot,4 per min,1,1.0,0.0,UFU,-,burst layer
+tool bursts,tcp-over-dns,10 per min,2,2.0,0.0,UFU,-,burst layer
+tool bursts,tcp-over-dns,4 per min,2,2.0,0.0,UFU,-,burst layer
+tool bursts,tuns,10 per min,1,1.0,0.0,UFU,-,burst layer
+tool bursts,tuns,4 per min,1,0.0,1.0,UFU,-,burst layer
+word bursts,-,10 per min,80,0.0,0.0,UFU,-,burst layer
+word bursts,-,2 per min,80,0.0,0.0,UFU,-,burst layer
+word bursts,-,4 per min,80,0.0,0.0,UFU,-,burst layer
+"words, steady",-,once,60,0.0,0.0,UFU,-,burst layer
+"words, steady",-,set_16,60,0.0,0.0,UFU,-,burst layer
+"words, steady",-,set_64,60,0.0,0.0,UFU,-,burst layer
+"words, steady",-,three_times,60,0.0,0.0,UFU,-,burst layer
+"words, steady",-,twice,60,0.0,0.0,UFU,-,burst layer
+one tool burst,iodine,10 per min,144,15.0,0.0,Tu,iodine,v3
+one tool burst,iodine,4 per min,144,0.0,0.0,Tu,iodine,v3
+recorded,iodine,recorded,144,144.0,0.0,Tu,iodine,v3
+slow tools,iodine,1_per_10min,144,0.0,0.0,Tu,iodine,v3
+slow tools,iodine,1_per_min,144,0.0,0.0,Tu,iodine,v3
+tool bursts,iodine,10 per min,144,40.0,0.0,Tu,iodine,v3
+tool bursts,iodine,4 per min,144,0.0,0.0,Tu,iodine,v3
+one tool burst,iodine,10 per min,144,0.0,144.0,Tu,iodine,v6
+one tool burst,iodine,4 per min,144,0.0,0.0,Tu,iodine,v6
+recorded,iodine,recorded,144,0.0,144.0,Tu,iodine,v6
+slow tools,iodine,1_per_10min,144,144.0,0.0,Tu,iodine,v6
+slow tools,iodine,1_per_min,144,144.0,0.0,Tu,iodine,v6
+tool bursts,iodine,10 per min,144,0.0,144.0,Tu,iodine,v6
+tool bursts,iodine,4 per min,144,0.0,144.0,Tu,iodine,v6
+one tool burst,iodine,10 per min,144,15.0,129.0,Tu,iodine,v3+v6
+one tool burst,iodine,4 per min,144,0.0,0.0,Tu,iodine,v3+v6
+recorded,iodine,recorded,144,144.0,0.0,Tu,iodine,v3+v6
+slow tools,iodine,1_per_10min,144,144.0,0.0,Tu,iodine,v3+v6
+slow tools,iodine,1_per_min,144,144.0,0.0,Tu,iodine,v3+v6
+tool bursts,iodine,10 per min,144,40.0,104.0,Tu,iodine,v3+v6
+tool bursts,iodine,4 per min,144,0.0,144.0,Tu,iodine,v3+v6
+one tool burst,iodine,10 per min,144,15.0,129.0,Tu,iodine,v9
+one tool burst,iodine,4 per min,144,0.0,144.0,Tu,iodine,v9
+recorded,iodine,recorded,144,144.0,0.0,Tu,iodine,v9
+slow tools,iodine,1_per_10min,144,144.0,0.0,Tu,iodine,v9
+slow tools,iodine,1_per_min,144,144.0,0.0,Tu,iodine,v9
+tool bursts,iodine,10 per min,144,144.0,0.0,Tu,iodine,v9
+tool bursts,iodine,4 per min,144,142.0,2.0,Tu,iodine,v9
+one tool burst,iodine,10 per min,144,0.0,144.0,Tu,iodine,burst layer
+one tool burst,iodine,4 per min,144,0.0,144.0,Tu,iodine,burst layer
+recorded,iodine,recorded,144,0.0,144.0,Tu,iodine,burst layer
+slow tools,iodine,1_per_10min,144,0.0,0.0,Tu,iodine,burst layer
+slow tools,iodine,1_per_min,144,126.0,18.0,Tu,iodine,burst layer
+tool bursts,iodine,10 per min,144,144.0,0.0,Tu,iodine,burst layer
+tool bursts,iodine,4 per min,144,142.0,2.0,Tu,iodine,burst layer
+one tool burst,dns2tcp,10 per min,38,38.0,0.0,Tu,dns2tcp,v3
+one tool burst,dns2tcp,4 per min,38,0.0,0.0,Tu,dns2tcp,v3
+recorded,dns2tcp,recorded,38,38.0,0.0,Tu,dns2tcp,v3
+slow tools,dns2tcp,1_per_10min,38,0.0,0.0,Tu,dns2tcp,v3
+slow tools,dns2tcp,1_per_min,38,0.0,0.0,Tu,dns2tcp,v3
+tool bursts,dns2tcp,10 per min,38,38.0,0.0,Tu,dns2tcp,v3
+tool bursts,dns2tcp,4 per min,38,0.0,0.0,Tu,dns2tcp,v3
+one tool burst,dns2tcp,10 per min,38,0.0,38.0,Tu,dns2tcp,v6
+one tool burst,dns2tcp,4 per min,38,0.0,0.0,Tu,dns2tcp,v6
+recorded,dns2tcp,recorded,38,0.0,38.0,Tu,dns2tcp,v6
+slow tools,dns2tcp,1_per_10min,38,38.0,0.0,Tu,dns2tcp,v6
+slow tools,dns2tcp,1_per_min,38,22.0,16.0,Tu,dns2tcp,v6
+tool bursts,dns2tcp,10 per min,38,0.0,38.0,Tu,dns2tcp,v6
+tool bursts,dns2tcp,4 per min,38,0.0,38.0,Tu,dns2tcp,v6
+one tool burst,dns2tcp,10 per min,38,38.0,0.0,Tu,dns2tcp,v3+v6
+one tool burst,dns2tcp,4 per min,38,0.0,0.0,Tu,dns2tcp,v3+v6
+recorded,dns2tcp,recorded,38,38.0,0.0,Tu,dns2tcp,v3+v6
+slow tools,dns2tcp,1_per_10min,38,38.0,0.0,Tu,dns2tcp,v3+v6
+slow tools,dns2tcp,1_per_min,38,22.0,16.0,Tu,dns2tcp,v3+v6
+tool bursts,dns2tcp,10 per min,38,38.0,0.0,Tu,dns2tcp,v3+v6
+tool bursts,dns2tcp,4 per min,38,0.0,38.0,Tu,dns2tcp,v3+v6
+one tool burst,dns2tcp,10 per min,38,38.0,0.0,Tu,dns2tcp,v9
+one tool burst,dns2tcp,4 per min,38,0.0,36.0,Tu,dns2tcp,v9
+recorded,dns2tcp,recorded,38,38.0,0.0,Tu,dns2tcp,v9
+slow tools,dns2tcp,1_per_10min,38,38.0,0.0,Tu,dns2tcp,v9
+slow tools,dns2tcp,1_per_min,38,26.0,12.0,Tu,dns2tcp,v9
+tool bursts,dns2tcp,10 per min,38,38.0,0.0,Tu,dns2tcp,v9
+tool bursts,dns2tcp,4 per min,38,38.0,0.0,Tu,dns2tcp,v9
+one tool burst,dns2tcp,10 per min,38,0.0,38.0,Tu,dns2tcp,burst layer
+one tool burst,dns2tcp,4 per min,38,0.0,36.0,Tu,dns2tcp,burst layer
+recorded,dns2tcp,recorded,38,0.0,38.0,Tu,dns2tcp,burst layer
+slow tools,dns2tcp,1_per_10min,38,0.0,0.0,Tu,dns2tcp,burst layer
+slow tools,dns2tcp,1_per_min,38,21.0,17.0,Tu,dns2tcp,burst layer
+tool bursts,dns2tcp,10 per min,38,37.0,1.0,Tu,dns2tcp,burst layer
+tool bursts,dns2tcp,4 per min,38,38.0,0.0,Tu,dns2tcp,burst layer
+one tool burst,dnscat2,10 per min,24,1.0,0.0,Tu,dnscat2,v3
+one tool burst,dnscat2,4 per min,24,0.0,0.0,Tu,dnscat2,v3
+recorded,dnscat2,recorded,24,24.0,0.0,Tu,dnscat2,v3
+slow tools,dnscat2,1_per_10min,24,0.0,0.0,Tu,dnscat2,v3
+slow tools,dnscat2,1_per_min,24,0.0,0.0,Tu,dnscat2,v3
+tool bursts,dnscat2,10 per min,24,6.0,0.0,Tu,dnscat2,v3
+tool bursts,dnscat2,4 per min,24,0.0,0.0,Tu,dnscat2,v3
+one tool burst,dnscat2,10 per min,24,0.0,24.0,Tu,dnscat2,v6
+one tool burst,dnscat2,4 per min,24,0.0,0.0,Tu,dnscat2,v6
+recorded,dnscat2,recorded,24,3.0,21.0,Tu,dnscat2,v6
+slow tools,dnscat2,1_per_10min,24,24.0,0.0,Tu,dnscat2,v6
+slow tools,dnscat2,1_per_min,24,20.0,4.0,Tu,dnscat2,v6
+tool bursts,dnscat2,10 per min,24,0.0,24.0,Tu,dnscat2,v6
+tool bursts,dnscat2,4 per min,24,0.0,24.0,Tu,dnscat2,v6
+one tool burst,dnscat2,10 per min,24,1.0,23.0,Tu,dnscat2,v3+v6
+one tool burst,dnscat2,4 per min,24,0.0,0.0,Tu,dnscat2,v3+v6
+recorded,dnscat2,recorded,24,24.0,0.0,Tu,dnscat2,v3+v6
+slow tools,dnscat2,1_per_10min,24,24.0,0.0,Tu,dnscat2,v3+v6
+slow tools,dnscat2,1_per_min,24,20.0,4.0,Tu,dnscat2,v3+v6
+tool bursts,dnscat2,10 per min,24,6.0,18.0,Tu,dnscat2,v3+v6
+tool bursts,dnscat2,4 per min,24,0.0,24.0,Tu,dnscat2,v3+v6
+one tool burst,dnscat2,10 per min,24,1.0,23.0,Tu,dnscat2,v9
+one tool burst,dnscat2,4 per min,24,0.0,24.0,Tu,dnscat2,v9
+recorded,dnscat2,recorded,24,24.0,0.0,Tu,dnscat2,v9
+slow tools,dnscat2,1_per_10min,24,24.0,0.0,Tu,dnscat2,v9
+slow tools,dnscat2,1_per_min,24,20.0,4.0,Tu,dnscat2,v9
+tool bursts,dnscat2,10 per min,24,24.0,0.0,Tu,dnscat2,v9
+tool bursts,dnscat2,4 per min,24,24.0,0.0,Tu,dnscat2,v9
+one tool burst,dnscat2,10 per min,24,0.0,24.0,Tu,dnscat2,burst layer
+one tool burst,dnscat2,4 per min,24,0.0,24.0,Tu,dnscat2,burst layer
+recorded,dnscat2,recorded,24,1.0,23.0,Tu,dnscat2,burst layer
+slow tools,dnscat2,1_per_10min,24,0.0,0.0,Tu,dnscat2,burst layer
+slow tools,dnscat2,1_per_min,24,0.0,24.0,Tu,dnscat2,burst layer
+tool bursts,dnscat2,10 per min,24,24.0,0.0,Tu,dnscat2,burst layer
+tool bursts,dnscat2,4 per min,24,24.0,0.0,Tu,dnscat2,burst layer
+one tool burst,DNSExfiltrator,10 per min,13,1.0,0.0,Tu,DNSExfiltrator,v3
+one tool burst,DNSExfiltrator,4 per min,13,0.0,0.0,Tu,DNSExfiltrator,v3
+recorded,DNSExfiltrator,recorded,13,13.0,0.0,Tu,DNSExfiltrator,v3
+slow tools,DNSExfiltrator,1_per_10min,13,0.0,0.0,Tu,DNSExfiltrator,v3
+slow tools,DNSExfiltrator,1_per_min,13,0.0,0.0,Tu,DNSExfiltrator,v3
+tool bursts,DNSExfiltrator,10 per min,13,2.0,0.0,Tu,DNSExfiltrator,v3
+tool bursts,DNSExfiltrator,4 per min,13,0.0,0.0,Tu,DNSExfiltrator,v3
+one tool burst,DNSExfiltrator,10 per min,13,0.0,13.0,Tu,DNSExfiltrator,v6
+one tool burst,DNSExfiltrator,4 per min,13,0.0,0.0,Tu,DNSExfiltrator,v6
+recorded,DNSExfiltrator,recorded,13,4.0,9.0,Tu,DNSExfiltrator,v6
+slow tools,DNSExfiltrator,1_per_10min,13,13.0,0.0,Tu,DNSExfiltrator,v6
+slow tools,DNSExfiltrator,1_per_min,13,13.0,0.0,Tu,DNSExfiltrator,v6
+tool bursts,DNSExfiltrator,10 per min,13,0.0,13.0,Tu,DNSExfiltrator,v6
+tool bursts,DNSExfiltrator,4 per min,13,0.0,13.0,Tu,DNSExfiltrator,v6
+one tool burst,DNSExfiltrator,10 per min,13,1.0,12.0,Tu,DNSExfiltrator,v3+v6
+one tool burst,DNSExfiltrator,4 per min,13,0.0,0.0,Tu,DNSExfiltrator,v3+v6
+recorded,DNSExfiltrator,recorded,13,13.0,0.0,Tu,DNSExfiltrator,v3+v6
+slow tools,DNSExfiltrator,1_per_10min,13,13.0,0.0,Tu,DNSExfiltrator,v3+v6
+slow tools,DNSExfiltrator,1_per_min,13,13.0,0.0,Tu,DNSExfiltrator,v3+v6
+tool bursts,DNSExfiltrator,10 per min,13,2.0,11.0,Tu,DNSExfiltrator,v3+v6
+tool bursts,DNSExfiltrator,4 per min,13,0.0,13.0,Tu,DNSExfiltrator,v3+v6
+one tool burst,DNSExfiltrator,10 per min,13,1.0,12.0,Tu,DNSExfiltrator,v9
+one tool burst,DNSExfiltrator,4 per min,13,0.0,13.0,Tu,DNSExfiltrator,v9
+recorded,DNSExfiltrator,recorded,13,13.0,0.0,Tu,DNSExfiltrator,v9
+slow tools,DNSExfiltrator,1_per_10min,13,13.0,0.0,Tu,DNSExfiltrator,v9
+slow tools,DNSExfiltrator,1_per_min,13,13.0,0.0,Tu,DNSExfiltrator,v9
+tool bursts,DNSExfiltrator,10 per min,13,13.0,0.0,Tu,DNSExfiltrator,v9
+tool bursts,DNSExfiltrator,4 per min,13,13.0,0.0,Tu,DNSExfiltrator,v9
+one tool burst,DNSExfiltrator,10 per min,13,0.0,13.0,Tu,DNSExfiltrator,burst layer
+one tool burst,DNSExfiltrator,4 per min,13,0.0,13.0,Tu,DNSExfiltrator,burst layer
+recorded,DNSExfiltrator,recorded,13,0.0,13.0,Tu,DNSExfiltrator,burst layer
+slow tools,DNSExfiltrator,1_per_10min,13,0.0,0.0,Tu,DNSExfiltrator,burst layer
+slow tools,DNSExfiltrator,1_per_min,13,0.0,13.0,Tu,DNSExfiltrator,burst layer
+tool bursts,DNSExfiltrator,10 per min,13,13.0,0.0,Tu,DNSExfiltrator,burst layer
+tool bursts,DNSExfiltrator,4 per min,13,13.0,0.0,Tu,DNSExfiltrator,burst layer
+one tool burst,cobaltstrike,10 per min,7,0.0,0.0,Tu,cobaltstrike,v3
+one tool burst,cobaltstrike,4 per min,7,0.0,0.0,Tu,cobaltstrike,v3
+recorded,cobaltstrike,recorded,7,7.0,0.0,Tu,cobaltstrike,v3
+slow tools,cobaltstrike,1_per_10min,7,0.0,0.0,Tu,cobaltstrike,v3
+slow tools,cobaltstrike,1_per_min,7,0.0,0.0,Tu,cobaltstrike,v3
+tool bursts,cobaltstrike,10 per min,7,1.0,0.0,Tu,cobaltstrike,v3
+tool bursts,cobaltstrike,4 per min,7,0.0,0.0,Tu,cobaltstrike,v3
+one tool burst,cobaltstrike,10 per min,7,0.0,6.0,Tu,cobaltstrike,v6
+one tool burst,cobaltstrike,4 per min,7,0.0,0.0,Tu,cobaltstrike,v6
+recorded,cobaltstrike,recorded,7,0.0,7.0,Tu,cobaltstrike,v6
+slow tools,cobaltstrike,1_per_10min,7,6.0,0.0,Tu,cobaltstrike,v6
+slow tools,cobaltstrike,1_per_min,7,7.0,0.0,Tu,cobaltstrike,v6
+tool bursts,cobaltstrike,10 per min,7,0.0,7.0,Tu,cobaltstrike,v6
+tool bursts,cobaltstrike,4 per min,7,0.0,6.0,Tu,cobaltstrike,v6
+one tool burst,cobaltstrike,10 per min,7,0.0,6.0,Tu,cobaltstrike,v3+v6
+one tool burst,cobaltstrike,4 per min,7,0.0,0.0,Tu,cobaltstrike,v3+v6
+recorded,cobaltstrike,recorded,7,7.0,0.0,Tu,cobaltstrike,v3+v6
+slow tools,cobaltstrike,1_per_10min,7,6.0,0.0,Tu,cobaltstrike,v3+v6
+slow tools,cobaltstrike,1_per_min,7,7.0,0.0,Tu,cobaltstrike,v3+v6
+tool bursts,cobaltstrike,10 per min,7,1.0,6.0,Tu,cobaltstrike,v3+v6
+tool bursts,cobaltstrike,4 per min,7,0.0,6.0,Tu,cobaltstrike,v3+v6
+one tool burst,cobaltstrike,10 per min,7,0.0,7.0,Tu,cobaltstrike,v9
+one tool burst,cobaltstrike,4 per min,7,0.0,7.0,Tu,cobaltstrike,v9
+recorded,cobaltstrike,recorded,7,7.0,0.0,Tu,cobaltstrike,v9
+slow tools,cobaltstrike,1_per_10min,7,6.0,0.0,Tu,cobaltstrike,v9
+slow tools,cobaltstrike,1_per_min,7,7.0,0.0,Tu,cobaltstrike,v9
+tool bursts,cobaltstrike,10 per min,7,7.0,0.0,Tu,cobaltstrike,v9
+tool bursts,cobaltstrike,4 per min,7,7.0,0.0,Tu,cobaltstrike,v9
+one tool burst,cobaltstrike,10 per min,7,0.0,7.0,Tu,cobaltstrike,burst layer
+one tool burst,cobaltstrike,4 per min,7,0.0,7.0,Tu,cobaltstrike,burst layer
+recorded,cobaltstrike,recorded,7,0.0,7.0,Tu,cobaltstrike,burst layer
+slow tools,cobaltstrike,1_per_10min,7,0.0,0.0,Tu,cobaltstrike,burst layer
+slow tools,cobaltstrike,1_per_min,7,0.0,6.0,Tu,cobaltstrike,burst layer
+tool bursts,cobaltstrike,10 per min,7,7.0,0.0,Tu,cobaltstrike,burst layer
+tool bursts,cobaltstrike,4 per min,7,7.0,0.0,Tu,cobaltstrike,burst layer
+one tool burst,dnsshell,10 per min,3,2.0,0.0,Tu,dnsshell,v3
+one tool burst,dnsshell,4 per min,3,0.0,0.0,Tu,dnsshell,v3
+recorded,dnsshell,recorded,3,3.0,0.0,Tu,dnsshell,v3
+slow tools,dnsshell,1_per_10min,3,0.0,0.0,Tu,dnsshell,v3
+slow tools,dnsshell,1_per_min,3,2.0,0.0,Tu,dnsshell,v3
+tool bursts,dnsshell,10 per min,3,2.0,0.0,Tu,dnsshell,v3
+tool bursts,dnsshell,4 per min,3,1.0,0.0,Tu,dnsshell,v3
+one tool burst,dnsshell,10 per min,3,0.0,2.0,Tu,dnsshell,v6
+one tool burst,dnsshell,4 per min,3,0.0,0.0,Tu,dnsshell,v6
+recorded,dnsshell,recorded,3,0.0,3.0,Tu,dnsshell,v6
+slow tools,dnsshell,1_per_10min,3,3.0,0.0,Tu,dnsshell,v6
+slow tools,dnsshell,1_per_min,3,3.0,0.0,Tu,dnsshell,v6
+tool bursts,dnsshell,10 per min,3,0.0,3.0,Tu,dnsshell,v6
+tool bursts,dnsshell,4 per min,3,0.0,3.0,Tu,dnsshell,v6
+one tool burst,dnsshell,10 per min,3,2.0,0.0,Tu,dnsshell,v3+v6
+one tool burst,dnsshell,4 per min,3,0.0,0.0,Tu,dnsshell,v3+v6
+recorded,dnsshell,recorded,3,3.0,0.0,Tu,dnsshell,v3+v6
+slow tools,dnsshell,1_per_10min,3,3.0,0.0,Tu,dnsshell,v3+v6
+slow tools,dnsshell,1_per_min,3,3.0,0.0,Tu,dnsshell,v3+v6
+tool bursts,dnsshell,10 per min,3,2.0,1.0,Tu,dnsshell,v3+v6
+tool bursts,dnsshell,4 per min,3,1.0,2.0,Tu,dnsshell,v3+v6
+one tool burst,dnsshell,10 per min,3,2.0,1.0,Tu,dnsshell,v9
+one tool burst,dnsshell,4 per min,3,0.0,2.0,Tu,dnsshell,v9
+recorded,dnsshell,recorded,3,3.0,0.0,Tu,dnsshell,v9
+slow tools,dnsshell,1_per_10min,3,3.0,0.0,Tu,dnsshell,v9
+slow tools,dnsshell,1_per_min,3,3.0,0.0,Tu,dnsshell,v9
+tool bursts,dnsshell,10 per min,3,3.0,0.0,Tu,dnsshell,v9
+tool bursts,dnsshell,4 per min,3,2.0,1.0,Tu,dnsshell,v9
+one tool burst,dnsshell,10 per min,3,0.0,2.0,Tu,dnsshell,burst layer
+one tool burst,dnsshell,4 per min,3,0.0,2.0,Tu,dnsshell,burst layer
+recorded,dnsshell,recorded,3,0.0,2.0,Tu,dnsshell,burst layer
+slow tools,dnsshell,1_per_10min,3,0.0,0.0,Tu,dnsshell,burst layer
+slow tools,dnsshell,1_per_min,3,0.0,1.0,Tu,dnsshell,burst layer
+tool bursts,dnsshell,10 per min,3,2.0,0.0,Tu,dnsshell,burst layer
+tool bursts,dnsshell,4 per min,3,2.0,0.0,Tu,dnsshell,burst layer
+one tool burst,ozymandns,10 per min,3,3.0,0.0,Tu,ozymandns,v3
+one tool burst,ozymandns,4 per min,3,0.0,0.0,Tu,ozymandns,v3
+recorded,ozymandns,recorded,3,3.0,0.0,Tu,ozymandns,v3
+slow tools,ozymandns,1_per_10min,3,0.0,0.0,Tu,ozymandns,v3
+slow tools,ozymandns,1_per_min,3,0.0,0.0,Tu,ozymandns,v3
+tool bursts,ozymandns,10 per min,3,3.0,0.0,Tu,ozymandns,v3
+tool bursts,ozymandns,4 per min,3,0.0,0.0,Tu,ozymandns,v3
+one tool burst,ozymandns,10 per min,3,0.0,3.0,Tu,ozymandns,v6
+one tool burst,ozymandns,4 per min,3,0.0,0.0,Tu,ozymandns,v6
+recorded,ozymandns,recorded,3,0.0,3.0,Tu,ozymandns,v6
+slow tools,ozymandns,1_per_10min,3,3.0,0.0,Tu,ozymandns,v6
+slow tools,ozymandns,1_per_min,3,3.0,0.0,Tu,ozymandns,v6
+tool bursts,ozymandns,10 per min,3,0.0,3.0,Tu,ozymandns,v6
+tool bursts,ozymandns,4 per min,3,0.0,3.0,Tu,ozymandns,v6
+one tool burst,ozymandns,10 per min,3,3.0,0.0,Tu,ozymandns,v3+v6
+one tool burst,ozymandns,4 per min,3,0.0,0.0,Tu,ozymandns,v3+v6
+recorded,ozymandns,recorded,3,3.0,0.0,Tu,ozymandns,v3+v6
+slow tools,ozymandns,1_per_10min,3,3.0,0.0,Tu,ozymandns,v3+v6
+slow tools,ozymandns,1_per_min,3,3.0,0.0,Tu,ozymandns,v3+v6
+tool bursts,ozymandns,10 per min,3,3.0,0.0,Tu,ozymandns,v3+v6
+tool bursts,ozymandns,4 per min,3,0.0,3.0,Tu,ozymandns,v3+v6
+one tool burst,ozymandns,10 per min,3,3.0,0.0,Tu,ozymandns,v9
+one tool burst,ozymandns,4 per min,3,0.0,2.0,Tu,ozymandns,v9
+recorded,ozymandns,recorded,3,3.0,0.0,Tu,ozymandns,v9
+slow tools,ozymandns,1_per_10min,3,3.0,0.0,Tu,ozymandns,v9
+slow tools,ozymandns,1_per_min,3,3.0,0.0,Tu,ozymandns,v9
+tool bursts,ozymandns,10 per min,3,3.0,0.0,Tu,ozymandns,v9
+tool bursts,ozymandns,4 per min,3,1.0,2.0,Tu,ozymandns,v9
+one tool burst,ozymandns,10 per min,3,0.0,2.0,Tu,ozymandns,burst layer
+one tool burst,ozymandns,4 per min,3,0.0,2.0,Tu,ozymandns,burst layer
+recorded,ozymandns,recorded,3,0.0,3.0,Tu,ozymandns,burst layer
+slow tools,ozymandns,1_per_10min,3,0.0,0.0,Tu,ozymandns,burst layer
+slow tools,ozymandns,1_per_min,3,1.0,0.0,Tu,ozymandns,burst layer
+tool bursts,ozymandns,10 per min,3,1.0,1.0,Tu,ozymandns,burst layer
+tool bursts,ozymandns,4 per min,3,1.0,1.0,Tu,ozymandns,burst layer
+one tool burst,det,10 per min,1,0.0,0.0,Tu,det,v3
+one tool burst,det,4 per min,1,0.0,0.0,Tu,det,v3
+recorded,det,recorded,1,1.0,0.0,Tu,det,v3
+slow tools,det,1_per_10min,1,0.0,0.0,Tu,det,v3
+slow tools,det,1_per_min,1,0.0,0.0,Tu,det,v3
+tool bursts,det,10 per min,1,1.0,0.0,Tu,det,v3
+tool bursts,det,4 per min,1,0.0,0.0,Tu,det,v3
+one tool burst,det,10 per min,1,0.0,1.0,Tu,det,v6
+one tool burst,det,4 per min,1,0.0,0.0,Tu,det,v6
+recorded,det,recorded,1,0.0,1.0,Tu,det,v6
+slow tools,det,1_per_10min,1,1.0,0.0,Tu,det,v6
+slow tools,det,1_per_min,1,1.0,0.0,Tu,det,v6
+tool bursts,det,10 per min,1,0.0,1.0,Tu,det,v6
+tool bursts,det,4 per min,1,0.0,1.0,Tu,det,v6
+one tool burst,det,10 per min,1,0.0,1.0,Tu,det,v3+v6
+one tool burst,det,4 per min,1,0.0,0.0,Tu,det,v3+v6
+recorded,det,recorded,1,1.0,0.0,Tu,det,v3+v6
+slow tools,det,1_per_10min,1,1.0,0.0,Tu,det,v3+v6
+slow tools,det,1_per_min,1,1.0,0.0,Tu,det,v3+v6
+tool bursts,det,10 per min,1,1.0,0.0,Tu,det,v3+v6
+tool bursts,det,4 per min,1,0.0,1.0,Tu,det,v3+v6
+one tool burst,det,10 per min,1,0.0,1.0,Tu,det,v9
+one tool burst,det,4 per min,1,0.0,1.0,Tu,det,v9
+recorded,det,recorded,1,1.0,0.0,Tu,det,v9
+slow tools,det,1_per_10min,1,1.0,0.0,Tu,det,v9
+slow tools,det,1_per_min,1,1.0,0.0,Tu,det,v9
+tool bursts,det,10 per min,1,1.0,0.0,Tu,det,v9
+tool bursts,det,4 per min,1,1.0,0.0,Tu,det,v9
+one tool burst,det,10 per min,1,0.0,1.0,Tu,det,burst layer
+one tool burst,det,4 per min,1,0.0,1.0,Tu,det,burst layer
+recorded,det,recorded,1,0.0,1.0,Tu,det,burst layer
+slow tools,det,1_per_10min,1,0.0,0.0,Tu,det,burst layer
+slow tools,det,1_per_min,1,0.0,1.0,Tu,det,burst layer
+tool bursts,det,10 per min,1,1.0,0.0,Tu,det,burst layer
+tool bursts,det,4 per min,1,1.0,0.0,Tu,det,burst layer
+one tool burst,dnspot,10 per min,1,1.0,0.0,Tu,-,v3
+one tool burst,dnspot,4 per min,1,0.0,1.0,Tu,-,v3
+one tool burst,tcp-over-dns,10 per min,2,2.0,0.0,Tu,-,v3
+one tool burst,tcp-over-dns,4 per min,2,0.0,0.0,Tu,-,v3
+one tool burst,tuns,10 per min,1,1.0,0.0,Tu,-,v3
+one tool burst,tuns,4 per min,1,0.0,0.0,Tu,-,v3
+recorded,dnspot,recorded,1,1.0,0.0,Tu,-,v3
+recorded,tcp-over-dns,recorded,2,2.0,0.0,Tu,-,v3
+recorded,tuns,recorded,1,1.0,0.0,Tu,-,v3
+slow tools,dnspot,1_per_10min,1,0.0,0.0,Tu,-,v3
+slow tools,dnspot,1_per_min,1,0.0,0.0,Tu,-,v3
+slow tools,tcp-over-dns,1_per_10min,2,0.0,0.0,Tu,-,v3
+slow tools,tcp-over-dns,1_per_min,2,2.0,0.0,Tu,-,v3
+slow tools,tuns,1_per_10min,1,0.0,0.0,Tu,-,v3
+slow tools,tuns,1_per_min,1,1.0,0.0,Tu,-,v3
+tool bursts,dnspot,10 per min,1,1.0,0.0,Tu,-,v3
+tool bursts,dnspot,4 per min,1,0.0,1.0,Tu,-,v3
+tool bursts,tcp-over-dns,10 per min,2,2.0,0.0,Tu,-,v3
+tool bursts,tcp-over-dns,4 per min,2,0.0,0.0,Tu,-,v3
+tool bursts,tuns,10 per min,1,1.0,0.0,Tu,-,v3
+tool bursts,tuns,4 per min,1,0.0,0.0,Tu,-,v3
+word bursts,-,10 per min,80,1.0,0.0,Tu,-,v3
+word bursts,-,2 per min,80,0.0,0.0,Tu,-,v3
+word bursts,-,4 per min,80,0.0,0.0,Tu,-,v3
+"words, steady",-,once,60,0.0,0.0,Tu,-,v3
+"words, steady",-,set_16,60,0.0,0.0,Tu,-,v3
+"words, steady",-,set_64,60,0.0,0.0,Tu,-,v3
+"words, steady",-,three_times,60,0.0,0.0,Tu,-,v3
+"words, steady",-,twice,60,0.0,0.0,Tu,-,v3
+one tool burst,dnspot,10 per min,1,0.0,1.0,Tu,-,v6
+one tool burst,dnspot,4 per min,1,0.0,0.0,Tu,-,v6
+one tool burst,tcp-over-dns,10 per min,2,0.0,2.0,Tu,-,v6
+one tool burst,tcp-over-dns,4 per min,2,0.0,0.0,Tu,-,v6
+one tool burst,tuns,10 per min,1,0.0,1.0,Tu,-,v6
+one tool burst,tuns,4 per min,1,0.0,0.0,Tu,-,v6
+recorded,dnspot,recorded,1,0.0,1.0,Tu,-,v6
+recorded,tcp-over-dns,recorded,2,0.0,2.0,Tu,-,v6
+recorded,tuns,recorded,1,0.0,1.0,Tu,-,v6
+slow tools,dnspot,1_per_10min,1,1.0,0.0,Tu,-,v6
+slow tools,dnspot,1_per_min,1,1.0,0.0,Tu,-,v6
+slow tools,tcp-over-dns,1_per_10min,2,2.0,0.0,Tu,-,v6
+slow tools,tcp-over-dns,1_per_min,2,2.0,0.0,Tu,-,v6
+slow tools,tuns,1_per_10min,1,1.0,0.0,Tu,-,v6
+slow tools,tuns,1_per_min,1,1.0,0.0,Tu,-,v6
+tool bursts,dnspot,10 per min,1,0.0,1.0,Tu,-,v6
+tool bursts,dnspot,4 per min,1,0.0,1.0,Tu,-,v6
+tool bursts,tcp-over-dns,10 per min,2,0.0,2.0,Tu,-,v6
+tool bursts,tcp-over-dns,4 per min,2,0.0,2.0,Tu,-,v6
+tool bursts,tuns,10 per min,1,0.0,1.0,Tu,-,v6
+tool bursts,tuns,4 per min,1,0.0,1.0,Tu,-,v6
+word bursts,-,10 per min,80,0.0,60.0,Tu,-,v6
+word bursts,-,2 per min,80,0.0,20.0,Tu,-,v6
+word bursts,-,4 per min,80,0.0,40.0,Tu,-,v6
+"words, steady",-,once,60,60.0,0.0,Tu,-,v6
+"words, steady",-,set_16,60,0.0,0.0,Tu,-,v6
+"words, steady",-,set_64,60,3.0,9.0,Tu,-,v6
+"words, steady",-,three_times,60,40.0,0.0,Tu,-,v6
+"words, steady",-,twice,60,43.0,17.0,Tu,-,v6
+one tool burst,dnspot,10 per min,1,1.0,0.0,Tu,-,v3+v6
+one tool burst,dnspot,4 per min,1,0.0,1.0,Tu,-,v3+v6
+one tool burst,tcp-over-dns,10 per min,2,2.0,0.0,Tu,-,v3+v6
+one tool burst,tcp-over-dns,4 per min,2,0.0,0.0,Tu,-,v3+v6
+one tool burst,tuns,10 per min,1,1.0,0.0,Tu,-,v3+v6
+one tool burst,tuns,4 per min,1,0.0,0.0,Tu,-,v3+v6
+recorded,dnspot,recorded,1,1.0,0.0,Tu,-,v3+v6
+recorded,tcp-over-dns,recorded,2,2.0,0.0,Tu,-,v3+v6
+recorded,tuns,recorded,1,1.0,0.0,Tu,-,v3+v6
+slow tools,dnspot,1_per_10min,1,1.0,0.0,Tu,-,v3+v6
+slow tools,dnspot,1_per_min,1,1.0,0.0,Tu,-,v3+v6
+slow tools,tcp-over-dns,1_per_10min,2,2.0,0.0,Tu,-,v3+v6
+slow tools,tcp-over-dns,1_per_min,2,2.0,0.0,Tu,-,v3+v6
+slow tools,tuns,1_per_10min,1,1.0,0.0,Tu,-,v3+v6
+slow tools,tuns,1_per_min,1,1.0,0.0,Tu,-,v3+v6
+tool bursts,dnspot,10 per min,1,1.0,0.0,Tu,-,v3+v6
+tool bursts,dnspot,4 per min,1,0.0,1.0,Tu,-,v3+v6
+tool bursts,tcp-over-dns,10 per min,2,2.0,0.0,Tu,-,v3+v6
+tool bursts,tcp-over-dns,4 per min,2,0.0,2.0,Tu,-,v3+v6
+tool bursts,tuns,10 per min,1,1.0,0.0,Tu,-,v3+v6
+tool bursts,tuns,4 per min,1,0.0,1.0,Tu,-,v3+v6
+word bursts,-,10 per min,80,1.0,59.0,Tu,-,v3+v6
+word bursts,-,2 per min,80,0.0,20.0,Tu,-,v3+v6
+word bursts,-,4 per min,80,0.0,40.0,Tu,-,v3+v6
+"words, steady",-,once,60,60.0,0.0,Tu,-,v3+v6
+"words, steady",-,set_16,60,0.0,0.0,Tu,-,v3+v6
+"words, steady",-,set_64,60,3.0,9.0,Tu,-,v3+v6
+"words, steady",-,three_times,60,40.0,0.0,Tu,-,v3+v6
+"words, steady",-,twice,60,43.0,17.0,Tu,-,v3+v6
+one tool burst,dnspot,10 per min,1,1.0,0.0,Tu,-,v9
+one tool burst,dnspot,4 per min,1,0.0,1.0,Tu,-,v9
+one tool burst,tcp-over-dns,10 per min,2,2.0,0.0,Tu,-,v9
+one tool burst,tcp-over-dns,4 per min,2,0.0,2.0,Tu,-,v9
+one tool burst,tuns,10 per min,1,1.0,0.0,Tu,-,v9
+one tool burst,tuns,4 per min,1,0.0,0.0,Tu,-,v9
+recorded,dnspot,recorded,1,1.0,0.0,Tu,-,v9
+recorded,tcp-over-dns,recorded,2,2.0,0.0,Tu,-,v9
+recorded,tuns,recorded,1,1.0,0.0,Tu,-,v9
+slow tools,dnspot,1_per_10min,1,1.0,0.0,Tu,-,v9
+slow tools,dnspot,1_per_min,1,1.0,0.0,Tu,-,v9
+slow tools,tcp-over-dns,1_per_10min,2,2.0,0.0,Tu,-,v9
+slow tools,tcp-over-dns,1_per_min,2,2.0,0.0,Tu,-,v9
+slow tools,tuns,1_per_10min,1,1.0,0.0,Tu,-,v9
+slow tools,tuns,1_per_min,1,1.0,0.0,Tu,-,v9
+tool bursts,dnspot,10 per min,1,1.0,0.0,Tu,-,v9
+tool bursts,dnspot,4 per min,1,1.0,0.0,Tu,-,v9
+tool bursts,tcp-over-dns,10 per min,2,2.0,0.0,Tu,-,v9
+tool bursts,tcp-over-dns,4 per min,2,2.0,0.0,Tu,-,v9
+tool bursts,tuns,10 per min,1,1.0,0.0,Tu,-,v9
+tool bursts,tuns,4 per min,1,0.0,1.0,Tu,-,v9
+word bursts,-,10 per min,80,1.0,59.0,Tu,-,v9
+word bursts,-,2 per min,80,0.0,20.0,Tu,-,v9
+word bursts,-,4 per min,80,0.0,40.0,Tu,-,v9
+"words, steady",-,once,60,60.0,0.0,Tu,-,v9
+"words, steady",-,set_16,60,0.0,0.0,Tu,-,v9
+"words, steady",-,set_64,60,3.0,9.0,Tu,-,v9
+"words, steady",-,three_times,60,40.0,0.0,Tu,-,v9
+"words, steady",-,twice,60,43.0,17.0,Tu,-,v9
+one tool burst,dnspot,10 per min,1,0.0,1.0,Tu,-,burst layer
+one tool burst,dnspot,4 per min,1,0.0,1.0,Tu,-,burst layer
+one tool burst,tcp-over-dns,10 per min,2,0.0,2.0,Tu,-,burst layer
+one tool burst,tcp-over-dns,4 per min,2,0.0,2.0,Tu,-,burst layer
+one tool burst,tuns,10 per min,1,0.0,1.0,Tu,-,burst layer
+one tool burst,tuns,4 per min,1,0.0,0.0,Tu,-,burst layer
+recorded,dnspot,recorded,1,0.0,1.0,Tu,-,burst layer
+recorded,tcp-over-dns,recorded,2,0.0,2.0,Tu,-,burst layer
+recorded,tuns,recorded,1,0.0,1.0,Tu,-,burst layer
+slow tools,dnspot,1_per_10min,1,0.0,0.0,Tu,-,burst layer
+slow tools,dnspot,1_per_min,1,0.0,1.0,Tu,-,burst layer
+slow tools,tcp-over-dns,1_per_10min,2,0.0,0.0,Tu,-,burst layer
+slow tools,tcp-over-dns,1_per_min,2,0.0,2.0,Tu,-,burst layer
+slow tools,tuns,1_per_10min,1,0.0,0.0,Tu,-,burst layer
+slow tools,tuns,1_per_min,1,0.0,0.0,Tu,-,burst layer
+tool bursts,dnspot,10 per min,1,1.0,0.0,Tu,-,burst layer
+tool bursts,dnspot,4 per min,1,1.0,0.0,Tu,-,burst layer
+tool bursts,tcp-over-dns,10 per min,2,2.0,0.0,Tu,-,burst layer
+tool bursts,tcp-over-dns,4 per min,2,2.0,0.0,Tu,-,burst layer
+tool bursts,tuns,10 per min,1,1.0,0.0,Tu,-,burst layer
+tool bursts,tuns,4 per min,1,0.0,1.0,Tu,-,burst layer
+word bursts,-,10 per min,80,0.0,0.0,Tu,-,burst layer
+word bursts,-,2 per min,80,0.0,0.0,Tu,-,burst layer
+word bursts,-,4 per min,80,0.0,0.0,Tu,-,burst layer
+"words, steady",-,once,60,0.0,0.0,Tu,-,burst layer
+"words, steady",-,set_16,60,0.0,0.0,Tu,-,burst layer
+"words, steady",-,set_64,60,0.0,0.0,Tu,-,burst layer
+"words, steady",-,three_times,60,0.0,0.0,Tu,-,burst layer
+"words, steady",-,twice,60,0.0,0.0,Tu,-,burst layer
+one tool burst,iodine,10 per min,144,144.0,0.0,GraphTunnel,iodine,v3
+one tool burst,iodine,4 per min,144,0.0,0.0,GraphTunnel,iodine,v3
+recorded,iodine,recorded,144,144.0,0.0,GraphTunnel,iodine,v3
+slow tools,iodine,1_per_10min,144,0.0,0.0,GraphTunnel,iodine,v3
+slow tools,iodine,1_per_min,144,0.0,0.0,GraphTunnel,iodine,v3
+tool bursts,iodine,10 per min,144,144.0,0.0,GraphTunnel,iodine,v3
+tool bursts,iodine,4 per min,144,0.0,0.0,GraphTunnel,iodine,v3
+one tool burst,iodine,10 per min,144,0.0,144.0,GraphTunnel,iodine,v6
+one tool burst,iodine,4 per min,144,0.0,144.0,GraphTunnel,iodine,v6
+recorded,iodine,recorded,144,1.0,143.0,GraphTunnel,iodine,v6
+slow tools,iodine,1_per_10min,144,144.0,0.0,GraphTunnel,iodine,v6
+slow tools,iodine,1_per_min,144,144.0,0.0,GraphTunnel,iodine,v6
+tool bursts,iodine,10 per min,144,12.0,132.0,GraphTunnel,iodine,v6
+tool bursts,iodine,4 per min,144,13.0,131.0,GraphTunnel,iodine,v6
+one tool burst,iodine,10 per min,144,144.0,0.0,GraphTunnel,iodine,v3+v6
+one tool burst,iodine,4 per min,144,0.0,144.0,GraphTunnel,iodine,v3+v6
+recorded,iodine,recorded,144,144.0,0.0,GraphTunnel,iodine,v3+v6
+slow tools,iodine,1_per_10min,144,144.0,0.0,GraphTunnel,iodine,v3+v6
+slow tools,iodine,1_per_min,144,144.0,0.0,GraphTunnel,iodine,v3+v6
+tool bursts,iodine,10 per min,144,144.0,0.0,GraphTunnel,iodine,v3+v6
+tool bursts,iodine,4 per min,144,13.0,131.0,GraphTunnel,iodine,v3+v6
+one tool burst,iodine,10 per min,144,144.0,0.0,GraphTunnel,iodine,v9
+one tool burst,iodine,4 per min,144,0.0,144.0,GraphTunnel,iodine,v9
+recorded,iodine,recorded,144,144.0,0.0,GraphTunnel,iodine,v9
+slow tools,iodine,1_per_10min,144,144.0,0.0,GraphTunnel,iodine,v9
+slow tools,iodine,1_per_min,144,144.0,0.0,GraphTunnel,iodine,v9
+tool bursts,iodine,10 per min,144,144.0,0.0,GraphTunnel,iodine,v9
+tool bursts,iodine,4 per min,144,142.0,2.0,GraphTunnel,iodine,v9
+one tool burst,iodine,10 per min,144,0.0,144.0,GraphTunnel,iodine,burst layer
+one tool burst,iodine,4 per min,144,0.0,144.0,GraphTunnel,iodine,burst layer
+recorded,iodine,recorded,144,0.0,144.0,GraphTunnel,iodine,burst layer
+slow tools,iodine,1_per_10min,144,0.0,0.0,GraphTunnel,iodine,burst layer
+slow tools,iodine,1_per_min,144,127.0,17.0,GraphTunnel,iodine,burst layer
+tool bursts,iodine,10 per min,144,144.0,0.0,GraphTunnel,iodine,burst layer
+tool bursts,iodine,4 per min,144,142.0,2.0,GraphTunnel,iodine,burst layer
+one tool burst,dns2tcp,10 per min,38,38.0,0.0,GraphTunnel,dns2tcp,v3
+one tool burst,dns2tcp,4 per min,38,0.0,0.0,GraphTunnel,dns2tcp,v3
+recorded,dns2tcp,recorded,38,38.0,0.0,GraphTunnel,dns2tcp,v3
+slow tools,dns2tcp,1_per_10min,38,0.0,0.0,GraphTunnel,dns2tcp,v3
+slow tools,dns2tcp,1_per_min,38,0.0,0.0,GraphTunnel,dns2tcp,v3
+tool bursts,dns2tcp,10 per min,38,38.0,0.0,GraphTunnel,dns2tcp,v3
+tool bursts,dns2tcp,4 per min,38,0.0,0.0,GraphTunnel,dns2tcp,v3
+one tool burst,dns2tcp,10 per min,38,0.0,38.0,GraphTunnel,dns2tcp,v6
+one tool burst,dns2tcp,4 per min,38,0.0,38.0,GraphTunnel,dns2tcp,v6
+recorded,dns2tcp,recorded,38,1.0,37.0,GraphTunnel,dns2tcp,v6
+slow tools,dns2tcp,1_per_10min,38,38.0,0.0,GraphTunnel,dns2tcp,v6
+slow tools,dns2tcp,1_per_min,38,31.0,7.0,GraphTunnel,dns2tcp,v6
+tool bursts,dns2tcp,10 per min,38,2.0,36.0,GraphTunnel,dns2tcp,v6
+tool bursts,dns2tcp,4 per min,38,6.0,32.0,GraphTunnel,dns2tcp,v6
+one tool burst,dns2tcp,10 per min,38,38.0,0.0,GraphTunnel,dns2tcp,v3+v6
+one tool burst,dns2tcp,4 per min,38,0.0,38.0,GraphTunnel,dns2tcp,v3+v6
+recorded,dns2tcp,recorded,38,38.0,0.0,GraphTunnel,dns2tcp,v3+v6
+slow tools,dns2tcp,1_per_10min,38,38.0,0.0,GraphTunnel,dns2tcp,v3+v6
+slow tools,dns2tcp,1_per_min,38,31.0,7.0,GraphTunnel,dns2tcp,v3+v6
+tool bursts,dns2tcp,10 per min,38,38.0,0.0,GraphTunnel,dns2tcp,v3+v6
+tool bursts,dns2tcp,4 per min,38,6.0,32.0,GraphTunnel,dns2tcp,v3+v6
+one tool burst,dns2tcp,10 per min,38,38.0,0.0,GraphTunnel,dns2tcp,v9
+one tool burst,dns2tcp,4 per min,38,0.0,38.0,GraphTunnel,dns2tcp,v9
+recorded,dns2tcp,recorded,38,38.0,0.0,GraphTunnel,dns2tcp,v9
+slow tools,dns2tcp,1_per_10min,38,38.0,0.0,GraphTunnel,dns2tcp,v9
+slow tools,dns2tcp,1_per_min,38,32.0,6.0,GraphTunnel,dns2tcp,v9
+tool bursts,dns2tcp,10 per min,38,38.0,0.0,GraphTunnel,dns2tcp,v9
+tool bursts,dns2tcp,4 per min,38,36.0,2.0,GraphTunnel,dns2tcp,v9
+one tool burst,dns2tcp,10 per min,38,0.0,38.0,GraphTunnel,dns2tcp,burst layer
+one tool burst,dns2tcp,4 per min,38,0.0,34.0,GraphTunnel,dns2tcp,burst layer
+recorded,dns2tcp,recorded,38,0.0,38.0,GraphTunnel,dns2tcp,burst layer
+slow tools,dns2tcp,1_per_10min,38,0.0,0.0,GraphTunnel,dns2tcp,burst layer
+slow tools,dns2tcp,1_per_min,38,23.0,14.0,GraphTunnel,dns2tcp,burst layer
+tool bursts,dns2tcp,10 per min,38,36.0,2.0,GraphTunnel,dns2tcp,burst layer
+tool bursts,dns2tcp,4 per min,38,35.0,3.0,GraphTunnel,dns2tcp,burst layer
+one tool burst,dnscat2,10 per min,24,24.0,0.0,GraphTunnel,dnscat2,v3
+one tool burst,dnscat2,4 per min,24,0.0,0.0,GraphTunnel,dnscat2,v3
+recorded,dnscat2,recorded,24,24.0,0.0,GraphTunnel,dnscat2,v3
+slow tools,dnscat2,1_per_10min,24,0.0,0.0,GraphTunnel,dnscat2,v3
+slow tools,dnscat2,1_per_min,24,0.0,0.0,GraphTunnel,dnscat2,v3
+tool bursts,dnscat2,10 per min,24,24.0,0.0,GraphTunnel,dnscat2,v3
+tool bursts,dnscat2,4 per min,24,0.0,0.0,GraphTunnel,dnscat2,v3
+one tool burst,dnscat2,10 per min,24,0.0,24.0,GraphTunnel,dnscat2,v6
+one tool burst,dnscat2,4 per min,24,0.0,24.0,GraphTunnel,dnscat2,v6
+recorded,dnscat2,recorded,24,4.0,20.0,GraphTunnel,dnscat2,v6
+slow tools,dnscat2,1_per_10min,24,24.0,0.0,GraphTunnel,dnscat2,v6
+slow tools,dnscat2,1_per_min,24,24.0,0.0,GraphTunnel,dnscat2,v6
+tool bursts,dnscat2,10 per min,24,1.0,23.0,GraphTunnel,dnscat2,v6
+tool bursts,dnscat2,4 per min,24,1.0,23.0,GraphTunnel,dnscat2,v6
+one tool burst,dnscat2,10 per min,24,24.0,0.0,GraphTunnel,dnscat2,v3+v6
+one tool burst,dnscat2,4 per min,24,0.0,24.0,GraphTunnel,dnscat2,v3+v6
+recorded,dnscat2,recorded,24,24.0,0.0,GraphTunnel,dnscat2,v3+v6
+slow tools,dnscat2,1_per_10min,24,24.0,0.0,GraphTunnel,dnscat2,v3+v6
+slow tools,dnscat2,1_per_min,24,24.0,0.0,GraphTunnel,dnscat2,v3+v6
+tool bursts,dnscat2,10 per min,24,24.0,0.0,GraphTunnel,dnscat2,v3+v6
+tool bursts,dnscat2,4 per min,24,1.0,23.0,GraphTunnel,dnscat2,v3+v6
+one tool burst,dnscat2,10 per min,24,24.0,0.0,GraphTunnel,dnscat2,v9
+one tool burst,dnscat2,4 per min,24,0.0,24.0,GraphTunnel,dnscat2,v9
+recorded,dnscat2,recorded,24,24.0,0.0,GraphTunnel,dnscat2,v9
+slow tools,dnscat2,1_per_10min,24,24.0,0.0,GraphTunnel,dnscat2,v9
+slow tools,dnscat2,1_per_min,24,24.0,0.0,GraphTunnel,dnscat2,v9
+tool bursts,dnscat2,10 per min,24,24.0,0.0,GraphTunnel,dnscat2,v9
+tool bursts,dnscat2,4 per min,24,24.0,0.0,GraphTunnel,dnscat2,v9
+one tool burst,dnscat2,10 per min,24,0.0,24.0,GraphTunnel,dnscat2,burst layer
+one tool burst,dnscat2,4 per min,24,0.0,24.0,GraphTunnel,dnscat2,burst layer
+recorded,dnscat2,recorded,24,1.0,23.0,GraphTunnel,dnscat2,burst layer
+slow tools,dnscat2,1_per_10min,24,0.0,0.0,GraphTunnel,dnscat2,burst layer
+slow tools,dnscat2,1_per_min,24,0.0,24.0,GraphTunnel,dnscat2,burst layer
+tool bursts,dnscat2,10 per min,24,24.0,0.0,GraphTunnel,dnscat2,burst layer
+tool bursts,dnscat2,4 per min,24,24.0,0.0,GraphTunnel,dnscat2,burst layer
+one tool burst,DNSExfiltrator,10 per min,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v3
+one tool burst,DNSExfiltrator,4 per min,13,0.0,0.0,GraphTunnel,DNSExfiltrator,v3
+recorded,DNSExfiltrator,recorded,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v3
+slow tools,DNSExfiltrator,1_per_10min,13,0.0,0.0,GraphTunnel,DNSExfiltrator,v3
+slow tools,DNSExfiltrator,1_per_min,13,0.0,0.0,GraphTunnel,DNSExfiltrator,v3
+tool bursts,DNSExfiltrator,10 per min,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v3
+tool bursts,DNSExfiltrator,4 per min,13,0.0,0.0,GraphTunnel,DNSExfiltrator,v3
+one tool burst,DNSExfiltrator,10 per min,13,0.0,13.0,GraphTunnel,DNSExfiltrator,v6
+one tool burst,DNSExfiltrator,4 per min,13,0.0,13.0,GraphTunnel,DNSExfiltrator,v6
+recorded,DNSExfiltrator,recorded,13,6.0,7.0,GraphTunnel,DNSExfiltrator,v6
+slow tools,DNSExfiltrator,1_per_10min,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v6
+slow tools,DNSExfiltrator,1_per_min,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v6
+tool bursts,DNSExfiltrator,10 per min,13,1.0,12.0,GraphTunnel,DNSExfiltrator,v6
+tool bursts,DNSExfiltrator,4 per min,13,2.0,11.0,GraphTunnel,DNSExfiltrator,v6
+one tool burst,DNSExfiltrator,10 per min,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v3+v6
+one tool burst,DNSExfiltrator,4 per min,13,0.0,13.0,GraphTunnel,DNSExfiltrator,v3+v6
+recorded,DNSExfiltrator,recorded,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v3+v6
+slow tools,DNSExfiltrator,1_per_10min,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v3+v6
+slow tools,DNSExfiltrator,1_per_min,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v3+v6
+tool bursts,DNSExfiltrator,10 per min,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v3+v6
+tool bursts,DNSExfiltrator,4 per min,13,2.0,11.0,GraphTunnel,DNSExfiltrator,v3+v6
+one tool burst,DNSExfiltrator,10 per min,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v9
+one tool burst,DNSExfiltrator,4 per min,13,0.0,13.0,GraphTunnel,DNSExfiltrator,v9
+recorded,DNSExfiltrator,recorded,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v9
+slow tools,DNSExfiltrator,1_per_10min,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v9
+slow tools,DNSExfiltrator,1_per_min,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v9
+tool bursts,DNSExfiltrator,10 per min,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v9
+tool bursts,DNSExfiltrator,4 per min,13,13.0,0.0,GraphTunnel,DNSExfiltrator,v9
+one tool burst,DNSExfiltrator,10 per min,13,0.0,13.0,GraphTunnel,DNSExfiltrator,burst layer
+one tool burst,DNSExfiltrator,4 per min,13,0.0,13.0,GraphTunnel,DNSExfiltrator,burst layer
+recorded,DNSExfiltrator,recorded,13,0.0,13.0,GraphTunnel,DNSExfiltrator,burst layer
+slow tools,DNSExfiltrator,1_per_10min,13,0.0,0.0,GraphTunnel,DNSExfiltrator,burst layer
+slow tools,DNSExfiltrator,1_per_min,13,0.0,13.0,GraphTunnel,DNSExfiltrator,burst layer
+tool bursts,DNSExfiltrator,10 per min,13,13.0,0.0,GraphTunnel,DNSExfiltrator,burst layer
+tool bursts,DNSExfiltrator,4 per min,13,13.0,0.0,GraphTunnel,DNSExfiltrator,burst layer
+one tool burst,cobaltstrike,10 per min,7,6.0,0.0,GraphTunnel,cobaltstrike,v3
+one tool burst,cobaltstrike,4 per min,7,0.0,0.0,GraphTunnel,cobaltstrike,v3
+recorded,cobaltstrike,recorded,7,7.0,0.0,GraphTunnel,cobaltstrike,v3
+slow tools,cobaltstrike,1_per_10min,7,0.0,0.0,GraphTunnel,cobaltstrike,v3
+slow tools,cobaltstrike,1_per_min,7,0.0,0.0,GraphTunnel,cobaltstrike,v3
+tool bursts,cobaltstrike,10 per min,7,6.0,0.0,GraphTunnel,cobaltstrike,v3
+tool bursts,cobaltstrike,4 per min,7,0.0,0.0,GraphTunnel,cobaltstrike,v3
+one tool burst,cobaltstrike,10 per min,7,0.0,7.0,GraphTunnel,cobaltstrike,v6
+one tool burst,cobaltstrike,4 per min,7,0.0,6.0,GraphTunnel,cobaltstrike,v6
+recorded,cobaltstrike,recorded,7,1.0,6.0,GraphTunnel,cobaltstrike,v6
+slow tools,cobaltstrike,1_per_10min,7,7.0,0.0,GraphTunnel,cobaltstrike,v6
+slow tools,cobaltstrike,1_per_min,7,7.0,0.0,GraphTunnel,cobaltstrike,v6
+tool bursts,cobaltstrike,10 per min,7,1.0,6.0,GraphTunnel,cobaltstrike,v6
+tool bursts,cobaltstrike,4 per min,7,0.0,7.0,GraphTunnel,cobaltstrike,v6
+one tool burst,cobaltstrike,10 per min,7,6.0,1.0,GraphTunnel,cobaltstrike,v3+v6
+one tool burst,cobaltstrike,4 per min,7,0.0,6.0,GraphTunnel,cobaltstrike,v3+v6
+recorded,cobaltstrike,recorded,7,7.0,0.0,GraphTunnel,cobaltstrike,v3+v6
+slow tools,cobaltstrike,1_per_10min,7,7.0,0.0,GraphTunnel,cobaltstrike,v3+v6
+slow tools,cobaltstrike,1_per_min,7,7.0,0.0,GraphTunnel,cobaltstrike,v3+v6
+tool bursts,cobaltstrike,10 per min,7,6.0,1.0,GraphTunnel,cobaltstrike,v3+v6
+tool bursts,cobaltstrike,4 per min,7,0.0,7.0,GraphTunnel,cobaltstrike,v3+v6
+one tool burst,cobaltstrike,10 per min,7,6.0,1.0,GraphTunnel,cobaltstrike,v9
+one tool burst,cobaltstrike,4 per min,7,0.0,7.0,GraphTunnel,cobaltstrike,v9
+recorded,cobaltstrike,recorded,7,7.0,0.0,GraphTunnel,cobaltstrike,v9
+slow tools,cobaltstrike,1_per_10min,7,7.0,0.0,GraphTunnel,cobaltstrike,v9
+slow tools,cobaltstrike,1_per_min,7,7.0,0.0,GraphTunnel,cobaltstrike,v9
+tool bursts,cobaltstrike,10 per min,7,7.0,0.0,GraphTunnel,cobaltstrike,v9
+tool bursts,cobaltstrike,4 per min,7,6.0,1.0,GraphTunnel,cobaltstrike,v9
+one tool burst,cobaltstrike,10 per min,7,0.0,6.0,GraphTunnel,cobaltstrike,burst layer
+one tool burst,cobaltstrike,4 per min,7,0.0,6.0,GraphTunnel,cobaltstrike,burst layer
+recorded,cobaltstrike,recorded,7,0.0,7.0,GraphTunnel,cobaltstrike,burst layer
+slow tools,cobaltstrike,1_per_10min,7,0.0,0.0,GraphTunnel,cobaltstrike,burst layer
+slow tools,cobaltstrike,1_per_min,7,2.0,3.0,GraphTunnel,cobaltstrike,burst layer
+tool bursts,cobaltstrike,10 per min,7,6.0,0.0,GraphTunnel,cobaltstrike,burst layer
+tool bursts,cobaltstrike,4 per min,7,6.0,0.0,GraphTunnel,cobaltstrike,burst layer
+one tool burst,dnsshell,10 per min,3,2.0,0.0,GraphTunnel,dnsshell,v3
+one tool burst,dnsshell,4 per min,3,0.0,0.0,GraphTunnel,dnsshell,v3
+recorded,dnsshell,recorded,3,2.0,0.0,GraphTunnel,dnsshell,v3
+slow tools,dnsshell,1_per_10min,3,0.0,0.0,GraphTunnel,dnsshell,v3
+slow tools,dnsshell,1_per_min,3,0.0,0.0,GraphTunnel,dnsshell,v3
+tool bursts,dnsshell,10 per min,3,2.0,0.0,GraphTunnel,dnsshell,v3
+tool bursts,dnsshell,4 per min,3,0.0,0.0,GraphTunnel,dnsshell,v3
+one tool burst,dnsshell,10 per min,3,0.0,3.0,GraphTunnel,dnsshell,v6
+one tool burst,dnsshell,4 per min,3,0.0,2.0,GraphTunnel,dnsshell,v6
+recorded,dnsshell,recorded,3,0.0,3.0,GraphTunnel,dnsshell,v6
+slow tools,dnsshell,1_per_10min,3,3.0,0.0,GraphTunnel,dnsshell,v6
+slow tools,dnsshell,1_per_min,3,3.0,0.0,GraphTunnel,dnsshell,v6
+tool bursts,dnsshell,10 per min,3,0.0,3.0,GraphTunnel,dnsshell,v6
+tool bursts,dnsshell,4 per min,3,0.0,3.0,GraphTunnel,dnsshell,v6
+one tool burst,dnsshell,10 per min,3,2.0,1.0,GraphTunnel,dnsshell,v3+v6
+one tool burst,dnsshell,4 per min,3,0.0,2.0,GraphTunnel,dnsshell,v3+v6
+recorded,dnsshell,recorded,3,2.0,1.0,GraphTunnel,dnsshell,v3+v6
+slow tools,dnsshell,1_per_10min,3,3.0,0.0,GraphTunnel,dnsshell,v3+v6
+slow tools,dnsshell,1_per_min,3,3.0,0.0,GraphTunnel,dnsshell,v3+v6
+tool bursts,dnsshell,10 per min,3,2.0,1.0,GraphTunnel,dnsshell,v3+v6
+tool bursts,dnsshell,4 per min,3,0.0,3.0,GraphTunnel,dnsshell,v3+v6
+one tool burst,dnsshell,10 per min,3,2.0,1.0,GraphTunnel,dnsshell,v9
+one tool burst,dnsshell,4 per min,3,0.0,3.0,GraphTunnel,dnsshell,v9
+recorded,dnsshell,recorded,3,2.0,1.0,GraphTunnel,dnsshell,v9
+slow tools,dnsshell,1_per_10min,3,3.0,0.0,GraphTunnel,dnsshell,v9
+slow tools,dnsshell,1_per_min,3,3.0,0.0,GraphTunnel,dnsshell,v9
+tool bursts,dnsshell,10 per min,3,3.0,0.0,GraphTunnel,dnsshell,v9
+tool bursts,dnsshell,4 per min,3,2.0,1.0,GraphTunnel,dnsshell,v9
+one tool burst,dnsshell,10 per min,3,0.0,3.0,GraphTunnel,dnsshell,burst layer
+one tool burst,dnsshell,4 per min,3,0.0,2.0,GraphTunnel,dnsshell,burst layer
+recorded,dnsshell,recorded,3,0.0,3.0,GraphTunnel,dnsshell,burst layer
+slow tools,dnsshell,1_per_10min,3,0.0,0.0,GraphTunnel,dnsshell,burst layer
+slow tools,dnsshell,1_per_min,3,0.0,1.0,GraphTunnel,dnsshell,burst layer
+tool bursts,dnsshell,10 per min,3,3.0,0.0,GraphTunnel,dnsshell,burst layer
+tool bursts,dnsshell,4 per min,3,2.0,0.0,GraphTunnel,dnsshell,burst layer
+one tool burst,ozymandns,10 per min,3,3.0,0.0,GraphTunnel,ozymandns,v3
+one tool burst,ozymandns,4 per min,3,0.0,0.0,GraphTunnel,ozymandns,v3
+recorded,ozymandns,recorded,3,3.0,0.0,GraphTunnel,ozymandns,v3
+slow tools,ozymandns,1_per_10min,3,0.0,0.0,GraphTunnel,ozymandns,v3
+slow tools,ozymandns,1_per_min,3,0.0,0.0,GraphTunnel,ozymandns,v3
+tool bursts,ozymandns,10 per min,3,3.0,0.0,GraphTunnel,ozymandns,v3
+tool bursts,ozymandns,4 per min,3,0.0,0.0,GraphTunnel,ozymandns,v3
+one tool burst,ozymandns,10 per min,3,0.0,3.0,GraphTunnel,ozymandns,v6
+one tool burst,ozymandns,4 per min,3,0.0,3.0,GraphTunnel,ozymandns,v6
+recorded,ozymandns,recorded,3,0.0,3.0,GraphTunnel,ozymandns,v6
+slow tools,ozymandns,1_per_10min,3,3.0,0.0,GraphTunnel,ozymandns,v6
+slow tools,ozymandns,1_per_min,3,3.0,0.0,GraphTunnel,ozymandns,v6
+tool bursts,ozymandns,10 per min,3,0.0,3.0,GraphTunnel,ozymandns,v6
+tool bursts,ozymandns,4 per min,3,2.0,1.0,GraphTunnel,ozymandns,v6
+one tool burst,ozymandns,10 per min,3,3.0,0.0,GraphTunnel,ozymandns,v3+v6
+one tool burst,ozymandns,4 per min,3,0.0,3.0,GraphTunnel,ozymandns,v3+v6
+recorded,ozymandns,recorded,3,3.0,0.0,GraphTunnel,ozymandns,v3+v6
+slow tools,ozymandns,1_per_10min,3,3.0,0.0,GraphTunnel,ozymandns,v3+v6
+slow tools,ozymandns,1_per_min,3,3.0,0.0,GraphTunnel,ozymandns,v3+v6
+tool bursts,ozymandns,10 per min,3,3.0,0.0,GraphTunnel,ozymandns,v3+v6
+tool bursts,ozymandns,4 per min,3,2.0,1.0,GraphTunnel,ozymandns,v3+v6
+one tool burst,ozymandns,10 per min,3,3.0,0.0,GraphTunnel,ozymandns,v9
+one tool burst,ozymandns,4 per min,3,0.0,3.0,GraphTunnel,ozymandns,v9
+recorded,ozymandns,recorded,3,3.0,0.0,GraphTunnel,ozymandns,v9
+slow tools,ozymandns,1_per_10min,3,3.0,0.0,GraphTunnel,ozymandns,v9
+slow tools,ozymandns,1_per_min,3,3.0,0.0,GraphTunnel,ozymandns,v9
+tool bursts,ozymandns,10 per min,3,3.0,0.0,GraphTunnel,ozymandns,v9
+tool bursts,ozymandns,4 per min,3,2.0,1.0,GraphTunnel,ozymandns,v9
+one tool burst,ozymandns,10 per min,3,0.0,2.0,GraphTunnel,ozymandns,burst layer
+one tool burst,ozymandns,4 per min,3,0.0,2.0,GraphTunnel,ozymandns,burst layer
+recorded,ozymandns,recorded,3,0.0,3.0,GraphTunnel,ozymandns,burst layer
+slow tools,ozymandns,1_per_10min,3,0.0,0.0,GraphTunnel,ozymandns,burst layer
+slow tools,ozymandns,1_per_min,3,1.0,0.0,GraphTunnel,ozymandns,burst layer
+tool bursts,ozymandns,10 per min,3,1.0,1.0,GraphTunnel,ozymandns,burst layer
+tool bursts,ozymandns,4 per min,3,1.0,1.0,GraphTunnel,ozymandns,burst layer
+one tool burst,det,10 per min,1,1.0,0.0,GraphTunnel,det,v3
+one tool burst,det,4 per min,1,0.0,0.0,GraphTunnel,det,v3
+recorded,det,recorded,1,1.0,0.0,GraphTunnel,det,v3
+slow tools,det,1_per_10min,1,0.0,0.0,GraphTunnel,det,v3
+slow tools,det,1_per_min,1,0.0,0.0,GraphTunnel,det,v3
+tool bursts,det,10 per min,1,1.0,0.0,GraphTunnel,det,v3
+tool bursts,det,4 per min,1,0.0,0.0,GraphTunnel,det,v3
+one tool burst,det,10 per min,1,0.0,1.0,GraphTunnel,det,v6
+one tool burst,det,4 per min,1,0.0,1.0,GraphTunnel,det,v6
+recorded,det,recorded,1,1.0,0.0,GraphTunnel,det,v6
+slow tools,det,1_per_10min,1,1.0,0.0,GraphTunnel,det,v6
+slow tools,det,1_per_min,1,1.0,0.0,GraphTunnel,det,v6
+tool bursts,det,10 per min,1,0.0,1.0,GraphTunnel,det,v6
+tool bursts,det,4 per min,1,0.0,1.0,GraphTunnel,det,v6
+one tool burst,det,10 per min,1,1.0,0.0,GraphTunnel,det,v3+v6
+one tool burst,det,4 per min,1,0.0,1.0,GraphTunnel,det,v3+v6
+recorded,det,recorded,1,1.0,0.0,GraphTunnel,det,v3+v6
+slow tools,det,1_per_10min,1,1.0,0.0,GraphTunnel,det,v3+v6
+slow tools,det,1_per_min,1,1.0,0.0,GraphTunnel,det,v3+v6
+tool bursts,det,10 per min,1,1.0,0.0,GraphTunnel,det,v3+v6
+tool bursts,det,4 per min,1,0.0,1.0,GraphTunnel,det,v3+v6
+one tool burst,det,10 per min,1,1.0,0.0,GraphTunnel,det,v9
+one tool burst,det,4 per min,1,0.0,1.0,GraphTunnel,det,v9
+recorded,det,recorded,1,1.0,0.0,GraphTunnel,det,v9
+slow tools,det,1_per_10min,1,1.0,0.0,GraphTunnel,det,v9
+slow tools,det,1_per_min,1,1.0,0.0,GraphTunnel,det,v9
+tool bursts,det,10 per min,1,1.0,0.0,GraphTunnel,det,v9
+tool bursts,det,4 per min,1,1.0,0.0,GraphTunnel,det,v9
+one tool burst,det,10 per min,1,0.0,1.0,GraphTunnel,det,burst layer
+one tool burst,det,4 per min,1,0.0,1.0,GraphTunnel,det,burst layer
+recorded,det,recorded,1,0.0,1.0,GraphTunnel,det,burst layer
+slow tools,det,1_per_10min,1,0.0,0.0,GraphTunnel,det,burst layer
+slow tools,det,1_per_min,1,0.0,1.0,GraphTunnel,det,burst layer
+tool bursts,det,10 per min,1,1.0,0.0,GraphTunnel,det,burst layer
+tool bursts,det,4 per min,1,1.0,0.0,GraphTunnel,det,burst layer
+one tool burst,dnspot,10 per min,1,1.0,0.0,GraphTunnel,-,v3
+one tool burst,dnspot,4 per min,1,0.0,0.0,GraphTunnel,-,v3
+one tool burst,tcp-over-dns,10 per min,2,2.0,0.0,GraphTunnel,-,v3
+one tool burst,tcp-over-dns,4 per min,2,0.0,0.0,GraphTunnel,-,v3
+one tool burst,tuns,10 per min,1,1.0,0.0,GraphTunnel,-,v3
+one tool burst,tuns,4 per min,1,0.0,0.0,GraphTunnel,-,v3
+recorded,dnspot,recorded,1,1.0,0.0,GraphTunnel,-,v3
+recorded,tcp-over-dns,recorded,2,2.0,0.0,GraphTunnel,-,v3
+recorded,tuns,recorded,1,1.0,0.0,GraphTunnel,-,v3
+slow tools,dnspot,1_per_10min,1,0.0,0.0,GraphTunnel,-,v3
+slow tools,dnspot,1_per_min,1,0.0,0.0,GraphTunnel,-,v3
+slow tools,tcp-over-dns,1_per_10min,2,0.0,0.0,GraphTunnel,-,v3
+slow tools,tcp-over-dns,1_per_min,2,0.0,0.0,GraphTunnel,-,v3
+slow tools,tuns,1_per_10min,1,0.0,0.0,GraphTunnel,-,v3
+slow tools,tuns,1_per_min,1,0.0,0.0,GraphTunnel,-,v3
+tool bursts,dnspot,10 per min,1,1.0,0.0,GraphTunnel,-,v3
+tool bursts,dnspot,4 per min,1,0.0,0.0,GraphTunnel,-,v3
+tool bursts,tcp-over-dns,10 per min,2,2.0,0.0,GraphTunnel,-,v3
+tool bursts,tcp-over-dns,4 per min,2,0.0,0.0,GraphTunnel,-,v3
+tool bursts,tuns,10 per min,1,1.0,0.0,GraphTunnel,-,v3
+tool bursts,tuns,4 per min,1,0.0,0.0,GraphTunnel,-,v3
+word bursts,-,10 per min,80,0.0,0.0,GraphTunnel,-,v3
+word bursts,-,2 per min,80,0.0,0.0,GraphTunnel,-,v3
+word bursts,-,4 per min,80,0.0,0.0,GraphTunnel,-,v3
+"words, steady",-,once,60,0.0,0.0,GraphTunnel,-,v3
+"words, steady",-,set_16,60,0.0,0.0,GraphTunnel,-,v3
+"words, steady",-,set_64,60,0.0,0.0,GraphTunnel,-,v3
+"words, steady",-,three_times,60,0.0,0.0,GraphTunnel,-,v3
+"words, steady",-,twice,60,0.0,0.0,GraphTunnel,-,v3
+one tool burst,dnspot,10 per min,1,0.0,1.0,GraphTunnel,-,v6
+one tool burst,dnspot,4 per min,1,0.0,1.0,GraphTunnel,-,v6
+one tool burst,tcp-over-dns,10 per min,2,0.0,2.0,GraphTunnel,-,v6
+one tool burst,tcp-over-dns,4 per min,2,0.0,2.0,GraphTunnel,-,v6
+one tool burst,tuns,10 per min,1,0.0,1.0,GraphTunnel,-,v6
+one tool burst,tuns,4 per min,1,0.0,1.0,GraphTunnel,-,v6
+recorded,dnspot,recorded,1,1.0,0.0,GraphTunnel,-,v6
+recorded,tcp-over-dns,recorded,2,2.0,0.0,GraphTunnel,-,v6
+recorded,tuns,recorded,1,0.0,1.0,GraphTunnel,-,v6
+slow tools,dnspot,1_per_10min,1,1.0,0.0,GraphTunnel,-,v6
+slow tools,dnspot,1_per_min,1,1.0,0.0,GraphTunnel,-,v6
+slow tools,tcp-over-dns,1_per_10min,2,2.0,0.0,GraphTunnel,-,v6
+slow tools,tcp-over-dns,1_per_min,2,2.0,0.0,GraphTunnel,-,v6
+slow tools,tuns,1_per_10min,1,1.0,0.0,GraphTunnel,-,v6
+slow tools,tuns,1_per_min,1,1.0,0.0,GraphTunnel,-,v6
+tool bursts,dnspot,10 per min,1,0.0,1.0,GraphTunnel,-,v6
+tool bursts,dnspot,4 per min,1,0.0,1.0,GraphTunnel,-,v6
+tool bursts,tcp-over-dns,10 per min,2,0.0,2.0,GraphTunnel,-,v6
+tool bursts,tcp-over-dns,4 per min,2,1.0,1.0,GraphTunnel,-,v6
+tool bursts,tuns,10 per min,1,1.0,0.0,GraphTunnel,-,v6
+tool bursts,tuns,4 per min,1,0.0,1.0,GraphTunnel,-,v6
+word bursts,-,10 per min,80,4.0,76.0,GraphTunnel,-,v6
+word bursts,-,2 per min,80,0.0,39.0,GraphTunnel,-,v6
+word bursts,-,4 per min,80,3.0,57.0,GraphTunnel,-,v6
+"words, steady",-,once,60,60.0,0.0,GraphTunnel,-,v6
+"words, steady",-,set_16,60,0.0,0.0,GraphTunnel,-,v6
+"words, steady",-,set_64,60,60.0,0.0,GraphTunnel,-,v6
+"words, steady",-,three_times,60,60.0,0.0,GraphTunnel,-,v6
+"words, steady",-,twice,60,60.0,0.0,GraphTunnel,-,v6
+one tool burst,dnspot,10 per min,1,1.0,0.0,GraphTunnel,-,v3+v6
+one tool burst,dnspot,4 per min,1,0.0,1.0,GraphTunnel,-,v3+v6
+one tool burst,tcp-over-dns,10 per min,2,2.0,0.0,GraphTunnel,-,v3+v6
+one tool burst,tcp-over-dns,4 per min,2,0.0,2.0,GraphTunnel,-,v3+v6
+one tool burst,tuns,10 per min,1,1.0,0.0,GraphTunnel,-,v3+v6
+one tool burst,tuns,4 per min,1,0.0,1.0,GraphTunnel,-,v3+v6
+recorded,dnspot,recorded,1,1.0,0.0,GraphTunnel,-,v3+v6
+recorded,tcp-over-dns,recorded,2,2.0,0.0,GraphTunnel,-,v3+v6
+recorded,tuns,recorded,1,1.0,0.0,GraphTunnel,-,v3+v6
+slow tools,dnspot,1_per_10min,1,1.0,0.0,GraphTunnel,-,v3+v6
+slow tools,dnspot,1_per_min,1,1.0,0.0,GraphTunnel,-,v3+v6
+slow tools,tcp-over-dns,1_per_10min,2,2.0,0.0,GraphTunnel,-,v3+v6
+slow tools,tcp-over-dns,1_per_min,2,2.0,0.0,GraphTunnel,-,v3+v6
+slow tools,tuns,1_per_10min,1,1.0,0.0,GraphTunnel,-,v3+v6
+slow tools,tuns,1_per_min,1,1.0,0.0,GraphTunnel,-,v3+v6
+tool bursts,dnspot,10 per min,1,1.0,0.0,GraphTunnel,-,v3+v6
+tool bursts,dnspot,4 per min,1,0.0,1.0,GraphTunnel,-,v3+v6
+tool bursts,tcp-over-dns,10 per min,2,2.0,0.0,GraphTunnel,-,v3+v6
+tool bursts,tcp-over-dns,4 per min,2,1.0,1.0,GraphTunnel,-,v3+v6
+tool bursts,tuns,10 per min,1,1.0,0.0,GraphTunnel,-,v3+v6
+tool bursts,tuns,4 per min,1,0.0,1.0,GraphTunnel,-,v3+v6
+word bursts,-,10 per min,80,4.0,76.0,GraphTunnel,-,v3+v6
+word bursts,-,2 per min,80,0.0,39.0,GraphTunnel,-,v3+v6
+word bursts,-,4 per min,80,3.0,57.0,GraphTunnel,-,v3+v6
+"words, steady",-,once,60,60.0,0.0,GraphTunnel,-,v3+v6
+"words, steady",-,set_16,60,0.0,0.0,GraphTunnel,-,v3+v6
+"words, steady",-,set_64,60,60.0,0.0,GraphTunnel,-,v3+v6
+"words, steady",-,three_times,60,60.0,0.0,GraphTunnel,-,v3+v6
+"words, steady",-,twice,60,60.0,0.0,GraphTunnel,-,v3+v6
+one tool burst,dnspot,10 per min,1,1.0,0.0,GraphTunnel,-,v9
+one tool burst,dnspot,4 per min,1,0.0,1.0,GraphTunnel,-,v9
+one tool burst,tcp-over-dns,10 per min,2,2.0,0.0,GraphTunnel,-,v9
+one tool burst,tcp-over-dns,4 per min,2,0.0,2.0,GraphTunnel,-,v9
+one tool burst,tuns,10 per min,1,1.0,0.0,GraphTunnel,-,v9
+one tool burst,tuns,4 per min,1,0.0,1.0,GraphTunnel,-,v9
+recorded,dnspot,recorded,1,1.0,0.0,GraphTunnel,-,v9
+recorded,tcp-over-dns,recorded,2,2.0,0.0,GraphTunnel,-,v9
+recorded,tuns,recorded,1,1.0,0.0,GraphTunnel,-,v9
+slow tools,dnspot,1_per_10min,1,1.0,0.0,GraphTunnel,-,v9
+slow tools,dnspot,1_per_min,1,1.0,0.0,GraphTunnel,-,v9
+slow tools,tcp-over-dns,1_per_10min,2,2.0,0.0,GraphTunnel,-,v9
+slow tools,tcp-over-dns,1_per_min,2,2.0,0.0,GraphTunnel,-,v9
+slow tools,tuns,1_per_10min,1,1.0,0.0,GraphTunnel,-,v9
+slow tools,tuns,1_per_min,1,1.0,0.0,GraphTunnel,-,v9
+tool bursts,dnspot,10 per min,1,1.0,0.0,GraphTunnel,-,v9
+tool bursts,dnspot,4 per min,1,1.0,0.0,GraphTunnel,-,v9
+tool bursts,tcp-over-dns,10 per min,2,2.0,0.0,GraphTunnel,-,v9
+tool bursts,tcp-over-dns,4 per min,2,2.0,0.0,GraphTunnel,-,v9
+tool bursts,tuns,10 per min,1,1.0,0.0,GraphTunnel,-,v9
+tool bursts,tuns,4 per min,1,0.0,1.0,GraphTunnel,-,v9
+word bursts,-,10 per min,80,4.0,76.0,GraphTunnel,-,v9
+word bursts,-,2 per min,80,0.0,39.0,GraphTunnel,-,v9
+word bursts,-,4 per min,80,3.0,57.0,GraphTunnel,-,v9
+"words, steady",-,once,60,60.0,0.0,GraphTunnel,-,v9
+"words, steady",-,set_16,60,0.0,0.0,GraphTunnel,-,v9
+"words, steady",-,set_64,60,60.0,0.0,GraphTunnel,-,v9
+"words, steady",-,three_times,60,60.0,0.0,GraphTunnel,-,v9
+"words, steady",-,twice,60,60.0,0.0,GraphTunnel,-,v9
+one tool burst,dnspot,10 per min,1,0.0,1.0,GraphTunnel,-,burst layer
+one tool burst,dnspot,4 per min,1,0.0,1.0,GraphTunnel,-,burst layer
+one tool burst,tcp-over-dns,10 per min,2,0.0,2.0,GraphTunnel,-,burst layer
+one tool burst,tcp-over-dns,4 per min,2,0.0,2.0,GraphTunnel,-,burst layer
+one tool burst,tuns,10 per min,1,0.0,1.0,GraphTunnel,-,burst layer
+one tool burst,tuns,4 per min,1,0.0,0.0,GraphTunnel,-,burst layer
+recorded,dnspot,recorded,1,0.0,1.0,GraphTunnel,-,burst layer
+recorded,tcp-over-dns,recorded,2,0.0,2.0,GraphTunnel,-,burst layer
+recorded,tuns,recorded,1,0.0,1.0,GraphTunnel,-,burst layer
+slow tools,dnspot,1_per_10min,1,0.0,0.0,GraphTunnel,-,burst layer
+slow tools,dnspot,1_per_min,1,0.0,1.0,GraphTunnel,-,burst layer
+slow tools,tcp-over-dns,1_per_10min,2,0.0,0.0,GraphTunnel,-,burst layer
+slow tools,tcp-over-dns,1_per_min,2,0.0,2.0,GraphTunnel,-,burst layer
+slow tools,tuns,1_per_10min,1,0.0,0.0,GraphTunnel,-,burst layer
+slow tools,tuns,1_per_min,1,0.0,0.0,GraphTunnel,-,burst layer
+tool bursts,dnspot,10 per min,1,1.0,0.0,GraphTunnel,-,burst layer
+tool bursts,dnspot,4 per min,1,1.0,0.0,GraphTunnel,-,burst layer
+tool bursts,tcp-over-dns,10 per min,2,2.0,0.0,GraphTunnel,-,burst layer
+tool bursts,tcp-over-dns,4 per min,2,2.0,0.0,GraphTunnel,-,burst layer
+tool bursts,tuns,10 per min,1,1.0,0.0,GraphTunnel,-,burst layer
+tool bursts,tuns,4 per min,1,0.0,1.0,GraphTunnel,-,burst layer
+word bursts,-,10 per min,80,0.0,0.0,GraphTunnel,-,burst layer
+word bursts,-,2 per min,80,0.0,0.0,GraphTunnel,-,burst layer
+word bursts,-,4 per min,80,0.0,0.0,GraphTunnel,-,burst layer
+"words, steady",-,once,60,0.0,0.0,GraphTunnel,-,burst layer
+"words, steady",-,set_16,60,0.0,0.0,GraphTunnel,-,burst layer
+"words, steady",-,set_64,60,0.0,0.0,GraphTunnel,-,burst layer
+"words, steady",-,three_times,60,0.0,0.0,GraphTunnel,-,burst layer
+"words, steady",-,twice,60,0.0,0.0,GraphTunnel,-,burst layer
