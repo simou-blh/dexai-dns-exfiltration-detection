@@ -1,0 +1,40 @@
+# What the infected client does, and when. Times are seconds after the client starts.
+# The runner (run_client.py) reads this and records exactly what ran in manifest.jsonl, so the
+# scorer can attribute each query window to a tool WITHOUT the detector being told. Every run
+# exfiltrates random bytes made locally. "run" numbers are stable; the v11 protocol trains on the
+# odd ones and blind-tests on the even ones (leave-one-tool-out).
+#
+# modes:
+#   fast        the tool's natural speed
+#   per_min     about 1 query per minute
+#   per_10min   about 1 query per 10 minutes
+#   burst       a single 5-to-10 minute burst, then silence
+#   repeat_16   a tunnel that reuses only 16 distinct names (defeats counting)
+#   repeat_64   64 distinct names
+#   words       a "tunnel" whose labels are ordinary dictionary words (not encoded)
+defaults:
+  bytes: 4096          # size of the random payload per run, generated from /dev/urandom in the client
+  burst_seconds: 420   # 7 minutes, within the 5-10 minute band
+runs:
+  - {run: 1,  tool: iodine,    subzone: io, mode: fast,      start: 60}
+  - {run: 2,  tool: iodine,    subzone: io, mode: per_min,   start: 1800}
+  - {run: 3,  tool: iodine,    subzone: io, mode: burst,     start: 5400}
+  - {run: 4,  tool: dns2tcp,   subzone: dt, mode: fast,      start: 9000}
+  - {run: 5,  tool: dns2tcp,   subzone: dt, mode: per_10min, start: 12600}
+  - {run: 6,  tool: dns2tcp,   subzone: dt, mode: burst,     start: 16200}
+  - {run: 7,  tool: dnscat2,   subzone: d2, mode: fast,      start: 19800}
+  - {run: 8,  tool: dnscat2,   subzone: d2, mode: per_min,   start: 23400}
+  - {run: 9,  tool: dnscat2,   subzone: d2, mode: burst,     start: 27000}
+  - {run: 10, tool: ozymandns, subzone: oz, mode: fast,      start: 30600}
+  - {run: 11, tool: ozymandns, subzone: oz, mode: burst,     start: 34200}
+  - {run: 12, tool: dnsshell,  subzone: sh, mode: fast,      start: 37800}
+  - {run: 13, tool: dnsshell,  subzone: sh, mode: burst,     start: 41400}
+  - {run: 14, tool: words,     subzone: w,  mode: words,     start: 45000, burst_seconds: 600}
+  - {run: 15, tool: words,     subzone: w,  mode: burst,     start: 48600}
+  - {run: 16, tool: iodine,    subzone: io, mode: repeat_16, start: 52200}
+  - {run: 17, tool: dns2tcp,   subzone: dt, mode: repeat_64, start: 55800}
+  - {run: 18, tool: dnscat2,   subzone: d2, mode: per_10min, start: 59400}
+  - {run: 19, tool: ozymandns, subzone: oz, mode: per_min,   start: 63000}
+  - {run: 20, tool: dnsshell,  subzone: sh, mode: per_min,   start: 66600}
+  - {run: 21, tool: iodine,    subzone: io, mode: repeat_64, start: 70200}
+  - {run: 22, tool: words,     subzone: w,  mode: per_min,   start: 73800}

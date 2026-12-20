@@ -1,0 +1,75 @@
+# DEXAI closed DNS-tunnel testbed. See lab/README.md.
+# Air-gapped by design: the only network has internal: true, and NO service publishes a port.
+# Nothing here is run automatically. Bring it up with scripts/lab.ps1 (or lab.sh) when you choose to.
+# Every tunnel "exfiltrates" random bytes generated inside the lab; no real data, no egress.
+
+name: dexai-lab
+
+networks:
+  labnet:
+    internal: true          # no route to the host or the Internet; removing this line is not allowed
+    ipam:
+      config:
+        - subnet: 10.53.0.0/24
+
+services:
+  resolver:
+    build: ./resolver
+    container_name: dexai-lab-resolver
+    networks:
+      labnet:
+        ipv4_address: 10.53.0.2
+    # authoritative for lab.test, recursive for the lab only; query log goes to the shared volume
+    volumes:
+      - labdata:/var/log/dexai
+    # no "ports:" on purpose
+
+  c2:                        # server side of each tunnel tool, authoritative for its delegated subzone
+    build: ./c2
+    container_name: dexai-lab-c2
+    networks:
+      labnet:
+        ipv4_address: 10.53.0.3
+    cap_add: ["NET_ADMIN"]   # iodine/dns2tcp create a tun device inside the container only
+    devices: ["/dev/net/tun"]
+    depends_on: [resolver]
+
+  infected:                  # client side; runs the schedule in lab/infected/schedule.yml
+    build: ./infected
+    container_name: dexai-lab-infected
+    networks:
+      labnet:
+        ipv4_address: 10.53.0.11
+    cap_add: ["NET_ADMIN"]
+    devices: ["/dev/net/tun"]
+    dns: ["10.53.0.2"]       # all queries go through the resolver, so the collector sees them
+    depends_on: [resolver, c2]
+    environment:
+      - RESOLVER=10.53.0.2
+      - ZONE=lab.test
+      - RUN_SECONDS=${RUN_SECONDS:-86400}
+
+  benign:                    # normal lookups + a wildcard-style probe (mostly NXDOMAIN)
+    build: ./benign
+    container_name: dexai-lab-benign
+    networks:
+      labnet:
+        ipv4_address: 10.53.0.12
+    dns: ["10.53.0.2"]
+    depends_on: [resolver]
+    environment:
+      - RUN_SECONDS=${RUN_SECONDS:-86400}
+
+  collector:                 # reads the resolver query log, writes time/source/qname/qtype/rcode/size only
+    build: ./collector
+    container_name: dexai-lab-collector
+    networks:
+      labnet:
+        ipv4_address: 10.53.0.4
+    volumes:
+      - labdata:/var/log/dexai
+      - ./out:/out           # bind-mounted to lab/out, copied to data/raw/lab by the run script
+    depends_on: [resolver]
+
+volumes:
+  labdata:

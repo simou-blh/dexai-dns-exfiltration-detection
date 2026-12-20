@@ -1,0 +1,26 @@
+$TTL 60
+@   IN  SOA ns.lab.test. admin.lab.test. ( 1 3600 600 86400 60 )
+@   IN  NS  ns.lab.test.
+ns  IN  A   10.53.0.2
+
+; ordinary benign names the benign client looks up
+www     IN  A   10.53.0.50
+mail    IN  A   10.53.0.51
+api     IN  A   10.53.0.52
+app     IN  A   10.53.0.53
+
+; the benign wildcard probe asks random labels under probe.lab.test; most should be NXDOMAIN,
+; so a real zone would behave the same. One wildcard answers a small fraction, like a CDN.
+*.cdn   IN  A   10.53.0.60
+
+; each tunnel tool gets its own delegated subzone, served by the c2 container (10.53.0.3)
+io      IN  NS  ns-io.lab.test.
+ns-io   IN  A   10.53.0.3
+d2      IN  NS  ns-d2.lab.test.
+ns-d2   IN  A   10.53.0.3
+dt      IN  NS  ns-dt.lab.test.
+ns-dt   IN  A   10.53.0.3
+oz      IN  NS  ns-oz.lab.test.
+ns-oz   IN  A   10.53.0.3
+sh      IN  NS  ns-sh.lab.test.
+ns-sh   IN  A   10.53.0.3
