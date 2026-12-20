@@ -1,0 +1,3 @@
+part,detector,unit,units,malicious,fpr_malicious_pct,target_met
+benign_fp,v3,60-second window,600776,8070,1.3433,False
+benign_fp,v6,source-domain-hour,860781,4126,0.4793,True

@@ -1,0 +1,7 @@
+source,domain,detector,unit,n,malicious,review,malicious_pct,mal_or_review_pct
+dataset.csv,dnsresearch.ml,v3,window,236,221,0,93.64,93.64
+dataset.csv,dnsresearch.ml,v6,source-domain-hour,12,11,1,91.67,100.0
+dataset.csv,e5.sk,v3,window,2917,1770,0,60.68,60.68
+dataset.csv,e5.sk,v6,source-domain-hour,698,96,15,13.75,15.9
+dataset.csv,mcafee.com,v3,window,128,68,0,53.12,53.12
+dataset.csv,mcafee.com,v6,source-domain-hour,191,21,10,10.99,16.23

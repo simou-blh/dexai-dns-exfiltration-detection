@@ -1,0 +1,3 @@
+source,domain,detector,unit,n,malicious,review,malicious_pct,mal_or_review_pct
+dataset_modified.csv,dnsresearch.ml,v3,window,322,105,0,32.61,32.61
+dataset_modified.csv,dnsresearch.ml,v6,source-domain-hour,7,3,3,42.86,85.71
