@@ -1,0 +1,348 @@
+{
+  "added_fpr_allowed": 0.001,
+  "checks_passed": true,
+  "candidates": 84,
+  "final": {
+    "config": 173,
+    "label": "score >= 0.999, 10 min, own 99%, floor 80",
+    "added_fpr": 0.010265,
+    "worst_fpr": 0.019093,
+    "detection": 0.600586,
+    "detection_v3_v6": 0.58826,
+    "passed": false
+  },
+  "outer": {
+    "CIC": {
+      "iodine": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.013755,
+        "worst_fpr": 0.016629,
+        "detection": 0.585202,
+        "detection_v3_v6": 0.568536,
+        "passed": false
+      },
+      "dns2tcp": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.013755,
+        "worst_fpr": 0.016629,
+        "detection": 0.588765,
+        "detection_v3_v6": 0.570686,
+        "passed": false
+      },
+      "dnscat2": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.013755,
+        "worst_fpr": 0.016629,
+        "detection": 0.586082,
+        "detection_v3_v6": 0.568003,
+        "passed": false
+      },
+      "DNSExfiltrator": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.013755,
+        "worst_fpr": 0.016629,
+        "detection": 0.584939,
+        "detection_v3_v6": 0.56686,
+        "passed": false
+      },
+      "cobaltstrike": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.013755,
+        "worst_fpr": 0.016629,
+        "detection": 0.587173,
+        "detection_v3_v6": 0.569095,
+        "passed": false
+      },
+      "dnsshell": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.013755,
+        "worst_fpr": 0.016629,
+        "detection": 0.58511,
+        "detection_v3_v6": 0.567031,
+        "passed": false
+      },
+      "ozymandns": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.013755,
+        "worst_fpr": 0.016629,
+        "detection": 0.587332,
+        "detection_v3_v6": 0.569253,
+        "passed": false
+      },
+      "det": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.013755,
+        "worst_fpr": 0.016629,
+        "detection": 0.586221,
+        "detection_v3_v6": 0.568142,
+        "passed": false
+      },
+      "-": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.013755,
+        "worst_fpr": 0.016629,
+        "detection": 0.585408,
+        "detection_v3_v6": 0.568973,
+        "passed": false
+      }
+    },
+    "UFU": {
+      "iodine": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.003285,
+        "worst_fpr": 0.01704,
+        "detection": 0.625261,
+        "detection_v3_v6": 0.608594,
+        "passed": false
+      },
+      "dns2tcp": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.003285,
+        "worst_fpr": 0.01704,
+        "detection": 0.629963,
+        "detection_v3_v6": 0.611885,
+        "passed": false
+      },
+      "dnscat2": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.003285,
+        "worst_fpr": 0.01704,
+        "detection": 0.626974,
+        "detection_v3_v6": 0.608895,
+        "passed": false
+      },
+      "DNSExfiltrator": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.003285,
+        "worst_fpr": 0.01704,
+        "detection": 0.624997,
+        "detection_v3_v6": 0.606918,
+        "passed": false
+      },
+      "cobaltstrike": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.003285,
+        "worst_fpr": 0.01704,
+        "detection": 0.626755,
+        "detection_v3_v6": 0.608677,
+        "passed": false
+      },
+      "dnsshell": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.003285,
+        "worst_fpr": 0.01704,
+        "detection": 0.625168,
+        "detection_v3_v6": 0.607089,
+        "passed": false
+      },
+      "ozymandns": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.003285,
+        "worst_fpr": 0.01704,
+        "detection": 0.62739,
+        "detection_v3_v6": 0.609311,
+        "passed": false
+      },
+      "det": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.003285,
+        "worst_fpr": 0.01704,
+        "detection": 0.626279,
+        "detection_v3_v6": 0.6082,
+        "passed": false
+      },
+      "-": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.003285,
+        "worst_fpr": 0.01704,
+        "detection": 0.625602,
+        "detection_v3_v6": 0.609167,
+        "passed": false
+      }
+    },
+    "Tu": {
+      "iodine": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.014165,
+        "worst_fpr": 0.052967,
+        "detection": 0.591483,
+        "detection_v3_v6": 0.574816,
+        "passed": false
+      },
+      "dns2tcp": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.014165,
+        "worst_fpr": 0.052967,
+        "detection": 0.596185,
+        "detection_v3_v6": 0.578107,
+        "passed": false
+      },
+      "dnscat2": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.014165,
+        "worst_fpr": 0.052967,
+        "detection": 0.593196,
+        "detection_v3_v6": 0.575117,
+        "passed": false
+      },
+      "DNSExfiltrator": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.014165,
+        "worst_fpr": 0.052967,
+        "detection": 0.591219,
+        "detection_v3_v6": 0.573141,
+        "passed": false
+      },
+      "cobaltstrike": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.014165,
+        "worst_fpr": 0.052967,
+        "detection": 0.592977,
+        "detection_v3_v6": 0.574899,
+        "passed": false
+      },
+      "dnsshell": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.014165,
+        "worst_fpr": 0.052967,
+        "detection": 0.59139,
+        "detection_v3_v6": 0.573311,
+        "passed": false
+      },
+      "ozymandns": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.014165,
+        "worst_fpr": 0.052967,
+        "detection": 0.593612,
+        "detection_v3_v6": 0.575534,
+        "passed": false
+      },
+      "det": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.014165,
+        "worst_fpr": 0.052967,
+        "detection": 0.592501,
+        "detection_v3_v6": 0.574423,
+        "passed": false
+      },
+      "-": {
+        "config": 173,
+        "label": "score >= 0.999, 10 min, own 99%, floor 80",
+        "added_fpr": 0.014165,
+        "worst_fpr": 0.052967,
+        "detection": 0.591824,
+        "detection_v3_v6": 0.575389,
+        "passed": false
+      }
+    },
+    "GraphTunnel": {
+      "iodine": {
+        "config": 36,
+        "label": "score >= 0.5, 10 min, new names, own 99%, floor 8",
+        "added_fpr": 0.000384,
+        "worst_fpr": 0.012237,
+        "detection": 0.740125,
+        "detection_v3_v6": 0.585199,
+        "passed": true
+      },
+      "dns2tcp": {
+        "config": 36,
+        "label": "score >= 0.5, 10 min, new names, own 99%, floor 8",
+        "added_fpr": 0.000384,
+        "worst_fpr": 0.012237,
+        "detection": 0.740127,
+        "detection_v3_v6": 0.586559,
+        "passed": true
+      },
+      "dnscat2": {
+        "config": 36,
+        "label": "score >= 0.5, 10 min, new names, own 99%, floor 8",
+        "added_fpr": 0.000384,
+        "worst_fpr": 0.012237,
+        "detection": 0.740125,
+        "detection_v3_v6": 0.584366,
+        "passed": true
+      },
+      "DNSExfiltrator": {
+        "config": 36,
+        "label": "score >= 0.5, 10 min, new names, own 99%, floor 8",
+        "added_fpr": 0.000384,
+        "worst_fpr": 0.012237,
+        "detection": 0.740125,
+        "detection_v3_v6": 0.583212,
+        "passed": true
+      },
+      "cobaltstrike": {
+        "config": 36,
+        "label": "score >= 0.5, 10 min, new names, own 99%, floor 8",
+        "added_fpr": 0.000384,
+        "worst_fpr": 0.012237,
+        "detection": 0.741554,
+        "detection_v3_v6": 0.584128,
+        "passed": true
+      },
+      "dnsshell": {
+        "config": 36,
+        "label": "score >= 0.5, 10 min, new names, own 99%, floor 8",
+        "added_fpr": 0.000384,
+        "worst_fpr": 0.012237,
+        "detection": 0.74457,
+        "detection_v3_v6": 0.58381,
+        "passed": true
+      },
+      "ozymandns": {
+        "config": 36,
+        "label": "score >= 0.5, 10 min, new names, own 99%, floor 8",
+        "added_fpr": 0.000384,
+        "worst_fpr": 0.012237,
+        "detection": 0.74457,
+        "detection_v3_v6": 0.586032,
+        "passed": true
+      },
+      "det": {
+        "config": 36,
+        "label": "score >= 0.5, 10 min, new names, own 99%, floor 8",
+        "added_fpr": 0.000384,
+        "worst_fpr": 0.012237,
+        "detection": 0.740125,
+        "detection_v3_v6": 0.586032,
+        "passed": true
+      },
+      "-": {
+        "config": 36,
+        "label": "score >= 0.5, 10 min, new names, own 99%, floor 8",
+        "added_fpr": 0.000384,
+        "worst_fpr": 0.012237,
+        "detection": 0.741064,
+        "detection_v3_v6": 0.585827,
+        "passed": true
+      }
+    }
+  }
+}
