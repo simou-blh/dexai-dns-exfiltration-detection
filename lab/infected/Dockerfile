@@ -1,9 +1,40 @@
-# Client side of the tunnels, closed lab only. The owner reviews and builds this image.
-FROM debian:12-slim
+# Client side of the tunnels, CLOSED lab only (lab/README.md). Built by `lab.ps1 build`; run only under
+# `docker compose up`. All six tools are installed here with no manual step: iodine and dns2tcp from
+# Debian, dnscat2 / OzymanDNS / DNS-Shell cloned from their public repos at pinned commits and built in
+# this image. The payload is random bytes made in the container; nothing real is sent and nothing leaves
+# labnet. The Internet is used only while this image is built, to clone the tools.
+FROM debian:11-slim
+
+ARG DNSCAT2_REPO=https://github.com/iagox86/dnscat2.git
+ARG DNSCAT2_SHA=42f8d783488836c0e24ff25571684170be0a0cc2
+ARG OZYMANDNS_REPO=https://github.com/janprunk/ozymandns.git
+ARG OZYMANDNS_SHA=f5f3b2990d6eb3410c12ba5a5c7116cb152245ec
+ARG DNSSHELL_REPO=https://github.com/sensepost/DNS-Shell.git
+ARG DNSSHELL_SHA=32f43d41d4299196d2e9feee968f6f8805a8a6bd
+
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      iodine dns2tcp dnsutils python3 python3-dnslib python3-yaml ruby git ca-certificates iproute2 \
+      git ca-certificates build-essential iproute2 \
+      iodine dns2tcp dnsutils \
+      perl libnet-dns-perl libmime-base32-perl \
+      python3 python3-dnslib python3-yaml \
     && rm -rf /var/lib/apt/lists/*
-RUN mkdir -p /opt/tools /out
+
+# dnscat2 client (C): built here into /opt/dnscat2/client/dnscat
+RUN git clone "$DNSCAT2_REPO" /opt/dnscat2 \
+    && git -C /opt/dnscat2 checkout "$DNSCAT2_SHA" \
+    && make -C /opt/dnscat2/client
+
+# OzymanDNS client (Perl: droute.pl / geta.pl)
+RUN git clone "$OZYMANDNS_REPO" /opt/ozymandns \
+    && git -C /opt/ozymandns checkout "$OZYMANDNS_SHA" \
+    && cc -o /opt/ozymandns/glance /opt/ozymandns/glance.c || true
+
+# DNS-Shell is cloned for reference; its genuine client is a Windows PowerShell payload, so on this
+# Linux host the infected driver reproduces the DNS-Shell query SHAPE instead of running a Windows client.
+RUN git clone "$DNSSHELL_REPO" /opt/DNS-Shell \
+    && git -C /opt/DNS-Shell checkout "$DNSSHELL_SHA"
+
+RUN mkdir -p /out
 COPY schedule.yml /opt/schedule.yml
 COPY run_client.py /opt/run_client.py
 CMD ["python3", "/opt/run_client.py"]

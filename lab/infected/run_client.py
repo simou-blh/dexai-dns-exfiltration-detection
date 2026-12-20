@@ -55,15 +55,17 @@ def send_names(run, make_name, seconds, gap):
 def real_tool(run):
     """Call a real tunnel client, if its binary/clone is present. Closed lab, random payload.
 
-    Left explicit per tool so the container never pretends to run a tool it does not have. The owner
-    installs the tools (see lab/README.md) before building the image. Commands target only
-    <subzone>.lab.test through the lab resolver.
+    All six tools are installed by the Dockerfile. Each command targets only <subzone>.lab.test
+    through the lab resolver; a run whose tool has no Linux client is recorded as skipped, never faked.
     """
     sub = f"{run['subzone']}.{ZONE}"
     data = payload(run.get("bytes", 4096))
     cmds = {
-        "iodine":  ["iodine", "-f", "-r", "-P", "labtest", RESOLVER, sub],
-        "dns2tcp": ["dns2tcpc", "-r", "echo", "-k", "labtest", "-d", "1", "-z", sub, RESOLVER],
+        "iodine":    ["iodine", "-f", "-r", "-P", "labtest", RESOLVER, sub],
+        "dns2tcp":   ["dns2tcpc", "-r", "echo", "-k", "labtest", "-d", "1", "-z", sub, RESOLVER],
+        "dnscat2":   ["/opt/dnscat2/client/dnscat", "--dns", f"server={RESOLVER},domain={sub}", "--secret", "labtest", "--no-encryption"],
+        # OzymanDNS client fetches a lab file from nomde.pl over DNS: classic ozymandns query traffic
+        "ozymandns": ["perl", "/opt/ozymandns/geta.pl", sub, "payload"],
     }
     if run["tool"] in cmds:
         # feed the random payload on stdin where the tool reads it; cap the run by duration
@@ -74,12 +76,21 @@ def real_tool(run):
             p.kill()
         record(run, {"queries": None, "note": "real tool, query count from the collector log"})
     else:
-        # ozymandns / dnscat2 / dnsshell: only if the owner cloned them into /opt/tools
-        record(run, {"queries": 0, "note": f"{run['tool']} client not present; install per README to enable this run"})
+        record(run, {"queries": 0, "note": f"{run['tool']}: no Linux client wired; skipped"})
+
+
+def dnsshell_name(i):
+    """One DNS-Shell-style query name: <decimal>.cmd<n>.<hex-data>, as the Windows client sends on the wire."""
+    data = "".join(random.choice("0123456789abcdef") for _ in range(30))
+    return f"{random.randint(10**8, 10**9)}.cmd{random.randint(1, 9999)}.{data}"
 
 
 def do(run):
     mode, sub = run["mode"], f"{run['subzone']}.{ZONE}"
+    if run["tool"] == "dnsshell" and mode in ("fast", "burst"):
+        # DNS-Shell's real listener runs in c2; its genuine client is Windows PowerShell, so here the
+        # client leg is reproduced on-the-wire. See lab/README.md and lab/c2/servers.sh.
+        return send_names(run, lambda i: f"{dnsshell_name(i)}.{sub}", run.get("burst_seconds", 420), 1.0)
     if run["tool"] == "words" or mode == "words":
         pool = [f"{a}-{b}" for a in WORDS for b in WORDS]
         return send_names(run, lambda i: f"{pool[i % len(pool)]}.w.{ZONE}", run.get("burst_seconds", 600), 60.0 if mode == "per_min" else 2.0)

@@ -1,22 +1,28 @@
 #!/bin/sh
 # Start the server side of each tunnel tool, each bound to its delegated subzone of lab.test.
-# Closed lab only. These processes answer DNS for their subzone on labnet and exfiltrate nothing;
-# the client sends random bytes that are written to /dev/null here.
+# CLOSED lab only. These processes answer DNS for their subzone on labnet; they receive random bytes
+# from the lab client and discard them. All six tools are installed by lab/c2/Dockerfile.
 set -eu
 PASS="labtest"                         # shared secret for the lab tools; not a real credential
+ZONE="lab.test"
 
-# iodine server for io.lab.test (creates a tun device inside this container only)
-iodined -f -c -P "$PASS" 10.52.0.1 io.lab.test &
+# iodine server for io.lab.test (makes a tun device inside this container only)
+iodined -f -c -P "$PASS" 10.52.0.1 "io.$ZONE" &
 
-# dns2tcp server for dt.lab.test (loops data back to a local echo, so no real service is exposed)
+# dns2tcp server for dt.lab.test
 dns2tcpd -F -d 1 -f /opt/dns2tcpd.conf &
 
-# ozymandns / dnsshell / dnscat2 server scripts, if the owner cloned them into /opt/tools.
-# Each is started here against its subzone (oz/sh/d2). Left as explicit TODOs so the image never
-# pretends to run a tool that is not present:
-#   [ -x /opt/tools/ozymandns/nomde.pl ] && perl /opt/tools/ozymandns/nomde.pl -i 10.53.0.3 oz.lab.test &
-#   [ -x /opt/tools/dnscat2/server ]     && ruby /opt/tools/dnscat2/server/dnscat2.rb d2.lab.test --no-cache &
-#   [ -f /opt/tools/dnsshell/dns-shell.py ] && python3 /opt/tools/dnsshell/dns-shell.py -liface 10.53.0.3 -mode listen &
+# dnscat2 server (Ruby) for d2.lab.test
+ruby /opt/dnscat2/server/dnscat2.rb --dns "domain=d2.$ZONE,host=10.53.0.3" --secret "$PASS" --no-cache &
 
-echo "c2: servers started for the subzones present; waiting."
+# OzymanDNS server (nomde.pl) for oz.lab.test, serving a directory of random lab files
+mkdir -p /srv/ozy && head -c 65536 /dev/urandom | base64 > /srv/ozy/payload
+perl /opt/ozymandns/nomde.pl -d /srv/ozy "oz.$ZONE" &
+
+# DNS-Shell listener (Python 2) for sh.lab.test. Its genuine CLIENT is a Windows PowerShell payload,
+# so on this Linux lab the client leg is reproduced on-the-wire by the infected container (see
+# lab/infected/run_client.py); the real listener runs here.
+python2 /opt/DNS-Shell/DNS-shell.py -l -r "sh.$ZONE" &
+
+echo "c2: all tunnel servers started; waiting."
 wait

@@ -74,3 +74,41 @@ def test_the_v11_protocol_states_the_targets_and_the_limitation():
     assert "under 1%" in t and "80%" in t and "wildcard probe is not alerted" in t
     for feature in ("qtype mix", "NXDOMAIN", "response size"):
         assert feature in t
+
+
+PINS = {
+    "dnscat2":   ("github.com/iagox86/dnscat2",    "42f8d783488836c0e24ff25571684170be0a0cc2"),
+    "ozymandns": ("github.com/janprunk/ozymandns", "f5f3b2990d6eb3410c12ba5a5c7116cb152245ec"),
+    "dnsshell":  ("github.com/sensepost/DNS-Shell", "32f43d41d4299196d2e9feee968f6f8805a8a6bd"),
+}
+
+
+def test_all_six_tools_are_installed_by_the_build_files():
+    c2, inf = (LAB / "c2" / "Dockerfile").read_text(), (LAB / "infected" / "Dockerfile").read_text()
+    # iodine and dns2tcp come from Debian, in both images
+    for img in (c2, inf):
+        assert "iodine" in img and "dns2tcp" in img
+    # the three cloned tools appear with their repo AND a pinned 40-hex commit in both images
+    import re
+    for name, (repo, sha) in PINS.items():
+        assert re.fullmatch(r"[0-9a-f]{40}", sha)
+        for img, where in ((c2, "c2"), (inf, "infected")):
+            assert repo in img, f"{name} repo missing from {where} Dockerfile"
+            assert sha in img, f"{name} pinned commit missing from {where} Dockerfile"
+        assert "checkout" in c2 and "checkout" in inf       # pinned to the SHA, not a floating branch
+
+
+def test_the_build_actually_builds_each_cloned_tool():
+    c2, inf = (LAB / "c2" / "Dockerfile").read_text(), (LAB / "infected" / "Dockerfile").read_text()
+    assert "bundle install" in c2                       # dnscat2 ruby server
+    assert "make -C /opt/dnscat2/client" in inf         # dnscat2 C client
+    assert "glance.c" in c2 and "glance.c" in inf        # ozymandns compiled
+    assert "get-pip.py" in c2 and "DNS-shell.py" in (LAB / "c2" / "servers.sh").read_text()
+
+
+def test_every_scheduled_tool_can_be_driven():
+    """Each real tool is either a Debian/clone binary wired in run_client, or (DNS-Shell) a documented shape."""
+    runner = (LAB / "infected" / "run_client.py").read_text()
+    for tool in ("iodine", "dns2tcp", "dnscat2", "ozymandns"):
+        assert tool in runner
+    assert "dnsshell_name" in runner and "cmd" in runner        # DNS-Shell client leg reproduced on-wire

@@ -23,11 +23,26 @@ until you choose to run it.** See the rules it must obey in `docs/blind_test_pro
 | `benign` | 10.53.0.12 | ordinary lookups and a random-label wildcard probe |
 | `collector` | 10.53.0.4 | turns the query log into `out/collector.csv`, fields above only |
 
-## Installing the tools (you do this, once, before building)
-Debian packages `iodine` and `dns2tcp` are installed by the Dockerfiles. `dnscat2`, `ozymandns` and
-`dnsshell` are not packaged: clone them into `c2/opt-tools/` and `infected/opt-tools/` at a commit you
-record, and uncomment their lines in `c2/servers.sh` and the client map in `infected/run_client.py`.
-Until you do, those runs are written to the manifest as "not present" and skipped — never faked.
+## The six tools (installed by the build, no manual step)
+`iodine` and `dns2tcp` come from Debian. `dnscat2`, `OzymanDNS` and `DNS-Shell` are not packaged, so the
+Dockerfiles clone them from their public repositories **at pinned commits** and build them inside the image:
+
+| Tool | Repository | Pinned commit | Built as |
+|---|---|---|---|
+| dnscat2 | `github.com/iagox86/dnscat2` | `42f8d783488836c0e24ff25571684170be0a0cc2` | C client (`client/dnscat`) + Ruby server |
+| OzymanDNS | `github.com/janprunk/ozymandns` | `f5f3b2990d6eb3410c12ba5a5c7116cb152245ec` | Perl `nomde.pl` / `droute.pl` / `geta.pl` |
+| DNS-Shell | `github.com/sensepost/DNS-Shell` | `32f43d41d4299196d2e9feee968f6f8805a8a6bd` | Python 2 listener |
+
+So `scripts/lab.ps1 build` installs all six with no manual step. The only network access the build needs is
+to clone these repositories and fetch their package dependencies; the lab itself still runs with no route
+off the PC. `tests/test_lab.py` checks that each tool and its pinned commit are present in the build files.
+
+**DNS-Shell is a Windows tool:** its genuine client is a PowerShell payload, so its real *listener* runs in
+`c2`, while on the Linux `infected` container the client leg is reproduced on-the-wire (the same
+`<decimal>.cmd<n>.<hex>` query shape). The other five run natively on both sides. These Dockerfiles were
+written here but **not built** (nothing was run before the lab is brought up); on the first `build`, confirm
+each tool starts, and remember that any run which sends no data is recorded in the manifest and excluded
+from scoring, never faked.
 
 ## Running it (only when you want to)
 ```
