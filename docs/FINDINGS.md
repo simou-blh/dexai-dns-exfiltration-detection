@@ -85,6 +85,10 @@ Source: report section 5.23, `results/tables/v7_summary.csv` and `v7_verdict.jso
 Detector v8 adds such a count to v3 and v6 and never lowers their alerts. In the development test it detects 64% of the tunnels on average, against 60%, but calls 5.3% of the benign traffic of GraphTunnel malicious (limit: 1%). The harmless "wildcard" names there are long and random, so they look encoded too. v3 and v6 stay the final detectors.
 Source: report section 5.24, `results/tables/v8_summary.csv` and `v8_verdict.json`.
 
+**20. Asking a person about one burst, and alerting on the second, works better, but fails one limit.**
+Detector v9 keeps v3 and v6, calls one burst of encoded names REVIEW and a second one within 24 hours MALICIOUS. In the development test, tool bursts called MALICIOUS rise from 34% to 89% with almost no new false alarms (mean 0.52% to 0.53%). It fails the limit of 5 REVIEW per day on GraphTunnel, which v3 and v6 alone already break. The harmless wildcard test there ran only once; a second run on the same day would give roughly 5% false positives. v3 and v6 stay the final detectors until the blind tests.
+Source: report section 5.25, `results/tables/v9_summary.csv` and `v9_verdict.json`.
+
 ## Final summary (models frozen 2026-12-19)
 Three values: Logistic Regression / Random Forest / XGBoost.
 

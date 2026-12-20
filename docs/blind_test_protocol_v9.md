@@ -34,4 +34,18 @@ Each is reported as pass or fail. v9 is called successful only if all three pass
 - Bursts made of ordinary words stay missed.
 
 ## 6. Frozen files of v9
-Not frozen yet.
+Frozen on 2026-12-20, before the capture was read and before any lab traffic existed. v9 failed one of its four conditions in development (docs/v9_plan.md, section 8), so by section 1 both scores are information only. Targets and expectations stay as written. Its own configuration: new names scoring 0.5 or more, 10 minutes, at least 8 names, no limit of the source. The frozen files of v8, v7 and the main protocol are checked too.
+
+Scoring of the own traffic, once, after the raw tables of v3, v5, v6, v7 and v8 are committed: `python -I scripts/run_isolated.py src.v9.own`. With `--check-only` it does not read the capture.
+
+| File | git blob id |
+|---|---|
+| `src/v9/core.py` | `64f8e524c00134412d53db065d331d902bf22e84` |
+| `src/v9/bench.py` | `348305b200402eb2c7c6beac308be5bef82413ee` |
+| `src/v9/tables.py` | `686b462384509bc0f21518d42f3514d04c3fa704` |
+| `src/v9/checks.py` | `3a7b24ef793aa31d63c3a81389bcfdd2d2036c35` |
+| `src/v9/select.py` | `c1e567edfe55b486e5a7697deb10d703408c0324` |
+| `src/v9/final.py` | `346b47a02e761dc06aef17ede4b0f9af4ed0b05f` |
+| `src/v9/own.py` | `574737d26822efda845ad0cba66ba1948a897328` |
+| `results/tables/v9_checks.csv` | `7bdf9df58c5e1bca5183c4268e329b2afbe54b68` |
+| `results/tables/v9_selection.json` | `147c8eb33fd30d25d067b09ce7da737fb7947ba2` |

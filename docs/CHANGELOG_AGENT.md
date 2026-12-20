@@ -157,3 +157,7 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 ## Detector v8 (2026-12-20)
 - Amendment for the own-traffic and the Docker lab test, plan, feature checks, selection, outer test and raw results, each committed in this order.
 - v8 does not beat v3+v6: 4 points more detection, but 5.3% false positives on GraphTunnel. It is frozen for one score in each blind test, for information. v3, v5, v6, v7, their protocols and the capture are unchanged.
+
+## Detector v9 (2026-12-20)
+- Amendment for the own-traffic and the lab test, plan, feature checks, selection, outer test and raw results, each committed in this order.
+- v9 fails the REVIEW limit on GraphTunnel and is not adopted; the other three conditions hold. It is frozen for one score in each blind test. v3, v5, v6, v7, v8, their protocols and the capture are unchanged.

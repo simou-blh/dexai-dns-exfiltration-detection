@@ -719,6 +719,27 @@ Plan, expectations and result: `docs/v8_plan.md`. Nothing here is blind: v8 was 
 
 Source: `results/tables/v8_outer_benign.csv` and `v8_outer_tunnels.csv` (raw), `v8_summary.csv`, `v8_verdict.json`, `v8_checks.csv`, `v8_inner.csv`, `v8_selection.json`.
 
+### 5.25 Detector v9: abstention on bursts (development test; fails one of four conditions)
+Plan, expectations and result: `docs/v9_plan.md`. Nothing here is blind: v9 answers the failures of v7 and v8 on the same networks.
+
+**Method.** v3 and v6 keep their decisions. One burst of encoded names from a source to a domain within 10 minutes is REVIEW, never MALICIOUS. A second burst to the same domain, after at least 30 quiet minutes and within 24 hours, is MALICIOUS. Cutoff and floor are chosen on the other networks, the choice was locked, and the outer test ran once on tunnels with new seeds.
+
+| Network held out | Alert FP: v3+v6 | v9 | REVIEW per source and day: v3+v6 | v9 | Tool bursts MALICIOUS: v3+v6 | v9 | Tool bursts REVIEW: v3+v6 | v9 |
+|---|---|---|---|---|---|---|---|---|
+| CIC | 0.03% | 0.03% | 2.8 | 2.8 | 2% | 85% | 98% | 15% |
+| UFU | 0.17% | 0.17% | 3.4 | 3.4 | 43% | 89% | 57% | 11% |
+| Tu | 0.90% | 0.92% | 2.4 | 2.4 | 36% | 91% | 64% | 9% |
+| GraphTunnel | 0.99% | 0.99% | **584** | **587** | 55% | 92% | 45% | 9% |
+| Mean | 0.52% | 0.53% | | | 34% | **89%** | 66% | 11% |
+
+- **v9 fails the limit of 5 REVIEW per source and day on GraphTunnel, so v3+v6 stays final.** v3+v6 alone already break that limit there: v6 calls nearly all 235 wildcard units REVIEW. v9 adds one.
+- The other conditions hold: false positives stay under 1% everywhere, 100% of the SYNTHETIC tool bursts are flagged, and 98% at their first burst.
+- **The gain is in the answer, not in the share flagged.** v3+v6 already flag 90% of the tunnels as MALICIOUS or REVIEW, and v9 flags the same 90%. Bursts that repeat move from REVIEW to MALICIOUS: 34% to 89%.
+- **Limit:** the wildcard test of GraphTunnel ran once. Run twice in a day, it would give roughly 5% false positives. A tunnel with one burst a day, or a new domain each time, never gets more than REVIEW.
+- Bursts of ordinary words never become alerts.
+
+Source: `results/tables/v9_outer_benign.csv` and `v9_outer_tunnels.csv` (raw), `v9_summary.csv`, `v9_verdict.json`, `v9_checks.csv`, `v9_inner.csv`, `v9_selection.json`.
+
 ## 6. Hypotheses
 | | Verdict | Evidence |
 |---|---|---|

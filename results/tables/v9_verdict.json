@@ -1,0 +1,14 @@
+{
+  "conditions": {
+    "false_positives": true,
+    "review": false,
+    "bursts_flagged": true,
+    "feature_checks": true
+  },
+  "v9_succeeds": false,
+  "flagged": {
+    "tool bursts": 1.0,
+    "one tool burst": 0.9788,
+    "word bursts": 0.7073
+  }
+}

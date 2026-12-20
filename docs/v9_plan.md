@@ -1,5 +1,7 @@
 # Plan of detector v9
 
+**Outcome: v9 fails one of its four conditions, the REVIEW limit on GraphTunnel, which v3+v6 alone already break. By the rule fixed here, v3+v6 stays final.** The other three conditions hold. Result in section 8; sections 1 to 7 are as committed before the tests.
+
 Written on 2026-12-20, after the amendment ([blind_test_protocol_v9.md](blind_test_protocol_v9.md)) and **before any v9 code was run**. v3, v5, v6, v7, v8, their results and protocols do not change; v9 is separate code in `src/v9/` that calls them. The own-traffic capture is not opened.
 
 **Everything here is development, not blind.** The design answers the failures of v7 and v8 on these same networks.
@@ -48,3 +50,42 @@ Otherwise v9 fails, v3+v6 stays final, and the report says so. Word bursts are r
 - Tool bursts: over 80% flagged, mostly MALICIOUS because they repeat. First burst alone: 70 to 95%, nearly all REVIEW.
 - Word bursts, slow tools, steady words: no change.
 - Chance that all four hold: one in ten. The useful question is what abstention buys on the three other networks, and at what price in REVIEW.
+
+## 8. Result (development, not blind; outer test run once, raw results in commit d202693)
+**Checks:** 80 of 96 candidates pass, with a wide margin (worst length rho 0.42, worst place AUC 0.52). The plan said 84 candidates; with both settings of "new" there are 8 variants of 10 minutes, 96 candidates, and 12 of them had failed in v8.
+
+**Selection:** a sensitive setting passes in every fold: score 0.5, 10 minutes, floor 8, no limit of the source (new names only, except with UFU held out). On GraphTunnel no candidate can meet the REVIEW limit, so it was left out of that step, as planned.
+
+| Network held out | Alert FP: v3+v6 | v9 | REVIEW per source and day: v3+v6 | v9 | Tool bursts MALICIOUS: v3+v6 | v9 | Tool bursts REVIEW: v3+v6 | v9 |
+|---|---|---|---|---|---|---|---|---|
+| CIC | 0.03% | 0.03% | 2.8 | 2.8 | 2% | 85% | 98% | 15% |
+| UFU | 0.17% | 0.17% | 3.4 | 3.4 | 43% | 89% | 57% | 11% |
+| Tu | 0.90% | 0.92% | 2.4 | 2.4 | 36% | 91% | 64% | 9% |
+| GraphTunnel | 0.99% | 0.99% | **584** | **587** | 55% | 92% | 45% | 9% |
+| Mean | 0.52% | 0.53% | | | 34% | **89%** | 66% | 11% |
+
+Tool bursts have SYNTHETIC timing, three bursts a day. The parts may miss 100% by rounding.
+
+| Mean of the four networks | MALICIOUS: v3+v6 | v9 | REVIEW: v3+v6 | v9 |
+|---|---|---|---|---|
+| Recorded tools | 90% | 90% | 10% | 10% |
+| Slow tools | 98% | 98% | 2% | 2% |
+| Tool bursts, three a day | 34% | **89%** | 66% | 11% |
+| First tool burst alone | 29% | 29% | 56% | **69%** |
+| Words, steady | 77% | 77% | 2% | 2% |
+| Word bursts | 1% | 1% | 70% | 70% |
+| Five sets (without the first burst alone) | 60% | **71%** | 30% | 19% |
+
+**Conditions of section 6:** alert FP holds (worst 0.99%), bursts flagged holds (100% with three bursts, 98% at the first), checks hold, **REVIEW fails** (587 per source and day on GraphTunnel, limit 5). So v9 fails.
+
+**Why, and what the numbers hide; nothing was changed because of it:**
+- **The REVIEW failure is not new.** v6 alone already gives REVIEW to 228 of the 235 wildcard units, in two hours. v9 adds one. The rate per day is stretched from 9 recorded hours, so read it as "a wildcard test floods the reviewer".
+- **The low FP on GraphTunnel is partly luck.** The wildcard test ran once, for two hours, over 234 domains, so nearly every domain had one burst. **If the same test ran again within 24 hours, 232 units would become MALICIOUS, roughly 5% of that network.** v9 tolerates a wildcard test once, not twice.
+- The margin there is also thin: 48 false alarms in 4,871 units; a 49th breaks 1%.
+- **v3+v6 already flagged most bursts as REVIEW.** The share flagged over the five sets is 90% before and after. What v9 changes is mostly the answer: bursts that repeat move from REVIEW to MALICIOUS. At the first burst alone, the share flagged rises from 86% to 98%.
+- Added false alarms: 3 units on Tu, none elsewhere. Tu with some tools left out is at 1.04% (v3+v6: 1.03%).
+- Word bursts are flagged (71%) by the doubts of v6, not by v9, and never become alerts.
+
+**Expectations:** right about CIC, UFU, Tu, the REVIEW on GraphTunnel and the first burst. Wrong about new alerts on GraphTunnel (a few expected, none came) and about the chance of a useful result: three of four conditions hold.
+
+**What it means:** this is the first of the three burst layers that closes a good part of the hole without more false alarms in development. It is not adopted, because the condition was fixed before. The blind tests decide whether it is worth more.

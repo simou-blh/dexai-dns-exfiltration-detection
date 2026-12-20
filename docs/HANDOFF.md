@@ -307,3 +307,11 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - Order of the code: `src.v8.encoded benign_1 ... benign_11 tunnels_dev outer8` (about 20 minutes), `src.v8.checks`, `src.v8.select`, `src.v8.outer`, `src.v8.summary`. It reads the tables of v7 in `data/processed/v7/`.
 - Nothing failed twice. One crash in the checks (read-only array) was fixed before any number was seen. A slow recount of 192 cells agreed with the tables.
 - If someone continues: names and counts cannot tell the wildcard test of GraphTunnel from a burst tunnel. Whether such scripted traffic should count as ordinary benign traffic is a decision for the owner, to be written down before the next detector, not after.
+
+## 37. Detector v9 (2026-12-20): better on bursts, fails the REVIEW limit
+- **v3+v6 stays final.** v9 = v3 + v6, one burst of encoded names is REVIEW, a second one within 24 hours is MALICIOUS. Report 5.25, plan and result in `docs/v9_plan.md`, amendment and frozen files in `docs/blind_test_protocol_v9.md`.
+- **When the capture is finished:** the steps of section 36, then `python -I scripts/run_isolated.py src.v9.own` once and commit `blind_own_v9.csv` and `blind_own_v9_tunnels.csv`, then the summary. The script refuses to run before the tables of v8 are committed.
+- The Docker lab still needs its own protocol and a loader. REVIEW counts as flagged for v9, not for v8.
+- Order of the code: `src.v9.tables` (about 10 minutes), `src.v9.checks`, `src.v9.select`, `src.v9.outer`, `src.v9.summary`. It reads the tables of v7 and v8 in `data/processed/v7/`.
+- Nothing failed twice. A slow recount of the burst numbers agreed in 12 of 12 tables. The plan counted 84 candidates; there are 96, of which 80 passed the checks.
+- Not solved: a wildcard test that runs twice a day, a tunnel with one burst a day or a new domain each time, bursts of ordinary words, and the many REVIEWs of v6.
