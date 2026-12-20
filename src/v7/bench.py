@@ -90,7 +90,8 @@ class Bench:
     def __init__(self, part):
         self.data = Networks(pd.read_parquet(v6t.folder() / "benign.parquet"))
         self.benign = {n: Benign(n, self.data) for n in NETS}
-        self.tunnels = Tunnels(part)
+        self.tunnels = Tunnels(part)                             # these are judged
+        self.train = self.tunnels if part == "dev" else Tunnels("dev")       # only development tunnels may train
         self.rules = json.loads((OUT_DIR / "v6_selection.json").read_text(encoding="utf-8"))
         self.limits = lru_cache(maxsize=None)(self._fit)
 
@@ -101,7 +102,7 @@ class Bench:
         """Model (None for the plain count) and conformal limits, from the networks S without the tunnels of `tool`."""
         model, parts = None, {}
         if kind != "count":
-            t = self.tunnels
+            t = self.train
             group = t.fold[t.at]
             keep = np.isin(t.set[t.at], TRAIN_SETS) & (group != tool) & (group != NONE)
             X, g = [t.F[keep]], [group[keep]]

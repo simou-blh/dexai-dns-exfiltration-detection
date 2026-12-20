@@ -100,3 +100,41 @@ def test_v7_uses_only_features_that_passed_and_never_opens_the_capture():
         if f.name != "own.py":                                   # the scoring of the blind test, run once, later
             names = {n.value for n in ast.walk(ast.parse(f.read_text(encoding="utf-8"))) if isinstance(n, ast.Constant) and isinstance(n.value, str)}
             assert not any("own_capture" in s or s == "queries.csv" for s in names), f.name
+
+
+def test_own_tunnels_lie_in_recorded_hours_after_the_baseline():
+    from src.v7 import own
+    hours = np.r_[0:30, 40:60]                                   # 50 recorded hours with a gap
+    ev = pd.DataFrame({"ts": 1e9 + np.repeat(hours, 3) * 3600.0 + np.tile([0.0, 5.0, 3599.0], len(hours)), "src": 0, "name": "a.example.com"})
+    t, cells = own.injected(ev)
+    h = np.unique((t["ts"] - ev["ts"].min()) // 3600)
+    assert set(h) <= set(hours[24:]) and len(cells) == 300 + 240 and cells["id"].is_unique
+    assert t["name"].str.endswith(".test").all() and set(t["id"]) == set(cells["id"])
+
+
+def test_own_scoring_needs_frozen_files_and_the_first_test(monkeypatch, tmp_path):
+    from src.v7 import own
+    protocol = tmp_path / "p.md"
+    protocol.write_text("## 5. Frozen files of v7\nnothing yet\n", encoding="utf-8")
+    monkeypatch.setattr(own, "PROTOCOL", protocol)
+    with pytest.raises(SystemExit, match="not frozen"):
+        own.main(False)
+    monkeypatch.setattr(own, "frozen", lambda: {"src/v7/core.py": "x"})
+    monkeypatch.setattr(own, "check_frozen", lambda ids: [])
+    monkeypatch.setattr(own, "PATHS", {"v7": tmp_path / "a.csv"})
+    monkeypatch.setattr(own, "committed", lambda p: False)
+    with pytest.raises(SystemExit, match="score v3, v5 and v6 first"):
+        own.main(False)
+    (tmp_path / "a.csv").write_text("x", encoding="utf-8")
+    with pytest.raises(SystemExit, match="already scored"):
+        own.main(False)
+
+
+def test_the_outer_tunnels_never_train():
+    from src.v7.folds import folder
+    if not (folder() / "tunnels_outer" / "votes.parquet").exists():
+        pytest.skip("the tables are not in the repository")
+    from src.v7.bench import Bench
+    S = ("UFU", "Tu")
+    a, b = (Bench(p).limits("count and rhythm", S, "iodine")[0][-1] for p in ("dev", "outer"))
+    assert np.array_equal(a.coef_, b.coef_) and np.array_equal(a.intercept_, b.intercept_)
