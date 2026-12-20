@@ -315,3 +315,13 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - Order of the code: `src.v9.tables` (about 10 minutes), `src.v9.checks`, `src.v9.select`, `src.v9.outer`, `src.v9.summary`. It reads the tables of v7 and v8 in `data/processed/v7/`.
 - Nothing failed twice. A slow recount of the burst numbers agreed in 12 of 12 tables. The plan counted 84 candidates; there are 96, of which 80 passed the checks.
 - Not solved: a wildcard test that runs twice a day, a tunnel with one burst a day or a new domain each time, bursts of ordinary words, and the many REVIEWs of v6.
+
+## 38. Detector v10 (2026-12-20): name structure, fails
+- **v3+v6 stays final.** Report 5.26, error analysis in `docs/v10_error_analysis.md`, plan and result in `docs/v10_plan.md`, amendment and frozen files in `docs/blind_test_protocol_v10.md`.
+- **When the capture is finished:** the steps of section 37, then `python -I scripts/run_isolated.py src.v10.own` once and commit `blind_own_v10.csv` and `blind_own_v10_tunnels.csv`, then the summary. **The final layer of v10 can never alert, so its counts will equal those of v3+v6.**
+- "Detected" means MALICIOUS for v10. With REVIEW counted, v3+v6 already reach 100% on the three target tools.
+- Order of the code: `src.v10.errors`, `src.v10.tables outer | tunnels_dev | benign | tunnels_outer10` (about 13 minutes for `outer`), `src.v10.checks`, `src.v10.select` (7 minutes), `src.v10.outer`, `src.v10.summary`, `src.v10.final`, `src.v10.diagnostic`. The model in `data/processed/v10/` is git-ignored and checked against `v10_final_reference.json`.
+- Nothing failed twice. The selection stopped once, before any result, because CIC has no window with 16 names.
+- Known flaw of v10, not repaired because the test was already run: its limits compare raw scores of separately fitted models. Use percentiles, as v3 does.
+- Not solved: single bursts without more false alarms, the wildcard test of GraphTunnel (it decides every version since v7), words, and 16 or 64 repeated names on Tu.
+- The same four networks have now been used for four burst or structure layers. Another version on them says little; new benign traffic would say more.

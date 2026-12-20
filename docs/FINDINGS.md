@@ -89,6 +89,10 @@ Source: report section 5.24, `results/tables/v8_summary.csv` and `v8_verdict.jso
 Detector v9 keeps v3 and v6, calls one burst of encoded names REVIEW and a second one within 24 hours MALICIOUS. In the development test, tool bursts called MALICIOUS rise from 34% to 89% with almost no new false alarms (mean 0.52% to 0.53%). It fails the limit of 5 REVIEW per day on GraphTunnel, which v3 and v6 alone already break. The harmless wildcard test there ran only once; a second run on the same day would give roughly 5% false positives. v3 and v6 stay the final detectors until the blind tests.
 Source: report section 5.25, `results/tables/v9_summary.csv` and `v9_verdict.json`.
 
+**21. How names are built does not carry over to a new network.**
+Detector v10 looks at all names of a source and domain within 10 minutes. In the development test it fails: false positives on GraphTunnel rise from 0.99% to 3.63%, and ozymandns is detected 76% of the time (target 80%). Six of its eight features failed the shortcut and leak checks. Even with all of them, this design would only go from 60% to 62% detection. v3 and v6 stay final.
+Source: report section 5.26, `results/tables/v10_summary.csv`, `v10_verdict.json` and `v10_diagnostic.csv`.
+
 ## Final summary (models frozen 2026-12-19)
 Three values: Logistic Regression / Random Forest / XGBoost.
 

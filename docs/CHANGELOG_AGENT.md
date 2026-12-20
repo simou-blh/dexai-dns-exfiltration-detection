@@ -161,3 +161,7 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 ## Detector v9 (2026-12-20)
 - Amendment for the own-traffic and the lab test, plan, feature checks, selection, outer test and raw results, each committed in this order.
 - v9 fails the REVIEW limit on GraphTunnel and is not adopted; the other three conditions hold. It is frozen for one score in each blind test. v3, v5, v6, v7, v8, their protocols and the capture are unchanged.
+
+## Detector v10 (2026-12-20)
+- Amendment for the own-traffic and the lab test, error analysis, plan, code, feature checks, selection, outer test and raw results, each committed in this order.
+- v10 fails on false positives (GraphTunnel 3.63%) and on ozymandns (76%), and is not adopted. Its final layer never alerts. It is frozen for one score in each blind test, for information. v3, v5 to v9, their protocols and the capture are unchanged.

@@ -63,6 +63,7 @@ Instead of forcing every DNS observation into *benign* or *malicious*, DEXAI add
 18. **A third layer for short bursts did not help.** Detector v7 looks at 5-minute windows and sends disagreements to REVIEW. In development it detects 45% of the tunnels on average, against 60% for v3 and v6 together, so v3 and v6 stay final. Tunnels that speak for only 5 to 10 minutes are still mostly missed.
 19. **Counting only names that look encoded did not close that hole.** Detector v8 adds such a count and never lowers an alert of v3 or v6. In development it detects 64% of the tunnels on average against 60%, but with 5.3% false positives on GraphTunnel, whose harmless "wildcard" names are long and random. v3 and v6 stay final.
 20. **Asking a person about one burst and alerting on the second works better, but fails one limit.** In development, detector v9 calls 89% of the repeated tool bursts malicious (v3 and v6: 34%) with almost no new false alarms. It breaks the limit of 5 reviews per day on GraphTunnel, as v3 and v6 alone already do, so it is not adopted. A harmless wildcard test that runs twice a day would still fool it.
+21. **How a tool builds its names is a weak clue on a new network.** Detector v10 judges all names of a domain within 10 minutes together. In development it fails: 3.6% false positives on GraphTunnel, and one of three target tools under 80%. Six of its eight features failed the shortcut and leak checks, and keeping them would hardly have helped. Version 3 plus version 6 stays final.
 
 ### Final results (models frozen 2026-12-19)
 

@@ -1,0 +1,221 @@
+tool,net,method,recorded,slow tools,tool bursts,malicious,review,recordings
+DNSExfiltrator,CIC,structure layer,1.0,0.0,1.0,0.66667,0.0,13
+DNSExfiltrator,CIC,v10,1.0,1.0,1.0,1.0,0.0,13
+DNSExfiltrator,CIC,v3,1.0,0.0,0.0,0.33333,0.0,13
+DNSExfiltrator,CIC,v3+v6,1.0,1.0,0.0,0.66667,0.33333,13
+DNSExfiltrator,CIC,v6,0.46154,1.0,0.0,0.48718,0.51282,13
+DNSExfiltrator,GraphTunnel,structure layer,0.0,0.0,0.0,0.0,0.83333,13
+DNSExfiltrator,GraphTunnel,v10,1.0,1.0,0.53846,0.84615,0.15385,13
+DNSExfiltrator,GraphTunnel,v3,1.0,0.0,0.5,0.5,0.0,13
+DNSExfiltrator,GraphTunnel,v3+v6,1.0,1.0,0.53846,0.84615,0.15385,13
+DNSExfiltrator,GraphTunnel,v6,0.46154,1.0,0.11538,0.52564,0.47436,13
+DNSExfiltrator,Tu,structure layer,0.0,0.0,0.0,0.0,0.0,13
+DNSExfiltrator,Tu,v10,1.0,1.0,0.03846,0.67949,0.32051,13
+DNSExfiltrator,Tu,v3,1.0,0.0,0.03846,0.34615,0.0,13
+DNSExfiltrator,Tu,v3+v6,1.0,1.0,0.03846,0.67949,0.32051,13
+DNSExfiltrator,Tu,v6,0.30769,1.0,0.0,0.4359,0.5641,13
+DNSExfiltrator,UFU,structure layer,0.0,0.0,0.0,0.0,0.0,13
+DNSExfiltrator,UFU,v10,1.0,1.0,0.5,0.83333,0.16667,13
+DNSExfiltrator,UFU,v3,1.0,0.0,0.5,0.5,0.0,13
+DNSExfiltrator,UFU,v3+v6,1.0,1.0,0.5,0.83333,0.16667,13
+DNSExfiltrator,UFU,v6,0.30769,1.0,0.0,0.4359,0.5641,13
+cobaltstrike,CIC,structure layer,0.57143,0.0,0.92857,0.5,0.0,7
+cobaltstrike,CIC,v10,1.0,1.0,0.92857,0.97619,0.02381,7
+cobaltstrike,CIC,v3,1.0,0.0,0.0,0.33333,0.0,7
+cobaltstrike,CIC,v3+v6,1.0,1.0,0.0,0.66667,0.33333,7
+cobaltstrike,CIC,v6,0.0,1.0,0.0,0.33333,0.66667,7
+cobaltstrike,GraphTunnel,structure layer,0.0,0.0,0.0,0.0,0.80952,7
+cobaltstrike,GraphTunnel,v10,1.0,1.0,0.42857,0.80952,0.19048,7
+cobaltstrike,GraphTunnel,v3,1.0,0.0,0.42857,0.47619,0.0,7
+cobaltstrike,GraphTunnel,v3+v6,1.0,1.0,0.42857,0.80952,0.19048,7
+cobaltstrike,GraphTunnel,v6,0.14286,1.0,0.07143,0.40476,0.59524,7
+cobaltstrike,Tu,structure layer,0.0,0.0,0.0,0.0,0.0,7
+cobaltstrike,Tu,v10,1.0,0.92857,0.07143,0.66667,0.28571,7
+cobaltstrike,Tu,v3,1.0,0.0,0.07143,0.35714,0.0,7
+cobaltstrike,Tu,v3+v6,1.0,0.92857,0.07143,0.66667,0.28571,7
+cobaltstrike,Tu,v6,0.0,0.92857,0.0,0.30952,0.64286,7
+cobaltstrike,UFU,structure layer,0.0,0.0,0.0,0.0,0.0,7
+cobaltstrike,UFU,v10,1.0,1.0,0.35714,0.78571,0.21429,7
+cobaltstrike,UFU,v3,1.0,0.0,0.35714,0.45238,0.0,7
+cobaltstrike,UFU,v3+v6,1.0,1.0,0.35714,0.78571,0.21429,7
+cobaltstrike,UFU,v6,0.0,1.0,0.0,0.33333,0.66667,7
+det,CIC,structure layer,1.0,0.5,1.0,0.83333,0.0,1
+det,CIC,v10,1.0,1.0,1.0,1.0,0.0,1
+det,CIC,v3,1.0,0.0,0.0,0.33333,0.0,1
+det,CIC,v3+v6,1.0,1.0,0.0,0.66667,0.33333,1
+det,CIC,v6,0.0,1.0,0.0,0.33333,0.66667,1
+det,GraphTunnel,structure layer,0.0,0.0,0.0,0.0,0.83333,1
+det,GraphTunnel,v10,1.0,1.0,0.5,0.83333,0.16667,1
+det,GraphTunnel,v3,1.0,0.0,0.5,0.5,0.0,1
+det,GraphTunnel,v3+v6,1.0,1.0,0.5,0.83333,0.16667,1
+det,GraphTunnel,v6,1.0,1.0,0.0,0.66667,0.33333,1
+det,Tu,structure layer,0.0,0.0,0.0,0.0,0.0,1
+det,Tu,v10,1.0,1.0,0.0,0.66667,0.33333,1
+det,Tu,v3,1.0,0.0,0.0,0.33333,0.0,1
+det,Tu,v3+v6,1.0,1.0,0.0,0.66667,0.33333,1
+det,Tu,v6,0.0,1.0,0.0,0.33333,0.66667,1
+det,UFU,structure layer,0.0,0.0,0.0,0.0,0.0,1
+det,UFU,v10,1.0,1.0,0.5,0.83333,0.16667,1
+det,UFU,v3,1.0,0.0,0.5,0.5,0.0,1
+det,UFU,v3+v6,1.0,1.0,0.5,0.83333,0.16667,1
+det,UFU,v6,0.0,1.0,0.0,0.33333,0.66667,1
+dns2tcp,CIC,structure layer,0.05263,0.44737,0.67105,0.39035,0.0,38
+dns2tcp,CIC,v10,0.60526,1.0,0.67105,0.75877,0.24123,38
+dns2tcp,CIC,v3,0.57895,0.0,0.0,0.19298,0.0,38
+dns2tcp,CIC,v3+v6,0.60526,0.84211,0.0,0.48246,0.51754,38
+dns2tcp,CIC,v6,0.02632,0.84211,0.0,0.28947,0.71053,38
+dns2tcp,GraphTunnel,structure layer,0.05263,0.31579,0.60526,0.32456,0.0307,38
+dns2tcp,GraphTunnel,v10,1.0,0.96053,0.84211,0.93421,0.06579,38
+dns2tcp,GraphTunnel,v3,1.0,0.0,0.5,0.5,0.0,38
+dns2tcp,GraphTunnel,v3+v6,1.0,0.94737,0.52632,0.82456,0.17544,38
+dns2tcp,GraphTunnel,v6,0.02632,0.94737,0.03947,0.33772,0.66228,38
+dns2tcp,Tu,structure layer,0.0,0.0,0.0,0.0,0.0,38
+dns2tcp,Tu,v10,1.0,0.78947,0.5,0.76316,0.23684,38
+dns2tcp,Tu,v3,1.0,0.0,0.5,0.5,0.0,38
+dns2tcp,Tu,v3+v6,1.0,0.78947,0.5,0.76316,0.23684,38
+dns2tcp,Tu,v6,0.0,0.78947,0.0,0.26316,0.73684,38
+dns2tcp,UFU,structure layer,0.0,0.0,0.0,0.0,0.0,38
+dns2tcp,UFU,v10,1.0,0.78947,0.5,0.76316,0.23684,38
+dns2tcp,UFU,v3,1.0,0.0,0.5,0.5,0.0,38
+dns2tcp,UFU,v3+v6,1.0,0.78947,0.5,0.76316,0.23684,38
+dns2tcp,UFU,v6,0.0,0.78947,0.0,0.26316,0.73684,38
+dnscat2,CIC,structure layer,0.625,0.29167,0.75,0.55556,0.0,24
+dnscat2,CIC,v10,1.0,0.95833,0.75,0.90278,0.09722,24
+dnscat2,CIC,v3,0.83333,0.0,0.0,0.27778,0.0,24
+dnscat2,CIC,v3+v6,0.95833,0.9375,0.0,0.63194,0.36806,24
+dnscat2,CIC,v6,0.125,0.9375,0.0,0.35417,0.64583,24
+dnscat2,GraphTunnel,structure layer,0.0,0.0,0.0,0.0,0.83333,24
+dnscat2,GraphTunnel,v10,1.0,1.0,0.54167,0.84722,0.15278,24
+dnscat2,GraphTunnel,v3,1.0,0.0,0.5,0.5,0.0,24
+dnscat2,GraphTunnel,v3+v6,1.0,1.0,0.54167,0.84722,0.15278,24
+dnscat2,GraphTunnel,v6,0.16667,1.0,0.08333,0.41667,0.58333,24
+dnscat2,Tu,structure layer,0.0,0.0,0.0,0.0,0.0,24
+dnscat2,Tu,v10,1.0,0.91667,0.08333,0.66667,0.33333,24
+dnscat2,Tu,v3,1.0,0.0,0.08333,0.36111,0.0,24
+dnscat2,Tu,v3+v6,1.0,0.91667,0.08333,0.66667,0.33333,24
+dnscat2,Tu,v6,0.125,0.91667,0.0,0.34722,0.65278,24
+dnscat2,UFU,structure layer,0.0,0.0,0.0,0.0,0.0,24
+dnscat2,UFU,v10,1.0,0.91667,0.5,0.80556,0.19444,24
+dnscat2,UFU,v3,1.0,0.0,0.5,0.5,0.0,24
+dnscat2,UFU,v3+v6,1.0,0.91667,0.5,0.80556,0.19444,24
+dnscat2,UFU,v6,0.125,0.91667,0.0,0.34722,0.65278,24
+dnspot,CIC,structure layer,1.0,0.0,1.0,0.66667,0.0,1
+dnspot,CIC,v10,1.0,1.0,1.0,1.0,0.0,1
+dnspot,CIC,v3,1.0,0.0,0.0,0.33333,0.0,1
+dnspot,CIC,v3+v6,1.0,1.0,0.0,0.66667,0.33333,1
+dnspot,CIC,v6,0.0,1.0,0.0,0.33333,0.66667,1
+dnspot,GraphTunnel,structure layer,1.0,0.0,1.0,0.66667,0.16667,1
+dnspot,GraphTunnel,v10,1.0,1.0,1.0,1.0,0.0,1
+dnspot,GraphTunnel,v3,1.0,0.0,0.5,0.5,0.0,1
+dnspot,GraphTunnel,v3+v6,1.0,1.0,0.5,0.83333,0.16667,1
+dnspot,GraphTunnel,v6,1.0,1.0,0.0,0.66667,0.33333,1
+dnspot,Tu,structure layer,0.0,0.0,0.0,0.0,0.0,1
+dnspot,Tu,v10,1.0,1.0,0.5,0.83333,0.16667,1
+dnspot,Tu,v3,1.0,0.5,0.5,0.66667,0.0,1
+dnspot,Tu,v3+v6,1.0,1.0,0.5,0.83333,0.16667,1
+dnspot,Tu,v6,0.0,1.0,0.0,0.33333,0.66667,1
+dnspot,UFU,structure layer,0.0,0.0,0.0,0.0,0.0,1
+dnspot,UFU,v10,1.0,1.0,0.5,0.83333,0.16667,1
+dnspot,UFU,v3,1.0,0.0,0.5,0.5,0.0,1
+dnspot,UFU,v3+v6,1.0,1.0,0.5,0.83333,0.16667,1
+dnspot,UFU,v6,0.0,1.0,0.0,0.33333,0.66667,1
+dnsshell,CIC,structure layer,1.0,0.16667,0.83333,0.66667,0.0,3
+dnsshell,CIC,v10,1.0,1.0,0.83333,0.94444,0.05556,3
+dnsshell,CIC,v3,0.33333,0.0,0.16667,0.16667,0.0,3
+dnsshell,CIC,v3+v6,0.33333,1.0,0.16667,0.5,0.5,3
+dnsshell,CIC,v6,0.0,1.0,0.0,0.33333,0.66667,3
+dnsshell,GraphTunnel,structure layer,0.0,0.0,0.0,0.0,0.72222,3
+dnsshell,GraphTunnel,v10,0.66667,1.0,0.33333,0.66667,0.33333,3
+dnsshell,GraphTunnel,v3,0.66667,0.0,0.33333,0.33333,0.0,3
+dnsshell,GraphTunnel,v3+v6,0.66667,1.0,0.33333,0.66667,0.33333,3
+dnsshell,GraphTunnel,v6,0.0,1.0,0.0,0.33333,0.66667,3
+dnsshell,Tu,structure layer,0.0,0.0,0.0,0.0,0.0,3
+dnsshell,Tu,v10,1.0,1.0,0.83333,0.94444,0.05556,3
+dnsshell,Tu,v3,1.0,0.33333,0.83333,0.72222,0.0,3
+dnsshell,Tu,v3+v6,1.0,1.0,0.83333,0.94444,0.05556,3
+dnsshell,Tu,v6,0.0,1.0,0.0,0.33333,0.66667,3
+dnsshell,UFU,structure layer,0.0,0.0,0.0,0.0,0.0,3
+dnsshell,UFU,v10,1.0,1.0,0.33333,0.77778,0.22222,3
+dnsshell,UFU,v3,1.0,0.0,0.33333,0.44444,0.0,3
+dnsshell,UFU,v3+v6,1.0,1.0,0.33333,0.77778,0.22222,3
+dnsshell,UFU,v6,0.0,1.0,0.0,0.33333,0.66667,3
+iodine,CIC,structure layer,0.0,0.0,0.0,0.0,0.0,144
+iodine,CIC,v10,0.84028,1.0,0.0,0.61343,0.38657,144
+iodine,CIC,v3,0.84028,0.0,0.0,0.28009,0.00231,144
+iodine,CIC,v3+v6,0.84028,1.0,0.0,0.61343,0.38657,144
+iodine,CIC,v6,0.0,1.0,0.0,0.33333,0.66667,144
+iodine,GraphTunnel,structure layer,0.03472,0.06944,0.05903,0.0544,0.0,144
+iodine,GraphTunnel,v10,1.0,1.0,0.55903,0.85301,0.14699,144
+iodine,GraphTunnel,v3,1.0,0.0,0.5,0.5,0.0,144
+iodine,GraphTunnel,v3+v6,1.0,1.0,0.53819,0.84606,0.15394,144
+iodine,GraphTunnel,v6,0.00694,1.0,0.08681,0.36458,0.63542,144
+iodine,Tu,structure layer,0.0,0.0,0.0,0.0,0.0,144
+iodine,Tu,v10,1.0,1.0,0.10764,0.70255,0.29745,144
+iodine,Tu,v3,1.0,0.0,0.10764,0.36921,0.0,144
+iodine,Tu,v3+v6,1.0,1.0,0.10764,0.70255,0.29745,144
+iodine,Tu,v6,0.0,1.0,0.0,0.33333,0.66667,144
+iodine,UFU,structure layer,0.0,0.0,0.0,0.0,0.0,144
+iodine,UFU,v10,1.0,1.0,0.5,0.83333,0.16667,144
+iodine,UFU,v3,1.0,0.0,0.5,0.5,0.0,144
+iodine,UFU,v3+v6,1.0,1.0,0.5,0.83333,0.16667,144
+iodine,UFU,v6,0.0,1.0,0.0,0.33333,0.66667,144
+ozymandns,CIC,structure layer,0.0,0.0,0.0,0.0,0.38889,3
+ozymandns,CIC,v10,0.33333,1.0,0.0,0.44444,0.55556,3
+ozymandns,CIC,v3,0.33333,0.0,0.0,0.11111,0.0,3
+ozymandns,CIC,v3+v6,0.33333,1.0,0.0,0.44444,0.55556,3
+ozymandns,CIC,v6,0.0,1.0,0.0,0.33333,0.66667,3
+ozymandns,GraphTunnel,structure layer,0.66667,0.0,0.5,0.38889,0.0,3
+ozymandns,GraphTunnel,v10,1.0,1.0,0.83333,0.94444,0.05556,3
+ozymandns,GraphTunnel,v3,1.0,0.0,0.5,0.5,0.0,3
+ozymandns,GraphTunnel,v3+v6,1.0,1.0,0.66667,0.88889,0.11111,3
+ozymandns,GraphTunnel,v6,0.0,1.0,0.16667,0.38889,0.61111,3
+ozymandns,Tu,structure layer,0.0,0.0,0.0,0.0,0.0,3
+ozymandns,Tu,v10,1.0,1.0,0.5,0.83333,0.16667,3
+ozymandns,Tu,v3,1.0,0.0,0.5,0.5,0.0,3
+ozymandns,Tu,v3+v6,1.0,1.0,0.5,0.83333,0.16667,3
+ozymandns,Tu,v6,0.0,1.0,0.0,0.33333,0.66667,3
+ozymandns,UFU,structure layer,0.0,0.0,0.0,0.0,0.0,3
+ozymandns,UFU,v10,1.0,1.0,0.5,0.83333,0.16667,3
+ozymandns,UFU,v3,1.0,0.0,0.5,0.5,0.0,3
+ozymandns,UFU,v3+v6,1.0,1.0,0.5,0.83333,0.16667,3
+ozymandns,UFU,v6,0.0,1.0,0.0,0.33333,0.66667,3
+tcp-over-dns,CIC,structure layer,1.0,0.25,0.5,0.58333,0.0,2
+tcp-over-dns,CIC,v10,1.0,1.0,0.5,0.83333,0.16667,2
+tcp-over-dns,CIC,v3,1.0,0.0,0.0,0.33333,0.0,2
+tcp-over-dns,CIC,v3+v6,1.0,1.0,0.0,0.66667,0.33333,2
+tcp-over-dns,CIC,v6,0.5,1.0,0.0,0.5,0.5,2
+tcp-over-dns,GraphTunnel,structure layer,1.0,0.0,0.5,0.5,0.33333,2
+tcp-over-dns,GraphTunnel,v10,1.0,1.0,0.5,0.83333,0.16667,2
+tcp-over-dns,GraphTunnel,v3,1.0,0.0,0.5,0.5,0.0,2
+tcp-over-dns,GraphTunnel,v3+v6,1.0,1.0,0.5,0.83333,0.16667,2
+tcp-over-dns,GraphTunnel,v6,1.0,1.0,0.0,0.66667,0.33333,2
+tcp-over-dns,Tu,structure layer,0.0,0.0,0.0,0.0,0.0,2
+tcp-over-dns,Tu,v10,1.0,1.0,0.5,0.83333,0.16667,2
+tcp-over-dns,Tu,v3,1.0,0.25,0.5,0.58333,0.08333,2
+tcp-over-dns,Tu,v3+v6,1.0,1.0,0.5,0.83333,0.16667,2
+tcp-over-dns,Tu,v6,0.0,1.0,0.0,0.33333,0.66667,2
+tcp-over-dns,UFU,structure layer,0.0,0.0,0.0,0.0,0.0,2
+tcp-over-dns,UFU,v10,1.0,1.0,0.5,0.83333,0.16667,2
+tcp-over-dns,UFU,v3,1.0,0.0,0.5,0.5,0.0,2
+tcp-over-dns,UFU,v3+v6,1.0,1.0,0.5,0.83333,0.16667,2
+tcp-over-dns,UFU,v6,0.0,1.0,0.0,0.33333,0.66667,2
+tuns,CIC,structure layer,1.0,0.0,0.0,0.33333,0.0,1
+tuns,CIC,v10,1.0,1.0,0.0,0.66667,0.33333,1
+tuns,CIC,v3,0.0,0.0,0.0,0.0,0.0,1
+tuns,CIC,v3+v6,0.0,1.0,0.0,0.33333,0.66667,1
+tuns,CIC,v6,0.0,1.0,0.0,0.33333,0.66667,1
+tuns,GraphTunnel,structure layer,1.0,0.0,0.0,0.33333,0.5,1
+tuns,GraphTunnel,v10,1.0,1.0,0.5,0.83333,0.16667,1
+tuns,GraphTunnel,v3,1.0,0.0,0.5,0.5,0.0,1
+tuns,GraphTunnel,v3+v6,1.0,1.0,0.5,0.83333,0.16667,1
+tuns,GraphTunnel,v6,0.0,1.0,0.5,0.5,0.5,1
+tuns,Tu,structure layer,0.0,0.0,0.0,0.0,0.0,1
+tuns,Tu,v10,1.0,1.0,0.5,0.83333,0.16667,1
+tuns,Tu,v3,1.0,0.0,0.5,0.5,0.33333,1
+tuns,Tu,v3+v6,1.0,1.0,0.5,0.83333,0.16667,1
+tuns,Tu,v6,0.0,1.0,0.0,0.33333,0.66667,1
+tuns,UFU,structure layer,0.0,0.0,0.0,0.0,0.0,1
+tuns,UFU,v10,0.0,1.0,0.0,0.33333,0.66667,1
+tuns,UFU,v3,0.0,0.0,0.0,0.0,0.0,1
+tuns,UFU,v3+v6,0.0,1.0,0.0,0.33333,0.66667,1
+tuns,UFU,v6,0.0,1.0,0.0,0.33333,0.66667,1

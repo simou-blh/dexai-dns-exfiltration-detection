@@ -1,0 +1,23 @@
+{
+  "conditions": {
+    "false_positives": false,
+    "dns2tcp": true,
+    "ozymandns": false,
+    "dnsshell": true,
+    "mean_detection": true,
+    "feature_checks": true
+  },
+  "v10_succeeds": false,
+  "detected": {
+    "dns2tcp": 0.8048,
+    "ozymandns": 0.7639,
+    "dnsshell": 0.8333
+  },
+  "detected_v3_v6": {
+    "dns2tcp": 0.7083,
+    "ozymandns": 0.75,
+    "dnsshell": 0.7222
+  },
+  "mean_detection": 0.712,
+  "mean_detection_v3_v6": 0.5965
+}

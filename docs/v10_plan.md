@@ -1,5 +1,7 @@
 # Plan of detector v10
 
+**Outcome: v10 fails. False positives on GraphTunnel rise to 3.63% (limit 1%), and ozymandns reaches 76% (target 80%). v3+v6 stays final.** The final layer, fitted on all four networks, can never alert, so the frozen v10 decides exactly like v3+v6. Result in section 8; sections 1 to 7 are as committed before the tests.
+
 Written on 2026-12-20, after the amendment ([blind_test_protocol_v10.md](blind_test_protocol_v10.md)) and the error analysis ([v10_error_analysis.md](v10_error_analysis.md)), and **before any detector code of v10 was run**. v3, v5 to v9, their results and protocols do not change; v10 is separate code in `src/v10/`. The own-traffic capture is not opened.
 
 **Everything here is development, not blind.** It is the fourth attempt on the same four networks, and I had looked at their benign windows before writing this.
@@ -51,5 +53,59 @@ A tunnel is always judged by models without its own tool. Tools v3 never saw (dn
 - Word tunnels and the adversarial tunnels of Tu: no change. They have no chunks, alphabet or counter.
 - All four conditions: one in four.
 
-## 8. Result
-Not run yet.
+## 8. Result (development, not blind; outer test run once, raw results in commit 7bbeb92)
+**Checks: only 2 of 8 features pass**, `labels_same` and `encoded`. The features made for the three tools are out:
+
+| Feature | Result | Why |
+|---|---|---|
+| `length_same`, `alphabet`, `shared` | out | follow name length on UFU (rho 0.79, 0.84, 0.88); `shared` is also lower for tunnels than for benign windows |
+| `shape_same`, `counter`, `log_new` | out | tell two networks apart (AUC 0.94, 0.92, 0.96) |
+| `labels_same` | passes | rho 0.39, place AUC 0.52; but hardly higher for recorded tunnels (AUC 0.59 to 0.70), and lower for bursts in three networks |
+| `encoded` | passes | rho 0.43, place AUC 0.87 |
+
+The limits were fixed before and were not loosened.
+
+**Selection:** every fold chose `labels_same` alone, with the regression. So the layer tested is "at least 8 (or 16) names in 10 minutes, nearly all with the same number of labels". That is hardly a structure detector.
+
+**Outer test.** MALICIOUS only, as fixed in the amendment. Tools: mean of recorded, slow and burst tunnels, always judged without the tool; slow and burst tunnels have SYNTHETIC timing.
+
+| Network held out | Alert FP: v3+v6 | v10 | Mean detection: v3+v6 | v10 | dns2tcp: v3+v6 | v10 | ozymandns: v3+v6 | v10 | dnsshell: v3+v6 | v10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| CIC | 0.03% | 0.10% | 51% | 83% | 48% | 76% | 44% | 44% | 50% | 94% |
+| UFU | 0.17% | 0.17% | 66% | 66% | 76% | 76% | 83% | 83% | 78% | 78% |
+| Tu | 0.90% | 0.90% | 56% | 56% | 76% | 76% | 83% | 83% | 94% | 94% |
+| GraphTunnel | 0.99% | **3.63%** | 66% | 80% | 82% | 93% | 89% | 94% | 67% | 67% |
+| Mean | 0.52% | 1.20% | 60% | 71% | 71% | **80.5%** | 75% | **76.4%** | 72% | **83.3%** |
+
+| Tool (mean of the four networks) | v3+v6 | v10 |
+|---|---|---|
+| dns2tcp | 71% | 80% |
+| ozymandns | 75% | 76% |
+| dnsshell | 72% | 83% |
+| iodine | 75% | 75% |
+| dnscat2 | 74% | 81% |
+| DNSExfiltrator | 76% | 84% |
+| cobaltstrike | 73% | 81% |
+| det | 75% | 83% |
+| dnspot | 79% | 92% |
+| tcp-over-dns | 79% | 83% |
+| tuns | 58% | 67% |
+
+With REVIEW counted, v3+v6 and v10 both flag 99 to 100% of every tool.
+
+**Conditions:** false positives **fail**; ozymandns **fails** (76.4%); dns2tcp (80.5%) and dnsshell (83.3%) hold; mean detection holds (71% against 60%); checks hold. So v10 fails and v3+v6 stays final.
+
+**What the numbers hide:**
+- **The gain and the false alarms come from the same loose limit.** The layer only fires with CIC or GraphTunnel held out. On UFU and Tu it changes nothing at all, because the limit lies above the highest possible score. The dns2tcp target is passed only because of those two networks.
+- **All 129 added false alarms on GraphTunnel are domains of the wildcard test.** Its random names all have the same number of labels.
+- **It does not recognise encodings.** It also calls 77% (CIC) and 65% (GraphTunnel) of the bursts of ordinary words MALICIOUS, because those have equal label counts too.
+- **Whether the layer fires is close to an accident of my design.** In Tu and GraphTunnel, benign windows often reach the highest value of the only feature. The limits come from models fitted on fewer networks, and their raw scores are compared with those of the layer as if they had one scale. They do not: with CIC held out the top score is 0.5475 and the limit 0.5391, so it fires; with Tu held out 0.5781 and 0.5800, so it does not. v3 avoids this by using percentiles; v10 should have.
+- **The final layer is silent.** Fitted on all four networks, its highest possible score is 0.575 and its limit, set by Tu, is 0.578. On recorded Tu traffic it gives the same counts as v3+v6. In the blind tests v10 can only repeat the result of v3+v6.
+- dnsshell and ozymandns have 3 recordings each. The dnsshell gain comes from one network.
+- **The adversarial tunnels of Tu did not improve:** 49% before and after. Only the 16 repeated names with CIC held out moved (0% to 33%).
+
+**Was the idea or the checks to blame? (information only, development tunnels, after the verdict; `src/v10/diagnostic.py`.)** With all 8 features the best candidate keeps GraphTunnel at 0.99%, with mean detection 62% against 60%, dns2tcp 71% (no gain), ozymandns 85% and dnsshell 78%. So the checks did not hide a success of this design. The scale problem above applies here too, so this is not proof that name structure can never help.
+
+**Expectations:** right that GraphTunnel would decide, and that word tunnels on Tu would not move. Wrong about ozymandns (I called over 80% likely). I did not expect the checks to remove six features, or the final layer to be silent.
+
+**Changed during the work, before any result was seen:** a name without a known suffix that ends in "-" lost two characters (fixed, features rebuilt); CIC has no window with 16 names, so a limit that cannot be measured now silences the layer. An independent recount of the structure features agreed on all 2,390 sampled windows.

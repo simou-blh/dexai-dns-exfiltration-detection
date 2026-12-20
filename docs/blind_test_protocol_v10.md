@@ -35,4 +35,19 @@ The lab does not exist yet and needs its own protocol, committed before its firs
 - Chance that all four development targets hold: one in five.
 
 ## 6. Frozen files of v10
-Not frozen yet.
+Frozen on 2026-12-20, before the capture was read and before any lab traffic existed. v10 failed two of its conditions in development (docs/v10_plan.md, section 8), so by section 1 its blind scores are information only. Targets and expectations stay as written. **The final layer can never alert (highest score 0.575, limit 0.578), so its decisions are those of v3 + v6.** The frozen files of v9, v8, v7 and the main protocol are checked too.
+
+Scoring of the own traffic, once, after the raw tables of v3, v5 to v9 are committed: `python -I scripts/run_isolated.py src.v10.own`. With `--check-only` it does not read the capture.
+
+| File | git blob id |
+|---|---|
+| `src/v10/core.py` | `18971b538f6efbc1fc3d05a66dcc7d160e0a0f2b` |
+| `src/v10/bench.py` | `3432dae4525ff094f263ab9df061db1328845715` |
+| `src/v10/tables.py` | `fc24f24307d7817683619fae0acab180a41cb881` |
+| `src/v10/checks.py` | `64babcc0dd86e670a16b4f12476d7ec51ebdb4f8` |
+| `src/v10/select.py` | `2e01c18b3b3c2ae08af48ca24679c4b2056acceb` |
+| `src/v10/final.py` | `0e0e8c7eeba9d8f7b6b91e7a21492b3be47a9bbf` |
+| `src/v10/own.py` | `98f8031cc5580d3bbbbabc1d995c7fd4421b11fa` |
+| `results/tables/v10_checks.csv` | `3decacb1414c4e89810e4f2d7db51bd6e48bcd6e` |
+| `results/tables/v10_selection.json` | `8db161b540830b29eb195e1b2aa59365a0ed987d` |
+| `results/tables/v10_final_reference.json` | `8e62c0cb1363a47c0309847ac1bf66189fedde57` |

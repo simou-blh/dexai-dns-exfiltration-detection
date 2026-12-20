@@ -740,6 +740,30 @@ Plan, expectations and result: `docs/v9_plan.md`. Nothing here is blind: v9 answ
 
 Source: `results/tables/v9_outer_benign.csv` and `v9_outer_tunnels.csv` (raw), `v9_summary.csv`, `v9_verdict.json`, `v9_checks.csv`, `v9_inner.csv`, `v9_selection.json`.
 
+### 5.26 Detector v10: how the names of one window are built (development test; fails)
+Error analysis: `docs/v10_error_analysis.md`. Plan, expectations and result: `docs/v10_plan.md`. Nothing here is blind: it is the fourth attempt on the same networks.
+
+**Method.** v3 scores one name at a time. v10 adds a layer on the set of names of one source and domain in 10 minutes: equal label sizes, number of labels, template, alphabet, counters, shared parts, new names, and the share of names that look encoded. It can only raise v3 and v6. "Detected" means MALICIOUS: v3+v6 already give MALICIOUS or REVIEW to all tunnels of the three target tools.
+
+**Checks.** Six of the eight features were out: they follow name length or tell the networks apart. The selection kept one, the share of names with the same number of labels.
+
+| Network held out | Alert FP: v3+v6 | v10 | Mean detection: v3+v6 | v10 | dns2tcp: v3+v6 | v10 | ozymandns: v3+v6 | v10 | dnsshell: v3+v6 | v10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| CIC | 0.03% | 0.10% | 51% | 83% | 48% | 76% | 44% | 44% | 50% | 94% |
+| UFU | 0.17% | 0.17% | 66% | 66% | 76% | 76% | 83% | 83% | 78% | 78% |
+| Tu | 0.90% | 0.90% | 56% | 56% | 76% | 76% | 83% | 83% | 94% | 94% |
+| GraphTunnel | 0.99% | **3.63%** | 66% | 80% | 82% | 93% | 89% | 94% | 67% | 67% |
+| Mean | 0.52% | 1.20% | 60% | 71% | 71% | **80.5%** | 75% | **76.4%** | 72% | **83.3%** |
+
+- **v10 fails, and v3+v6 stays final.** False positives on GraphTunnel rise from 0.99% to 3.63%, and ozymandns reaches 76% against a target of 80%.
+- All 129 added false alarms there are domains of one wildcard test. The gain comes from the same loose limit; on UFU and Tu nothing changes.
+- With all four networks in training the limit is out of reach and the final layer never alerts.
+- With every feature allowed (information only), mean detection would be 62% without new false alarms on GraphTunnel. The checks did not hide a success of this design.
+- **Design flaw:** the limits compare raw scores of separately fitted models, which have no common scale. Whether the layer fires in a network is therefore close to an accident.
+- The SYNTHETIC adversarial tunnels of Tu stay at 49%.
+
+Source: `results/tables/v10_outer_benign.csv` and `v10_outer_tunnels.csv` (raw), `v10_summary.csv`, `v10_summary_tools.csv`, `v10_verdict.json`, `v10_checks.csv`, `v10_inner.csv`, `v10_selection.json`, `v10_errors_tunnels.csv`, `v10_errors_names.csv`, `v10_diagnostic.csv`, `v10_diagnostic_alarms.csv`.
+
 ## 6. Hypotheses
 | | Verdict | Evidence |
 |---|---|---|
