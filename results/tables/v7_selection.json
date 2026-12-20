@@ -1,0 +1,309 @@
+{
+  "margin": 0.008,
+  "final": {
+    "config": 1,
+    "label": "count, alpha=0.1%, not contradicted by all",
+    "worst_fpr": 0.00698,
+    "review": 0.0583,
+    "detection": 0.42933,
+    "passed": true
+  },
+  "outer": {
+    "CIC": {
+      "iodine": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.0078,
+        "review": 0.05605,
+        "detection": 0.4432,
+        "passed": true
+      },
+      "dns2tcp": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.0078,
+        "review": 0.05605,
+        "detection": 0.45076,
+        "passed": true
+      },
+      "dnscat2": {
+        "config": 7,
+        "label": "count, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.0078,
+        "review": 0.05605,
+        "detection": 0.44228,
+        "passed": true
+      },
+      "DNSExfiltrator": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.0078,
+        "review": 0.05605,
+        "detection": 0.44793,
+        "passed": true
+      },
+      "cobaltstrike": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.0078,
+        "review": 0.05605,
+        "detection": 0.4424,
+        "passed": true
+      },
+      "dnsshell": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.0078,
+        "review": 0.05605,
+        "detection": 0.44272,
+        "passed": true
+      },
+      "ozymandns": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.0078,
+        "review": 0.05605,
+        "detection": 0.44605,
+        "passed": true
+      },
+      "det": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.0078,
+        "review": 0.05605,
+        "detection": 0.44049,
+        "passed": true
+      },
+      "-": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.0078,
+        "review": 0.05605,
+        "detection": 0.44486,
+        "passed": true
+      }
+    },
+    "UFU": {
+      "iodine": {
+        "config": 4,
+        "label": "count, alpha=0.2%, not contradicted by all",
+        "worst_fpr": 0.01909,
+        "review": 0.0466,
+        "detection": 0.47848,
+        "passed": false
+      },
+      "dns2tcp": {
+        "config": 4,
+        "label": "count, alpha=0.2%, not contradicted by all",
+        "worst_fpr": 0.01909,
+        "review": 0.0466,
+        "detection": 0.48594,
+        "passed": false
+      },
+      "dnscat2": {
+        "config": 4,
+        "label": "count, alpha=0.2%, not contradicted by all",
+        "worst_fpr": 0.01909,
+        "review": 0.0466,
+        "detection": 0.48091,
+        "passed": false
+      },
+      "DNSExfiltrator": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.01909,
+        "review": 0.04168,
+        "detection": 0.48197,
+        "passed": false
+      },
+      "cobaltstrike": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.01909,
+        "review": 0.04168,
+        "detection": 0.47911,
+        "passed": false
+      },
+      "dnsshell": {
+        "config": 4,
+        "label": "count, alpha=0.2%, not contradicted by all",
+        "worst_fpr": 0.01909,
+        "review": 0.0466,
+        "detection": 0.48132,
+        "passed": false
+      },
+      "ozymandns": {
+        "config": 4,
+        "label": "count, alpha=0.2%, not contradicted by all",
+        "worst_fpr": 0.01909,
+        "review": 0.0466,
+        "detection": 0.48132,
+        "passed": false
+      },
+      "det": {
+        "config": 4,
+        "label": "count, alpha=0.2%, not contradicted by all",
+        "worst_fpr": 0.01909,
+        "review": 0.0466,
+        "detection": 0.47577,
+        "passed": false
+      },
+      "-": {
+        "config": 4,
+        "label": "count, alpha=0.2%, not contradicted by all",
+        "worst_fpr": 0.01909,
+        "review": 0.0466,
+        "detection": 0.48018,
+        "passed": false
+      }
+    },
+    "Tu": {
+      "iodine": {
+        "config": 29,
+        "label": "count and rhythm, local, alpha=0.1%, not contradicted",
+        "worst_fpr": 0.03695,
+        "review": 0.06262,
+        "detection": 0.39203,
+        "passed": false
+      },
+      "dns2tcp": {
+        "config": 29,
+        "label": "count and rhythm, local, alpha=0.1%, not contradicted",
+        "worst_fpr": 0.03695,
+        "review": 0.06262,
+        "detection": 0.39906,
+        "passed": false
+      },
+      "dnscat2": {
+        "config": 29,
+        "label": "count and rhythm, local, alpha=0.1%, not contradicted",
+        "worst_fpr": 0.03695,
+        "review": 0.06262,
+        "detection": 0.39247,
+        "passed": false
+      },
+      "DNSExfiltrator": {
+        "config": 29,
+        "label": "count and rhythm, local, alpha=0.1%, not contradicted",
+        "worst_fpr": 0.03695,
+        "review": 0.06262,
+        "detection": 0.403,
+        "passed": false
+      },
+      "cobaltstrike": {
+        "config": 29,
+        "label": "count and rhythm, local, alpha=0.1%, not contradicted",
+        "worst_fpr": 0.03695,
+        "review": 0.06262,
+        "detection": 0.39703,
+        "passed": false
+      },
+      "dnsshell": {
+        "config": 29,
+        "label": "count and rhythm, local, alpha=0.1%, not contradicted",
+        "worst_fpr": 0.03695,
+        "review": 0.06262,
+        "detection": 0.39275,
+        "passed": false
+      },
+      "ozymandns": {
+        "config": 29,
+        "label": "count and rhythm, local, alpha=0.1%, not contradicted",
+        "worst_fpr": 0.03695,
+        "review": 0.06262,
+        "detection": 0.39164,
+        "passed": false
+      },
+      "det": {
+        "config": 29,
+        "label": "count and rhythm, local, alpha=0.1%, not contradicted",
+        "worst_fpr": 0.03695,
+        "review": 0.06262,
+        "detection": 0.39275,
+        "passed": false
+      },
+      "-": {
+        "config": 29,
+        "label": "count and rhythm, local, alpha=0.1%, not contradicted",
+        "worst_fpr": 0.03695,
+        "review": 0.06262,
+        "detection": 0.39445,
+        "passed": false
+      }
+    },
+    "GraphTunnel": {
+      "iodine": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.00634,
+        "review": 0.0467,
+        "detection": 0.68651,
+        "passed": true
+      },
+      "dns2tcp": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.00634,
+        "review": 0.0467,
+        "detection": 0.6857,
+        "passed": true
+      },
+      "dnscat2": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.00634,
+        "review": 0.0467,
+        "detection": 0.68429,
+        "passed": true
+      },
+      "DNSExfiltrator": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.00634,
+        "review": 0.0467,
+        "detection": 0.68295,
+        "passed": true
+      },
+      "cobaltstrike": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.00634,
+        "review": 0.0467,
+        "detection": 0.68192,
+        "passed": true
+      },
+      "dnsshell": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.00634,
+        "review": 0.0467,
+        "detection": 0.68526,
+        "passed": true
+      },
+      "ozymandns": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.00634,
+        "review": 0.0467,
+        "detection": 0.68526,
+        "passed": true
+      },
+      "det": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.00634,
+        "review": 0.0467,
+        "detection": 0.68192,
+        "passed": true
+      },
+      "-": {
+        "config": 25,
+        "label": "count and rhythm, alpha=0.5%, not contradicted by all",
+        "worst_fpr": 0.00634,
+        "review": 0.0467,
+        "detection": 0.68648,
+        "passed": true
+      }
+    }
+  }
+}
