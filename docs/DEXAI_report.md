@@ -674,6 +674,31 @@ Leave one network out: the rule is chosen on three networks and measured on the 
 Wrong expectations: `info` was not selected; Tu stayed under 80%; the capacity figures were expected to be lower (60 to 500 bytes and 3 to 20 KB); `set_64` was expected to be missed at 1 per 10 minutes and is alerted in three networks.
 Source: `results/tables/v6_benign.csv`, `v6_adversary.csv`, `v6_tools.csv`, `v6_capacity.csv` (raw), `v6_inner.csv`, `v6_selection.json`.
 
+### 5.23 Detector v7: a burst layer between v3 and v6 (development test; does not beat v3+v6)
+Error analysis: `docs/v7_error_analysis.md`. Plan, expectations and result: `docs/v7_plan.md`. Nothing here is blind.
+
+**What was missing.** v3 finds fast tunnels and v6 steady ones. Both miss most tunnels that speak for 5 to 10 minutes: of the recorded names sent in bursts of 4 per minute, v3 finds at most 1% and v6 at most 9%; of bursts of ordinary words, at most 1% and 3% (SYNTHETIC timing).
+
+**Method.** v7 adds windows of 5 minutes that count names nobody asked for in 24 hours, with limits by conformal calibration on the other networks, and turns an alert into REVIEW when the other layers disagree. Each new feature first had to pass a length check and a check that it does not recognise the network. The name score on longer windows, the share of new names and the 10-minute count failed and were left out. Record types separate the tools well (AUC 0.95) but are missing in CIC and in the owner's log, so they were measured and not used.
+
+**Result.** One network and one tool held out, 36 candidates, selection locked, run once. Detection is the mean of five sets of tunnels, four of them with SYNTHETIC timing or names:
+
+| Network held out | False positives: v3+v6 | v7 | Detection: v3+v6 | v7 |
+|---|---|---|---|---|
+| CIC | 0.03% | 0.03% | 51% | 34% |
+| UFU | 0.17% | 0.01% | 66% | 40% |
+| Tu | 0.90% | 0.00% | 55% | 32% |
+| GraphTunnel | 0.98% | **1.36%** | 66% | 74% |
+| Mean | 0.52% | 0.35% | **60%** | **45%** |
+
+- **v7 fails all three conditions fixed in the plan. v3 and v6 together, where one alert is enough, stay the final detectors.**
+- The reason is one kind of benign traffic. The wildcard test in GraphTunnel asks for dozens of made-up names under each of many domains within minutes, which is what a burst tunnel looks like to a counter. A limit that tolerates it needs about 1,000 to 6,400 new names in 5 minutes, and no burst reaches that.
+- The rule of disagreement made it worse: a layer that cannot see a tunnel still votes against it, so detection of slow and steady tunnels, which v6 finds, fell by 20 to 31 points.
+- Simply adding the burst layer to v3+v6 would detect 69%, at 5.5% false positives on GraphTunnel.
+- **Bursts of 5 to 10 minutes remain a known hole of the final detectors.**
+
+Source: `results/tables/v7_outer_benign.csv` and `v7_outer_tunnels.csv` (raw), `v7_summary.csv`, `v7_verdict.json`, `v7_checks.csv`, `v7_inner.csv`, `v7_selection.json`, `v7_errors_*.csv`.
+
 ## 6. Hypotheses
 | | Verdict | Evidence |
 |---|---|---|

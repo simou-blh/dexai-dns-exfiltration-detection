@@ -1,0 +1,19 @@
+{
+  "conditions": {
+    "false_positives": false,
+    "detection": false,
+    "no_set_loses": false
+  },
+  "v7_beats_v3_and_v6": false,
+  "mean_detection": {
+    "v7": 0.4518,
+    "v3+v6": 0.5958
+  },
+  "change_per_set": {
+    "recorded": -0.1148,
+    "slow tools": -0.3097,
+    "tool bursts": -0.1403,
+    "words, steady": -0.2008,
+    "word bursts": 0.0458
+  }
+}

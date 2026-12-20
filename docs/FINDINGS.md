@@ -77,6 +77,10 @@ On GraphTunnel the frozen v3 alerts 23 of 24 tunnels of ten tools, with the same
 - The capacity metric would have helped, but it failed the length check we had fixed before, so it was not used.
 - The blind test on the owner's own traffic is prepared and not done yet. Source: report section 5.22.
 
+**18. A third layer for short bursts did not help, so v3 and v6 stay the final detectors.**
+v3 and v6 both miss most tunnels that speak for only 5 to 10 minutes. Detector v7 added a layer for them and sent disagreements to REVIEW. In the development test it detects 45% of the tunnels on average, against 60% for v3 and v6 together, and it passes the 1% false-alarm limit on one network (1.36%). Harmless "wildcard" look-ups have the same shape as a burst tunnel when one only counts new names. Short bursts are still a hole.
+Source: report section 5.23, `results/tables/v7_summary.csv` and `v7_verdict.json`.
+
 ## Final summary (models frozen 2026-12-19)
 Three values: Logistic Regression / Random Forest / XGBoost.
 

@@ -29,4 +29,22 @@ Written and committed on 2026-12-20, at the owner's request, **while the capture
 - SYNTHETIC bursts: v7 detects clearly more than v3 + v6, at least 20 points. This is the reason to build it. If it fails here, v7 has no use.
 
 ## 5. Frozen files of v7
-To be added in a commit of its own when v7 is frozen, before any scoring.
+Frozen on 2026-12-20, before the capture was read. v7 did not beat v3 + v6 in development (docs/v7_plan.md, section 8), so by section 1 its score is information only. Its expectations in section 4 stay as written, although the development test now speaks against the one about bursts: the frozen v7 needs 6,427 new names in 5 minutes before its burst layer alerts.
+
+Scoring, once, after the raw tables of v3, v5 and v6 are committed: `python -I scripts/run_isolated.py src.v7.own`. With `--check-only` it only checks the files and rebuilds v7; it does not read the capture.
+
+| File | git blob id |
+|---|---|
+| `src/v7/core.py` | `79fda3715bf094a1eb62a85d8ebf6c8e6f81b154` |
+| `src/v7/bench.py` | `2fe671c291ded67737d6034209ffd7aa8480ed83` |
+| `src/v7/folds.py` | `2e11cd668fbb1fd639dd624f1473fc23e0c8c16c` |
+| `src/v7/score.py` | `a2931d01e065bf9e17e93f607488c7d56d236bdd` |
+| `src/v7/bursts.py` | `9c85823b826a6b804a76e448530f3aa0a597a7c9` |
+| `src/v7/select.py` | `6dbc0b7811a2f4ad98be534513802223abb48115` |
+| `src/v7/final.py` | `4f0b62eab546dca05db6a3419a691907eab951e8` |
+| `src/v7/own.py` | `068410b08cb4e59567b6bd4185a2ee7f4208abe3` |
+| `src/data/build_v7_tables.py` | `587e1525ce970cbb4a29636ff81d403d2cbbb5c2` |
+| `src/live/engine.py` | `412a14a0a8bbaa6463ad6709cd5d8516f7dde965` |
+| `src/experiments/blind_own.py` | `549f4368217dd5173f170dc5e59b041d1136ddcc` |
+| `results/tables/v7_selection.json` | `e82627132d488fddc6fec65bd6bf8e3cd3e47a04` |
+| `results/tables/v7_final_reference.json` | `9ca17976a5e2613f7f6bee08f0a39c37772557d6` |

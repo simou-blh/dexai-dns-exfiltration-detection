@@ -1,0 +1,18 @@
+{
+  "config": "count, alpha=0.1%, not contradicted by all",
+  "new_names_in_5_min_for_0.1%": 6427,
+  "new_names_in_5_min_for_1.0%": 362,
+  "units": {
+    "CIC": 2974,
+    "UFU": 211803,
+    "Tu": 15609,
+    "GraphTunnel": 4871
+  },
+  "score_sum": {
+    "CIC": 92.392462,
+    "UFU": 1491.502556,
+    "Tu": 1753.083696,
+    "GraphTunnel": 1320.864955
+  },
+  "model": null
+}

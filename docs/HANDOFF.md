@@ -289,3 +289,12 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - The picture is mirrored: the reference has the attacker on the left, here the story reads from left to right.
 - `INTENSITY = 0.55` is the strength of the still parts. Packets and labels are stronger. `HOSTS = 72` workstations (the reference allows 90). There is no panel and no dimming behind the page.
 - The browser check can read `labels` and `count()` from `window.__dexaiNetworkBackground`.
+
+## 35. Detector v7 (2026-12-20): does not beat v3+v6
+- **v3+v6 stays final.** v7 (burst layer, conformal limits, REVIEW on disagreement) detects 45% on average against 60%, with 1.36% false positives on GraphTunnel. Report 5.23, plan and result in `docs/v7_plan.md`, misses of v3 and v6 in `docs/v7_error_analysis.md`.
+- v3, v5, v6, their protocol and the capture were not touched. The amendment for v7 is a separate file, `docs/blind_test_protocol_own_v7.md`, with the frozen files of v7 in section 5.
+- **When the capture is finished:** (1) `python -I scripts/run_isolated.py src.experiments.blind_own`, commit the five raw tables; (2) `python -I scripts/run_isolated.py src.v7.own`, commit its two raw tables; (3) `python -m src.experiments.blind_own_summary` and the interpretation. Step 2 refuses to run before step 1 is committed.
+- Order of the development code: `src.v7.folds 42 43 44 45 46`, `src.data.build_v7_tables benign|dev|outer`, `src.v7.score <folders>`, `src.v7.errors`, `src.data.build_v7_records` (isolated), `src.v7.checks`, `src.v7.select`, `src.v7.outer`, `src.v7.summary`, `src.v7.final`. Tables are in `data/processed/v7/` (git-ignored). Scoring is the slow part, about 45 minutes in all.
+- No step failed twice. Mistakes found on the way: names shared by two development tunnels counted as already seen (found by the checks, before the selection); the regression would have trained on the outer bursts (found before the outer test, now a test).
+- Bubnov was not used: it has no times. Record types and answer sizes are in `results/tables/v7_records.csv`.
+- If someone continues: the hole is bursts of 5 to 10 minutes. Counting alone cannot tell them from the wildcard test in GraphTunnel. Record types could, where a log has them.

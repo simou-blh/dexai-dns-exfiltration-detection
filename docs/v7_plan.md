@@ -1,5 +1,7 @@
 # Plan of detector v7
 
+**Outcome: v7 does not beat v3+v6. v3+v6 stays final.** Results in section 8; sections 1 to 7 are as committed before the tests.
+
 Written on 2026-12-20, after the error analysis ([v7_error_analysis.md](v7_error_analysis.md)) and **before the burst layer was run on anything**. The owner asked for it in writing and was away while it was built, so every choice is fixed here first. v3, v5 and v6 and their protocol do not change; v7 is separate code in `src/v7/` that calls them.
 
 ## 1. Data
@@ -74,3 +76,25 @@ Otherwise v3+v6 stays final and the report says so. Only MALICIOUS counts as det
 - Rule 3 is too strict: slow tunnels that only v6 can see would become REVIEW.
 - **False positives are the risk.** v7 adds a layer to two detectors that are already near 1% on Tu. I put the chance that all three conditions hold at about one in two.
 - Rhythm passes the checks but adds little. Record types separate tools well, but iodine and dnscat2 can use A or CNAME, and benign networks differ in them.
+
+## 8. Result (outer test run once, raw results in commit 8723211)
+Mean of the four held-out networks, with the tool of each tunnel held out too:
+
+| | False positives, worst network | Recorded tools | Slow tools | Tool bursts | Words, steady | Word bursts | Mean |
+|---|---|---|---|---|---|---|---|
+| v3+v6 | 0.98% | 90% | 98% | 31% | 77% | 1% | **60%** |
+| **v7** | **1.36%** | 79% | 67% | 17% | 57% | 6% | **45%** |
+| Burst layer alone | 5.01% | 65% | 13% | 25% | 6% | 25% | 27% |
+| v3+v6+burst, any alert | 5.52% | 100% | 98% | 44% | 79% | 25% | 69% |
+
+All three conditions of section 6 fail: 1.36% false positives on GraphTunnel, 14 points less detection, and four of five sets lose more than 5 points.
+
+**Why, looked at afterwards; nothing was changed because of it:**
+- GraphTunnel holds 235 benign units of a wildcard test: many made-up names under many domains. 227 of them have 40 or more new names in 5 minutes, like a burst tunnel. They are 4.7% of that network, so a limit that keeps false positives under 1% there must lie above nearly all of them: 1,009 new names in 5 minutes at 0.5%, 6,427 at 0.1%. In CIC, UFU and Tu, 0 to 6 are already rare.
+- So the burst layer is blind where GraphTunnel sets the limit, and alerts on the wildcard traffic where it does not (5.01%).
+- A blind layer still says NO. The rule of disagreement then turned true alerts of v6 into REVIEW: steady tunnels at 1 name per minute fell from 92-94% to 5% in three networks.
+- Of the 36 candidates, none under 1% false positives beats v3+v6 on the development tunnels; those that do have about 5%.
+
+**Expectations:** right about the risk, about rule 3, and about rhythm. Wrong about bursts (50-80% expected, 6 to 17% found), about recorded tools (over 95% expected, 79% found) and about steady words (no change expected, 20 points lost).
+
+**What I take from it:** a wildcard test and a burst of made-up names are the same thing to a counter. Telling them apart needs something else: record types (AUC 0.95 here, missing in CIC and in the own log) or who owns the domain. That would be a new detector with a new plan. It is not done here.

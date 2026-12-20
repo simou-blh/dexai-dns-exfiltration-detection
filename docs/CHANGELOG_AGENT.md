@@ -149,3 +149,7 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 
 ## New network scene (2026-12-20)
 - Background redrawn after the owner's reference: racks, switches, workstations, brick firewall, hooded attackers, first in the margins, then, at the owner's correction, as one composition over the whole window. State logic unchanged. No model, protocol or capture file changed.
+
+## Detector v7 (2026-12-20)
+- Amendment of the own-traffic test for v7, error analysis of v3 and v6, plan, feature checks, selection, outer test and raw results, each committed in this order.
+- v7 does not beat v3+v6 and is not used. It is frozen for one blind score on the own traffic, for information. v3, v5, v6, their protocol and the capture are unchanged.

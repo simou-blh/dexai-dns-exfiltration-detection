@@ -1,6 +1,6 @@
 """The final detector v7: configuration "final" of v7_selection.json, limits and whitelist from the four development networks.
 
-v3 and v6 inside it are the frozen final detectors (src.live.engine checks both against their references).
+v3 and v6 inside it are the frozen final detectors (src.live.engine checks both against their references). v7 did not beat them and is not used; it is kept for one blind score.
 Running this module writes results/tables/v7_final_reference.json, which the blind test must reproduce
 exactly:  python -m src.v7.final
 """
@@ -12,9 +12,8 @@ import pandas as pd
 from src.data.build_v6_tables import benign_units
 from src.data.build_v7_tables import tables
 from src.data.inspect_quality import OUT_DIR
-from src.live.engine import detectors, run_v3
+from src.live.engine import run_v3
 from src.tunnel.pipeline import write_json
-from src.v4.longwin import HOUR
 from src.v6.core import limits
 from src.v6.select import NETS
 from src.v7 import core
