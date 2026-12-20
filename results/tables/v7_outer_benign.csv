@@ -1,0 +1,217 @@
+net,held_tool,method,units,malicious,review
+CIC,iodine,v3,2974,0,0
+CIC,iodine,v6,2974,1,2
+CIC,iodine,v3+v6,2974,1,2
+CIC,iodine,v7,2974,1,2
+CIC,iodine,burst layer,2974,0,0
+CIC,iodine,"v3+v6+burst, any",2974,1,2
+CIC,dns2tcp,v3,2974,0,0
+CIC,dns2tcp,v6,2974,1,2
+CIC,dns2tcp,v3+v6,2974,1,2
+CIC,dns2tcp,v7,2974,1,2
+CIC,dns2tcp,burst layer,2974,0,0
+CIC,dns2tcp,"v3+v6+burst, any",2974,1,2
+CIC,dnscat2,v3,2974,0,0
+CIC,dnscat2,v6,2974,1,2
+CIC,dnscat2,v3+v6,2974,1,2
+CIC,dnscat2,v7,2974,1,2
+CIC,dnscat2,burst layer,2974,0,0
+CIC,dnscat2,"v3+v6+burst, any",2974,1,2
+CIC,DNSExfiltrator,v3,2974,0,0
+CIC,DNSExfiltrator,v6,2974,1,2
+CIC,DNSExfiltrator,v3+v6,2974,1,2
+CIC,DNSExfiltrator,v7,2974,1,2
+CIC,DNSExfiltrator,burst layer,2974,0,0
+CIC,DNSExfiltrator,"v3+v6+burst, any",2974,1,2
+CIC,cobaltstrike,v3,2974,0,0
+CIC,cobaltstrike,v6,2974,1,2
+CIC,cobaltstrike,v3+v6,2974,1,2
+CIC,cobaltstrike,v7,2974,1,2
+CIC,cobaltstrike,burst layer,2974,0,0
+CIC,cobaltstrike,"v3+v6+burst, any",2974,1,2
+CIC,dnsshell,v3,2974,0,0
+CIC,dnsshell,v6,2974,1,2
+CIC,dnsshell,v3+v6,2974,1,2
+CIC,dnsshell,v7,2974,1,2
+CIC,dnsshell,burst layer,2974,0,0
+CIC,dnsshell,"v3+v6+burst, any",2974,1,2
+CIC,ozymandns,v3,2974,0,0
+CIC,ozymandns,v6,2974,1,2
+CIC,ozymandns,v3+v6,2974,1,2
+CIC,ozymandns,v7,2974,1,2
+CIC,ozymandns,burst layer,2974,0,0
+CIC,ozymandns,"v3+v6+burst, any",2974,1,2
+CIC,det,v3,2974,0,0
+CIC,det,v6,2974,1,2
+CIC,det,v3+v6,2974,1,2
+CIC,det,v7,2974,1,2
+CIC,det,burst layer,2974,0,0
+CIC,det,"v3+v6+burst, any",2974,1,2
+CIC,-,v3,2974,0,0
+CIC,-,v6,2974,1,2
+CIC,-,v3+v6,2974,1,2
+CIC,-,v7,2974,1,2
+CIC,-,burst layer,2974,0,0
+CIC,-,"v3+v6+burst, any",2974,1,2
+UFU,iodine,v3,211803,0,0
+UFU,iodine,v6,211803,356,40
+UFU,iodine,v3+v6,211803,356,40
+UFU,iodine,v7,211803,20,376
+UFU,iodine,burst layer,211803,0,36
+UFU,iodine,"v3+v6+burst, any",211803,356,40
+UFU,dns2tcp,v3,211803,0,0
+UFU,dns2tcp,v6,211803,356,40
+UFU,dns2tcp,v3+v6,211803,356,40
+UFU,dns2tcp,v7,211803,20,376
+UFU,dns2tcp,burst layer,211803,0,36
+UFU,dns2tcp,"v3+v6+burst, any",211803,356,40
+UFU,dnscat2,v3,211803,0,0
+UFU,dnscat2,v6,211803,356,40
+UFU,dnscat2,v3+v6,211803,356,40
+UFU,dnscat2,v7,211803,20,376
+UFU,dnscat2,burst layer,211803,0,36
+UFU,dnscat2,"v3+v6+burst, any",211803,356,40
+UFU,DNSExfiltrator,v3,211803,0,0
+UFU,DNSExfiltrator,v6,211803,356,40
+UFU,DNSExfiltrator,v3+v6,211803,356,40
+UFU,DNSExfiltrator,v7,211803,212,184
+UFU,DNSExfiltrator,burst layer,211803,26,202
+UFU,DNSExfiltrator,"v3+v6+burst, any",211803,366,30
+UFU,cobaltstrike,v3,211803,0,0
+UFU,cobaltstrike,v6,211803,356,40
+UFU,cobaltstrike,v3+v6,211803,356,40
+UFU,cobaltstrike,v7,211803,226,170
+UFU,cobaltstrike,burst layer,211803,19,223
+UFU,cobaltstrike,"v3+v6+burst, any",211803,366,30
+UFU,dnsshell,v3,211803,0,0
+UFU,dnsshell,v6,211803,356,40
+UFU,dnsshell,v3+v6,211803,356,40
+UFU,dnsshell,v7,211803,20,376
+UFU,dnsshell,burst layer,211803,0,36
+UFU,dnsshell,"v3+v6+burst, any",211803,356,40
+UFU,ozymandns,v3,211803,0,0
+UFU,ozymandns,v6,211803,356,40
+UFU,ozymandns,v3+v6,211803,356,40
+UFU,ozymandns,v7,211803,20,376
+UFU,ozymandns,burst layer,211803,0,36
+UFU,ozymandns,"v3+v6+burst, any",211803,356,40
+UFU,det,v3,211803,0,0
+UFU,det,v6,211803,356,40
+UFU,det,v3+v6,211803,356,40
+UFU,det,v7,211803,20,376
+UFU,det,burst layer,211803,0,36
+UFU,det,"v3+v6+burst, any",211803,356,40
+UFU,-,v3,211803,0,0
+UFU,-,v6,211803,356,40
+UFU,-,v3+v6,211803,356,40
+UFU,-,v7,211803,20,376
+UFU,-,burst layer,211803,0,36
+UFU,-,"v3+v6+burst, any",211803,356,40
+Tu,iodine,v3,15609,34,0
+Tu,iodine,v6,15609,6,84
+Tu,iodine,v3+v6,15609,40,84
+Tu,iodine,v7,15609,0,124
+Tu,iodine,burst layer,15609,0,0
+Tu,iodine,"v3+v6+burst, any",15609,40,84
+Tu,dns2tcp,v3,15609,105,1
+Tu,dns2tcp,v6,15609,6,84
+Tu,dns2tcp,v3+v6,15609,111,84
+Tu,dns2tcp,v7,15609,0,195
+Tu,dns2tcp,burst layer,15609,0,0
+Tu,dns2tcp,"v3+v6+burst, any",15609,111,84
+Tu,dnscat2,v3,15609,32,10
+Tu,dnscat2,v6,15609,6,84
+Tu,dnscat2,v3+v6,15609,38,93
+Tu,dnscat2,v7,15609,0,131
+Tu,dnscat2,burst layer,15609,0,0
+Tu,dnscat2,"v3+v6+burst, any",15609,38,93
+Tu,DNSExfiltrator,v3,15609,33,4
+Tu,DNSExfiltrator,v6,15609,6,84
+Tu,DNSExfiltrator,v3+v6,15609,39,87
+Tu,DNSExfiltrator,v7,15609,0,126
+Tu,DNSExfiltrator,burst layer,15609,0,0
+Tu,DNSExfiltrator,"v3+v6+burst, any",15609,39,87
+Tu,cobaltstrike,v3,15609,35,0
+Tu,cobaltstrike,v6,15609,6,84
+Tu,cobaltstrike,v3+v6,15609,41,83
+Tu,cobaltstrike,v7,15609,0,124
+Tu,cobaltstrike,burst layer,15609,0,0
+Tu,cobaltstrike,"v3+v6+burst, any",15609,41,83
+Tu,dnsshell,v3,15609,154,6
+Tu,dnsshell,v6,15609,6,84
+Tu,dnsshell,v3+v6,15609,160,89
+Tu,dnsshell,v7,15609,0,249
+Tu,dnsshell,burst layer,15609,0,0
+Tu,dnsshell,"v3+v6+burst, any",15609,160,89
+Tu,ozymandns,v3,15609,77,12
+Tu,ozymandns,v6,15609,6,84
+Tu,ozymandns,v3+v6,15609,83,95
+Tu,ozymandns,v7,15609,0,178
+Tu,ozymandns,burst layer,15609,0,0
+Tu,ozymandns,"v3+v6+burst, any",15609,83,95
+Tu,det,v3,15609,36,2
+Tu,det,v6,15609,6,84
+Tu,det,v3+v6,15609,42,85
+Tu,det,v7,15609,0,127
+Tu,det,burst layer,15609,0,0
+Tu,det,"v3+v6+burst, any",15609,42,85
+Tu,-,v3,15609,134,20
+Tu,-,v6,15609,6,84
+Tu,-,v3+v6,15609,140,103
+Tu,-,v7,15609,0,243
+Tu,-,burst layer,15609,0,0
+Tu,-,"v3+v6+burst, any",15609,140,103
+GraphTunnel,iodine,v3,4871,23,0
+GraphTunnel,iodine,v6,4871,19,238
+GraphTunnel,iodine,v3+v6,4871,42,222
+GraphTunnel,iodine,v7,4871,60,230
+GraphTunnel,iodine,burst layer,4871,244,15
+GraphTunnel,iodine,"v3+v6+burst, any",4871,266,24
+GraphTunnel,dns2tcp,v3,4871,156,16
+GraphTunnel,dns2tcp,v6,4871,19,238
+GraphTunnel,dns2tcp,v3+v6,4871,175,230
+GraphTunnel,dns2tcp,v7,4871,192,236
+GraphTunnel,dns2tcp,burst layer,4871,244,15
+GraphTunnel,dns2tcp,"v3+v6+burst, any",4871,389,39
+GraphTunnel,dnscat2,v3,4871,31,0
+GraphTunnel,dnscat2,v6,4871,19,238
+GraphTunnel,dnscat2,v3+v6,4871,50,220
+GraphTunnel,dnscat2,v7,4871,68,228
+GraphTunnel,dnscat2,burst layer,4871,244,15
+GraphTunnel,dnscat2,"v3+v6+burst, any",4871,272,24
+GraphTunnel,DNSExfiltrator,v3,4871,29,0
+GraphTunnel,DNSExfiltrator,v6,4871,19,238
+GraphTunnel,DNSExfiltrator,v3+v6,4871,48,220
+GraphTunnel,DNSExfiltrator,v7,4871,66,228
+GraphTunnel,DNSExfiltrator,burst layer,4871,244,15
+GraphTunnel,DNSExfiltrator,"v3+v6+burst, any",4871,270,24
+GraphTunnel,cobaltstrike,v3,4871,23,0
+GraphTunnel,cobaltstrike,v6,4871,19,238
+GraphTunnel,cobaltstrike,v3+v6,4871,42,226
+GraphTunnel,cobaltstrike,v7,4871,60,236
+GraphTunnel,cobaltstrike,burst layer,4871,244,15
+GraphTunnel,cobaltstrike,"v3+v6+burst, any",4871,271,25
+GraphTunnel,dnsshell,v3,4871,27,0
+GraphTunnel,dnsshell,v6,4871,19,238
+GraphTunnel,dnsshell,v3+v6,4871,46,219
+GraphTunnel,dnsshell,v7,4871,64,229
+GraphTunnel,dnsshell,burst layer,4871,244,15
+GraphTunnel,dnsshell,"v3+v6+burst, any",4871,268,25
+GraphTunnel,ozymandns,v3,4871,32,0
+GraphTunnel,ozymandns,v6,4871,19,238
+GraphTunnel,ozymandns,v3+v6,4871,51,219
+GraphTunnel,ozymandns,v7,4871,69,227
+GraphTunnel,ozymandns,burst layer,4871,244,15
+GraphTunnel,ozymandns,"v3+v6+burst, any",4871,272,24
+GraphTunnel,det,v3,4871,30,0
+GraphTunnel,det,v6,4871,19,238
+GraphTunnel,det,v3+v6,4871,49,219
+GraphTunnel,det,v7,4871,67,227
+GraphTunnel,det,burst layer,4871,244,15
+GraphTunnel,det,"v3+v6+burst, any",4871,270,24
+GraphTunnel,-,v3,4871,29,0
+GraphTunnel,-,v6,4871,19,238
+GraphTunnel,-,v3+v6,4871,48,219
+GraphTunnel,-,v7,4871,66,228
+GraphTunnel,-,burst layer,4871,244,15
+GraphTunnel,-,"v3+v6+burst, any",4871,269,25
