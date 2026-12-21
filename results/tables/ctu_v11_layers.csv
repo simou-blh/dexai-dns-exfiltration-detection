@@ -1,0 +1,7 @@
+device,layer,benign_units_alerted
+Windows7AD,v3,0
+Windows7AD,v6,137
+Windows7AD,qtype,7
+iPhone-Xs,v3,0
+iPhone-Xs,v6,0
+iPhone-Xs,qtype,1

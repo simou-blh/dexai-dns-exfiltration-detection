@@ -1,0 +1,3 @@
+device,total_units,scored_units,scored_benign,scored_mixed,scored_unlabelled
+Windows7AD,10532,9434,8400,1,1033
+iPhone-Xs,1045,874,874,0,0

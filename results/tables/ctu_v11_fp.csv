@@ -1,0 +1,5 @@
+device,method,benign_units,malicious,review,malicious_rate
+Windows7AD,v3+v6,8400,137,21,0.01631
+Windows7AD,v11,8400,144,724,0.01714
+iPhone-Xs,v3+v6,874,0,0,0.0
+iPhone-Xs,v11,874,1,7,0.00114
