@@ -1,0 +1,6 @@
+method,units,malicious,review,domains_alerted,scored_days,review_per_day
+v3,1071,0,0,0,1.0,0.0
+v6,1071,8,5,1,1.0,5.0
+v3+v6,1071,8,5,1,1.0,5.0
+structure layer,1071,0,0,0,1.0,0.0
+v10,1071,8,5,1,1.0,5.0

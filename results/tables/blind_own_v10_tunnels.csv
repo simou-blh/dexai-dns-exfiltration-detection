@@ -1,0 +1,136 @@
+kind,rate,tunnels,malicious,review,method
+"burst of 10 min, 1 a day",10 per min,20,0,0,v3
+"burst of 10 min, 1 a day",2 per min,20,0,0,v3
+"burst of 10 min, 1 a day",4 per min,20,0,0,v3
+"burst of 10 min, 3 a day",10 per min,20,0,0,v3
+"burst of 10 min, 3 a day",2 per min,20,0,0,v3
+"burst of 10 min, 3 a day",4 per min,20,0,0,v3
+"burst of 5 min, 1 a day",10 per min,20,0,0,v3
+"burst of 5 min, 1 a day",2 per min,20,0,0,v3
+"burst of 5 min, 1 a day",4 per min,20,0,0,v3
+"burst of 5 min, 3 a day",10 per min,20,0,0,v3
+"burst of 5 min, 3 a day",2 per min,20,0,0,v3
+"burst of 5 min, 3 a day",4 per min,20,0,0,v3
+once,1_per_10min,20,0,0,v3
+once,1_per_5min,20,0,0,v3
+once,1_per_min,20,0,0,v3
+set_16,1_per_10min,20,0,0,v3
+set_16,1_per_5min,20,0,0,v3
+set_16,1_per_min,20,0,0,v3
+set_64,1_per_10min,20,0,0,v3
+set_64,1_per_5min,20,0,0,v3
+set_64,1_per_min,20,0,0,v3
+three_times,1_per_10min,20,0,0,v3
+three_times,1_per_5min,20,0,0,v3
+three_times,1_per_min,20,0,0,v3
+twice,1_per_10min,20,0,0,v3
+twice,1_per_5min,20,0,0,v3
+twice,1_per_min,20,0,0,v3
+"burst of 10 min, 1 a day",10 per min,20,0,20,v6
+"burst of 10 min, 1 a day",2 per min,20,0,0,v6
+"burst of 10 min, 1 a day",4 per min,20,0,20,v6
+"burst of 10 min, 3 a day",10 per min,20,0,20,v6
+"burst of 10 min, 3 a day",2 per min,20,0,20,v6
+"burst of 10 min, 3 a day",4 per min,20,0,20,v6
+"burst of 5 min, 1 a day",10 per min,20,0,20,v6
+"burst of 5 min, 1 a day",2 per min,20,0,0,v6
+"burst of 5 min, 1 a day",4 per min,20,0,0,v6
+"burst of 5 min, 3 a day",10 per min,20,0,20,v6
+"burst of 5 min, 3 a day",2 per min,20,0,0,v6
+"burst of 5 min, 3 a day",4 per min,20,0,20,v6
+once,1_per_10min,20,20,0,v6
+once,1_per_5min,20,20,0,v6
+once,1_per_min,20,20,0,v6
+set_16,1_per_10min,20,0,0,v6
+set_16,1_per_5min,20,0,0,v6
+set_16,1_per_min,20,0,0,v6
+set_64,1_per_10min,20,20,0,v6
+set_64,1_per_5min,20,20,0,v6
+set_64,1_per_min,20,20,0,v6
+three_times,1_per_10min,20,20,0,v6
+three_times,1_per_5min,20,20,0,v6
+three_times,1_per_min,20,20,0,v6
+twice,1_per_10min,20,20,0,v6
+twice,1_per_5min,20,20,0,v6
+twice,1_per_min,20,20,0,v6
+"burst of 10 min, 1 a day",10 per min,20,0,20,v3+v6
+"burst of 10 min, 1 a day",2 per min,20,0,0,v3+v6
+"burst of 10 min, 1 a day",4 per min,20,0,20,v3+v6
+"burst of 10 min, 3 a day",10 per min,20,0,20,v3+v6
+"burst of 10 min, 3 a day",2 per min,20,0,20,v3+v6
+"burst of 10 min, 3 a day",4 per min,20,0,20,v3+v6
+"burst of 5 min, 1 a day",10 per min,20,0,20,v3+v6
+"burst of 5 min, 1 a day",2 per min,20,0,0,v3+v6
+"burst of 5 min, 1 a day",4 per min,20,0,0,v3+v6
+"burst of 5 min, 3 a day",10 per min,20,0,20,v3+v6
+"burst of 5 min, 3 a day",2 per min,20,0,0,v3+v6
+"burst of 5 min, 3 a day",4 per min,20,0,20,v3+v6
+once,1_per_10min,20,20,0,v3+v6
+once,1_per_5min,20,20,0,v3+v6
+once,1_per_min,20,20,0,v3+v6
+set_16,1_per_10min,20,0,0,v3+v6
+set_16,1_per_5min,20,0,0,v3+v6
+set_16,1_per_min,20,0,0,v3+v6
+set_64,1_per_10min,20,20,0,v3+v6
+set_64,1_per_5min,20,20,0,v3+v6
+set_64,1_per_min,20,20,0,v3+v6
+three_times,1_per_10min,20,20,0,v3+v6
+three_times,1_per_5min,20,20,0,v3+v6
+three_times,1_per_min,20,20,0,v3+v6
+twice,1_per_10min,20,20,0,v3+v6
+twice,1_per_5min,20,20,0,v3+v6
+twice,1_per_min,20,20,0,v3+v6
+"burst of 10 min, 1 a day",10 per min,20,0,0,structure layer
+"burst of 10 min, 1 a day",2 per min,20,0,0,structure layer
+"burst of 10 min, 1 a day",4 per min,20,0,0,structure layer
+"burst of 10 min, 3 a day",10 per min,20,0,0,structure layer
+"burst of 10 min, 3 a day",2 per min,20,0,0,structure layer
+"burst of 10 min, 3 a day",4 per min,20,0,0,structure layer
+"burst of 5 min, 1 a day",10 per min,20,0,0,structure layer
+"burst of 5 min, 1 a day",2 per min,20,0,0,structure layer
+"burst of 5 min, 1 a day",4 per min,20,0,0,structure layer
+"burst of 5 min, 3 a day",10 per min,20,0,0,structure layer
+"burst of 5 min, 3 a day",2 per min,20,0,0,structure layer
+"burst of 5 min, 3 a day",4 per min,20,0,0,structure layer
+once,1_per_10min,20,0,0,structure layer
+once,1_per_5min,20,0,0,structure layer
+once,1_per_min,20,0,0,structure layer
+set_16,1_per_10min,20,0,0,structure layer
+set_16,1_per_5min,20,0,0,structure layer
+set_16,1_per_min,20,0,0,structure layer
+set_64,1_per_10min,20,0,0,structure layer
+set_64,1_per_5min,20,0,0,structure layer
+set_64,1_per_min,20,0,0,structure layer
+three_times,1_per_10min,20,0,0,structure layer
+three_times,1_per_5min,20,0,0,structure layer
+three_times,1_per_min,20,0,0,structure layer
+twice,1_per_10min,20,0,0,structure layer
+twice,1_per_5min,20,0,0,structure layer
+twice,1_per_min,20,0,0,structure layer
+"burst of 10 min, 1 a day",10 per min,20,0,20,v10
+"burst of 10 min, 1 a day",2 per min,20,0,0,v10
+"burst of 10 min, 1 a day",4 per min,20,0,20,v10
+"burst of 10 min, 3 a day",10 per min,20,0,20,v10
+"burst of 10 min, 3 a day",2 per min,20,0,20,v10
+"burst of 10 min, 3 a day",4 per min,20,0,20,v10
+"burst of 5 min, 1 a day",10 per min,20,0,20,v10
+"burst of 5 min, 1 a day",2 per min,20,0,0,v10
+"burst of 5 min, 1 a day",4 per min,20,0,0,v10
+"burst of 5 min, 3 a day",10 per min,20,0,20,v10
+"burst of 5 min, 3 a day",2 per min,20,0,0,v10
+"burst of 5 min, 3 a day",4 per min,20,0,20,v10
+once,1_per_10min,20,20,0,v10
+once,1_per_5min,20,20,0,v10
+once,1_per_min,20,20,0,v10
+set_16,1_per_10min,20,0,0,v10
+set_16,1_per_5min,20,0,0,v10
+set_16,1_per_min,20,0,0,v10
+set_64,1_per_10min,20,20,0,v10
+set_64,1_per_5min,20,20,0,v10
+set_64,1_per_min,20,20,0,v10
+three_times,1_per_10min,20,20,0,v10
+three_times,1_per_5min,20,20,0,v10
+three_times,1_per_min,20,20,0,v10
+twice,1_per_10min,20,20,0,v10
+twice,1_per_5min,20,20,0,v10
+twice,1_per_min,20,20,0,v10
