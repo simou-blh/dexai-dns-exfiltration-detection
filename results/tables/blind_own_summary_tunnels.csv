@@ -1,0 +1,14 @@
+method,tunnels,alerted,share,target_met
+count_rule,300,140,0.4666666666666667,
+raw,300,60,0.2,
+"v3 and, seed 42",300,0,0.0,
+"v3 and, seed 43",300,0,0.0,
+"v3 and, seed 44",300,0,0.0,
+"v3 and, seed 45",300,0,0.0,
+"v3 and, seed 46",300,0,0.0,
+v5,300,157,0.5233333333333333,
+v5_no_whitelist,300,157,0.5233333333333333,
+v6,300,240,0.8,True
+v6_no_persistence,300,240,0.8,
+v6_no_whitelist,300,240,0.8,
+v6_with_info,300,260,0.8666666666666667,

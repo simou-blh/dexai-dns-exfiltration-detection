@@ -1,0 +1,196 @@
+kind,rate,tunnels,alerted,method
+once,1_per_10min,20,20,v5
+once,1_per_5min,20,20,v5
+once,1_per_min,20,20,v5
+set_16,1_per_10min,20,0,v5
+set_16,1_per_5min,20,0,v5
+set_16,1_per_min,20,0,v5
+set_64,1_per_10min,20,20,v5
+set_64,1_per_5min,20,20,v5
+set_64,1_per_min,20,17,v5
+three_times,1_per_10min,20,0,v5
+three_times,1_per_5min,20,0,v5
+three_times,1_per_min,20,20,v5
+twice,1_per_10min,20,0,v5
+twice,1_per_5min,20,0,v5
+twice,1_per_min,20,20,v5
+once,1_per_10min,20,20,v5_no_whitelist
+once,1_per_5min,20,20,v5_no_whitelist
+once,1_per_min,20,20,v5_no_whitelist
+set_16,1_per_10min,20,0,v5_no_whitelist
+set_16,1_per_5min,20,0,v5_no_whitelist
+set_16,1_per_min,20,0,v5_no_whitelist
+set_64,1_per_10min,20,20,v5_no_whitelist
+set_64,1_per_5min,20,20,v5_no_whitelist
+set_64,1_per_min,20,17,v5_no_whitelist
+three_times,1_per_10min,20,0,v5_no_whitelist
+three_times,1_per_5min,20,0,v5_no_whitelist
+three_times,1_per_min,20,20,v5_no_whitelist
+twice,1_per_10min,20,0,v5_no_whitelist
+twice,1_per_5min,20,0,v5_no_whitelist
+twice,1_per_min,20,20,v5_no_whitelist
+once,1_per_10min,20,20,raw
+once,1_per_5min,20,20,raw
+once,1_per_min,20,20,raw
+set_16,1_per_10min,20,0,raw
+set_16,1_per_5min,20,0,raw
+set_16,1_per_min,20,0,raw
+set_64,1_per_10min,20,0,raw
+set_64,1_per_5min,20,0,raw
+set_64,1_per_min,20,0,raw
+three_times,1_per_10min,20,0,raw
+three_times,1_per_5min,20,0,raw
+three_times,1_per_min,20,0,raw
+twice,1_per_10min,20,0,raw
+twice,1_per_5min,20,0,raw
+twice,1_per_min,20,0,raw
+once,1_per_10min,20,20,count_rule
+once,1_per_5min,20,20,count_rule
+once,1_per_min,20,20,count_rule
+set_16,1_per_10min,20,0,count_rule
+set_16,1_per_5min,20,0,count_rule
+set_16,1_per_min,20,0,count_rule
+set_64,1_per_10min,20,0,count_rule
+set_64,1_per_5min,20,0,count_rule
+set_64,1_per_min,20,0,count_rule
+three_times,1_per_10min,20,0,count_rule
+three_times,1_per_5min,20,20,count_rule
+three_times,1_per_min,20,20,count_rule
+twice,1_per_10min,20,0,count_rule
+twice,1_per_5min,20,20,count_rule
+twice,1_per_min,20,20,count_rule
+once,1_per_10min,20,20,v6
+once,1_per_5min,20,20,v6
+once,1_per_min,20,20,v6
+set_16,1_per_10min,20,0,v6
+set_16,1_per_5min,20,0,v6
+set_16,1_per_min,20,0,v6
+set_64,1_per_10min,20,20,v6
+set_64,1_per_5min,20,20,v6
+set_64,1_per_min,20,20,v6
+three_times,1_per_10min,20,20,v6
+three_times,1_per_5min,20,20,v6
+three_times,1_per_min,20,20,v6
+twice,1_per_10min,20,20,v6
+twice,1_per_5min,20,20,v6
+twice,1_per_min,20,20,v6
+once,1_per_10min,20,20,v6_no_whitelist
+once,1_per_5min,20,20,v6_no_whitelist
+once,1_per_min,20,20,v6_no_whitelist
+set_16,1_per_10min,20,0,v6_no_whitelist
+set_16,1_per_5min,20,0,v6_no_whitelist
+set_16,1_per_min,20,0,v6_no_whitelist
+set_64,1_per_10min,20,20,v6_no_whitelist
+set_64,1_per_5min,20,20,v6_no_whitelist
+set_64,1_per_min,20,20,v6_no_whitelist
+three_times,1_per_10min,20,20,v6_no_whitelist
+three_times,1_per_5min,20,20,v6_no_whitelist
+three_times,1_per_min,20,20,v6_no_whitelist
+twice,1_per_10min,20,20,v6_no_whitelist
+twice,1_per_5min,20,20,v6_no_whitelist
+twice,1_per_min,20,20,v6_no_whitelist
+once,1_per_10min,20,20,v6_no_persistence
+once,1_per_5min,20,20,v6_no_persistence
+once,1_per_min,20,20,v6_no_persistence
+set_16,1_per_10min,20,0,v6_no_persistence
+set_16,1_per_5min,20,0,v6_no_persistence
+set_16,1_per_min,20,0,v6_no_persistence
+set_64,1_per_10min,20,20,v6_no_persistence
+set_64,1_per_5min,20,20,v6_no_persistence
+set_64,1_per_min,20,20,v6_no_persistence
+three_times,1_per_10min,20,20,v6_no_persistence
+three_times,1_per_5min,20,20,v6_no_persistence
+three_times,1_per_min,20,20,v6_no_persistence
+twice,1_per_10min,20,20,v6_no_persistence
+twice,1_per_5min,20,20,v6_no_persistence
+twice,1_per_min,20,20,v6_no_persistence
+once,1_per_10min,20,20,v6_with_info
+once,1_per_5min,20,20,v6_with_info
+once,1_per_min,20,20,v6_with_info
+set_16,1_per_10min,20,0,v6_with_info
+set_16,1_per_5min,20,0,v6_with_info
+set_16,1_per_min,20,20,v6_with_info
+set_64,1_per_10min,20,20,v6_with_info
+set_64,1_per_5min,20,20,v6_with_info
+set_64,1_per_min,20,20,v6_with_info
+three_times,1_per_10min,20,20,v6_with_info
+three_times,1_per_5min,20,20,v6_with_info
+three_times,1_per_min,20,20,v6_with_info
+twice,1_per_10min,20,20,v6_with_info
+twice,1_per_5min,20,20,v6_with_info
+twice,1_per_min,20,20,v6_with_info
+once,1_per_10min,20,0,"v3 and, seed 42"
+once,1_per_5min,20,0,"v3 and, seed 42"
+once,1_per_min,20,0,"v3 and, seed 42"
+set_16,1_per_10min,20,0,"v3 and, seed 42"
+set_16,1_per_5min,20,0,"v3 and, seed 42"
+set_16,1_per_min,20,0,"v3 and, seed 42"
+set_64,1_per_10min,20,0,"v3 and, seed 42"
+set_64,1_per_5min,20,0,"v3 and, seed 42"
+set_64,1_per_min,20,0,"v3 and, seed 42"
+three_times,1_per_10min,20,0,"v3 and, seed 42"
+three_times,1_per_5min,20,0,"v3 and, seed 42"
+three_times,1_per_min,20,0,"v3 and, seed 42"
+twice,1_per_10min,20,0,"v3 and, seed 42"
+twice,1_per_5min,20,0,"v3 and, seed 42"
+twice,1_per_min,20,0,"v3 and, seed 42"
+once,1_per_10min,20,0,"v3 and, seed 43"
+once,1_per_5min,20,0,"v3 and, seed 43"
+once,1_per_min,20,0,"v3 and, seed 43"
+set_16,1_per_10min,20,0,"v3 and, seed 43"
+set_16,1_per_5min,20,0,"v3 and, seed 43"
+set_16,1_per_min,20,0,"v3 and, seed 43"
+set_64,1_per_10min,20,0,"v3 and, seed 43"
+set_64,1_per_5min,20,0,"v3 and, seed 43"
+set_64,1_per_min,20,0,"v3 and, seed 43"
+three_times,1_per_10min,20,0,"v3 and, seed 43"
+three_times,1_per_5min,20,0,"v3 and, seed 43"
+three_times,1_per_min,20,0,"v3 and, seed 43"
+twice,1_per_10min,20,0,"v3 and, seed 43"
+twice,1_per_5min,20,0,"v3 and, seed 43"
+twice,1_per_min,20,0,"v3 and, seed 43"
+once,1_per_10min,20,0,"v3 and, seed 44"
+once,1_per_5min,20,0,"v3 and, seed 44"
+once,1_per_min,20,0,"v3 and, seed 44"
+set_16,1_per_10min,20,0,"v3 and, seed 44"
+set_16,1_per_5min,20,0,"v3 and, seed 44"
+set_16,1_per_min,20,0,"v3 and, seed 44"
+set_64,1_per_10min,20,0,"v3 and, seed 44"
+set_64,1_per_5min,20,0,"v3 and, seed 44"
+set_64,1_per_min,20,0,"v3 and, seed 44"
+three_times,1_per_10min,20,0,"v3 and, seed 44"
+three_times,1_per_5min,20,0,"v3 and, seed 44"
+three_times,1_per_min,20,0,"v3 and, seed 44"
+twice,1_per_10min,20,0,"v3 and, seed 44"
+twice,1_per_5min,20,0,"v3 and, seed 44"
+twice,1_per_min,20,0,"v3 and, seed 44"
+once,1_per_10min,20,0,"v3 and, seed 45"
+once,1_per_5min,20,0,"v3 and, seed 45"
+once,1_per_min,20,0,"v3 and, seed 45"
+set_16,1_per_10min,20,0,"v3 and, seed 45"
+set_16,1_per_5min,20,0,"v3 and, seed 45"
+set_16,1_per_min,20,0,"v3 and, seed 45"
+set_64,1_per_10min,20,0,"v3 and, seed 45"
+set_64,1_per_5min,20,0,"v3 and, seed 45"
+set_64,1_per_min,20,0,"v3 and, seed 45"
+three_times,1_per_10min,20,0,"v3 and, seed 45"
+three_times,1_per_5min,20,0,"v3 and, seed 45"
+three_times,1_per_min,20,0,"v3 and, seed 45"
+twice,1_per_10min,20,0,"v3 and, seed 45"
+twice,1_per_5min,20,0,"v3 and, seed 45"
+twice,1_per_min,20,0,"v3 and, seed 45"
+once,1_per_10min,20,0,"v3 and, seed 46"
+once,1_per_5min,20,0,"v3 and, seed 46"
+once,1_per_min,20,0,"v3 and, seed 46"
+set_16,1_per_10min,20,0,"v3 and, seed 46"
+set_16,1_per_5min,20,0,"v3 and, seed 46"
+set_16,1_per_min,20,0,"v3 and, seed 46"
+set_64,1_per_10min,20,0,"v3 and, seed 46"
+set_64,1_per_5min,20,0,"v3 and, seed 46"
+set_64,1_per_min,20,0,"v3 and, seed 46"
+three_times,1_per_10min,20,0,"v3 and, seed 46"
+three_times,1_per_5min,20,0,"v3 and, seed 46"
+three_times,1_per_min,20,0,"v3 and, seed 46"
+twice,1_per_10min,20,0,"v3 and, seed 46"
+twice,1_per_5min,20,0,"v3 and, seed 46"
+twice,1_per_min,20,0,"v3 and, seed 46"

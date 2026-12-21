@@ -1,0 +1,5 @@
+method,units,false_alarms,domains,domains_alerted,hours,hours_with_alert,baseline_hours,baseline_units,level
+v5,1070,19,113,3,24,15,24,907,21.0
+v5_no_whitelist,1070,19,113,3,24,15,24,907,21.0
+raw,1070,0,113,0,24,0,24,907,21.0
+count_rule,1070,0,113,0,24,0,24,907,21.0
