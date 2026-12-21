@@ -1,0 +1,12 @@
+run,tool,mode,queries,status,v3+v6,qtype layer,v11,v3+v6_or_review,v11_or_review
+2,iodine,per_min,7,ok,0,1,1,0.0,1.0
+4,dns2tcp,fast,1,no traffic,,,,,
+6,dns2tcp,burst,1,no traffic,,,,,
+8,dnscat2,per_min,8,ok,0,1,1,0.0,1.0
+10,ozymandns,fast,0,no traffic,,,,,
+12,dnsshell,fast,141,ok,1,1,1,1.0,1.0
+14,words,words,298,ok,0,1,1,1.0,1.0
+16,iodine,repeat_16,105,ok,1,1,1,1.0,1.0
+18,dnscat2,per_10min,0,no traffic,,,,,
+20,dnsshell,per_min,7,ok,0,1,1,0.0,1.0
+22,words,per_min,6,ok,0,1,1,0.0,1.0

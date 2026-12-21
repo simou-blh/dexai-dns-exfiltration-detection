@@ -41,8 +41,16 @@ Each is reported as pass or fail. v11 is called successful only if all pass. REV
 - Chance that all targets hold on the lab: even. On the own traffic: as in v10, a pass is likely for the MALICIOUS limit because v11 adds few alerts.
 
 ## 6. Frozen files of v11
-Not frozen yet. No v11 detector code exists; this file fixes the rules before it does.
-(Filled when v11 is frozen, before scoring — see the amendment of 2026-12-21.)
+Frozen on 2026-12-21, after the lab run and before scoring. The layer is a positive-weight logistic
+regression on the five query-type shares; its features' shortcut and leak-check verdicts were committed in
+`results/tables/v7_checks.csv` before any v11 code existed (section 2). The model itself,
+`data/processed/v11/final.joblib`, is git-ignored; it is reproduced from the code below and checked against
+the committed reference at every load. Git blob ids:
+- `src/v11/__init__.py` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `src/v11/core.py` — `4124196f33081d465124aaa5f5035e43a1bc0b21`
+- `src/v11/final.py` — `4f30333dba7e63ac244f31e1cb634b418380bc97`
+- `src/experiments/score_lab_v11.py` — `4a96c576b72d10952bda280ab05b0f41ec16e26f`
+- `results/tables/v11_final_reference.json` — `d19cb73c6377445e795d7d520358a8663a51c522`
 
 ## 7. Amendment 2026-12-21: lab run shortened to 3 hours
 Written and committed before any container is started, at the owner's request.

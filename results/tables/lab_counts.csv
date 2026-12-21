@@ -1,0 +1,3 @@
+role,A,CNAME,MX,SRV,TXT,TYPE65399,total
+benign,735,0,0,0,0,0,735
+infected,6,21,23,6,1259,6,1321
