@@ -15,26 +15,31 @@
 defaults:
   bytes: 4096          # size of the random payload per run, generated from /dev/urandom in the client
   burst_seconds: 420   # 7 minutes, within the 5-10 minute band
+# Starts COMPRESSED on 2026-12-21 (v11 protocol §7) so all 22 runs fit a 3-hour run (RUN_SECONDS 10800).
+# Only the `start` values changed: ~450 s apart instead of ~1 h. Tools, modes, subzones, run numbers and
+# per-run durations (burst_seconds) are unchanged, so the odd/even train/test split is unchanged. Each run
+# lasts ~420 s and the client runs them in sequence; the last ends ~10140 s, inside the 3-hour window.
+# The compressed spacing is a reported limitation: it is a shorter run, not a different experiment.
 runs:
   - {run: 1,  tool: iodine,    subzone: io, mode: fast,      start: 60}
-  - {run: 2,  tool: iodine,    subzone: io, mode: per_min,   start: 1800}
-  - {run: 3,  tool: iodine,    subzone: io, mode: burst,     start: 5400}
-  - {run: 4,  tool: dns2tcp,   subzone: dt, mode: fast,      start: 9000}
-  - {run: 5,  tool: dns2tcp,   subzone: dt, mode: per_10min, start: 12600}
-  - {run: 6,  tool: dns2tcp,   subzone: dt, mode: burst,     start: 16200}
-  - {run: 7,  tool: dnscat2,   subzone: d2, mode: fast,      start: 19800}
-  - {run: 8,  tool: dnscat2,   subzone: d2, mode: per_min,   start: 23400}
-  - {run: 9,  tool: dnscat2,   subzone: d2, mode: burst,     start: 27000}
-  - {run: 10, tool: ozymandns, subzone: oz, mode: fast,      start: 30600}
-  - {run: 11, tool: ozymandns, subzone: oz, mode: burst,     start: 34200}
-  - {run: 12, tool: dnsshell,  subzone: sh, mode: fast,      start: 37800}
-  - {run: 13, tool: dnsshell,  subzone: sh, mode: burst,     start: 41400}
-  - {run: 14, tool: words,     subzone: w,  mode: words,     start: 45000, burst_seconds: 600}
-  - {run: 15, tool: words,     subzone: w,  mode: burst,     start: 48600}
-  - {run: 16, tool: iodine,    subzone: io, mode: repeat_16, start: 52200}
-  - {run: 17, tool: dns2tcp,   subzone: dt, mode: repeat_64, start: 55800}
-  - {run: 18, tool: dnscat2,   subzone: d2, mode: per_10min, start: 59400}
-  - {run: 19, tool: ozymandns, subzone: oz, mode: per_min,   start: 63000}
-  - {run: 20, tool: dnsshell,  subzone: sh, mode: per_min,   start: 66600}
-  - {run: 21, tool: iodine,    subzone: io, mode: repeat_64, start: 70200}
-  - {run: 22, tool: words,     subzone: w,  mode: per_min,   start: 73800}
+  - {run: 2,  tool: iodine,    subzone: io, mode: per_min,   start: 510}
+  - {run: 3,  tool: iodine,    subzone: io, mode: burst,     start: 960}
+  - {run: 4,  tool: dns2tcp,   subzone: dt, mode: fast,      start: 1410}
+  - {run: 5,  tool: dns2tcp,   subzone: dt, mode: per_10min, start: 1860}
+  - {run: 6,  tool: dns2tcp,   subzone: dt, mode: burst,     start: 2310}
+  - {run: 7,  tool: dnscat2,   subzone: d2, mode: fast,      start: 2760}
+  - {run: 8,  tool: dnscat2,   subzone: d2, mode: per_min,   start: 3210}
+  - {run: 9,  tool: dnscat2,   subzone: d2, mode: burst,     start: 3660}
+  - {run: 10, tool: ozymandns, subzone: oz, mode: fast,      start: 4110}
+  - {run: 11, tool: ozymandns, subzone: oz, mode: burst,     start: 4560}
+  - {run: 12, tool: dnsshell,  subzone: sh, mode: fast,      start: 5010}
+  - {run: 13, tool: dnsshell,  subzone: sh, mode: burst,     start: 5460}
+  - {run: 14, tool: words,     subzone: w,  mode: words,     start: 5910, burst_seconds: 600}
+  - {run: 15, tool: words,     subzone: w,  mode: burst,     start: 6570}
+  - {run: 16, tool: iodine,    subzone: io, mode: repeat_16, start: 7020}
+  - {run: 17, tool: dns2tcp,   subzone: dt, mode: repeat_64, start: 7470}
+  - {run: 18, tool: dnscat2,   subzone: d2, mode: per_10min, start: 7920}
+  - {run: 19, tool: ozymandns, subzone: oz, mode: per_min,   start: 8370}
+  - {run: 20, tool: dnsshell,  subzone: sh, mode: per_min,   start: 8820}
+  - {run: 21, tool: iodine,    subzone: io, mode: repeat_64, start: 9270}
+  - {run: 22, tool: words,     subzone: w,  mode: per_min,   start: 9720}
