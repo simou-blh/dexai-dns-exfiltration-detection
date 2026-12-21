@@ -209,7 +209,34 @@ built but has not been started, to avoid adding DNS traffic to the running own-c
 > false-positive rate on benign + wildcard traffic (target <1%), and whether wildcard
 > traffic is correctly not alerted.
 
-## 9. Limitations
+## 9. CTU-SME-11 real-benign blind test (test 2)
+
+The frozen final system was run once on real benign traffic it had never seen: the Zeek
+`dns.log.labeled` of two CTU-SME-11 devices (DOI 10.5281/zenodo.7958259, CC BY 4.0) —
+a Windows 7 Active-Directory host and an iPhone Xs. The protocol was pre-registered before
+scoring (`docs/blind_test_protocol_v11_test2.md`); v11 was not retrained and no threshold
+was changed. Units are (device, registered domain, hour); a unit counts toward the
+false-alarm rate only if every query in it is labelled benign. Mixed and unlabelled units
+are excluded from the denominator (Windows7AD: 1 mixed, 1,033 unlabelled; iPhone-Xs: none).
+This traffic contains no tunnels, so only the false-alarm target is testable.
+
+| Device | Detector | Benign units | MALICIOUS | FP rate | Target | Verdict |
+|---|---|---|---|---|---|---|
+| Windows7AD | v3+v6 | 8,400 | 137 | 1.63% | <1% | **missed** |
+| Windows7AD | v11 | 8,400 | 144 | 1.71% | <1% | **missed** |
+| iPhone-Xs | v3+v6 | 874 | 0 | 0.00% | <1% | met |
+| iPhone-Xs | v11 | 874 | 1 | 0.11% | <1% | met |
+
+**Both v3+v6 and v11 missed the <1% false-alarm target on the Windows7AD host.** v11 is
+marginally worse than v3+v6 there (1.71% vs 1.63%), so its query-type layer does not close
+the gap and slightly widens it. On the iPhone both detectors meet the target. The
+Windows7AD false alarms come almost entirely from v6's burst rule firing on high-volume
+benign look-ups to Google service domains (`gvt2.com`, `googlesyndication.com`,
+`googlevideo.com`) and on NetBIOS single-label queries — only 2 source hosts and 4
+registered domains — while v11's query-type layer adds a handful of alerts on mDNS
+service discovery (`_tcp.local`, PTR+TXT). Both devices are now development data.
+
+## 10. Limitations
 
 - **All tunnels are from laboratories.** Three tools have one or two tunnels, so a single
   tunnel is worth 50 or 100 percentage points. Fast lab tunnels are easier than a careful
