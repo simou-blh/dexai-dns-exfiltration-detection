@@ -1,0 +1,6 @@
+method,units,malicious,review,domains_alerted
+v3,1071,0,0,0
+v6,1071,8,5,1
+v3+v6,1071,8,5,1
+burst layer,1071,0,0,0
+v8,1071,8,5,1
