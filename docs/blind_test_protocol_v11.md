@@ -42,3 +42,11 @@ Each is reported as pass or fail. v11 is called successful only if all pass. REV
 
 ## 6. Frozen files of v11
 Not frozen yet. No v11 detector code exists; this file fixes the rules before it does.
+(Filled when v11 is frozen, before scoring — see the amendment of 2026-12-21.)
+
+## 7. Amendment 2026-12-21: lab run shortened to 3 hours
+Written and committed before any container is started, at the owner's request.
+- **The lab is run for 3 hours (`RunSeconds` 10800), not 24, for time reasons.** Nothing else in sections 1 to 5 changes: the data, rules, features, training/held-out split, targets and expectations stand.
+- v11 targets the **5-to-10-minute bursts**, which fit comfortably in a 3-hour run, so blind test 1 (held-out lab, leave-one-tool-out) is a real result for them and for the steady tools at the faster rates.
+- **The slow tunnels (1 query / 10 minutes) yield too few queries in 3 hours** to form enough units. Their v6 comparison is therefore **reported as a limitation, not a result**, and does not count toward pass or fail.
+- Section 6 is filled with v11's frozen file ids when v11 is frozen, before either blind test, as sections 3 and 5 already require.
