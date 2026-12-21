@@ -67,3 +67,37 @@ benign names with tunnel queries and show where the verdict lands).
 - If **any development network cannot be processed** (raw names unavailable), report that gate as **not
   tested** and do **not** freeze.
 - No blind data is scored here.
+
+## Outcome (2026-12-22): v12 NOT frozen
+
+v12 was built as new code (`src/v12/`), fit once on the training half, and scored before/after against v11 on
+the decisive development data (two CTU devices, closed lab per tool). All four qtype development networks were
+re-extracted successfully (`src/data/build_dev_names.py`; Tu, GraphTunnel, Korving, UFU), so no gate is
+"not tested" for lack of data. Tables (counts only): `results/tables/v12_*.csv`.
+
+**v12 fails the pre-registered conditions; it is not frozen and `blind_test_protocol_v12.md` is not written.**
+
+- **C1 fails on Windows7AD: 1.31% MALICIOUS false alarms (v11 was 1.71%), still ≥ 1%.** The scope filter
+  removes 41 of v11's 144 alerts (NetBIOS single-label + `_tcp.local` mDNS), but the 103 benign
+  `gvt2/googlesyndication/googlevideo` v6 alerts survive, because the v6 uniqueness gate is **inert**: the
+  pre-registered floor rule ("largest round value strictly below every training tunnel's within-unit
+  uniqueness") evaluates to **0.0**. Dev tunnels include polling/keepalive units with within-unit uniqueness
+  as low as 0.005 (ozymandns) and 0.031 (iodine), so the "do not downgrade any training tunnel" rule forces
+  the floor to zero. iPhone-Xs stays under 1% (0.23%), though the retrained query-type layer there is slightly
+  worse than v11 (2 vs 1).
+- **C3 fails on Windows7AD: 23 REVIEW per source per day (v11 was 126), still ≥ 5.** The query-type floor
+  (non-plain share ≥ 0.367 AND count ≥ 5) removes the trace-TXT/SRV REVIEW, but genuine Active-Directory
+  query-type noise (NB/ANY/SOA/TKEY on real domains) remains; CTU benign was not in the layer's calibration
+  set. iPhone-Xs passes (3/day).
+- **C2 would fail on UFU:** the UFU dnscat2 tunnel's registered domain is the dataset's stripped `-`
+  placeholder, which the scope filter treats as single-label and forces BENIGN — it would drop that tunnel's
+  detection entirely. This is a scope artifact of the dataset's anonymised names, not a real egress property.
+  On the closed lab, C2 holds: all four held-out tools (dnscat2, dnsshell, iodine, words) stay 100% v11→v12.
+
+**Why the design cannot be rescued without a new pre-registration.** The v6 uniqueness gate is both the only
+thing that would bring Windows7AD C1 under 1% and, under the downgrade rule, the thing that would then push
+C3 over 5/day (the 103 benign Google alerts concentrate on two sources → ~7 REVIEW/source/day). The committed
+fallback (plain floor, suppress to BENIGN) would satisfy C1 and C3 but reopens full padding evasion. A revised
+v12 would need a floor set from the tunnel units v6 actually ALERTS on (not every unit), a scope rule that
+does not key on the `-` placeholder, and a query-type layer calibrated with CTU-style AD traffic included —
+each a change to this pre-registration, not a post-hoc tweak. None was applied; v12 stays unfrozen.
