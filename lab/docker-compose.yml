@@ -44,6 +44,8 @@ services:
     devices: ["/dev/net/tun"]
     dns: ["10.53.0.2"]       # all queries go through the resolver, so the collector sees them
     depends_on: [resolver, c2]
+    volumes:
+      - ./out:/out           # run_client.py appends manifest.jsonl here; lab.ps1 copies it to data/raw/lab
     environment:
       - RESOLVER=10.53.0.2
       - ZONE=lab.test

@@ -25,6 +25,8 @@ env/
 /data/raw/*
 !/data/raw/.gitkeep
 !/data/raw/README.md
+# Closed-lab raw capture staging dir (collector.csv / manifest.jsonl); copied to /data/raw/lab, never committed
+/lab/out/
 /data/processed/*
 !/data/processed/.gitkeep
 /data/external/*
