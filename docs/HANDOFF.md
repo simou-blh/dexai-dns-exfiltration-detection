@@ -325,3 +325,14 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - Known flaw of v10, not repaired because the test was already run: its limits compare raw scores of separately fitted models. Use percentiles, as v3 does.
 - Not solved: single bursts without more false alarms, the wildcard test of GraphTunnel (it decides every version since v7), words, and 16 or 64 repeated names on Tu.
 - The same four networks have now been used for four burst or structure layers. Another version on them says little; new benign traffic would say more.
+
+## 39. Own-capture scoring (2026-12-21): DONE. v3 and v6 meet their targets, v5 misses
+- **Capture is complete and valid.** `own_capture.ps1 status` (names never read): **74,762 queries, 50 of 49 recorded hours** (protocol needs 48). The times-only `coverage.csv` ledger: **199 chunks over a 2.1-day span, 49.8 h covered, no gap longer than 10 minutes**, median inter-chunk gap 2 s. Content ("only normal traffic") is the owner's to confirm; names were not inspected.
+- **Scored once each, in order, committed between stages (commits `81122b8`, `786050a`, `6c05cc5`, `fdd5209`, `75c10ef`).** Counts and rates only, no names; `data/raw/own_capture/` stays git-ignored. The first 24 of the 48 recorded hours are the baseline (not scored); 1070–1071 units scored.
+- **Official result (v3, v5, v6):**
+  - v3 (AND): **0.00%** of 1916 windows, all five seeds → target <2%, **met**. v3 alerts 0% of the slow injected tunnels (it is for fast ones).
+  - v5: **1.78%** (19/1070 units) → target <1%, **missed**. 52.3% of injected tunnels.
+  - v6: **0.75%** (8/1070 units) and **80.0%** of the 300 injected SYNTHETIC tunnels → targets <1% and ≥80%, **both met**. 5 REVIEW over the scored day.
+- **Information-only (v7–v10):** all **0.75%** MALICIOUS (8/1071), 5 REVIEW, 5.0 REVIEW/day, equal to v3+v6; except v7 **0.00%** (its burst layer never fired on this traffic). None beat v3+v6, as their development runs predicted. v3+v6 stays final.
+- **Environment note for any re-run.** Use `LOKY_MAX_CPU_COUNT=4` and **no** `OMP_NUM_THREADS` override. With two threads the v3 exact-reproduction check fails (`benign_score_sum`, `name_sum_suffix_{CIC,UFU,Tu}` differ) because fewer BLAS threads change the summation order. The v3-corpus reproduction (`np.unique` on ~81 M elements) peaks ~5–6 GB; it needs ~6 GB of free commit or it dies with `Unable to allocate 620 MiB` before writing anything (read-only crash, safe to retry).
+- The protocol produces **counts and rates only, no names** (`docs/blind_test_protocol_own.md` §1). No alerting domain names were printed or stored (the owner confirmed counts-only on 2026-12-21).
