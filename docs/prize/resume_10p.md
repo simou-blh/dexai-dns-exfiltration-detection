@@ -93,8 +93,9 @@ chaque réseau de développement.
 Le système final **v3+v6** a été exécuté une fois, gelé, sur chaque jeu indépendant ci-dessous.
 Source : `results/tables/blind_tests_overview.csv` (chaque ligne cite sa table d'origine).
 **Le système final ne réussit pas tous les objectifs** : il atteint la cible de fausses alertes
-sur un FAI réel, un téléphone et le trafic propre de l'auteur, et la manque sur un poste Windows
-d'entreprise et sur une variante bénigne de deux tests.
+sur un téléphone et sur le trafic propre de l'auteur (les deux couches) ; sur un FAI réel, seule
+sa couche **v6 l'atteint (0,48 %)**, sa couche **v3 y échouant (1,34 %)** — le système, dans son
+ensemble, n'y a donc pas tenu la cible ; et il la manque sur un poste Windows d'entreprise.
 
 | Test | Détecteur | Objectif | Résultat | Verdict |
 |---|---|---|---|---|

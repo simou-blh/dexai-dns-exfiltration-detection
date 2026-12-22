@@ -69,9 +69,11 @@ A detector earns a claim only here. Source: `results/tables/final_blind_tests.cs
 The final system **v3+v6** was run once, frozen, on each independent dataset below. This is
 the summary; each test has its own section with the detail. Source:
 `results/tables/blind_tests_overview.csv` (each row cites the table it is copied from).
-**The final system does not pass every target** — it meets the false-alarm target on a real
-ISP, a phone and the author's own traffic, and misses it on a corporate Windows host and on
-one benign variant of two tests.
+**The final system does not pass every target.** It meets the false-alarm target on a phone
+and on the author's own traffic (both layers); on a real ISP only its **v6 layer meets it
+(0.48%)** while its **v3 layer misses it (1.34%)** — so the system did not meet the target
+there as a whole; and it misses the target on a corporate Windows host and on the GraphTunnel
+wildcard probe.
 
 | Test | Detector | Target | Result | Verdict |
 |---|---|---|---|---|
