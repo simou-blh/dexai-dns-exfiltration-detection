@@ -89,3 +89,11 @@ and are excluded from both rules, on both sides.
 `lab/out/collector.csv` `9d1a3ff335a0ebaf9bca805252cb5a53f1a68a580b9b8e59ad286eee78964681`;
 `lab/out/manifest.jsonl` `b607d5bae1d5bbb3baa5b93fe4f65559c5d8c532efd3b0faefa75da36e1be27b`.
 Per-run query counts: `results/tables/lab_v2_query_counts.csv`.
+
+## 7. Addendum (2026-12-22) — RAM minimum and write order
+
+RAM free-at-start minimum lowered from 6 GB to **5 GB** by the owner: the 6 GB figure was an
+operational safety margin, not a scientific condition, the identical scoring path had just completed
+on the v1 lab data on this machine, and this capture is small. The two analyses are computed one after
+the other and each analysis's tables are written to disk as soon as that analysis completes (primary
+first, then secondary), run with `LOKY_MAX_CPU_COUNT=4`.

@@ -214,31 +214,33 @@ def main_score():
     runs = load_runs(LAB_OUT / "manifest.jsonl")
     det, fv13, fv14 = detectors(), FinalV13(), FinalV14()
     print("detectors + v13 + v14 loaded (frozen); scoring once\n", flush=True)
+    show = ["run", "tool", "mode", "qtype", "kind", "queries", "v3+v6", "v3+v6_layer", "v13", "v13_layer", "v14", "v14_layer"]
 
+    # ---- PRIMARY analysis (DECIDING): complete it and persist its tables BEFORE secondary begins ----
     prim = primary(events, runs, det, fv13, fv14)
-    sec, sec_ben = secondary(events, runs, det, fv13, fv14)
     ben = benign_primary(events, det, fv13, fv14)
     rules, wtxt, lost, a_only, v36mal = adoption_rules(prim)
-    changes = _changes(prim, sec)
-
     prim.to_csv(PRIMARY_PATH, index=False)
-    sec.to_csv(SECONDARY_PATH, index=False)
-    rules.to_csv(RULES_PATH, index=False)
     ben.to_csv(BENIGN_PATH, index=False)
-
-    show = ["run", "tool", "mode", "qtype", "kind", "queries", "v3+v6", "v3+v6_layer", "v13", "v13_layer", "v14", "v14_layer"]
+    rules.to_csv(RULES_PATH, index=False)
     print("== PRIMARY (per-run self-baseline; DECIDING) ==")
     print(prim[show].to_string(index=False), flush=True)
-    print("\n== SECONDARY (full stream, every unit, no warmup mask; reported only) ==")
-    print(sec[show].to_string(index=False), flush=True)
-    print("\n== runs whose decision CHANGES primary -> secondary ==")
-    print(changes.to_string(index=False) if len(changes) else "(none)", flush=True)
     print("\n== benign (PRIMARY, per client self-baseline; weak evidence) ==")
     print(ben.to_string(index=False) if len(ben) else "(no benign units)", flush=True)
     print("\n== adoption rules 3 & 4 (PRIMARY) ==")
     print(rules.to_string(index=False), flush=True)
     print(f"\nA-only word runs (separate, outside the rules): v14 MALICIOUS {int((a_only['v14']=='MALICIOUS').sum())}/{len(a_only)}", flush=True)
-    print(f"wrote {PRIMARY_PATH.name}, {SECONDARY_PATH.name}, {RULES_PATH.name}, {BENIGN_PATH.name}")
+    print(f"wrote {PRIMARY_PATH.name}, {BENIGN_PATH.name}, {RULES_PATH.name}", flush=True)
+
+    # ---- SECONDARY analysis (reported only): computed after, persisted when complete ----
+    sec, sec_ben = secondary(events, runs, det, fv13, fv14)
+    sec.to_csv(SECONDARY_PATH, index=False)
+    changes = _changes(prim, sec)
+    print("\n== SECONDARY (full stream, every unit, no warmup mask; reported only) ==")
+    print(sec[show].to_string(index=False), flush=True)
+    print("\n== runs whose decision CHANGES primary -> secondary ==")
+    print(changes.to_string(index=False) if len(changes) else "(none)", flush=True)
+    print(f"wrote {SECONDARY_PATH.name}")
 
 
 # -------------------------------------------------------------------- VALIDATION: reproduce v1 exactly
