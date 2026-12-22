@@ -78,8 +78,11 @@ benign device in section 4 that is present and processed.
 3. **At least 80% of the held-out dictionary-word TXT tunnel runs are MALICIOUS** (lab v2, section 4;
    every lab v2 run is held out — v13 never saw lab v2).
 4. **No lab run that v3+v6 flags MALICIOUS is lost by v13** — for every lab v2 run (any tool) that
-   v3+v6 calls MALICIOUS, v13 must also call it MALICIOUS. (v13 is additive over v3+v6, so this should
-   hold by construction; it is checked, not assumed.)
+   v3+v6 calls MALICIOUS, v13 must also call it MALICIOUS. **This does NOT hold by construction:** v13
+   is not purely additive — it **downgrades some v6 MALICIOUS alerts** (the plain uniqueness floor
+   suppresses a v6 alert whose unit uniqueness is below 0.45) and it applies a **scope filter** that
+   can force a unit to BENIGN. Either can turn a v3+v6 MALICIOUS into a v13 non-alert. The rule is
+   therefore a real, measured check, and a loss is a real failure. (See the amendment of 2026-12-22.)
 
 If all pass: v13 is frozen for good (its reference and joblib hashes are committed), the report,
 dossier and dashboard are updated to present v13 **beside** v3+v6, and the **GraphTunnel REVIEW
@@ -166,3 +169,94 @@ test and is reported; it would mean the frozen pipeline no longer behaves as rec
 - The freeze (section 1), the data verification and profiling (section 4.1), the lab v2 preparation and
   smoke test (section 4.2), and the dev-data rehearsal (section 5) are the only steps taken before that
   stop. No adoption decision is made until section 3 is evaluated on data scored once.
+
+## Amendment — 2026-12-22 (committed before any adoption scoring)
+
+Written and committed **before scoring the CTU devices and before any lab v2 run**, at the owner's
+request, after review of section 3-4 and the benign-data profile. It corrects errors and pins details.
+Nothing here changes a detector; v13 stays frozen as in section 1.
+
+**A1. Rule 4 is not "by construction".** Corrected in section 3 above: v13 downgrades some v6 MALICIOUS
+alerts (plain uniqueness floor < 0.45) and applies a scope filter, so a v3+v6 MALICIOUS can become a
+v13 non-alert. Rule 4 is a measured check; a loss is a failure.
+
+**A2. Lab v2 run durations (the v1-copied `burst_seconds: 420` was invalid).** A single 420 s cap on a
+`per_min` run gives ~7 queries and on a `per_10min` run ~1 query — far too few. Each mode gets its own
+duration: **fast/burst 420-600 s; per_min ≥ 1800 s (≥ 30 min, ~30 queries); per_10min ≥ 3600 s** (and
+per_10min is excluded from rule 3 anyway, see A4). This is the specification; `schedule_v2.yml` and
+`run_client.py` are **brought into line with it when lab v2 is built** (deferred; see "Scoring order"
+below). Until then the b61dfac schedule is superseded by this amendment and is not run.
+
+**A3. Every run gets its own registered domain; every word run its own list and seed.** In v1 all runs
+share `lab.test`, so v6's 24-hour memory can credit one run's rare-name count with another run's
+traffic — a leak between runs. Lab v2 gives **each run a distinct registered domain** (its own zone,
+e.g. `r01.test … r28.test`; the resolver must serve them, wired at lab-v2 build time, not now), and
+**each word run a distinct word list and RNG seed**, so no two word runs share names. This is the
+specification; `schedule_v2.yml` (per-run `zone`, `wordseed`) and `run_client.py` are brought into line
+with it when lab v2 is built.
+
+**A4. Rule 3 restated.** Rule 3 is now: **≥ 80% of the held-out dictionary-word TXT tunnel runs are
+MALICIOUS, over 12 runs — fast, burst, per_min and repeat, 3 of each.** The **1-query-per-10-minute**
+word runs are **excluded** from rule 3, because v13's query-type layer needs **≥ 5 queries in a
+10-minute window** (MIN_Q) to score a window at all, which a 1-per-10-min tunnel cannot reach; those
+runs are a **known miss, reported separately**, not counted as a pass or a fail. The **A-only** word
+tunnel stays separate too (outside the adoption rules, a known weakness).
+
+**A5. "Emulated" runs are labelled.** Runs whose queries are sent by our own `run_client.py` script
+rather than by the tool's real client — the DNS-Shell client leg and every `words`/fixed-name/paced
+variant — are recorded with `emulated: true` in the manifest and reported as emulated; runs driven by
+the real tool binary (iodine, dns2tcp, dnscat2, OzymanDNS in fast/burst) are `emulated: false`.
+
+**A6. The new CTU devices are NOT independent of v13's calibration — disclosed.** Both new devices are
+from the **same capture (CTU-SME-11, DOI 10.5281/zenodo.7958259)** and span **2023-02-20…02-26**, which
+**overlaps** the days v13 used to calibrate its query-type layer (CTU-early = 2023-02-20…02-23). They
+are **different hosts** (Windows7full-2, Nokia-TA1043-1) from the calibration hosts (Windows7AD,
+iPhone-Xs), so their traffic was not in the fit; but same network and overlapping dates mean a pass is
+**near-domain, not fully independent** evidence, and this is stated wherever the result is reported.
+**Labels are used, not assumed:** the profile shows Windows7full-2 = 73,950 Benign + **2 Unknown**;
+Nokia = 47,928 Benign. A unit counts toward the false-alarm denominator **only if every query in it is
+labelled `Benign`**; any unit containing a non-`Benign` query (Unknown, Malicious or unlabelled) is
+**excluded and reported separately** — the same rule as test 2.
+
+**REVIEW per source per day — exact definition.** Take the units the detector decides **REVIEW**. For
+each, the day is `floor((hour × 3600 + t0) / 86400)` (t0 = first timestamp of the device), i.e. the
+calendar day of the unit's hour. Group the REVIEW units by (source, day), count per group, and report
+the **maximum** count over all (source, day) groups. This is exactly `rev_per_src_day` in the committed
+scorers (`src/experiments/score_v13.py`). Rule 2 passes iff that maximum is **< 5** on the device.
+
+**A7. Frozen files v13 depends on, with git blob hashes** (in addition to v13's own files in section 1;
+all unchanged):
+
+| Package | File | git blob |
+|---|---|---|
+| v3 | `src/v3/__init__.py` | `df14fd2ec6716458ddd8db58115fed5a45324fcb` |
+| v3 | `src/v3/core.py` | `50e3b01e4fccb290608479010f9420c2642b56af` |
+| v3 | `src/v3/final.py` | `f8595a422e0bc0e0bb2b10a385b5ba20a2b2fd08` |
+| v3 | `src/v3/pipeline.py` | `f88e73d535c2af277ec572adb685a4ea547cba42` |
+| v6 | `src/v6/__init__.py` | `b4c51756fc6e079d39e6ead110d581e89769ee12` |
+| v6 | `src/v6/core.py` | `c27ae0013607cc3fefbbdae2091608f70c8a5f3e` |
+| v6 | `src/v6/final.py` | `b8485729fa153734c2531996601af6848fc3ff79` |
+| v6 | `src/v6/select.py` | `5b31aebff38c67ee914d271881b155b94178ebc3` |
+| v11 | `src/v11/__init__.py` | `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391` |
+| v11 | `src/v11/core.py` | `4124196f33081d465124aaa5f5035e43a1bc0b21` |
+| v11 | `src/v11/final.py` | `4f30333dba7e63ac244f31e1cb634b418380bc97` |
+| v12 | `src/v12/__init__.py` | `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391` |
+| v12 | `src/v12/core.py` | `cff25253a9be8a9882df3122126be150e5019da3` |
+| v12 | `src/v12/final.py` | `0afc7ce2753d2df60f49e2eea7c7f15b16497fe5` |
+
+(v13 also transitively depends on frozen v4/v5/v8/v10 and the live engine; the four packages above are
+listed because the owner named them. All are byte-identical to the committed tree.)
+
+**A8. False alarms reported twice (scope caveat).** The profile shows most rows on both devices are
+NetBIOS (`NB`/`NBSTAT`), the `*` wildcard/ANY query, or `PTR` — names v13's **scope filter may set to
+BENIGN automatically** (single-label / reserved). So for **both v3+v6 and v13** the false-alarm rate is
+reported **twice**: (a) over **all judgeable benign units** (rule 1, unchanged), and (b) over
+**in-scope units only**, each with its **unit count**. If the in-scope units are few, the report says
+plainly that a v13 pass is **weak evidence** (v13 may be passing mostly by declaring the traffic out of
+scope, not by judging it). v3+v6 does not use the scope filter, so its two numbers differ only by the
+denominator.
+
+**Scoring order (unchanged by this amendment):** this amendment is pushed; the two archives are checked
+against the **Zenodo-published checksums** (stop on mismatch; **Windows7full-3 is never opened** — it
+stays an unseen reserve); then, with ≥ 6 GB RAM free, v3+v6 and v13 are scored **once** on each device,
+tables only are committed, and work stops before any lab v2 build or run.

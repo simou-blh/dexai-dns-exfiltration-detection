@@ -1,3 +1,7 @@
+# SUPERSEDED by the 2026-12-22 amendment in docs/blind_test_protocol_v13_extension.md (A2-A5): this
+# schedule is INVALID as written (one burst_seconds caps per_min/per_10min; all runs share lab.test).
+# Do NOT run it. It is rewritten per the amendment (per-mode durations, per-run zone, per-run word seed,
+# 12 word-TXT runs, emulated flags) only when lab v2 is built. Kept here for history until then.
 # Lab v2 schedule (docs/blind_test_protocol_v13_extension.md §4.2). Second closed-lab run.
 # v13 is FROZEN, so there is no train/test split here: EVERY run is held out (v13 never saw lab v2).
 # Fixes over lab v1: dns2tcp and ozymandns must emit traffic; slow (per_10min) runs included where the
