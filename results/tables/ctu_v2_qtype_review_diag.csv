@@ -1,0 +1,2 @@
+device,domain_kind,units,best_score,windows_per_unit,windows_ge_doubt,max_window_queries,max_nonplain_count,v3_layer,v6_layer,v3v6_verdict
+Windows7full-2,real_dns,9,0.3809,6,1,9,6,NO,NO,BENIGN
