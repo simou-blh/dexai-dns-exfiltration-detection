@@ -23,6 +23,9 @@ ARCHIVES = {
     # New benign devices for the v13 adoption extension (docs/blind_test_protocol_v13_extension.md §4.1).
     "Windows7full-2": "CTU-SME-11_Experiment-VM-Microsoft-Windows7full-2_v1.0.0.tar.bz2",
     "Nokia-TA1043-1": "CTU-SME-11_Hardware-Smartphone-Android-Nokia-TA1043-1_v1.0.0.tar.bz2",
+    # New benign device for the v14 adoption test (docs/blind_test_protocol_v14.md §5); MD5 verified
+    # against Zenodo (91c0bbf728c153cfd2e40752316fcf7b) before first use; previously the unopened reserve.
+    "Windows7full-3": "CTU-SME-11_Experiment-VM-Microsoft-Windows7full-3_v1.0.0.tar.bz2",
 }
 
 

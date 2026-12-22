@@ -1,0 +1,4 @@
+device,method,real_dns_benign_units,malicious,real_dns_fp_rate
+Windows7full-3,v3+v6,150,0,0.0
+Windows7full-3,v13,150,0,0.0
+Windows7full-3,v14,150,0,0.0

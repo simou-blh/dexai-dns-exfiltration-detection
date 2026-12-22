@@ -1,0 +1,9 @@
+device,method,layer,benign_units_alert,benign_units_weak_review
+Windows7full-3,v3+v6,v3,0,0
+Windows7full-3,v3+v6,v6,0,0
+Windows7full-3,v13,v3,0,0
+Windows7full-3,v13,v6,0,0
+Windows7full-3,v13,qtype,0,0
+Windows7full-3,v14,v3,0,0
+Windows7full-3,v14,v6,0,0
+Windows7full-3,v14,qtype,0,0
