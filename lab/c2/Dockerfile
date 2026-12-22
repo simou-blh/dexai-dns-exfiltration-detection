@@ -25,7 +25,7 @@ RUN { echo 'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian
  && apt-get -o Acquire::Check-Valid-Until=false update && apt-get install -y --no-install-recommends \
       git ca-certificates build-essential curl procps iproute2 \
       iodine dns2tcp \
-      perl libnet-dns-perl libmime-base32-perl \
+      perl libnet-dns-perl libmime-base32-perl libwww-perl \
       ruby ruby-dev \
       python2 python2-dev \
     && rm -rf /var/lib/apt/lists/*
@@ -41,6 +41,14 @@ RUN git clone "$OZYMANDNS_REPO" /opt/ozymandns \
     && git -C /opt/ozymandns checkout "$OZYMANDNS_SHA" \
     && cc -o /opt/ozymandns/glance /opt/ozymandns/glance.c || true
 
+# MIME::Base32 1.303 (Debian bullseye) dropped the legacy "RFC" import tag and the decode/encode aliases.
+# Rewrite the pinned OzymanDNS Perl to the current API (encode_base32/decode_base32, RFC4648 base32 -- the
+# same alphabet, no behaviour change) so the server runs in the closed lab.
+RUN sed -i -e 's/use MIME::Base32 qw ( RFC );/use MIME::Base32;/' \
+           -e 's/MIME::Base32::decode(/MIME::Base32::decode_base32(/g' \
+           -e 's/MIME::Base32::encode(/MIME::Base32::encode_base32(/g' \
+    /opt/ozymandns/nomde.pl /opt/ozymandns/geta.pl /opt/ozymandns/droute.pl /opt/ozymandns/aska.pl
+
 # DNS-Shell (Python 2 listener). Pinned, then pip for 2.7 and its two pure-Python deps.
 RUN git clone "$DNSSHELL_REPO" /opt/DNS-Shell \
     && git -C /opt/DNS-Shell checkout "$DNSSHELL_SHA" \
@@ -48,6 +56,7 @@ RUN git clone "$DNSSHELL_REPO" /opt/DNS-Shell \
     && python2 /tmp/get-pip.py && python2 -m pip install "dnslib==0.9.23" "requests==2.27.1" && rm /tmp/get-pip.py
 
 COPY servers.sh /opt/servers.sh
+COPY serve_one.sh /opt/serve_one.sh
 COPY dns2tcpd.conf /opt/dns2tcpd.conf
-RUN chmod +x /opt/servers.sh
+RUN chmod +x /opt/servers.sh /opt/serve_one.sh
 CMD ["/opt/servers.sh"]

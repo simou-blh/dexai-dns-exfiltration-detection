@@ -72,21 +72,37 @@ def dnsshell_name():
     return f"{random.randint(10**8, 10**9)}.cmd{random.randint(1, 9999)}.{data}"
 
 
+# Tools that will not produce faithful, resolver-visible traffic in this closed lab even after two fixes
+# each, so they are reported NOT MEASURED (never as a miss). See docs and the smoke-test record:
+#   dns2tcp   -- the dns2tcpd server authenticates a client DIRECTLY but BIND will not relay its (non
+#                RFC-clean) challenge response when recursing, so the tunnel never establishes through the
+#                resolver, which is the only path the collector/detector observes.
+#   ozymandns -- the 2005 nomde.pl server will not host a file under Debian-bullseye Perl (MIME::Base32
+#                1.303 API + nomde.pl arg handling); the client only ever produces a retry storm.
+NOT_MEASURED = {"dns2tcp", "ozymandns"}
+
+
 def real_tool(run):
-    """Call a real tunnel client against this run's OWN registered domain. Closed lab, random payload."""
+    """Run a real tunnel client against this run's OWN registered domain for the run duration, then stop.
+    These tools generate their own traffic (iodine tunnels its tun device; dnscat2 keeps a session), so the
+    client is NOT fed stdin -- feeding and then closing stdin cut iodine's handshake short. Closed lab."""
     dom = run["domain"]
-    data = payload(run.get("payload_bytes", 4096))
     cmds = {
         "iodine":    ["iodine", "-f", "-r", "-P", "labtest", RESOLVER, dom],
-        "dns2tcp":   ["dns2tcpc", "-r", "echo", "-k", "labtest", "-d", "1", "-z", dom, RESOLVER],
+        "dns2tcp":   ["dns2tcpc", "-z", dom, "-r", "echo", "-k", "labtest", "-d", "1", "-l", "-", RESOLVER],
         "dnscat2":   ["/opt/dnscat2/client/dnscat", "--dns", f"server={RESOLVER},domain={dom}", "--secret", "labtest", "--no-encryption"],
-        "ozymandns": ["perl", "/opt/ozymandns/geta.pl", dom, "payload"],
+        "ozymandns": ["perl", "/opt/ozymandns/geta.pl", "-m", "b64_txt", "-r", RESOLVER, dom],
     }
+    if run["tool"] in NOT_MEASURED:            # send NO traffic: a broken tool's retries would pollute the capture
+        return record({**run, "event": "run_end"},
+                      {"queries": 0, "not_measured": True,
+                       "note": f"{run['tool']}: NOT MEASURED (will not establish through the recursive resolver "
+                               "in this closed lab after two fixes); no traffic generated"})
     if run["tool"] not in cmds:
         return record({**run, "event": "run_end"}, {"queries": 0, "note": f"{run['tool']}: no Linux client; NOT MEASURED"})
-    p = subprocess.Popen(cmds[run["tool"]], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    p = subprocess.Popen(cmds[run["tool"]], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
-        p.communicate(input=data.encode(), timeout=run["duration"])
+        p.wait(timeout=run["duration"])
     except subprocess.TimeoutExpired:
         p.kill()
     record({**run, "event": "run_end"}, {"queries": None, "note": "real tool; query count from the collector log"})
@@ -107,6 +123,10 @@ def do(run):
 
 
 def main():
+    if os.environ.get("RUN") != "1":                   # idle until started deliberately (not on `up`)
+        print(f"{CLIENT_ID} idle: set RUN=1 to start the schedule", file=sys.stderr)
+        while True:
+            time.sleep(3600)
     sched = yaml.safe_load(SCHEDULE.read_text())
     if CLIENT_ID not in sched["clients"]:
         print(f"{CLIENT_ID} not in schedule; nothing to do", file=sys.stderr)

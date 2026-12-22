@@ -1,0 +1,113 @@
+$TTL 60
+@ IN SOA ns.test. admin.test. (1 3600 600 86400 60)
+@ IN NS ns.test.
+ns.test. IN A 10.53.0.2
+
+; real-tool domains: delegated to their own server container (NS + glue A)
+r04 IN NS ns-r04.test.
+ns-r04.test. IN A 10.53.3.10        ; dns2tcp
+r05 IN NS ns-r05.test.
+ns-r05.test. IN A 10.53.3.11        ; dns2tcp
+r06 IN NS ns-r06.test.
+ns-r06.test. IN A 10.53.3.12        ; dns2tcp
+r07 IN NS ns-r07.test.
+ns-r07.test. IN A 10.53.3.13        ; dnscat2
+r08 IN NS ns-r08.test.
+ns-r08.test. IN A 10.53.3.14        ; dnscat2
+r09 IN NS ns-r09.test.
+ns-r09.test. IN A 10.53.3.15        ; dnscat2
+r01 IN NS ns-r01.test.
+ns-r01.test. IN A 10.53.3.16        ; iodine
+r02 IN NS ns-r02.test.
+ns-r02.test. IN A 10.53.3.17        ; iodine
+r03 IN NS ns-r03.test.
+ns-r03.test. IN A 10.53.3.18        ; iodine
+r10 IN NS ns-r10.test.
+ns-r10.test. IN A 10.53.3.19        ; ozymandns
+r11 IN NS ns-r11.test.
+ns-r11.test. IN A 10.53.3.20        ; ozymandns
+r12 IN NS ns-r12.test.
+ns-r12.test. IN A 10.53.3.21        ; ozymandns
+
+; emulated (word/dnsshell) + benign domains: answered here so queries resolve and are logged
+*.r13 IN A 10.53.0.9
+*.r13 IN TXT "lab"
+r13 IN A 10.53.0.9
+*.r14 IN A 10.53.0.9
+*.r14 IN TXT "lab"
+r14 IN A 10.53.0.9
+*.r15 IN A 10.53.0.9
+*.r15 IN TXT "lab"
+r15 IN A 10.53.0.9
+*.r16 IN A 10.53.0.9
+*.r16 IN TXT "lab"
+r16 IN A 10.53.0.9
+*.r17 IN A 10.53.0.9
+*.r17 IN TXT "lab"
+r17 IN A 10.53.0.9
+*.r18 IN A 10.53.0.9
+*.r18 IN TXT "lab"
+r18 IN A 10.53.0.9
+*.r19 IN A 10.53.0.9
+*.r19 IN TXT "lab"
+r19 IN A 10.53.0.9
+*.r20 IN A 10.53.0.9
+*.r20 IN TXT "lab"
+r20 IN A 10.53.0.9
+*.r21 IN A 10.53.0.9
+*.r21 IN TXT "lab"
+r21 IN A 10.53.0.9
+*.r22 IN A 10.53.0.9
+*.r22 IN TXT "lab"
+r22 IN A 10.53.0.9
+*.r23 IN A 10.53.0.9
+*.r23 IN TXT "lab"
+r23 IN A 10.53.0.9
+*.r24 IN A 10.53.0.9
+*.r24 IN TXT "lab"
+r24 IN A 10.53.0.9
+*.r25 IN A 10.53.0.9
+*.r25 IN TXT "lab"
+r25 IN A 10.53.0.9
+*.r26 IN A 10.53.0.9
+*.r26 IN TXT "lab"
+r26 IN A 10.53.0.9
+*.r27 IN A 10.53.0.9
+*.r27 IN TXT "lab"
+r27 IN A 10.53.0.9
+*.r28 IN A 10.53.0.9
+*.r28 IN TXT "lab"
+r28 IN A 10.53.0.9
+*.r29 IN A 10.53.0.9
+*.r29 IN TXT "lab"
+r29 IN A 10.53.0.9
+*.r30 IN A 10.53.0.9
+*.r30 IN TXT "lab"
+r30 IN A 10.53.0.9
+*.r31 IN A 10.53.0.9
+*.r31 IN TXT "lab"
+r31 IN A 10.53.0.9
+*.api.b2 IN A 10.53.0.9
+*.api.b2 IN TXT "lab"
+api.b2 IN A 10.53.0.9
+*.cdn.b1 IN A 10.53.0.9
+*.cdn.b1 IN TXT "lab"
+cdn.b1 IN A 10.53.0.9
+*.docs.b2 IN A 10.53.0.9
+*.docs.b2 IN TXT "lab"
+docs.b2 IN A 10.53.0.9
+*.mail.b1 IN A 10.53.0.9
+*.mail.b1 IN TXT "lab"
+mail.b1 IN A 10.53.0.9
+*.media.b2 IN A 10.53.0.9
+*.media.b2 IN TXT "lab"
+media.b2 IN A 10.53.0.9
+*.news.b1 IN A 10.53.0.9
+*.news.b1 IN TXT "lab"
+news.b1 IN A 10.53.0.9
+*.portal.b2 IN A 10.53.0.9
+*.portal.b2 IN TXT "lab"
+portal.b2 IN A 10.53.0.9
+*.shop.b1 IN A 10.53.0.9
+*.shop.b1 IN TXT "lab"
+shop.b1 IN A 10.53.0.9

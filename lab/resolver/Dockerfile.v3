@@ -1,0 +1,4 @@
+FROM internetsystemsconsortium/bind9:9.18
+COPY named_v3.conf /etc/bind/named.conf
+COPY db.test /etc/bind/db.test
+RUN mkdir -p /var/log/dexai && chmod 0777 /var/log/dexai /var/cache/bind

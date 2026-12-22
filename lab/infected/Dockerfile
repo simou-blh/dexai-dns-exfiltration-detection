@@ -37,6 +37,14 @@ RUN git clone "$OZYMANDNS_REPO" /opt/ozymandns \
     && git -C /opt/ozymandns checkout "$OZYMANDNS_SHA" \
     && cc -o /opt/ozymandns/glance /opt/ozymandns/glance.c || true
 
+# MIME::Base32 1.303 (Debian bullseye) dropped the legacy "RFC" import tag and the decode/encode aliases.
+# Rewrite the pinned OzymanDNS Perl client to the current API (encode_base32/decode_base32, RFC4648 base32 --
+# the same alphabet, no behaviour change) so geta.pl/droute.pl run in the closed lab.
+RUN sed -i -e 's/use MIME::Base32 qw ( RFC );/use MIME::Base32;/' \
+           -e 's/MIME::Base32::decode(/MIME::Base32::decode_base32(/g' \
+           -e 's/MIME::Base32::encode(/MIME::Base32::encode_base32(/g' \
+    /opt/ozymandns/nomde.pl /opt/ozymandns/geta.pl /opt/ozymandns/droute.pl /opt/ozymandns/aska.pl
+
 # DNS-Shell is cloned for reference; its genuine client is a Windows PowerShell payload, so on this
 # Linux host the infected driver reproduces the DNS-Shell query SHAPE instead of running a Windows client.
 RUN git clone "$DNSSHELL_REPO" /opt/DNS-Shell \
