@@ -23,6 +23,12 @@ ZONE = os.environ.get("ZONE", "lab.test")
 RUN_SECONDS = int(os.environ.get("RUN_SECONDS", "86400"))
 MANIFEST = Path("/out/manifest.jsonl")
 WORDS = "time year people way day man thing woman life child world school state family student".split()
+# Lab v2 uses a DIFFERENT, larger pool with a seed (schedule_v2.yml), so its word tunnels are genuinely unseen.
+WORDS_V2 = ("market river garden window planet silver copper garden forest meadow harbor island valley "
+            "summer winter autumn morning evening candle pencil anchor bridge castle dragon falcon hunter "
+            "jacket kettle ladder magnet needle orange palace quartz rabbit saddle temple umbrella velvet "
+            "walnut yellow zephyr almond basket cactus dollar engine fabric guitar helmet injury jungle "
+            "kernel lantern mirror napkin oyster parcel rocket subway tunnel ribbon").split()
 
 
 def payload(n):
@@ -41,15 +47,18 @@ def dig(name, qtype="A"):
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-def send_names(run, make_name, seconds, gap):
-    """Generic sender used for the words tunnel and the fixed-name variants: one query every `gap` s."""
+def send_names(run, make_name, seconds, gap, qtype="TXT"):
+    """Generic sender used for the words tunnel and the fixed-name variants: one query every `gap` s.
+
+    `qtype` defaults to TXT (lab v1 behaviour). Lab v2 word runs pass qtype="A" for the A-only variant,
+    which is reported separately as a known weakness (protocol v13_extension §3-4)."""
     end = time.time() + seconds
     i = 0
     while time.time() < end:
-        dig(make_name(i), "TXT")
+        dig(make_name(i), qtype)
         i += 1
         time.sleep(gap)
-    record(run, {"queries": i, "window_end": time.time()})
+    record(run, {"queries": i, "window_end": time.time(), "qtype": qtype})
 
 
 def real_tool(run):
@@ -92,7 +101,21 @@ def do(run):
         # client leg is reproduced on-the-wire. See lab/README.md and lab/c2/servers.sh.
         return send_names(run, lambda i: f"{dnsshell_name(i)}.{sub}", run.get("burst_seconds", 420), 1.0)
     if run["tool"] == "words" or mode == "words":
-        pool = [f"{a}-{b}" for a in WORDS for b in WORDS]
+        if "wordseed" in run:                         # lab v2: NEW word pool (seeded) + chosen qtype + mode-aware pace
+            rng = random.Random(run["wordseed"])
+            pool = [f"{a}-{b}" for a in WORDS_V2 for b in WORDS_V2]
+            rng.shuffle(pool)
+            qtype = run.get("qtype", "TXT")
+            if mode == "per_10min":
+                gap, secs = 600.0, run.get("burst_seconds", 1800)
+            elif mode == "per_min":
+                gap, secs = 60.0, run.get("burst_seconds", 1800)
+            elif mode == "repeat_64":
+                pool, gap, secs = pool[:64], 2.0, run.get("burst_seconds", 600)
+            else:                                     # fast / words / burst
+                gap, secs = 2.0, run.get("burst_seconds", 600)
+            return send_names(run, lambda i: f"{pool[i % len(pool)]}.w.{ZONE}", secs, gap, qtype)
+        pool = [f"{a}-{b}" for a in WORDS for b in WORDS]   # lab v1 behaviour, unchanged (TXT)
         return send_names(run, lambda i: f"{pool[i % len(pool)]}.w.{ZONE}", run.get("burst_seconds", 600), 60.0 if mode == "per_min" else 2.0)
     if mode == "repeat_16" or mode == "repeat_64":
         k = 16 if mode == "repeat_16" else 64
@@ -105,7 +128,7 @@ def do(run):
 
 
 def main():
-    sched = yaml.safe_load(Path("/opt/schedule.yml").read_text())
+    sched = yaml.safe_load(Path(os.environ.get("SCHEDULE", "/opt/schedule.yml")).read_text())
     base, start0 = {**sched.get("defaults", {})}, time.time()
     record({"event": "start"}, {"run_seconds": RUN_SECONDS})
     for run in sorted(sched["runs"], key=lambda r: r["start"]):

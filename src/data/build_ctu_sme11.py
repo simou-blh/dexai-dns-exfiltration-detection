@@ -20,6 +20,9 @@ WANT = ["ts", "id.orig_h", "query", "qtype_name", "rcode_name", "label", "detail
 ARCHIVES = {
     "Windows7AD": "CTU-SME-11_Experiment-VM-Microsoft-Windows7AD-1_v1.0.0.tar.bz2",
     "iPhone-Xs": "CTU-SME-11_Hardware-Smartphone-iOS-iPhone-Xs-1_v1.0.0.tar.bz2",
+    # New benign devices for the v13 adoption extension (docs/blind_test_protocol_v13_extension.md §4.1).
+    "Windows7full-2": "CTU-SME-11_Experiment-VM-Microsoft-Windows7full-2_v1.0.0.tar.bz2",
+    "Nokia-TA1043-1": "CTU-SME-11_Hardware-Smartphone-Android-Nokia-TA1043-1_v1.0.0.tar.bz2",
 }
 
 

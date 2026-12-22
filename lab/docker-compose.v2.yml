@@ -1,0 +1,19 @@
+# Lab v2 overlay (docs/blind_test_protocol_v13_extension.md §4.2). Use WITH the base compose:
+#   docker compose -f docker-compose.yml -f docker-compose.v2.yml up
+# It changes only the infected client's schedule and the run length; the closed-network design,
+# the no-published-ports rule and the collector are unchanged. Nothing here is scored: the full
+# v2 run happens only after the extension protocol is committed and the smoke test passes.
+services:
+  infected:
+    environment:
+      - RESOLVER=10.53.0.2
+      - ZONE=lab.test
+      - SCHEDULE=/opt/schedule_v2.yml
+      # ~9.5 h so the 28-run v2 schedule (incl. per_10min slow tunnels) can form v6 units.
+      - RUN_SECONDS=${RUN_SECONDS:-34200}
+  benign:
+    environment:
+      - RUN_SECONDS=${RUN_SECONDS:-34200}
+      # Many-domain benign is served by extra zones on the resolver; a smoke run without them
+      # simply yields NXDOMAIN probes, which is still benign traffic (never alerts on its own).
+      - BENIGN_MULTIZONE=${BENIGN_MULTIZONE:-0}

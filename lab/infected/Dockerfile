@@ -44,5 +44,6 @@ RUN git clone "$DNSSHELL_REPO" /opt/DNS-Shell \
 
 RUN mkdir -p /out
 COPY schedule.yml /opt/schedule.yml
+COPY schedule_v2.yml /opt/schedule_v2.yml
 COPY run_client.py /opt/run_client.py
 CMD ["python3", "/opt/run_client.py"]

@@ -1,0 +1,48 @@
+# Lab v2 schedule (docs/blind_test_protocol_v13_extension.md §4.2). Second closed-lab run.
+# v13 is FROZEN, so there is no train/test split here: EVERY run is held out (v13 never saw lab v2).
+# Fixes over lab v1: dns2tcp and ozymandns must emit traffic; slow (per_10min) runs included where the
+# run length allows; dictionary-word tunnels use a NEW word list + seed, over TXT and over A separately.
+# run_client.py reads this when SCHEDULE_V2=1; new fields vs v1: `qtype` (A/TXT for the word tunnel) and
+# `wordseed` (RNG seed for the new word pool). The A-only word runs are reported SEPARATELY, outside the
+# adoption rules, as a known weakness.
+#
+# Run length: set RUN_SECONDS so the per_10min runs can form v6 units (>= ~6 h recommended). A slow run
+# that still cannot form a unit is a reported limitation, not a result.
+defaults:
+  bytes: 4096
+  burst_seconds: 420
+  wordseed: 20261222        # NEW seed, different from lab v1 (v1 used a fixed 15-word list, no seed)
+# starts ~ every 20 min so all 28 runs fit a ~9.5 h window; adjust with RUN_SECONDS.
+runs:
+  # --- real tools: fast / per_min / burst (3 each) ---
+  - {run: 1,  tool: iodine,    subzone: io, mode: fast,      start: 60}
+  - {run: 2,  tool: iodine,    subzone: io, mode: per_min,   start: 1260}
+  - {run: 3,  tool: iodine,    subzone: io, mode: burst,     start: 2460}
+  - {run: 4,  tool: dns2tcp,   subzone: dt, mode: fast,      start: 3660}
+  - {run: 5,  tool: dns2tcp,   subzone: dt, mode: per_min,   start: 4860}
+  - {run: 6,  tool: dns2tcp,   subzone: dt, mode: burst,     start: 6060}
+  - {run: 7,  tool: dnscat2,   subzone: d2, mode: fast,      start: 7260}
+  - {run: 8,  tool: dnscat2,   subzone: d2, mode: per_min,   start: 8460}
+  - {run: 9,  tool: dnscat2,   subzone: d2, mode: burst,     start: 9660}
+  - {run: 10, tool: ozymandns, subzone: oz, mode: fast,      start: 10860}
+  - {run: 11, tool: ozymandns, subzone: oz, mode: per_min,   start: 12060}
+  - {run: 12, tool: ozymandns, subzone: oz, mode: burst,     start: 13260}
+  - {run: 13, tool: dnsshell,  subzone: sh, mode: fast,      start: 14460}
+  - {run: 14, tool: dnsshell,  subzone: sh, mode: per_min,   start: 15660}
+  - {run: 15, tool: dnsshell,  subzone: sh, mode: burst,     start: 16860}
+  # --- slow tunnels (1 query / 10 min): one each, only if the run length allows ---
+  - {run: 16, tool: iodine,    subzone: io, mode: per_10min, start: 18060}
+  - {run: 17, tool: dns2tcp,   subzone: dt, mode: per_10min, start: 18360}
+  - {run: 18, tool: dnscat2,   subzone: d2, mode: per_10min, start: 18660}
+  # --- dictionary-word tunnel over TXT (counts toward adoption rule 3): 5 runs, NEW word list + seed ---
+  - {run: 19, tool: words, subzone: w, mode: words,      qtype: TXT, start: 18960}
+  - {run: 20, tool: words, subzone: w, mode: burst,      qtype: TXT, start: 19860, burst_seconds: 600}
+  - {run: 21, tool: words, subzone: w, mode: per_min,    qtype: TXT, start: 20760}
+  - {run: 22, tool: words, subzone: w, mode: repeat_64,  qtype: TXT, start: 21660}
+  - {run: 23, tool: words, subzone: w, mode: per_10min,  qtype: TXT, start: 22560}
+  # --- dictionary-word tunnel over A only (REPORTED SEPARATELY, outside the adoption rules): 5 runs ---
+  - {run: 24, tool: words, subzone: w, mode: words,      qtype: A,   start: 23460}
+  - {run: 25, tool: words, subzone: w, mode: burst,      qtype: A,   start: 24360, burst_seconds: 600}
+  - {run: 26, tool: words, subzone: w, mode: per_min,    qtype: A,   start: 25260}
+  - {run: 27, tool: words, subzone: w, mode: repeat_64,  qtype: A,   start: 26160}
+  - {run: 28, tool: words, subzone: w, mode: per_10min,  qtype: A,   start: 27060}
