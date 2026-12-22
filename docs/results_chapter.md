@@ -91,6 +91,9 @@ wildcard probe.
 | Lab test 1 benign (script, n=2) | v3+v6 | FP <1% | 2 of 2 units MALICIOUS (weak evidence) | **missed** |
 | CTU-SME-11 Windows7AD benign (real) | v3+v6 | FP <1% | 1.63% of 8,400 units | **missed** |
 | CTU-SME-11 iPhone-Xs benign (real) | v3+v6 | FP <1% | 0.00% of 874 units | **met** |
+| CTU-SME-11 Windows7full-2 (v13 adoption) | v3+v6 | FP <1% | 16.08% of 423 units (0% on real DNS) | **missed** |
+| CTU-SME-11 Windows7full-2 (v13 adoption) | v13 | FP <1% and REVIEW <5/src/day | 0.00% but 9 REVIEW/src/day | **missed** (REVIEW rule) |
+| CTU-SME-11 Nokia-TA1043-1 (v13 adoption) | v3+v6 & v13 | FP <1% and REVIEW <5/src/day | 0.00% and 0 REVIEW | **met** |
 
 The lab benign is a script and n=2, which the protocol (`docs/blind_test_protocol_v11.md`
 §1) states plainly is weak evidence; the real benign evidence is the ISP, the phone and the
@@ -340,13 +343,55 @@ benign look-ups to Google service domains (`gvt2.com`, `googlesyndication.com`,
 registered domains — while v11's query-type layer adds a handful of alerts on mDNS
 service discovery (`_tcp.local`, PTR+TXT). Both devices are now development data.
 
+### 9.1 Conditional-adoption test of v13 on two further CTU-SME-11 devices
+
+v13 (the last extension attempt) was given a pre-registered conditional-adoption protocol
+(`docs/blind_test_protocol_v13_extension.md`, amended 2026-12-22): freeze v13, score it once
+beside v3+v6 on two *new* benign CTU-SME-11 devices, and adopt it only if it meets every rule
+on every device — (1) MALICIOUS false alarms <1%, (2) REVIEW <5 per source per day, plus two
+lab rules (3–4) that depend on a lab run that was not built. Both archives' MD5 matched the
+values published on Zenodo before scoring. Each device was scored once; nothing was retrained.
+These devices share the CTU-SME-11 network and overlap the v13 calibration dates (2023-02-20…26),
+so they are a *near* domain, not independent.
+
+| Device | Detector | Benign units | MALICIOUS | FP rate | REVIEW/src/day | Rule 1 (<1%) | Rule 2 (<5) |
+|---|---|---|---|---|---|---|---|
+| Windows7full-2 | v3+v6 | 423 | 68 | **16.08%** | 3 | **missed** | met |
+| Windows7full-2 | v13 | 423 | 0 | **0.00%** | **9** | met | **missed** |
+| Nokia-TA1043-1 | v3+v6 | 333 | 0 | 0.00% | 0 | met | met |
+| Nokia-TA1043-1 | v13 | 333 | 0 | 0.00% | 0 | met | met |
+
+**v13 was not adopted; v3+v6 stays the final system.** On Windows7full-2 v13 meets the
+false-alarm rule (0% vs v3+v6's 16.08%) but **fails the REVIEW rule (9 per source per day,
+≥5)**; adoption needs every rule on every device, so one miss is decisive (and rules 3–4
+await a lab run that was not built). Three measured facts qualify the comparison:
+
+- **v3+v6's 16.08% on Windows7full-2 is not a real-DNS failure.** All 68 alarms are local
+  name-service noise — 66 single-label (LLMNR-style) lookups and 2 NetBIOS — from one host;
+  **0 are real DNS.** v3+v6's false-alarm rate on real-DNS units alone is 0.00% here (0/72),
+  and 0.00% on Nokia (0/241); the only real-DNS false alarms in this family are on Windows7AD
+  (1.52%, 116/7,607 — the bulk of its 1.63%). The v6 burst rule misfires on Windows single-label
+  name resolution, which is not DNS tunnelling traffic.
+- **v13 reaches 0% by scope, not by judging better.** Only 115 of 423 benign units are in
+  scope; v13 forces the other 73% to BENIGN with its scope filter and clears all 68 v6 alarms
+  via scope + the uniqueness floor. Per the amendment's weak-evidence clause, a v13 pass that
+  rests on declaring most traffic out of scope is weak evidence.
+- **v13's REVIEW rule failure comes from its retrained query-type layer, not the downgrade.**
+  Of v13's 14 REVIEW units, 5 carry a weak v6 signal (v3+v6 also called these REVIEW) and 9
+  come from the query-type layer on units v3+v6 called BENIGN; those 9 land on one source-day
+  and are the max of 9. (Counts: `results/tables/v13_adopt_fp.csv`, `ctu_v2_review_audit.csv`,
+  `ctu_v2_v6_fp_classes.csv`, `ctu_v2_real_dns_fp.csv`, `ctu_v2_v13_review_origin.csv`.)
+
 ## 10. Limitations
 
 - **False alarms on a corporate Windows network.** On the CTU-SME-11 Windows7AD host v3+v6
-  raises 1.63% of benign units as MALICIOUS — over the <1% target (§9). The cause is v6's
-  burst rule firing on high-volume benign look-ups to Google service domains and on NetBIOS
-  single-label queries. Active-Directory / Windows telemetry is a known false-alarm source,
-  and the target is missed there; a human must triage.
+  raises 1.63% of benign units as MALICIOUS, and on a second Windows host (Windows7full-2)
+  **16.08%** (§9, §9.1) — both over the <1% target. The cause is v6's burst rule firing on
+  Windows name-service traffic: high-volume look-ups to Google service domains, NetBIOS, and
+  single-label (LLMNR-style) queries. On real-DNS units alone the rate is far lower (0.00% on
+  Windows7full-2 and Nokia, 1.52% on Windows7AD), so this is a Windows name-service artefact
+  rather than a real-DNS failure, but it is severe where that traffic is present. Active-Directory /
+  Windows telemetry is a known false-alarm source; a human must triage.
 - **High REVIEW volume on GraphTunnel.** On GraphTunnel's benign traffic v6 puts ≈235
   source-domain-hour units into REVIEW (the wildcard/CDN look-ups), and held-out benign there
   reaches 236 REVIEW per source per day — far above the 5-per-source-day load a reviewer can

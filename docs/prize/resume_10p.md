@@ -113,6 +113,9 @@ ensemble, n'y a donc pas tenu la cible ; et il la manque sur un poste Windows d'
 | Labo test 1 bénin (script, n=2) | v3+v6 | FA <1 % | 2/2 unités MALVEILLANT (preuve faible) | **manqué** |
 | CTU-SME-11 Windows7AD bénin (réel) | v3+v6 | FA <1 % | 1,63 % de 8 400 unités | **manqué** |
 | CTU-SME-11 iPhone-Xs bénin (réel) | v3+v6 | FA <1 % | 0,00 % de 874 unités | **atteint** |
+| CTU-SME-11 Windows7full-2 (adoption v13) | v3+v6 | FA <1 % | 16,08 % de 423 unités (0 % en DNS réel) | **manqué** |
+| CTU-SME-11 Windows7full-2 (adoption v13) | v13 | FA <1 % ; REVIEW <5/src/j | 0,00 % mais 9 REVIEW/src/j | **manqué** (règle REVIEW) |
+| CTU-SME-11 Nokia-TA1043-1 (adoption v13) | v3+v6 et v13 | FA <1 % ; REVIEW <5/src/j | 0,00 % et 0 REVIEW | **atteint** |
 
 Le bénin du laboratoire est un script et n'a que n=2 unités, ce que le protocole déclare
 explicitement comme **preuve faible** ; la vraie preuve de bénin vient du FAI, du téléphone et
@@ -246,15 +249,18 @@ faible). Source :
   **fausses alertes bénignes réelles** — sur CTU-SME-11 Windows7AD (§9.1) son taux est **1,71 %**,
   pire que les 1,63 % de v3+v6 et au-dessus de l'objectif <1 %. v11 ajoute donc des fausses
   alertes sur un réseau réel sans gain de détection validé : **non retenu.**
-- **v12 et v13 — développement seulement, non validés, travaux futurs.** v12 a échoué à ses
-  conditions de développement pré-enregistrées (`docs/v12_dev_pass_conditions.md`). **v13**
-  (`docs/v13_dev_pass_conditions.md`) a **respecté ses limites sur les deux appareils CTU** (sur
-  Windows7AD les fausses alertes tombent à 0,84 % et la charge REVIEW à 3 par source et jour,
-  l'iPhone reste propre). Il n'a pourtant pas été gelé, pour deux raisons **qui ne lui sont pas
-  imputables** : sur GraphTunnel, la charge REVIEW du bénin retenu est de 236 par source et jour,
-  **produite par les couches gelées v3/v6** que v13 ne peut pas modifier ; et la condition sur
-  CIC **n'a pas pu être testée**, ce réseau n'ayant jamais été traité. Aucune donnée aveugle n'a
-  été notée avec v12 ni v13. **v3+v6 reste le système final.**
+- **v12 a échoué** à ses conditions de développement pré-enregistrées
+  (`docs/v12_dev_pass_conditions.md`) et n'a pas été gelé. **v13** a ensuite reçu un protocole
+  d'adoption conditionnelle (`docs/blind_test_protocol_v13_extension.md`) : gelé, puis exécuté
+  **une seule fois** à côté de v3+v6 sur deux nouveaux appareils bénins CTU-SME-11 (archives dont
+  le MD5 a d'abord été vérifié contre Zenodo), avec adoption seulement si chaque règle était
+  respectée sur chaque appareil. Sur Windows7full-2, v13 atteint la cible de fausses alertes
+  (0 % contre 16,08 % pour v3+v6) mais **manque la règle REVIEW (9 par source et jour, limite 5)** ;
+  sur le téléphone Nokia les deux sont propres ; les deux règles de laboratoire dépendent d'un run
+  qui n'a pas été construit. Le 0 % de v13 repose sur son filtre de portée qui met 73 % du trafic
+  bénin de ce poste hors portée (preuve faible), et son échec REVIEW vient de sa couche type-de-requête
+  réentraînée, pas de la désactivation des alertes v6. **v13 n'a pas été retenu. v3+v6 reste le
+  système final.**
 
 ### 9.1 CTU-SME-11 — bénin réel (test à l'aveugle 2)
 
@@ -274,6 +280,22 @@ viennent presque entièrement de la règle de rafale de v6 sur des requêtes bé
 vers des domaines de service Google et sur des requêtes NetBIOS. Sur l'iPhone, les deux atteignent
 la cible. Source : `results/tables/ctu_v11_fp.csv`.
 
+**Test d'adoption conditionnelle de v13 (deux appareils de plus, score une seule fois).**
+
+| Appareil | Détecteur | Unités bénignes | MALVEILLANT | Taux FA | REVIEW/src/jour | Règle 1 (<1 %) | Règle 2 (<5) |
+|---|---|---|---|---|---|---|---|
+| Windows7full-2 | v3+v6 | 423 | 68 | **16,08 %** | 3 | **manqué** | atteint |
+| Windows7full-2 | v13 | 423 | 0 | **0,00 %** | **9** | atteint | **manqué** |
+| Nokia-TA1043-1 | v3+v6 | 333 | 0 | 0,00 % | 0 | atteint | atteint |
+| Nokia-TA1043-1 | v13 | 333 | 0 | 0,00 % | 0 | atteint | atteint |
+
+Les 16,08 % de v3+v6 sur Windows7full-2 sont **entièrement** du bruit de service de noms Windows
+(66 requêtes mono-étiquette de type LLMNR + 2 NetBIOS, un seul hôte ; **0 en DNS réel** — taux DNS
+réel 0,00 %, 0/72). v13 les ramène à 0 %, mais seulement 115 des 423 unités sont dans sa portée, et
+il **manque la règle REVIEW** (9 par source et jour) à cause de sa couche type-de-requête. **v13 n'a
+pas été retenu.** Sources : `v13_adopt_fp.csv`, `ctu_v2_review_audit.csv`, `ctu_v2_v6_fp_classes.csv`,
+`ctu_v2_real_dns_fp.csv`, `ctu_v2_v13_review_origin.csv`.
+
 ## 10. Explicabilité, abstention et coût
 
 - Les décisions par requête sont expliquées (contributions des attributs, type SHAP) ;
@@ -289,9 +311,13 @@ confiance**.
 ## 11. Limites
 
 - **Fausses alertes sur un réseau Windows d'entreprise.** Sur le poste CTU-SME-11 Windows7AD,
-  v3+v6 lève 1,63 % d'unités bénignes en MALVEILLANT, au-dessus de la cible <1 % : la règle de
-  rafale de v6 se déclenche sur des requêtes bénignes à fort volume (domaines de service Google,
-  NetBIOS). La télémétrie Windows/Active Directory est une source connue de fausses alertes.
+  v3+v6 lève 1,63 % d'unités bénignes en MALVEILLANT, et sur un second poste Windows
+  (Windows7full-2) **16,08 %** (§9.1) — au-dessus de la cible <1 %. La règle de rafale de v6 se
+  déclenche sur du trafic de service de noms Windows (domaines de service Google, NetBIOS,
+  requêtes mono-étiquette de type LLMNR). Sur les seules unités DNS réelles le taux est bien plus
+  bas (0,00 % sur Windows7full-2 et Nokia, 1,52 % sur Windows7AD) : c'est un artefact du service de
+  noms Windows plutôt qu'un échec sur le DNS réel, mais il est sévère là où ce trafic est présent.
+  La télémétrie Windows/Active Directory est une source connue de fausses alertes.
 - **Volume de REVIEW élevé sur GraphTunnel.** v6 place ≈235 unités (source-domaine-heure) en
   REVIEW sur ce réseau, et le bénin retenu y atteint 236 REVIEW par source et par jour — bien
   au-dessus des 5/source/jour qu'un analyste peut absorber. REVIEW n'alerte jamais, mais la file

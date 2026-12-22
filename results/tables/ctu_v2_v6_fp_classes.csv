@@ -1,0 +1,7 @@
+device,query_class,src,v6_false_malicious_units
+Windows7full-2,llmnr_singlelabel,0,66
+Windows7full-2,netbios,0,2
+Windows7AD,real_dns,0,103
+Windows7AD,real_dns,4,13
+Windows7AD,llmnr_singlelabel,4,19
+Windows7AD,netbios,4,2

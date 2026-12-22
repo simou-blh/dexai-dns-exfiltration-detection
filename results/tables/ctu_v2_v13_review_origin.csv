@@ -1,0 +1,4 @@
+device,layer,weak_review_units,v3v6_verdict_on_same_units,note
+Windows7full-2,v3,0,,no v3 contribution
+Windows7full-2,v6,5,REVIEW,v6 weak signal; v3+v6 also REVIEW on these 5
+Windows7full-2,qtype,9,BENIGN,retrained query-type layer; v3+v6 called these 9 BENIGN; they are the max src-day group of 9

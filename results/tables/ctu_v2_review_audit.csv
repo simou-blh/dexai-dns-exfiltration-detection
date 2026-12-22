@@ -1,0 +1,5 @@
+device,method,benign_units,review_units,review_in_scope,review_out_of_scope,review_not_judgeable,active_src_day_groups,max_review_per_src_day,group_sizes,rule2_lt_5
+Windows7full-2,v3+v6,423,12,5,7,0,5,3,3;3;3;2;1,True
+Windows7full-2,v13,423,14,14,0,0,4,9,9;3;1;1,False
+Nokia-TA1043-1,v3+v6,333,0,0,0,0,0,0,,True
+Nokia-TA1043-1,v13,333,0,0,0,0,0,0,,True

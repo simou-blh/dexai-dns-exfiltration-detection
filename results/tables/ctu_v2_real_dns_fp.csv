@@ -1,0 +1,4 @@
+device,real_dns_benign_units,v3v6_malicious_on_real_dns,real_dns_fp_rate
+Windows7full-2,72,0,0.0
+Windows7AD,7607,116,0.01525
+Nokia-TA1043-1,241,0,0.0

@@ -175,6 +175,7 @@ def blind_tests():
             st.subheader("CTU-SME-11: real benign traffic, no tunnels")
             st.caption("Both v3+v6 and v11 miss the under-1% false-alarm target on the corporate Windows 7 Active-Directory host (1.63% and 1.71%); both meet it on the iPhone. v11 is slightly worse, not better.")
             st.dataframe(percent(ctu, ["malicious_rate"], 2), hide_index=True)
+            st.caption("Later conditional-adoption test (v13, two more devices): on a second Windows host (Windows7full-2) v3+v6 raises 16.08% of 423 benign units — all single-label/NetBIOS name-service noise, 0% on real DNS. v13 clears those to 0% but then fails the REVIEW rule (9 per source-day, limit 5); on the Nokia phone both are clean. v13 was not adopted (see below).")
     with ui.glass("extensions"):
         st.subheader("v11 (frozen and blind-tested, not adopted); v12 and v13 (development only)")
         st.markdown(
@@ -182,9 +183,9 @@ def blind_tests():
             "and it met the false-alarm target on the CTU iPhone (0.11%, under 1%). It **missed its other targets**: lab benign false alarms (2 of 2 units, n=2, weak); the wildcard-probe target could not be tested "
             "(no wildcard units captured); two tools (dns2tcp, OzymanDNS) sent no traffic and could not be measured; and on the real corporate Windows host its false-alarm rate is 1.71%, over the 1% target. "
             "It adds false alarms without a validated detection gain, so it is **not adopted**.\n"
-            "- **v12** and **v13** are **development only, not validated — future work.** v12 failed its pre-registered development gates. v13 **met its limits on both CTU devices** (Windows7AD false alarms down to 0.84%, "
-            "REVIEW to 3 per source-day), but was not frozen for reasons not of its own making: on GraphTunnel the held-out REVIEW load is 236 per source-day, produced by the **frozen v3/v6 layers** it may not change, and "
-            "the CIC gate could not be tested (that network was never processed). No blind data was scored with v12 or v13.\n"
+            "- **v12** failed its pre-registered development gates and was not frozen (development only — future work). **v13** was then given a conditional-adoption protocol — frozen, scored **once** beside v3+v6 on two further CTU-SME-11 benign devices (archives MD5-matched to Zenodo first), adopted only if it met every rule on every device. "
+            "On Windows7full-2 v13 met the false-alarm rule (0% vs v3+v6's 16.08%) but **failed the REVIEW rule (9 per source-day, limit 5)**; on the Nokia phone both were clean; the two lab rules depend on a lab run that was not built. "
+            "v13's 0% rests on its scope filter forcing 73% of that host's benign traffic out of scope (weak evidence), and its REVIEW failure comes from its retrained query-type layer, not the v6 downgrade. **v13 was not adopted.**\n"
             "- **v3+v6 remains the final system.**")
 
 

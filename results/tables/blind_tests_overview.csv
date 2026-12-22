@@ -13,3 +13,8 @@ Lab test 1,v3+v6,"4 measured tools, 5-10 min bursts",detection >=80%,2 of 7 runs
 Lab test 1,v3+v6,"lab script benign (n=2, weak evidence)",false positives <1%,2 of 2 units MALICIOUS,missed,lab_v11_fp.csv
 CTU-SME-11 Windows7AD,v3+v6,real corporate benign,false positives <1%,1.63% of 8400 units,missed,ctu_v11_fp.csv
 CTU-SME-11 iPhone-Xs,v3+v6,real benign,false positives <1%,0.00% of 874 units,met,ctu_v11_fp.csv
+CTU-SME-11 Windows7full-2 (adoption),v3+v6,real corporate benign,false positives <1%,16.08% of 423 units (all single-label/NetBIOS; 0% on real DNS),missed,v13_adopt_fp.csv
+CTU-SME-11 Windows7full-2 (adoption),v13,real corporate benign,false positives <1%,0.00% of 423 units,met,v13_adopt_fp.csv
+CTU-SME-11 Windows7full-2 (adoption),v13,real corporate benign,REVIEW <5/src/day,9 REVIEW/src/day,missed,ctu_v2_review_audit.csv
+CTU-SME-11 Nokia-TA1043-1 (adoption),v3+v6,real benign,false positives <1%,0.00% of 333 units,met,v13_adopt_fp.csv
+CTU-SME-11 Nokia-TA1043-1 (adoption),v13,real benign,false positives <1% and REVIEW <5/src/day,0.00% and 0 REVIEW,met,v13_adopt_fp.csv
