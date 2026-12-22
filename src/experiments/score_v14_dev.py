@@ -21,8 +21,9 @@ from src.live.engine import detectors
 from src.v4.longwin import HOUR
 from src.v5.core import baseline_hours
 from src.v8 import core
+from src.experiments.score_v13 import CTU_LATE, unit_day
 from src.v13 import core as v13core
-from src.v13.final import CTU_EARLY, FinalV13
+from src.v13.final import FinalV13
 from src.v14.final import FinalV14
 
 DAYSEC = 24 * HOUR
@@ -81,11 +82,11 @@ def main():
         u = u.merge(unit_labels(ev, t0), on=["src", "name", "hour"], how="left")
         scored = ~u["hour"].isin(base).to_numpy()
         benign = scored & (u["cat"] == "benign").to_numpy()
-        # unit day string (modal) for held-out restriction on fitted devices
-        evd = ev.copy(); evd["hour"] = ((evd["ts"] - t0) // HOUR).astype(int)
-        uday = evd.groupby(["src", "name", "hour"])["day"].agg(lambda s: s.value_counts().index[0]).reset_index()
-        u = u.merge(uday, on=["src", "name", "hour"], how="left")
-        heldout = ~u["day"].isin(CTU_EARLY).to_numpy() if dev in FITTED else np.ones(len(u), bool)
+        # held-out restriction for the two fitted devices: EXACTLY the protocol's days (CTU_LATE),
+        # using unit_day (UTC date from hour*HOUR+t0) -- the same definition as the committed
+        # src/experiments/score_v13.py. (Not the parquet 'day' column, which is the capture-local date
+        # and is offset by ~1 day at the boundary; using it inflated the denominator.)
+        heldout = np.isin(unit_day(u, t0), CTU_LATE) if dev in FITTED else np.ones(len(u), bool)
         d2mask = benign & heldout
         # D3: MALICIOUS identical to v13?
         for r in RULES:

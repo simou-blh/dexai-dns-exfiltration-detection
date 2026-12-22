@@ -106,8 +106,10 @@ each candidate once on the four CTU devices, the dev tunnels and lab test 1. Tab
 All three candidates do exactly what the diagnosis predicted:
 - **D4 / tunnel cost — all three lose 0 tunnel REVIEW units** (the REVIEW band holds no tunnels).
 - **D3 — 0 MALICIOUS lost vs v13** on every device, the dev tunnels and lab test 1 (by construction).
-- **D2 — MALICIOUS FP < 1% on each device** (identical to v13): Windows7AD 0.345% on held-out days
-  (24/6,953), iPhone-Xs 0%, Windows7full-2 0%, Nokia 0%.
+- **D2 — MALICIOUS FP < 1% on each device** (identical to v13): Windows7AD **0.838% on held-out days
+  (14/1,670)**, iPhone-Xs 0% (0/386), Windows7full-2 0% (0/423), Nokia 0% (0/333). (See the correction
+  note below: the first run of the harness reported Windows7AD held-out as 0.345% using a wrong day mask;
+  the correct, protocol-defined figure is 0.838%, which still passes D2.)
 - Each **reduces Windows7full-2 REVIEW from 9 to 3** per source-day.
 
 **But all three FAIL D1**, and not on Windows7full-2 — on **Windows7AD, which stays at 7 REVIEW per
@@ -147,3 +149,28 @@ D2 (MALICIOUS FP), D3 (0 MALICIOUS lost) and D4 (0 tunnel REVIEW lost), so they 
 (0 each); the pre-registered order (c, then a, then b) selects **rule (c): a unit may be query-type
 REVIEW only if at least two of its 10-minute windows reach the doubt score.** v14 is frozen with rule (c);
 no parameter is retuned.
+
+## Correction note (2026-12-22): Windows7AD held-out D2 denominator
+
+The first harness run reported Windows7AD held-out MALICIOUS FP as **0.345% (24/6,953)**. That used a
+**wrong held-out day mask**: `score_v14_dev.py` built the mask from the parquet's `day` column (the
+capture-local date) via a per-unit modal merge, instead of `unit_day` (the UTC date from
+`hour*3600 + t0`) restricted to **CTU_LATE = {2023-02-24, 25, 26}** — the definition the protocol states
+and the committed `src/experiments/score_v13.py` uses. The two disagree because the parquet date is offset
+by about a day at the boundary (the parquet shows 02-20 rows that `unit_day` maps to 02-21), so the mask
+pulled in the wrong set of units and inflated both numerator and denominator.
+
+Re-scored with the protocol definition, **v13 and every v14 candidate give Windows7AD held-out =
+14 / 1,670 = 0.838%**, which **reproduces v13's committed result (316f2e3, `results/tables/v13_ctu_fp.csv`)
+byte-for-byte**. So this is a harness denominator/day-set bug, **not** a detector or pipeline difference —
+the detector is identical. The harness mask has been fixed to `unit_day`+`CTU_LATE`, and
+`results/tables/v14_dev_fp.csv` now carries the corrected figures (Windows7AD 14/1,670; iPhone-Xs 0/386).
+D2 still **passes** (0.838% < 1%) and no dev-pass conclusion changes: D1 still fails at 7 on Windows7AD,
+v14 stays frozen only under the owner-approved deviation.
+
+| detector | span | benign units | MALICIOUS | rate |
+|---|---|---|---|---|
+| v13 (committed 316f2e3) | heldout(late) CTU_LATE | 1,670 | 14 | 0.838% |
+| v13 (re-scored now) | heldout(late) CTU_LATE | 1,670 | 14 | 0.838% |
+| v14-c (re-scored now) | heldout(late) CTU_LATE | 1,670 | 14 | 0.838% |
+| v14 harness (first run, buggy mask) | parquet-`day` ~early | 6,953 | 24 | 0.345% |
