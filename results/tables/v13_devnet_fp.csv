@@ -1,0 +1,9 @@
+net,site,detector,heldout_units,malicious,mal_rate%,max_review_per_src_day
+GraphTunnel,GraphTunnel,v11,2310,2,0.0866,236
+GraphTunnel,GraphTunnel,v13,2310,1,0.0433,236
+Tu,Tu ALEXA,v11,667,0,0.0,0
+Tu,Tu ALEXA,v13,667,0,0.0,0
+Tu,Tu daily,v11,6177,3,0.0486,5
+Tu,Tu daily,v13,6177,5,0.0809,1
+UFU,UFU,v11,78117,0,0.0,0
+UFU,UFU,v13,78117,0,0.0,0

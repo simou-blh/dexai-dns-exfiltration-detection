@@ -1,0 +1,5 @@
+benign_padding,tunnel_queries,unit_uniqueness,v13_scored
+0,30,1.0,MALICIOUS
+50,30,0.388,MALICIOUS
+200,30,0.135,MALICIOUS
+500,30,0.058,MALICIOUS

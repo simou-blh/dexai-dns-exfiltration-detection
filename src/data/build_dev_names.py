@@ -36,6 +36,38 @@ def name_of(code):
         return str(code).upper()
 
 
+def ufu_original():
+    """Re-extract UFU with the ORIGINAL query name (keep the `dnscat.` prefix), so v13's raw-name scope sees
+    a routable dotted name instead of the stripped single-label form. Reads the event tables, not pcaps."""
+    import pyarrow.parquet as pq
+    proc = ROOT / load_config()["paths"]["processed_dir"]
+    writer, total = None, 0
+    path = dev_dir() / "UFU.parquet"
+    for f in sorted((proc / "ufu_events").glob("*.parquet")):
+        exfil = "exfil" in f.stem.lower()
+        t = pq.read_table(f, columns=["ts", "src_ip", "qname", "label"], read_dictionary=["qname", "src_ip"]).to_pandas()
+        q = pq.read_table(proc / "ufu_qtypes" / f.name)["qtype"].to_numpy()
+        keep = (t["label"] == int(exfil)).to_numpy()
+        cats = t["qname"].cat.categories.astype(str).str.lower().to_numpy()          # ORIGINAL, no strip_dnscat
+        name = cats[t["qname"].cat.codes.to_numpy()[keep]]
+        tool = "dnscat2" if exfil else "benign"
+        slim = pd.DataFrame({"ts": t["ts"].to_numpy(float)[keep],
+                             "src": [f"UFU|{f.stem}|{s}" for s in t["src_ip"].cat.codes.to_numpy()[keep]],
+                             "name": name, "qtype": [name_of(x) for x in q[keep]],
+                             "tool": tool, "site": "UFU", "capture": f.stem})
+        table = pa.Table.from_pandas(slim, preserve_index=False)
+        if writer is None:
+            writer = pq.ParquetWriter(path, table.schema)
+        writer.write_table(table)
+        total += len(slim)
+        print(f"UFU {f.stem} {tool}: +{len(slim):,} (total {total:,})", flush=True)
+        del t, slim, table
+        gc.collect()
+    if writer is not None:
+        writer.close()
+    print(f"done UFU original: {total:,}")
+
+
 def main(kind="all", nets=None):
     proc = ROOT / load_config()["paths"]["processed_dir"]
     writers, counts, done = {}, {}, set()
@@ -72,6 +104,9 @@ def main(kind="all", nets=None):
 
 
 if __name__ == "__main__":
-    kind = sys.argv[1] if len(sys.argv) > 1 else "all"
-    nets = sys.argv[2:] or None
-    main(kind, nets)
+    if len(sys.argv) > 1 and sys.argv[1] == "ufu_original":
+        ufu_original()
+    else:
+        kind = sys.argv[1] if len(sys.argv) > 1 else "all"
+        nets = sys.argv[2:] or None
+        main(kind, nets)

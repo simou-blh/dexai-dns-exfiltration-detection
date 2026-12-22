@@ -1,0 +1,9 @@
+device,span,detector,max_review_per_src_day
+Windows7AD,fit(early),v11,126
+Windows7AD,fit(early),v13,7
+Windows7AD,heldout(late),v11,32
+Windows7AD,heldout(late),v13,3
+iPhone-Xs,fit(early),v11,4
+iPhone-Xs,fit(early),v13,0
+iPhone-Xs,heldout(late),v11,2
+iPhone-Xs,heldout(late),v13,0

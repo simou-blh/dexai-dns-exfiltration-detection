@@ -1,0 +1,9 @@
+device,span,detector,benign_units,malicious,review,mal_rate
+Windows7AD,fit(early),v11,6730,87,517,0.01293
+Windows7AD,fit(early),v13,6730,10,18,0.00149
+Windows7AD,heldout(late),v11,1670,57,207,0.03413
+Windows7AD,heldout(late),v13,1670,14,4,0.00838
+iPhone-Xs,fit(early),v11,488,0,5,0.0
+iPhone-Xs,fit(early),v13,488,0,0,0.0
+iPhone-Xs,heldout(late),v11,386,1,2,0.00259
+iPhone-Xs,heldout(late),v13,386,0,0,0.0
