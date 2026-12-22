@@ -127,3 +127,23 @@ of D1 that uses held-out days for the two fitted devices, all three candidates w
 tie-break would select rule (c). This interpretation was **not** adopted here, because changing the gate
 after seeing that it decides the outcome is exactly the move pre-registration exists to prevent. The
 choice between the two readings is the owner's; it is recorded here rather than made unilaterally.
+
+## Owner deviation (2026-12-22, dated note before freezing)
+
+The owner reviewed the Outcome above and directed: **do not re-read D1.** D1 is recorded as **FAILED as
+committed** — Windows7AD's worst source-day is **7**, above the D1 limit of 3. The decision to continue
+to a freeze was made **after** seeing this result and is a **disclosed, owner-approved deviation, not a
+pass.** Note that **7 is also above the adoption REVIEW limit of 5**, so it is a real warning sign carried
+forward, not a formality: v14 ships with a Windows7AD REVIEW load that exceeds even the adoption limit on
+calibration days (held-out days give 3).
+
+**Which layer causes the 7** (`results/tables/v14_w7ad_worst_group.csv`): the worst source-day group of 7
+is **entirely v6-WEAK (7 of 7; 0 v3, 0 query-type)** for v13 **and for every candidate a/b/c** — the v6
+load is identical across them because v14 changes only the query-type REVIEW path. The query-type change
+cannot reduce it.
+
+**Selection by the committed tie-break only, nothing else changed.** All three candidates are equal on
+D2 (MALICIOUS FP), D3 (0 MALICIOUS lost) and D4 (0 tunnel REVIEW lost), so they tie on tunnel-REVIEW loss
+(0 each); the pre-registered order (c, then a, then b) selects **rule (c): a unit may be query-type
+REVIEW only if at least two of its 10-minute windows reach the doubt score.** v14 is frozen with rule (c);
+no parameter is retuned.
