@@ -1,0 +1,16 @@
+field,value
+device,Windows7full-3
+malicious_rows,273722
+total_rows,337491
+detailed_label,From_malicious-To_malicious-Human_attacks_data_exfiltration-PyExfil-DNS
+malicious_qtype_A,273561
+malicious_qtype_other,161
+distinct_registered_domains,1 (stripped placeholder '-')
+distinct_raw_names,2
+malicious_span_hours,85-94
+malicious_scored_units,10
+character,low-cardinality plain-A high-volume exfiltration (flood/beacon, not high-entropy subdomain tunnelling)
+v3v6_on_mixed_units,10 BENIGN (missed)
+v13_on_mixed_units,10 BENIGN (missed)
+v14_on_mixed_units,10 BENIGN (missed)
+note,information only; outside the adoption rules; nothing tuned on this device
