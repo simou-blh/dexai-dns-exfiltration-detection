@@ -71,7 +71,11 @@ def test_csv_with_several_headers():
 def test_pcap_and_pcapng_give_the_same_queries():
     rows = [(100.0, ETH + ip("a.com")), (100.1, ETH + ip("a.com")), (101.0, ETH + ip("b.com", qid=8, tcp=True)), (102.0, ETH + ip("c.com", sport=53, dport=999, qr=1))]
     a, b = reader.read("x.pcap", classic(rows)), reader.read("x.pcapng", pcapng([(t, 0, f) for t, f in rows]))
-    assert a["name"].tolist() == b["name"].tolist() == ["a.com", "b.com"] and set(a["src"]) == {"10.0.0.2"} and list(a) == ["ts", "src", "name"]
+    assert a["name"].tolist() == b["name"].tolist() == ["a.com", "b.com"] and set(a["src"]) == {"10.0.0.2"} and list(a) == ["ts", "src", "name", "qtype"]
+    assert a["qtype"].tolist() == ["A", "A"]                                # the question type is carried through (type 1 = A)
+    c = reader.read("a.csv", b"ts,name,qtype\n1.0,a.com,TXT\n2.0,b.com,NULL\n")
+    assert list(c) == ["ts", "src", "name", "qtype"] and c["qtype"].tolist() == ["TXT", "NULL"]
+    assert "qtype" not in reader.read("a.csv", b"ts,name\n1.0,a.com\n").columns   # a file without a type column stays type-free
     assert reader.read("x.pcap", classic([])).empty
     with pytest.raises(ValueError, match="readable"):
         reader.read("x.pcap", b"not a capture at all, really not")

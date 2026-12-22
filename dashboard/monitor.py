@@ -6,7 +6,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from dashboard import ui
+from dashboard import names, ui, verdict
 from src.data.inspect_quality import ROOT, load_config
 from src.live import engine, log, reader
 from src.response import attribution as at
@@ -32,6 +32,50 @@ tcpdump -i any -s 400 -G 3600 -w dns_%Y%m%d%H.pcap 'udp dst port 53 or tcp dst p
 @st.cache_resource(show_spinner="Loading the frozen detectors")
 def frozen():
     return engine.detectors()
+
+
+@st.cache_resource(show_spinner="Loading the final system v14")
+def v14_model():
+    """The frozen final system v14 (Gardien DEXAI). Loaded on demand; None when its weights are not on this computer."""
+    try:
+        from src.v14.final import FinalV14
+        return FinalV14()
+    except (FileNotFoundError, SystemExit):
+        return None
+
+
+# the Gardien DEXAI panel: the three detectors in the order they watch, with the overall v14 verdict
+DET_ORDER = (names.RAPIDE, names.DEGUISEMENT, names.PATIENT)
+LEVEL_COLOR = {"alerte": ui.STATUS["MALICIOUS"], "doute": ui.STATUS["REVIEW"], "—": "#737d8c"}
+LEVEL_FR = {"alerte": "alerte", "doute": "doute", "—": "rien"}
+VERDICT_FR = {"MALICIOUS": ("attaque détectée", ui.STATUS["MALICIOUS"]), "REVIEW": ("à vérifier", ui.STATUS["REVIEW"]),
+              "BENIGN": ("normal", ui.STATUS["BENIGN"]), None: ("rien à décider", "#737d8c")}
+
+
+def _det_card(name, info):
+    inactive = name == names.DEGUISEMENT and not info["qtype_active"]
+    if inactive:
+        chip, color, note = "inactif", "#737d8c", "type de requête absent"
+    else:
+        lvl = info["level"][name]
+        chip, color, note = LEVEL_FR[lvl], LEVEL_COLOR[lvl], names.SUBTITLES[name]
+    return (f'<div class="dx-card" style="opacity:{0.6 if inactive else 1}">'
+            f'<div class="dx-label">{ui.esc(name)} · {ui.esc(names.WINDOWS[name])}</div>'
+            f'<div class="dx-value" style="font-size:1.05rem;color:{color}">{ui.esc(chip)}</div>'
+            f'<div class="dx-note">{ui.esc(note)}</div></div>')
+
+
+def gardien_panel(info):
+    """The final system v14 (Gardien DEXAI) verdict: overall decision + its three detectors."""
+    word, color = VERDICT_FR[info.get("decision")]
+    st.markdown(
+        f'<div class="dx-label" style="margin-bottom:.4rem">{ui.esc(names.GARDIEN)} — décision finale (v14) : '
+        f'<b style="color:{color}">{ui.esc(word)}</b></div>'
+        f'<div class="dx-row">{"".join(_det_card(n, info) for n in DET_ORDER)}</div>', unsafe_allow_html=True)
+    if not info["qtype_active"]:
+        st.caption(f"{names.DEGUISEMENT} est inactif : ce flux n'a que l'heure et le nom, pas le type de requête. "
+                   f"La décision est {names.GARDIEN} (v14) avec {names.RAPIDE} et {names.PATIENT} seuls ; "
+                   f"{names.DEGUISEMENT} ne peut qu'ajouter des détections, jamais en retirer.")
 
 
 def demo():
@@ -99,10 +143,15 @@ def upload():
             st.error(f"The file could not be read: {e}")
             return st.session_state.get("upload")
         alias = reader.pseudonyms(ev["src"])
+        aliased = ev.assign(src=ev["src"].map(alias))
         with st.spinner("Scoring"):
-            rows, shap, info = engine.score(ev.assign(src=ev["src"].map(alias)), frozen())
-        st.session_state["upload"] = view(UPLOAD, "Offline analysis of one file. It stays in the memory of this session and is not saved.", rows, shap, info, frozen()["rule"])
-        st.session_state["alias"] = {v: str(k) for k, v in alias.items()}
+            rows, shap, info = engine.score(aliased, frozen())
+            v = view(UPLOAD, "Offline analysis of one file. It stays in the memory of this session and is not saved.", rows, shap, info, frozen()["rule"])
+            fv14 = v14_model()
+            if fv14 is not None:                     # the real final system v14 on the raw events (Gardien DEXAI)
+                _, v["v14"] = verdict.score(aliased, frozen(), fv14)
+        st.session_state["upload"] = v
+        st.session_state["alias"] = {v2: str(k) for k, v2 in alias.items()}
     return st.session_state.get("upload")
 
 
@@ -186,6 +235,15 @@ def flagged_by_hour(v, key):
 
 
 def monitor_body(v, key):
+    with ui.glass(f"gardien-{key}"):
+        st.subheader(f"{names.GARDIEN} — le système final", help="v14 = les trois détecteurs réunis. Une seule couche qui alerte suffit. Rien n'est bloqué.")
+        if v.get("v14") is not None:
+            gardien_panel(v["v14"])
+        else:
+            st.caption(f"Ce flux ({'enregistrement' if v['title'] == DEMO else 'journal en direct'}) n'a que l'heure et le nom : "
+                       f"**{names.DEGUISEMENT} est inactif** (pas de type de requête). Les décisions ci-dessous sont les couches "
+                       f"**{names.RAPIDE}** (v3) et **{names.PATIENT}** (v6) de {names.GARDIEN}. Pour voir {names.GARDIEN} au complet, "
+                       f"avec {names.DEGUISEMENT}, chargez une capture qui garde le type de requête (page *Upload*), ou voyez les résultats du labo (page Results).")
     numbers(v)
     st.caption(v["note"])
     with ui.glass(f"hours-{key}"):
@@ -210,14 +268,16 @@ def monitor_body(v, key):
 
 
 def page_live():
-    ui.hero("Live Monitor", "Choose some DNS traffic and see what the final system v14 decides about it, hour by hour. It only watches. It never blocks anything.")
-    ui.guide("Choose the traffic first. The **recorded demo** is a recording with SYNTHETIC tunnels placed in it, not live traffic.",
-             "**MALICIOUS**: the detector sees a hidden channel. **REVIEW**: it is unsure, and this is never an alert. **BENIGN**: nothing suspicious was found, which is not proof.",
-             "One decision covers one domain during one minute (v3) or one day (v6). It is not one query.", "In the chart, tall bars show the hours to look at first.")
-    st.info("Final system **v14** = **v3** + **v6** + a **query-type layer**. This feed keeps only the **time and the name, not the query type**, "
-            "so v14's third layer cannot run here: it is shown **inactive**, and the live decision is v14 using its v3 and v6 layers only. "
-            "A MALICIOUS here is a true v14 MALICIOUS; the query-type layer can only *add* detections, so live results are a lower bound.  \n"
-            "*Système final **v14** : la couche type-de-requête a besoin du type de requête, absent de ce flux — elle **ne peut pas fonctionner ici**.*")
+    ui.hero("Live Monitor", f"Choose some DNS traffic and see what the final system {names.GARDIEN} (v14) decides about it, hour by hour. It only watches. It never blocks anything.")
+    ui.guide(f"The final system is **{names.GARDIEN}** (v14) = **{names.RAPIDE}** (v3) + **{names.DEGUISEMENT}** (type de requête) + **{names.PATIENT}** (v6).",
+             "Choose the traffic first. The **recorded demo** is a recording with SYNTHETIC tunnels placed in it, not live traffic.",
+             "**MALICIOUS**: a detector sees a hidden channel. **REVIEW** (*à vérifier*): unsure, and this is never an alert. **BENIGN**: nothing suspicious was found, which is not proof.",
+             f"One decision covers one domain during one minute ({names.RAPIDE}) or one hour ({names.PATIENT}). It is not one query.", "In the chart, tall bars show the hours to look at first.")
+    st.info(f"Final system **{names.GARDIEN}** (v14) = **{names.RAPIDE}** (v3) + **{names.PATIENT}** (v6) + the **{names.DEGUISEMENT}** layer (query-type mix). "
+            f"A live log and the demo keep only the **time and the name, not the query type**, so **{names.DEGUISEMENT} is inactive** there: the verdict is "
+            f"{names.GARDIEN} with {names.RAPIDE} and {names.PATIENT} only. A MALICIOUS here is a true v14 MALICIOUS; {names.DEGUISEMENT} can only *add* detections, "
+            f"so a live/demo result is a lower bound. Upload a capture that keeps the query type (CSV with a `qtype` column, or a PCAP) to run **{names.GARDIEN} in full**.  \n"
+            f"*Système final **{names.GARDIEN}** (v14) : la couche {names.DEGUISEMENT} a besoin du type de requête, absent d'un journal en direct — elle **ne peut pas fonctionner là**.*")
     pick, v = source("live")
     if pick == LIVE and v is not None:
         @st.fragment(run_every="20s")

@@ -10,16 +10,27 @@ from src.data.inspect_pcap_failures import manual_question
 from src.data.own_capture_log import COPY_S, ip_packet, packets
 
 TIME, NAME, SOURCE = ("ts", "time", "timestamp"), ("name", "qname", "query"), ("src", "source", "host", "client")
+QTYPE = ("qtype", "type", "qt", "record_type", "rtype", "query_type")   # a query-type column, if the file has one
 MOST = 2_000_000                                 # queries
+# numeric DNS type -> the string the query-type layer reads (anything else falls in its "other" bucket)
+DNS_TYPE = {1: "A", 2: "NS", 5: "CNAME", 6: "SOA", 10: "NULL", 12: "PTR", 15: "MX", 16: "TXT",
+            28: "AAAA", 33: "SRV", 35: "NAPTR", 43: "DS", 48: "DNSKEY", 65: "HTTPS", 99: "SPF", 255: "ANY"}
+
+
+def qtype_str(n):
+    """A numeric DNS type as the string the query-type layer expects; "" when unknown to the capture."""
+    return DNS_TYPE.get(n, f"TYPE{n}") if n is not None else ""
 
 
 def clean(d):
-    """Sorted events with usable names."""
+    """Sorted events with usable names. A `qtype` column is kept when the input has one (uploads, PCAP);
+    the live log has only time and name, so it stays absent there and the query-type layer is inactive."""
     d = d.assign(name=pd.Series([normalise(str(n)) for n in d["name"]], index=d.index, dtype=object))
     d = d[d["name"].notna() & (d["name"] != "") & d["ts"].notna()]
     if len(d) > MOST:
         raise ValueError(f"more than {MOST:,} queries; please split the file")
-    return d.sort_values("ts", kind="stable").reset_index(drop=True)[["ts", "src", "name"]]
+    cols = ["ts", "src", "name"] + (["qtype"] if "qtype" in d.columns else [])
+    return d.sort_values("ts", kind="stable").reset_index(drop=True)[cols]
 
 
 def read_csv(source, host="this source"):
@@ -27,12 +38,16 @@ def read_csv(source, host="this source"):
     d = pd.read_csv(source, dtype=str, keep_default_na=False)
     low = {c.strip().lower(): c for c in d.columns}
     when, name, src = (next((low[c] for c in names if c in low), None) for names in (TIME, NAME, SOURCE))
+    qt = next((low[c] for c in QTYPE if c in low), None)
     if when is None or name is None:
         raise ValueError("the CSV needs a time column (ts, time) and a name column (name, qname)")
     ts = pd.to_numeric(d[when], errors="coerce")
     if ts.isna().all() and len(d):
         ts = (pd.to_datetime(d[when], utc=True, errors="coerce") - pd.Timestamp(0, tz="UTC")).dt.total_seconds()
-    return clean(pd.DataFrame({"ts": ts.astype(float), "src": d[src] if src else host, "name": d[name]}))
+    cols = {"ts": ts.astype(float), "src": d[src] if src else host, "name": d[name]}
+    if qt is not None:
+        cols["qtype"] = d[qt].astype(str)
+    return clean(pd.DataFrame(cols))
 
 
 def frames(blob):
@@ -59,9 +74,9 @@ def read_pcap(blob):
                 continue
             key = (ip.src, ip.data.sport, m[:2], q[2])
             if key not in last or abs(t - last[key]) > COPY_S:
-                rows.append((float(t), str(ipaddress.ip_address(ip.src)), q[2]))
+                rows.append((float(t), str(ipaddress.ip_address(ip.src)), q[2], qtype_str(q[3])))
                 last[key] = t
-    return clean(pd.DataFrame(rows, columns=["ts", "src", "name"]).astype({"ts": float}))
+    return clean(pd.DataFrame(rows, columns=["ts", "src", "name", "qtype"]).astype({"ts": float}))
 
 
 def read(name, blob):
