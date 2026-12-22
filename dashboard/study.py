@@ -166,7 +166,7 @@ def blind_tests():
     if lab is not None:
         with ui.glass("lab"):
             st.subheader("Closed lab (lab test 1): short 5-to-10-minute bursts")
-            st.caption("On the short bursts it was built to probe, v3+v6 alerts on only 2 of 7 measured runs (3 with REVIEW). The v11 query-type layer raises every measured run to MALICIOUS — "
+            st.caption("On the short bursts it was built to probe, v3+v6 alerts on only 2 of the 7 measured runs — 5 of 7 were missed (3 reach at least REVIEW). The v11 query-type layer raises every measured run to MALICIOUS — "
                        "but two tools (dns2tcp, OzymanDNS) sent no traffic in 3 hours and could not be measured, and v11 is not adopted (see below). Lab benign is a script, weak evidence.")
             st.dataframe(lab, hide_index=True)
     ctu = table("ctu_v11_fp")
@@ -176,13 +176,15 @@ def blind_tests():
             st.caption("Both v3+v6 and v11 miss the under-1% false-alarm target on the corporate Windows 7 Active-Directory host (1.63% and 1.71%); both meet it on the iPhone. v11 is slightly worse, not better.")
             st.dataframe(percent(ctu, ["malicious_rate"], 2), hide_index=True)
     with ui.glass("extensions"):
-        st.subheader("v11, v12, v13: development only, not validated")
+        st.subheader("v11 (frozen and blind-tested, not adopted); v12 and v13 (development only)")
         st.markdown(
-            "- **v11** (v3+v6 + a query-type layer) is the only extension with a blind detection result — 7 of 7 measured lab runs. It is **not adopted**: on the real corporate Windows host "
-            "its false-alarm rate is 1.71%, worse than v3+v6 and over the 1% target, and two lab tools could not be measured.\n"
-            "- **v12** failed its pre-registered development gates. **v13** fixed v12's CTU failures on held-out development data but still failed on GraphTunnel (236 REVIEW per source-day, from the frozen "
-            "v3/v6 stack) and one network (CIC) was never processed, so it was **not frozen**. No blind data was scored with v12 or v13.\n"
-            "- **v3+v6 remains the final system.** These are future work.")
+            "- **v11** (v3+v6 + a query-type layer) was **frozen and blind-tested twice** (held-out lab, and CTU real benign). Its one success is lab detection — **7 of 7 measured runs** (v3+v6 reached 2). "
+            "It **missed every other target**: lab benign false alarms (2 of 2 units, n=2, weak); the wildcard-probe target could not be tested (no wildcard units captured); two tools (dns2tcp, OzymanDNS) "
+            "sent no traffic and could not be measured; and on the real corporate Windows host its false-alarm rate is 1.71%, over the 1% target. It adds false alarms without a validated detection gain, so it is **not adopted**.\n"
+            "- **v12** and **v13** are **development only, not validated — future work.** v12 failed its pre-registered development gates. v13 **met its limits on both CTU devices** (Windows7AD false alarms down to 0.84%, "
+            "REVIEW to 3 per source-day), but was not frozen for reasons not of its own making: on GraphTunnel the held-out REVIEW load is 236 per source-day, produced by the **frozen v3/v6 layers** it may not change, and "
+            "the CIC gate could not be tested (that network was never processed). No blind data was scored with v12 or v13.\n"
+            "- **v3+v6 remains the final system.**")
 
 
 def both_detectors():
@@ -241,7 +243,7 @@ def limits():
             "and NetBIOS look-ups. Windows / Active-Directory telemetry is a known false-alarm source.\n"
             "- **High REVIEW volume on GraphTunnel.** v6 puts about 235 units into REVIEW there, and held-out benign reaches 236 REVIEW per source per day — far above the 5-per-source-day a reviewer can absorb. "
             "REVIEW never alerts, but the queue is not free.\n"
-            "- **Short 5-to-10-minute bursts are mostly missed:** v3+v6 alerts on only 2 of 7 lab runs. A set of 16 fixed names also escapes v6 at any speed, and bursts can carry about 396 KB a day.\n"
+            "- **Short 5-to-10-minute bursts are mostly missed:** v3+v6 alerts on only 2 of the 7 measured lab runs — 5 of 7 missed. A set of 16 fixed names also escapes v6 at any speed, and bursts can carry about 396 KB a day.\n"
             "- **Query padding evades the rare-name count:** 500 benign pad names drop a 30-query unit's uniqueness from 1.0 to 0.058; a padded, word-based tunnel would evade both layers.\n"
             "- **v3 sees fast tunnels only:** at least 5 queries a minute to one domain. v6 needs clean first hours — a tunnel already running raises the limit.\n"
             "- **All tunnels come from laboratories or are SYNTHETIC;** only benign traffic (Belgrade ISP, iPhone, own capture, CTU Windows) is real.\n"

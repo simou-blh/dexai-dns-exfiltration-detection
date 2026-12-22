@@ -225,28 +225,34 @@ Source : `results/tables/blind_own_summary*.csv`.
 zone `lab.test`) a fait tourner cinq outils de tunnel réels (iodine, dns2tcp, dnscat2,
 OzymanDNS, DNS-Shell) plus un tunnel de mots pendant 3 heures. Le bénin est un script —
 **preuve faible** déclarée par le protocole. Sur les rafales courtes de 5–10 min, **v3+v6
-n'alerte que 2 exécutions sur 7** (3/7 avec REVIEW) : objectif ≥80 % **manqué**. Fausses
-alertes : 2/2 unités bénignes MALVEILLANT (n=2, faible). Source :
+n'alerte que 2 des 7 exécutions mesurées — 5 sur 7 sont manquées** (3/7 atteignent au moins
+REVIEW) : objectif ≥80 % **manqué**. Fausses alertes : 2/2 unités bénignes MALVEILLANT (n=2,
+faible). Source :
 `results/tables/lab_v11_detection.csv`, `lab_v11_fp.csv`.
 
-**v11, v12, v13 — développement seulement, non validés, travaux futurs.**
+**v11 (gelé et testé à l'aveugle, non retenu) ; v12 et v13 (développement seulement).**
 
-- **v11** (v3+v6 + couche « type de requête ») est la seule extension avec un résultat de
-  détection à l'aveugle : sur le labo, elle porte **les 7 exécutions mesurées** à MALVEILLANT.
-  Objectifs **manqués** : (1) sur du bénin d'entreprise réel (CTU-SME-11 Windows7AD, ci-dessous)
-  son taux de fausses alertes est **1,71 %**, pire que les 1,63 % de v3+v6 et au-dessus de
-  l'objectif <1 % ; (2) **deux outils — dns2tcp et OzymanDNS — n'ont produit aucun trafic en
-  3 heures et n'ont pas pu être mesurés** ; les tunnels lents (1 requête/10 min) étaient trop
-  rares pour former des unités. v11 ajoute donc des fausses alertes sur un réseau réel sans gain
-  de détection validé : **non retenu.**
-- **v12** a échoué à ses conditions de développement pré-enregistrées
-  (`docs/v12_dev_pass_conditions.md`). **v13** (`docs/v13_dev_pass_conditions.md`) a corrigé les
-  échecs de v12 sur des données CTU retenues (fausses alertes Windows7AD tombées à 0,84 %,
-  charge REVIEW à 3 par source et jour) mais a quand même échoué aux conditions sur chaque
-  réseau : sur GraphTunnel, la charge REVIEW du bénin retenu est de 236 par source et jour —
-  produite par la pile gelée v3/v6, que v13 ne peut pas modifier — et un réseau (CIC) n'a jamais
-  été traité, donc sa condition n'a pas été testée. v13 **n'a donc pas été gelé** et aucune
-  donnée aveugle n'a été notée avec lui. **v3+v6 reste le système final.**
+- **v11** (v3+v6 + couche « type de requête ») a été **gelé et testé à l'aveugle deux fois** :
+  sur le labo retenu (test 1) et sur le bénin réel CTU-SME-11 (test 2, §9.1). Sa seule réussite
+  est la détection en labo : **7 exécutions mesurées sur 7** en MALVEILLANT (contre 2 pour
+  v3+v6). Mais il **manque tous ses autres objectifs, chacun consigné** : (1) **fausses alertes
+  bénignes en labo** — 2 unités sur 2 en MALVEILLANT (objectif <1 % ; preuve faible, n=2,
+  client scripté) ; (2) **l'objectif de la sonde wildcard n'a pas pu être testé** — aucune unité
+  wildcard n'a été capturée (`lab_v11_fp.csv`, `wildcard_units` = 0) ; (3) **deux outils —
+  dns2tcp et OzymanDNS — n'ont produit aucun trafic en 3 heures et n'ont pas pu être mesurés**,
+  et les tunnels lents (1 requête/10 min) étaient trop rares pour former des unités ; (4)
+  **fausses alertes bénignes réelles** — sur CTU-SME-11 Windows7AD (§9.1) son taux est **1,71 %**,
+  pire que les 1,63 % de v3+v6 et au-dessus de l'objectif <1 %. v11 ajoute donc des fausses
+  alertes sur un réseau réel sans gain de détection validé : **non retenu.**
+- **v12 et v13 — développement seulement, non validés, travaux futurs.** v12 a échoué à ses
+  conditions de développement pré-enregistrées (`docs/v12_dev_pass_conditions.md`). **v13**
+  (`docs/v13_dev_pass_conditions.md`) a **respecté ses limites sur les deux appareils CTU** (sur
+  Windows7AD les fausses alertes tombent à 0,84 % et la charge REVIEW à 3 par source et jour,
+  l'iPhone reste propre). Il n'a pourtant pas été gelé, pour deux raisons **qui ne lui sont pas
+  imputables** : sur GraphTunnel, la charge REVIEW du bénin retenu est de 236 par source et jour,
+  **produite par les couches gelées v3/v6** que v13 ne peut pas modifier ; et la condition sur
+  CIC **n'a pas pu être testée**, ce réseau n'ayant jamais été traité. Aucune donnée aveugle n'a
+  été notée avec v12 ni v13. **v3+v6 reste le système final.**
 
 ### 9.1 CTU-SME-11 — bénin réel (test à l'aveugle 2)
 
@@ -288,8 +294,9 @@ confiance**.
   REVIEW sur ce réseau, et le bénin retenu y atteint 236 REVIEW par source et par jour — bien
   au-dessus des 5/source/jour qu'un analyste peut absorber. REVIEW n'alerte jamais, mais la file
   a un coût.
-- **Les rafales courtes de 5–10 min sont largement manquées** par le système final : 2/7
-  exécutions en laboratoire. Le trou de rafales (≈ 396 Ko/jour sous v6) reste ouvert.
+- **Les rafales courtes de 5–10 min sont largement manquées** par le système final : v3+v6
+  n'alerte que 2 des 7 exécutions mesurées en laboratoire, soit **5 manquées**. Le trou de
+  rafales (≈ 396 Ko/jour sous v6) reste ouvert.
 - **Le remplissage de requêtes (padding) contourne le comptage de noms rares.** 500 noms
   bénins de remplissage font tomber l'unicité d'une unité de 30 requêtes de 1,0 à 0,058
   (`v13_padding_evasion.csv`) ; un tunnel à la fois rempli *et* à base de mots échapperait aux
@@ -299,8 +306,12 @@ confiance**.
 - v3 ne voit pas un tunnel qui envoie **moins de 5 requêtes par minute** et dépend des réseaux
   qui fixent ses seuils. Le trafic bénin de test est souvent un script (GraphTunnel) ou un seul
   campus (Tu).
-- Sept tentatives (v7–v13) de combler le trou de rafales ont échoué (fausses alertes, charge
-  REVIEW ou validation) ; aucune n'a été retenue.
+- Sept détecteurs (v7–v13) ont visé le trou de rafales ; aucun n'a été retenu, chacun pour une
+  raison propre consignée dans son résultat : v7 et v8 lèvent des fausses alertes sur les
+  requêtes wildcard de GraphTunnel, v9 et v13 dépassent une limite de REVIEW que les couches
+  gelées v3/v6 dépassent déjà sur GraphTunnel, v10 échoue aux contrôles de raccourci/fuite sur
+  la plupart de ses attributs, v11 ajoute des fausses alertes sur un réseau d'entreprise réel,
+  et v12 échoue à ses conditions de développement.
 
 ## 12. Reproductibilité et éthique
 
@@ -316,8 +327,10 @@ La contribution de DEXAI n'est pas un énième score de laboratoire, mais une **
 d'évaluation honnête de la robustesse** : tests à l'aveugle pré-enregistrés, distinction
 stricte entre données réelles et synthétiques, mesure explicite de la **capacité
 d'exfiltration résiduelle**, et publication intégrale des **échecs** (v2, v4, v5, v7–v10)
-au même titre que des succès. Le système final v3+v6 est simple, explicable et à faible taux
-de fausses alertes. Il **atteint sa cible de fausses alertes sur plusieurs tests à l'aveugle**
+au même titre que des succès. Le système final v3+v6 est simple et explicable, **à faible taux
+de fausses alertes sur du trafic grand public et un FAI, mais au-dessus de la cible sur un
+réseau Windows d'entreprise**. Il **atteint sa cible de fausses alertes sur plusieurs tests à
+l'aveugle**
 (détection et bénin de GraphTunnel, bénin v6 du FAI de Belgrade, bénin et rappel du trafic
 propre, iPhone CTU) et **la manque sur d'autres** (bénin v3 du FAI, poste Windows d'entreprise
 CTU, rafales courtes en laboratoire), chaque résultat étant déclaré avec son objectif atteint ou

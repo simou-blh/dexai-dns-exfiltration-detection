@@ -269,35 +269,46 @@ real benign evidence is sections 7 and 9. Source: `results/tables/lab_v11_detect
 | v11 | 2 | 2 | 100% (n=2) | <1% | **missed (weak, n=2)** |
 
 The lab is where the final system is weakest: on the short 5-to-10-minute bursts it was
-built to probe, **v3+v6 alerts on only 2 of 7 runs** (3 with REVIEW). The v11 query-type
+built to probe, **v3+v6 alerts on only 2 of the 7 measured runs — 5 of 7 were missed**
+(3 of 7 reach at least REVIEW). The v11 query-type
 layer (frozen on the odd runs, scored here on the held-out even runs) raises every measured
 run to MALICIOUS — its one clear win. But v11 is **not adopted**, for two reasons recorded
 below in §8.1. The lab benign is 2 units and both are flagged; with n=2 and a scripted
 client this is weak evidence either way, and the own-capture and CTU benign carry the real
 false-alarm result.
 
-### 8.1 v11, v12, v13: development only, not validated
+### 8.1 v11 (frozen and blind-tested, not adopted); v12 and v13 (development only)
 
-**v11** (the query-type layer) is the one extension with a blind detection result — §8
-above, 7 of 7 lab runs. Its **missed targets**: (1) on real corporate benign traffic
-(CTU-SME-11 Windows7AD, §9) its false-alarm rate is **1.71%**, worse than v3+v6's 1.63% and
-over the <1% target; (2) **two tools — dns2tcp and OzymanDNS — produced no traffic in the
-3-hour run and could not be measured** at all (`lab_v11_detection.csv`, status "no traffic"),
-and the 1-query-per-10-minute slow tunnels were too sparse to form units (protocol §7), so
-v11's detection claim covers only iodine, dnscat2, DNS-Shell and the word tunnel; (3) the
-lab's wildcard-probe target could not be tested — no wildcard units were captured. Because
-v11 adds false alarms on a real network without a validated detection gain, **v3+v6 stays
-the final system.**
+**v11** (v3+v6 plus the query-type layer) was **frozen and blind-tested twice**: on the
+held-out lab (blind test 1, §8) and on CTU-SME-11 real benign traffic (blind test 2, §9).
+Its one clear success is lab detection — **7 of 7 measured runs MALICIOUS**, where v3+v6
+alone reached 2. But it **missed every other target, each recorded**:
 
-**v12** and **v13** were two further attempts, built and scored on development data only,
-and are **not validated and not part of the final system — they are future work.** v12
-failed its pre-registered development gates (`docs/v12_dev_pass_conditions.md`). v13
-(`docs/v13_dev_pass_conditions.md`) fixed v12's specific failures on held-out CTU data (the
-Windows7AD false-alarm rate fell to 0.84% and its REVIEW load to 3 per source-day) but still
-failed the development gates on every network: on GraphTunnel the held-out benign REVIEW load
-is 236 per source-day — produced by the frozen v3/v6 stack, which v13 may not change — and
-one development network (CIC) was never processed, so its gate was untested. v13 was
-therefore **not frozen** and no blind data was scored with it.
+1. **Lab benign false alarms:** 2 of 2 lab benign units MALICIOUS (100%, target <1%; weak
+   evidence, n=2, scripted client) — `lab_v11_fp.csv`.
+2. **The wildcard-probe target could not be tested:** no wildcard units were captured in the
+   run (`lab_v11_fp.csv`, `wildcard_units` = 0), so "wildcard not alerted" is neither met nor
+   failed.
+3. **Two tools could not be measured:** dns2tcp and OzymanDNS produced no traffic in the
+   3-hour run (`lab_v11_detection.csv`, status "no traffic"), and the 1-query-per-10-minute
+   slow tunnels were too sparse to form units (protocol §7), so the detection claim covers
+   only iodine, dnscat2, DNS-Shell and the word tunnel.
+4. **Real corporate benign false alarms:** on CTU-SME-11 Windows7AD (§9) v11's false-alarm
+   rate is **1.71%**, worse than v3+v6's 1.63% and over the <1% target.
+
+Because v11 adds false alarms on a real network without a validated detection gain, it is
+**not adopted** and **v3+v6 stays the final system.**
+
+**v12** and **v13** were two further attempts, built and scored on **development data only**;
+they are **not validated and not part of the final system — future work.** v12 failed its
+pre-registered development gates (`docs/v12_dev_pass_conditions.md`). v13
+(`docs/v13_dev_pass_conditions.md`) **met its limits on both CTU devices** — on Windows7AD the
+false-alarm rate fell to 0.84% and the REVIEW load to 3 per source-day, and iPhone-Xs stayed
+clean. It was still not frozen for two reasons that are **not of its own making**: on
+GraphTunnel the held-out benign REVIEW load is 236 per source-day, produced by the **frozen
+v3/v6 layers**, which v13 may not change; and the CIC gate **could not be tested**, because
+that development network was never processed into the raw-name dataset. No blind data was
+scored with v12 or v13.
 
 ## 9. CTU-SME-11 real-benign blind test (test 2)
 
@@ -339,8 +350,9 @@ service discovery (`_tcp.local`, PTR+TXT). Both devices are now development data
   absorb. REVIEW never alerts, but the queue is not free; this is why every v7–v13 attempt to
   tighten the burst layer failed on REVIEW or false alarms.
 - **Short 5-to-10-minute bursts are mostly missed by the final system.** In the closed lab
-  v3+v6 alerts on only 2 of 7 short-burst runs (§8); v6 needs several high hours, and a
-  60-second window needs ≥5 queries a minute. The burst hole (≈396 KB/day) stays open.
+  v3+v6 raised an alert on only **2 of the 7 measured runs — 5 of 7 were missed** (§8); v6
+  needs several high hours, and a 60-second window needs ≥5 queries a minute. The burst hole
+  (≈396 KB/day) stays open.
 - **Query padding evades the rare-name count.** An attacker who pads a tunnel with repeated
   benign names drives its rare-name share down: in the v13 development test 500 benign pads
   took a 30-query unit's uniqueness from 1.0 to 0.058 (`v13_padding_evasion.csv`). It still
@@ -360,5 +372,10 @@ service discovery (`_tcp.local`, PTR+TXT). Both devices are now development data
   whole point of the own-traffic and lab tests still outstanding.
 - **CIC names are visible only to 41 characters** (captures cut at 96 bytes), and CIC
   labels come from the project's own packet rule.
-- **The short-burst hole remains open** (≈396 KB/day under v6); seven attempts to close it
-  (v7–v13) failed on false alarms, REVIEW load, or validation — none was adopted.
+- **The short-burst hole remains open** (≈396 KB/day under v6). Seven detectors (v7–v13)
+  were built to close it and none was adopted, each for a different reason recorded in its
+  own outcome (§6 for v7–v10, §8.1 for v11–v13): v7 and v8 raised false alarms on
+  GraphTunnel's wildcard look-ups, v9 and v13 broke a REVIEW limit that the frozen v3/v6
+  layers already break on GraphTunnel, v10 failed the shortcut/leak checks on most of its
+  features, v11 added false alarms on a real corporate network, and v12 failed its
+  development gates.
