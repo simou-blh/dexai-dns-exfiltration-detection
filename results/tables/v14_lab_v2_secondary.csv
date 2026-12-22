@@ -1,0 +1,32 @@
+run,tool,mode,qtype,kind,emulated,which,queries,q_outside_window,v3+v6,v3+v6_layer,v13,v13_layer,v14,v14_layer
+1,iodine,fast,n/a,tool,False,iodine,1,0,MALICIOUS,v3,MALICIOUS,v3,MALICIOUS,v3
+2,iodine,burst,n/a,tool,False,iodine,1,0,MALICIOUS,v3,MALICIOUS,v3,MALICIOUS,v3
+3,iodine,per_min,n/a,tool,False,iodine,1,0,MALICIOUS,v3,MALICIOUS,v3,MALICIOUS,v3
+4,dns2tcp,fast,n/a,tool,False,-,0,0,NOT MEASURED,,NOT MEASURED,,NOT MEASURED,
+5,dns2tcp,burst,n/a,tool,False,-,0,0,NOT MEASURED,,NOT MEASURED,,NOT MEASURED,
+6,dns2tcp,per_min,n/a,tool,False,-,0,0,NOT MEASURED,,NOT MEASURED,,NOT MEASURED,
+7,dnscat2,fast,n/a,tool,False,dnscat2,1,0,MALICIOUS,v3,MALICIOUS,v3+qtype,MALICIOUS,v3+qtype
+8,dnscat2,burst,n/a,tool,False,dnscat2,1,0,MALICIOUS,v3,MALICIOUS,v3+qtype,MALICIOUS,v3+qtype
+9,dnscat2,per_min,n/a,tool,False,dnscat2,1,0,MALICIOUS,v3,MALICIOUS,v3+qtype,MALICIOUS,v3+qtype
+10,ozymandns,fast,n/a,tool,False,-,0,0,NOT MEASURED,,NOT MEASURED,,NOT MEASURED,
+11,ozymandns,burst,n/a,tool,False,-,0,0,NOT MEASURED,,NOT MEASURED,,NOT MEASURED,
+12,ozymandns,per_min,n/a,tool,False,-,0,0,NOT MEASURED,,NOT MEASURED,,NOT MEASURED,
+13,dnsshell,fast,n/a,tool,True,dnsshell,1,0,MALICIOUS,v3,MALICIOUS,v3,MALICIOUS,v3
+14,dnsshell,burst,n/a,tool,True,dnsshell,1,0,MALICIOUS,v3,MALICIOUS,v3,MALICIOUS,v3
+15,dnsshell,per_min,n/a,tool,True,dnsshell,1,0,BENIGN,,BENIGN,,BENIGN,
+16,words,fast,TXT,word_txt,True,words,1,0,BENIGN,,MALICIOUS,qtype,MALICIOUS,qtype
+17,words,fast,TXT,word_txt,True,words,1,0,BENIGN,,MALICIOUS,qtype,MALICIOUS,qtype
+18,words,fast,TXT,word_txt,True,words,1,0,BENIGN,,MALICIOUS,qtype,MALICIOUS,qtype
+19,words,burst,TXT,word_txt,True,words,1,0,BENIGN,,MALICIOUS,qtype,MALICIOUS,qtype
+20,words,burst,TXT,word_txt,True,words,1,0,BENIGN,,MALICIOUS,qtype,MALICIOUS,qtype
+21,words,burst,TXT,word_txt,True,words,1,0,BENIGN,,MALICIOUS,qtype,MALICIOUS,qtype
+22,words,per_min,TXT,word_txt,True,words,1,0,BENIGN,,MALICIOUS,qtype,MALICIOUS,qtype
+23,words,per_min,TXT,word_txt,True,words,1,0,BENIGN,,MALICIOUS,qtype,MALICIOUS,qtype
+24,words,per_min,TXT,word_txt,True,words,1,0,BENIGN,,MALICIOUS,qtype,MALICIOUS,qtype
+25,words,repeat,TXT,word_txt,True,words,1,0,BENIGN,,MALICIOUS,qtype,MALICIOUS,qtype
+26,words,repeat,TXT,word_txt,True,words,1,0,BENIGN,,MALICIOUS,qtype,MALICIOUS,qtype
+27,words,repeat,TXT,word_txt,True,words,1,0,BENIGN,,MALICIOUS,qtype,MALICIOUS,qtype
+28,words,fast,A,word_a,True,words,2,0,BENIGN,,BENIGN,,BENIGN,
+29,words,burst,A,word_a,True,words,1,0,BENIGN,,BENIGN,,BENIGN,
+30,words,per_min,A,word_a,True,words,1,0,BENIGN,,BENIGN,,BENIGN,
+31,words,repeat,A,word_a,True,words,1,0,BENIGN,,BENIGN,,BENIGN,
