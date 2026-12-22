@@ -8,11 +8,24 @@ from dashboard.study import table
 
 def page_overview():
     ui.hero("DEXAI", "Attackers can hide stolen data inside DNS; DEXAI watches the names computers look up, flags the hidden channels, explains each alert and says when it is unsure.")
-    ui.guide("**v3** finds fast tunnels, **v6** finds slow ones. Both models are frozen and this is a dry-run: nothing is ever blocked.",
+    ui.guide("The final system is **v14** = **v3** (fast tunnels) + **v6** (slow tunnels) + a **query-type layer** (the mix of record types). All frozen; this is a dry-run and nothing is ever blocked.",
              "Background colour follows the latest decisions: ▲ **UNDER ATTACK** (a MALICIOUS decision) > ◆ **REVIEW NEEDED** (unsure) > ● **SAFE** (no alert) > ○ **NO DECISIONS YET**.",
              "**Found** is the share of hidden channels (tunnels) that raised at least one alert. Higher is better.",
              "**False alarms** are harmless traffic that raised an alert. Lower is better.",
              "**Blind test** means the data was never used to build the detector: the strongest evidence here.")
+    with st.expander("Le système final v14 — ses trois détecteurs (en français)"):
+        st.markdown(
+            "**v14** est le système final, adopté le 22/12/2026 après avoir satisfait ses quatre règles d'adoption. "
+            "Une alerte d'une seule couche suffit.\n\n"
+            "- **v3 — la forme des noms, par minute** : juge une fenêtre de 60 s (une source, un domaine, ≥ 5 requêtes) ; "
+            "alerte seulement si la *forme des noms* **et** le *volume* sont d'accord.\n"
+            "- **v6 — la persistance, par heure** : n'alerte une paire source-domaine que si **plusieurs heures anormales "
+            "persistent** ; une seule heure étrange vaut au plus REVIEW, jamais une alerte.\n"
+            "- **Couche type-de-requête — le mélange des types** (TXT, A, NULL…) : un modèle gelé, calibré **en laissant "
+            "chaque outil hors de l'entraînement**. **Elle a besoin du type de requête ; sans lui, elle ne peut pas "
+            "fonctionner** (c'est signalé dans le Live Monitor).\n\n"
+            "Trois décisions : **MALVEILLANT**, **REVIEW** (jamais une alerte), **BÉNIN**. Le système recommande "
+            "seulement ; il ne bloque rien.")
     b = table("final_blind_tests")
     if b is None:
         return
@@ -59,4 +72,4 @@ def page_about():
                     "Third-party captures are never redistributed, and no trained model is published.")
         st.subheader("Rules of the project")
         st.markdown("- Monitor only what you own or are allowed to monitor.\n- Nothing is executed or blocked.\n- SYNTHETIC data is always labelled.\n"
-                    "- v3, v5 and v6 are frozen: no tuning after a result is seen.")
+                    "- v3, v5, v6 and v14 (the final system) are frozen: no tuning after a result is seen.")

@@ -97,3 +97,22 @@ operational safety margin, not a scientific condition, the identical scoring pat
 on the v1 lab data on this machine, and this capture is small. The two analyses are computed one after
 the other and each analysis's tables are written to disk as soon as that analysis completes (primary
 first, then secondary), run with `LOKY_MAX_CPU_COUNT=4`.
+
+## 8. Deviation (2026-12-22) — benign used one registered domain per client, not many
+
+The corrected-lab plan (`docs/blind_test_protocol_v13_extension.md` §4.2) required the benign client to
+query **a larger set of registered domains**, so the benign side is not a single domain. The committed
+`lab/infected/schedule_v3.yml` instead gave each benign client four names that are all **sub-domains of
+one registered domain** — benign1 `shop/news/cdn/mail.b1.test` (all `b1.test`), benign2
+`portal/media/api/docs.b2.test` (all `b2.test`). Because every detector keys its units by
+**(src, registered domain, hour)**, each benign client collapses to a **single registered domain**, i.e.
+exactly the single-domain benign the plan meant to avoid. This is a generation-time error in the benign
+domain pool (sub-domains written where distinct registered domains `b1.test, b2.test, b3.test …` were
+intended), recorded here as a disclosed deviation. The lab was already frozen and scored once, so it is
+not regenerated; the benign result is therefore **weak evidence only**, as the schedule's own note says.
+
+Consequence seen in scoring: both benign clients are called **MALICIOUS (3/3 units)** by **v3+v6, v13 and
+v14 alike** — the random-label probe bursts under one registered domain look to v6 like a rare-name
+tunnel. This is **not** a v14 regression: the current final system **v3+v6 raises the identical 3/3**
+false alarms (`results/tables/v14_lab_v2_benign.csv`). The real false-alarm test is rule 1 on the
+Windows7full-3 device (v14 = 0.0%), not this scripted lab benign.

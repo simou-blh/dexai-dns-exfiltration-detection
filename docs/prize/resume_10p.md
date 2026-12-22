@@ -5,8 +5,11 @@ Résumé scientifique et technique (≈ 10 pages)
 
 > Tous les chiffres de ce document proviennent des tables de résultats du dépôt du projet.
 > La mention SYNTHÉTIQUE signale des noms générés, jamais du trafic capturé. Le système
-> final v3+v6 **n'a pas réussi tous les tests à l'aveugle** : la section 6 liste pour chaque
-> test l'objectif atteint **et** l'objectif manqué, et la section 11 rassemble les limites.
+> final est désormais **v14** (v3 + v6 + une couche type-de-requête et un filtre), adopté le
+> 22 décembre 2026 après avoir satisfait ses quatre règles d'adoption pré-enregistrées (§5.1).
+> Son prédécesseur **v3+v6 n'avait pas réussi tous les tests à l'aveugle** : la section 6 liste,
+> pour chaque test et pour **la version qui l'a produit**, l'objectif atteint **et** l'objectif
+> manqué ; la section 11 rassemble les limites, y compris celles de v14.
 
 ---
 
@@ -65,11 +68,16 @@ un constat vérifié et documenté.
 **Règles d'honnêteté.** Un test ne compte comme réussi que si le modèle était gelé et
 l'objectif écrit avant de voir les données. Les tests qui ont ensuite guidé une conception
 sont marqués « non aveugle ». Aucun modèle entraîné ni aucune capture tierce n'est
-redistribué. Modèles gelés depuis le **19 décembre 2026**.
+redistribué. Modèles gelés depuis le **19 décembre 2026** ; v14 gelé le **22 décembre 2026**.
 
-## 5. Le système final : v3 et v6
+## 5. Le système final : v14 (v3 + v6 + couche type-de-requête)
 
-Le détecteur final est **v3 et v6 ensemble** — une seule alerte de l'un des deux suffit.
+Le détecteur final est **v14** : les couches gelées **v3** et **v6** (une seule alerte de l'un
+des deux suffit), plus une **couche type-de-requête** et deux filtres (plancher d'unicité de v6,
+filtre de portée sur les noms bruts). v14 est **v13 gelé avec un seul changement** : la couche
+type-de-requête ne peut lever un REVIEW que si **au moins deux fenêtres de 10 min** d'une unité
+atteignent le score de doute (règle c). **La décision MALVEILLANT de v14 est identique à celle de
+v13** ; seules certaines unités que v13 classait REVIEW deviennent BÉNIGNES.
 
 - **v3** juge des **fenêtres de 60 secondes**. Pour chaque fenêtre (une source, un domaine
   enregistré, au moins 5 requêtes), il combine une couche sur la **forme des noms** et une
@@ -79,12 +87,40 @@ Le détecteur final est **v3 et v6 ensemble** — une seule alerte de l'un des d
 - **v6** travaille **sur des heures**. Il n'alerte une paire source-domaine que lorsque
   **plusieurs heures élevées persistent** ; une seule heure étrange vaut au plus REVIEW,
   jamais une alerte. C'est ce qui maintient son taux de fausses alertes très bas.
+- **La couche type-de-requête** juge le *mélange des types* d'une unité (source, domaine
+  enregistré, heure) à l'aide d'un modèle gelé, calibré **par outil en laissant cet outil hors
+  de l'entraînement** (les tunnels de mots sont jugés par la variante qui n'a jamais vu de mots).
+  Elle a besoin du **type de requête** ; **là où il manque, elle ne peut pas travailler** — ce qui
+  est signalé explicitement dans le tableau de bord.
 
 **Pourquoi les deux.** Sur GraphTunnel, la couche « noms » seule trouve 75 % des tunnels et
 la couche « volume » seule lève 21 % de fausses alertes ; exiger l'accord des deux donne
 **23 tunnels sur 24 à 0,38 % de fausses alertes**. v6 ajoute les tunnels lents et
 persistants qu'une fenêtre de 60 s ne peut pas voir, sous 1 % de fausses alertes sur
 chaque réseau de développement.
+
+### 5.1 Adoption de v14 — quatre règles pré-enregistrées, chacune notée une fois
+
+v14 a été **gelé puis testé**, à côté de v3+v6 et de v13, selon quatre règles écrites à l'avance
+(`docs/blind_test_protocol_v14.md`). **Déviation déclarée** : la condition de développement D1
+(≤ 3 REVIEW par source et par jour) a **échoué** sur Windows7AD (pire jour 7, issu de la couche
+gelée v6) ; le porteur du projet a décidé, **après** avoir vu l'échec, de geler et tester v14
+**comme une déviation déclarée, non comme une réussite**.
+
+| Règle | Données | Résultat v14 | Verdict |
+|---|---|---|---|
+| 1. Fausses alertes MALVEILLANT < 1 % | Windows7full-3 (bénin réel, noté une fois) | 0/455 unités = 0,0 % (0/155 en portée, 0/150 DNS réel) | **atteint** |
+| 2. REVIEW < 5 par source et par jour | Windows7full-3 | 0 au maximum | **atteint** |
+| 3. ≥ 80 % des exécutions tunnel mots-TXT MALVEILLANT | labo v2 (mots SYNTHÉTIQUES) | 12/12 | **atteint** |
+| 4. aucune détection MALVEILLANT de v3+v6 perdue par v14 | labo v2 | 0 perdue sur 8 | **atteint** |
+
+Les quatre règles sont atteintes : **v14 est adopté comme système final.** Les fausses alertes CTU
+en jours tenus à l'écart sont identiques pour v13 et v14 (Windows7AD 0,84 %, iPhone-Xs 0 %,
+Windows7full-2 0 %, Nokia 0 %) ; v14 abaisse la charge REVIEW de v13 sur Windows7full-2 de 9 à 3
+par source et par jour (Windows7AD reste à 7). La règle 4 n'a testé que des détections portées par
+**v3** (aucune exécution de labo n'était MALVEILLANT par v6 seul), et le filtre hérité de v13 **peut**
+abaisser une alerte v6 : ce chemin n'est donc pas mesuré ici. Méthode :
+`docs/lab_v2_scoring_method_2026-12-22.md` ; limites en §11.
 
 ## 6. Résultats — tests à l'aveugle
 
@@ -334,13 +370,31 @@ confiance**.
 - v3 ne voit pas un tunnel qui envoie **moins de 5 requêtes par minute** et dépend des réseaux
   qui fixent ses seuils. Le trafic bénin de test est souvent un script (GraphTunnel) ou un seul
   campus (Tu).
-- Sept détecteurs (v7–v13) ont visé le trou de rafales ; aucun n'a été retenu, chacun pour une
-  raison propre consignée dans son résultat : v7 et v8 lèvent des fausses alertes sur les
-  requêtes wildcard de GraphTunnel, v9 et v13 dépassent une limite de REVIEW que les couches
-  gelées v3/v6 dépassent déjà sur GraphTunnel, v10 lève des fausses alertes sur GraphTunnel (0,99 % → 3,63 %)
-  et laisse la détection d'OzymanDNS sous la cible (76 %, objectif 80 %), v11 ajoute des fausses
-  alertes sur un réseau d'entreprise réel,
-  et v12 échoue à ses conditions de développement.
+- Sept détecteurs (v7–v13) ont visé le trou de rafales ; aucun n'a été retenu **avant v14**,
+  chacun pour une raison propre consignée dans son résultat : v7 et v8 lèvent des fausses alertes
+  sur les requêtes wildcard de GraphTunnel, v9 et v13 dépassent une limite de REVIEW que les
+  couches gelées v3/v6 dépassent déjà sur GraphTunnel, v10 lève des fausses alertes sur GraphTunnel
+  (0,99 % → 3,63 %) et laisse la détection d'OzymanDNS sous la cible (76 %, objectif 80 %), v11
+  ajoute des fausses alertes sur un réseau d'entreprise réel, et v12 échoue à ses conditions de
+  développement. **v13** échoue ensuite à ses propres portes d'adoption (236 REVIEW/source/jour sur
+  GraphTunnel ; porte CIC non testable).
+- **v14 a été adopté comme système final malgré une porte de développement non satisfaite.** D1
+  (≤ 3 REVIEW/source/jour) échoue sur Windows7AD (7, issu de la couche gelée v6) ; v14 — v13 gelé
+  avec un seul changement (porte REVIEW) — a été **gelé et testé comme déviation déclarée**. v14
+  est le dixième détecteur numéroté, après neuf tentatives non retenues (v4, v5, v7–v13).
+- **La preuve d'adoption de laboratoire (règles 3–4) vient de notre propre générateur fermé, pas
+  de trafic réel**, et chaque exécution est jugée **sans trafic autour** (cadre plus facile qu'un
+  vrai réseau). **dns2tcp et OzymanDNS n'ont produit aucun trafic (NON MESURÉS, 6 exécutions sur
+  31)** ; le tunnel **mots en A seuls est détecté 0/4** (REVIEW seulement) ; les clients bénins
+  scriptés du labo lèvent **3/3 fausses alertes MALVEILLANT** sous v3+v6, v13 et v14 (déviation :
+  un seul domaine enregistré par client bénin, cf. note de méthode §8) — preuve faible.
+- **La preuve bénigne réelle de la règle 1 est mince en portée** : seulement **150 unités DNS
+  réelles** sur Windows7full-3 (455 jugeables au total, 155 en portée), appareil du même réseau
+  CTU-SME-11 chevauchant les dates de calibration — domaine proche, non indépendant.
+- **Une analyse secondaire en flux continu modifie certaines décisions de labo** (rapportée, non
+  décisive) : sans l'auto-référence par exécution, les tunnels mots-TXT perdent leur REVIEW v3+v6
+  mais restent MALVEILLANT sous v13/v14 via la couche type-de-requête, tandis que les mots en A
+  seuls et une exécution dnsshell/per_min deviennent BÉNIGNES.
 
 ## 12. Reproductibilité et éthique
 

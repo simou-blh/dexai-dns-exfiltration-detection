@@ -210,10 +210,14 @@ def monitor_body(v, key):
 
 
 def page_live():
-    ui.hero("Live Monitor", "Choose some DNS traffic and see what the two detectors decide about it, hour by hour. It only watches. It never blocks anything.")
+    ui.hero("Live Monitor", "Choose some DNS traffic and see what the final system v14 decides about it, hour by hour. It only watches. It never blocks anything.")
     ui.guide("Choose the traffic first. The **recorded demo** is a recording with SYNTHETIC tunnels placed in it, not live traffic.",
              "**MALICIOUS**: the detector sees a hidden channel. **REVIEW**: it is unsure, and this is never an alert. **BENIGN**: nothing suspicious was found, which is not proof.",
              "One decision covers one domain during one minute (v3) or one day (v6). It is not one query.", "In the chart, tall bars show the hours to look at first.")
+    st.info("Final system **v14** = **v3** + **v6** + a **query-type layer**. This feed keeps only the **time and the name, not the query type**, "
+            "so v14's third layer cannot run here: it is shown **inactive**, and the live decision is v14 using its v3 and v6 layers only. "
+            "A MALICIOUS here is a true v14 MALICIOUS; the query-type layer can only *add* detections, so live results are a lower bound.  \n"
+            "*Système final **v14** : la couche type-de-requête a besoin du type de requête, absent de ce flux — elle **ne peut pas fonctionner ici**.*")
     pick, v = source("live")
     if pick == LIVE and v is not None:
         @st.fragment(run_every="20s")

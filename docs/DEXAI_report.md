@@ -25,6 +25,7 @@ We built a packet-level detector of DNS exfiltration on CIC-Bell-DNS-EXF-2021 an
 - **On synthetic names, one encoding defeats every model (SYNTHETIC, no traffic).** Base32 names are found like the training ones and hexadecimal names repeat the dnscat2 result. Names made of dictionary words without a number are found at 2.5% by Logistic Regression and 0% by the tree models.
 - Calibration and REVIEW cost almost nothing to compute. SHAP is the only expensive part.
 - **An alert layer on top of the per-query decisions works in this lab, with a thin margin.** On the held-out heavy-day captures it flags all 6 attack sessions after 6.6 s on average and raises no false alert in 17 to 18 hours of benign traffic. One benign window of internationalised domain names reached 11 MALICIOUS queries out of 14 and stayed below the alert rule only because of the 90% share condition. This testbed has one client, so it is a demonstration, not a benchmark. The project only writes recommendations; nothing is blocked.
+- **v14 is now the final system (v3 + v6 + a query-type layer and a scope/uniqueness filter).** After nine unadopted attempts (v4, v5, v7–v13), v14 — frozen v13 with a single REVIEW-gate change — met all four pre-registered adoption rules, each scored once: MALICIOUS false alarms 0.0% and REVIEW 0 per source-day on a real reserved benign device (Windows7full-3), 12 of 12 SYNTHETIC dictionary-word TXT tunnel runs MALICIOUS, and none of v3+v6's MALICIOUS lab detections lost. It was frozen and tested as a disclosed owner-approved deviation after one development gate (D1) failed; its limits are in sections 5.27 and 7.
 
 ![Cross-dataset results](figures/cross_dataset.png)
 
@@ -764,6 +765,29 @@ Error analysis: `docs/v10_error_analysis.md`. Plan, expectations and result: `do
 
 Source: `results/tables/v10_outer_benign.csv` and `v10_outer_tunnels.csv` (raw), `v10_summary.csv`, `v10_summary_tools.csv`, `v10_verdict.json`, `v10_checks.csv`, `v10_inner.csv`, `v10_selection.json`, `v10_errors_tunnels.csv`, `v10_errors_names.csv`, `v10_diagnostic.csv`, `v10_diagnostic_alarms.csv`.
 
+### 5.27 Detectors v11–v14, and v14 adopted as the final system
+
+After v3+v6 became the final system, nine further detectors were tried and **not** adopted (v4, v5, v7, v8, v9, v10, v11, v12, v13 — sections 5.19–5.26 and the plans/protocols in `docs/`). v13 was built as the declared last attempt (`docs/v13_dev_pass_conditions.md`) and **failed its pre-registered development gates** (held-out benign REVIEW load 236 per source-day on GraphTunnel; the CIC gate could not be tested), so v3+v6 stayed final at that point.
+
+**v14 = frozen v13 with exactly one change** (`docs/v14_dev_pass_conditions.md`, `docs/blind_test_protocol_v14.md`): the query-type layer may raise REVIEW only when at least two 10-minute windows of a unit reach the doubt score (rule c, persistence 2). v3, v6, the v6 plain-uniqueness floor (0.45), the raw-name scope filter, and the query-type model weights and MALICIOUS threshold are byte-for-byte v13. **v14's MALICIOUS decision is identical to v13 on every unit; only some units v13 calls REVIEW become BENIGN.** The freeze is verified by `src/v14/check.py` (rule=c, persistence 2).
+
+**Disclosed deviation.** v14's development-pass condition D1 (max REVIEW per source-day ≤ 3 on all four CTU devices) **failed as committed**: on Windows7AD the worst source-day is 7, from the frozen v6 layer, which v14's one change cannot touch. The project owner reviewed this and directed, **after** seeing the failure, that v14 be **frozen and tested anyway as a disclosed deviation, not as a pass**. The Windows7AD v6 REVIEW load (7 per source-day, above the limit of 5) stays disclosed as a known limitation v14 does not fix.
+
+**Conditional-adoption test — four pre-registered rules, each scored once** (v14 reported beside v3+v6 and v13):
+
+| Rule | Data | v14 result | Verdict |
+|---|---|---|---|
+| 1. MALICIOUS false alarms < 1% | Windows7full-3 (real benign, scored once) | 0 of 455 judgeable benign units = 0.0% (0/155 in-scope, 0/150 real-DNS) | MET |
+| 2. REVIEW < 5 per source per day | Windows7full-3 | max 0 per source-day | MET |
+| 3. ≥ 80% dictionary-word TXT tunnel runs MALICIOUS | corrected lab v2 (SYNTHETIC words) | 12 of 12 runs MALICIOUS | MET |
+| 4. no v3+v6 MALICIOUS lost by v14 | corrected lab v2 | 0 lost of the 8 v3+v6-MALICIOUS runs | MET |
+
+All four met, so **v14 is adopted as the final system: v3 + v6 + the query-type layer + the v6 plain-uniqueness floor and the raw-name scope filter.** Held-out CTU false alarms are identical for v13 and v14 (Windows7AD 14/1670 = 0.84%, iPhone-Xs 0/386, Windows7full-2 0/423, Nokia-TA1043-1 0/333; `results/tables/v14_dev_fp.csv`); on Windows7full-2 v14 lowers the v13 REVIEW load from 9 to 3 per source-day, while Windows7AD stays at 7 (`v14_dev_review.csv`).
+
+**What rule 4 did and did not test.** All 8 lab runs that v3+v6 called MALICIOUS were driven by the **v3** layer (iodine, dnscat2, dnsshell fast/burst); no lab run was MALICIOUS by v6 alone, so rule 4 confirmed only that v3-driven detections survive v14. v14 is **not** purely additive relative to v3+v6: the inherited v6 plain-uniqueness floor (< 0.45) and the scope filter can turn a v6 MALICIOUS into BENIGN (the dev tunnel-safety table shows the floor does drop some v6-alerting units; `results/tables/v13_dev_tunnel_safety.csv`). The lab never produced a v6-only MALICIOUS, so that suppression path is **not measured** here.
+
+Sources (counts/decisions only — no query name, no address): `results/tables/v14_lab_v2_primary.csv`, `v14_lab_v2_secondary.csv`, `v14_lab_v2_rules.csv`, `v14_lab_v2_benign.csv`, `v14_ctu_fp.csv`, `v14_dev_fp.csv`, `v14_dev_review.csv`, `v14_dev_tunnel_cost.csv`; method in `docs/lab_v2_scoring_method_2026-12-22.md`.
+
 ## 6. Hypotheses
 | | Verdict | Evidence |
 |---|---|---|
@@ -795,6 +819,10 @@ Source: `results/tables/v10_outer_benign.csv` and `v10_outer_tunnels.csv` (raw),
 - The detector behind the alert layer was trained on a random 60% of unique names from all captures, including the test captures; 60% of test events have a name seen in training.
 - The response planner only writes text. The example firewall rules were never run or tested. Automatic blocking is out of scope.
 - This is a research prototype, not a production monitor, and it does not protect any network.
+- **v14 (the final system) was adopted after a development gate it did not meet.** D1 (max REVIEW per source-day ≤ 3) failed on Windows7AD (worst 7, from the frozen v6 layer), and v14 was frozen and tested as a disclosed owner-approved deviation; v13 had also failed its own adoption test earlier. v14 is the tenth numbered detector, after nine unadopted attempts (section 5.27).
+- **The lab adoption evidence (rules 3–4) comes from our own closed-lab generator, not real traffic**, and each run is judged without surrounding traffic — an easier setting than a real network (`docs/lab_v2_scoring_method_2026-12-22.md`). The dictionary-word tunnels use SYNTHETIC names. Two tools, **dns2tcp and ozymandns, produced no traffic and are NOT MEASURED** (6 of 31 runs). The **A-only** word tunnel is detected **0 of 4** (REVIEW only). The scripted lab-benign clients draw **3/3 MALICIOUS false alarms** under v3+v6, v13 and v14 alike, from a lab deviation (each benign client used a single registered domain; method note §8) — weak evidence only.
+- **Rule 1's real-benign evidence is thin in scope:** only **150 real-DNS benign units** on Windows7full-3 (455 judgeable in all, 155 in-scope), a device that shares the CTU-SME-11 network and overlaps the v13/v14 calibration dates, so it is near-domain, not independent.
+- **A secondary full-stream analysis changed some lab decisions** (reported, non-deciding): without the per-run self-baseline the dictionary-word TXT runs lose their v3+v6 REVIEW but stay MALICIOUS under v13/v14 via the query-type layer, while the A-only runs and one dnsshell/per_min run drop to BENIGN (`results/tables/v14_lab_v2_secondary.csv`).
 
 ## 8. Future work
 The models are frozen; these are ideas for later work, not open tasks.
