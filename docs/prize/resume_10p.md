@@ -4,8 +4,9 @@
 Résumé scientifique et technique (≈ 10 pages)
 
 > Tous les chiffres de ce document proviennent des tables de résultats du dépôt du projet.
-> La mention SYNTHÉTIQUE signale des noms générés, jamais du trafic capturé. Deux résultats
-> (trafic propre de l'auteur, laboratoire fermé) sont en cours et signalés comme tels.
+> La mention SYNTHÉTIQUE signale des noms générés, jamais du trafic capturé. Le système
+> final v3+v6 **n'a pas réussi tous les tests à l'aveugle** : la section 6 liste pour chaque
+> test l'objectif atteint **et** l'objectif manqué, et la section 11 rassemble les limites.
 
 ---
 
@@ -87,6 +88,37 @@ chaque réseau de développement.
 
 ## 6. Résultats — tests à l'aveugle
 
+### 6.0 Tous les tests à l'aveugle du système final, atteints et manqués
+
+Le système final **v3+v6** a été exécuté une fois, gelé, sur chaque jeu indépendant ci-dessous.
+Source : `results/tables/blind_tests_overview.csv` (chaque ligne cite sa table d'origine).
+**Le système final ne réussit pas tous les objectifs** : il atteint la cible de fausses alertes
+sur un FAI réel, un téléphone et le trafic propre de l'auteur, et la manque sur un poste Windows
+d'entreprise et sur une variante bénigne de deux tests.
+
+| Test | Détecteur | Objectif | Résultat | Verdict |
+|---|---|---|---|---|
+| GraphTunnel (10 outils, 3 nouveaux) | v3 (ET) | détection ≥80 % | 23/24 tunnels (95,8 %) | **atteint** |
+| GraphTunnel bénin (script) | v3 (ET) | FA <2 % | 0,38 % de 3 815 fenêtres | **atteint** |
+| GraphTunnel sonde wildcard | v3 (ET) | non alertée | 5,83 % de 515 fenêtres alertées | **manqué** |
+| FAI Belgrade bénin (réel) | v6 | FA <1 % | 0,48 % de 860 781 unités | **atteint** |
+| FAI Belgrade bénin (réel) | v3 (ET) | FA <1 % | 1,34 % de 600 776 fenêtres | **manqué** |
+| FAI Belgrade domaines attaquants | v6 | rappel (sans cible fixée) | 11,0–91,7 % MALVEILLANT | rapporté |
+| Trafic propre bénin (réel) | v3 (ET) | FA <2 % | 0,00 % de 1 916 fenêtres | **atteint** |
+| Trafic propre bénin (réel) | v6 | FA <1 % | 0,75 % de 1 070 unités | **atteint** |
+| Trafic propre tunnels SYNTHÉTIQUES | v6 | rappel ≥80 % | 80,0 % (240/300) | **atteint** |
+| Trafic propre tunnels SYNTHÉTIQUES | v3 (ET) | rappel ≥80 % | 0,0 % (0/300) | **manqué** |
+| Labo test 1, rafales 5–10 min | v3+v6 | détection ≥80 % | 2/7 exécutions MALVEILLANT (3/7 avec REVIEW) | **manqué** |
+| Labo test 1 bénin (script, n=2) | v3+v6 | FA <1 % | 2/2 unités MALVEILLANT (preuve faible) | **manqué** |
+| CTU-SME-11 Windows7AD bénin (réel) | v3+v6 | FA <1 % | 1,63 % de 8 400 unités | **manqué** |
+| CTU-SME-11 iPhone-Xs bénin (réel) | v3+v6 | FA <1 % | 0,00 % de 874 unités | **atteint** |
+
+Le bénin du laboratoire est un script et n'a que n=2 unités, ce que le protocole déclare
+explicitement comme **preuve faible** ; la vraie preuve de bénin vient du FAI, du téléphone et
+de la capture propre.
+
+### 6.1 Détail par test (familles de détecteurs)
+
 Un détecteur ne gagne un titre qu'ici. Source : `results/tables/final_blind_tests.csv`.
 
 | Test | Détecteur | Outils | Trouvé | Fausses alertes | Objectif | Verdict |
@@ -147,7 +179,7 @@ octets par jour. Source : `results/tables/v6_capacity.csv`.
 
 | Stratégie | Ce que fait l'attaquant | Marge par jour (v6) |
 |---|---|---|
-| régulier, noms neufs | un nom neuf par intervalle | ≈ 13–39 Ko/jour |
+| régulier, noms neufs | un nom neuf par intervalle | ≈ 13–39 Ko/jour (noms les plus longs) ; ≈ 4–5 Ko/jour avec des noms de la taille d'un mot |
 | ensemble fixe ≤128 noms | réutiliser pour qu'aucun nom ne semble rare | jusqu'à ≈ 5 Ko/jour |
 | rafales, 3 h sur 6 | ne parler que par courtes fenêtres | ≈ 396 Ko/jour — le plus grand trou |
 
@@ -178,20 +210,61 @@ encodés en quelques minutes) est partagé par le trafic bénin wildcard/CDN ; t
 qui attrape plus de rafales lève aussi plus de fausses alertes. v3+v6 reste le système
 final parce qu'il refuse ce prix.
 
-## 9. Tests en cours (à compléter)
+## 9. Trafic propre, laboratoire, et extensions non retenues
 
-- **Trafic propre de l'auteur** (jusqu'au lundi 22/12/2026, 15 h 20) : le système final est
-  exécuté une seule fois, à l'aveugle, sur 48 heures du trafic DNS réel de l'auteur (noms
-  et horodatages uniquement ; aucune adresse, charge utile ni réponse enregistrée).
-  Protocole gelé avant la capture ; tunnels SYNTHÉTIQUES injectés à graine fixe pour
-  mesurer aussi le rappel. Pipeline validé de bout en bout sur une
-  **fixture synthétique** avant la vraie exécution (`scripts/score_own_capture.ps1`).
-  *Seuls des comptes et des taux seront rapportés, jamais un nom réel.*
-- **Laboratoire fermé** (construit, non lancé) : lab Docker isolé (réseau interne, aucun
-  port publié, zone `lab.test`) faisant tourner six outils de tunnel réels contre un
-  résolveur BIND, avec trafic bénin et wildcard, et un collecteur qui n'enregistre que
-  horodatage, source, nom, type, code-réponse et taille (aucune charge utile). Protocole
-  v11 gelé.
+**Trafic propre de l'auteur (réel, à l'aveugle).** Le système final a été exécuté une seule
+fois sur 48 heures du trafic DNS réel de l'auteur (59 372 requêtes, 603 noms ; noms et
+horodatages uniquement, aucune adresse ni charge utile). Fausses alertes bénignes : **v3
+0,00 %** de 1 916 fenêtres (objectif <2 %, atteint) ; **v6 0,75 %** de 1 070 unités (objectif
+<1 %, atteint). Rappel sur les tunnels SYNTHÉTIQUES injectés : **v6 80,0 %** (240/300, objectif
+≥80 %, atteint) ; **v3 0,0 %** (0/300, manqué — les tunnels injectés sont lents, sous le seuil
+de 5 requêtes/minute de v3). C'est la première preuve bénigne réelle, mais sur un seul PC.
+Source : `results/tables/blind_own_summary*.csv`.
+
+**Laboratoire fermé (lab test 1).** Un lab Docker isolé (réseau interne, aucun port publié,
+zone `lab.test`) a fait tourner cinq outils de tunnel réels (iodine, dns2tcp, dnscat2,
+OzymanDNS, DNS-Shell) plus un tunnel de mots pendant 3 heures. Le bénin est un script —
+**preuve faible** déclarée par le protocole. Sur les rafales courtes de 5–10 min, **v3+v6
+n'alerte que 2 exécutions sur 7** (3/7 avec REVIEW) : objectif ≥80 % **manqué**. Fausses
+alertes : 2/2 unités bénignes MALVEILLANT (n=2, faible). Source :
+`results/tables/lab_v11_detection.csv`, `lab_v11_fp.csv`.
+
+**v11, v12, v13 — développement seulement, non validés, travaux futurs.**
+
+- **v11** (v3+v6 + couche « type de requête ») est la seule extension avec un résultat de
+  détection à l'aveugle : sur le labo, elle porte **les 7 exécutions mesurées** à MALVEILLANT.
+  Objectifs **manqués** : (1) sur du bénin d'entreprise réel (CTU-SME-11 Windows7AD, ci-dessous)
+  son taux de fausses alertes est **1,71 %**, pire que les 1,63 % de v3+v6 et au-dessus de
+  l'objectif <1 % ; (2) **deux outils — dns2tcp et OzymanDNS — n'ont produit aucun trafic en
+  3 heures et n'ont pas pu être mesurés** ; les tunnels lents (1 requête/10 min) étaient trop
+  rares pour former des unités. v11 ajoute donc des fausses alertes sur un réseau réel sans gain
+  de détection validé : **non retenu.**
+- **v12** a échoué à ses conditions de développement pré-enregistrées
+  (`docs/v12_dev_pass_conditions.md`). **v13** (`docs/v13_dev_pass_conditions.md`) a corrigé les
+  échecs de v12 sur des données CTU retenues (fausses alertes Windows7AD tombées à 0,84 %,
+  charge REVIEW à 3 par source et jour) mais a quand même échoué aux conditions sur chaque
+  réseau : sur GraphTunnel, la charge REVIEW du bénin retenu est de 236 par source et jour —
+  produite par la pile gelée v3/v6, que v13 ne peut pas modifier — et un réseau (CIC) n'a jamais
+  été traité, donc sa condition n'a pas été testée. v13 **n'a donc pas été gelé** et aucune
+  donnée aveugle n'a été notée avec lui. **v3+v6 reste le système final.**
+
+### 9.1 CTU-SME-11 — bénin réel (test à l'aveugle 2)
+
+Le système final gelé a été exécuté une fois sur du trafic réel bénin jamais vu : deux appareils
+CTU-SME-11 (DOI 10.5281/zenodo.7958259, CC BY 4.0), un poste Windows 7 Active Directory et un
+iPhone Xs. Aucun tunnel dans ce trafic : seul l'objectif de fausses alertes est testable.
+
+| Appareil | Détecteur | Unités bénignes | MALVEILLANT | Taux FA | Objectif | Verdict |
+|---|---|---|---|---|---|---|
+| Windows7AD | v3+v6 | 8 400 | 137 | **1,63 %** | <1 % | **manqué** |
+| Windows7AD | v11 | 8 400 | 144 | **1,71 %** | <1 % | **manqué** |
+| iPhone-Xs | v3+v6 | 874 | 0 | 0,00 % | <1 % | atteint |
+| iPhone-Xs | v11 | 874 | 1 | 0,11 % | <1 % | atteint |
+
+**v3+v6 et v11 manquent tous deux la cible <1 % sur le poste Windows7AD**, où les fausses alertes
+viennent presque entièrement de la règle de rafale de v6 sur des requêtes bénignes à fort volume
+vers des domaines de service Google et sur des requêtes NetBIOS. Sur l'iPhone, les deux atteignent
+la cible. Source : `results/tables/ctu_v11_fp.csv`.
 
 ## 10. Explicabilité, abstention et coût
 
@@ -207,16 +280,27 @@ confiance**.
 
 ## 11. Limites
 
-- Tous les tunnels viennent de laboratoires ; les tunnels rapides de labo sont plus faciles
-  qu'un vrai attaquant prudent.
-- v3 ne voit pas un tunnel qui envoie **moins de 5 requêtes par minute** et dépend des
-  réseaux qui fixent ses seuils.
-- Les noms faits de **mots ordinaires** battent tout modèle par requête (SYNTHÉTIQUE,
-  hors-ligne, coupé à 41 caractères).
-- Le trafic bénin de test est souvent un script (GraphTunnel) ou un seul campus (Tu) — d'où
-  l'importance des tests sur trafic propre et en laboratoire encore en cours.
-- Le trou de rafales (≈ 396 Ko/jour sous v6) reste ouvert ; quatre tentatives ont échoué
-  sur les fausses alertes.
+- **Fausses alertes sur un réseau Windows d'entreprise.** Sur le poste CTU-SME-11 Windows7AD,
+  v3+v6 lève 1,63 % d'unités bénignes en MALVEILLANT, au-dessus de la cible <1 % : la règle de
+  rafale de v6 se déclenche sur des requêtes bénignes à fort volume (domaines de service Google,
+  NetBIOS). La télémétrie Windows/Active Directory est une source connue de fausses alertes.
+- **Volume de REVIEW élevé sur GraphTunnel.** v6 place ≈235 unités (source-domaine-heure) en
+  REVIEW sur ce réseau, et le bénin retenu y atteint 236 REVIEW par source et par jour — bien
+  au-dessus des 5/source/jour qu'un analyste peut absorber. REVIEW n'alerte jamais, mais la file
+  a un coût.
+- **Les rafales courtes de 5–10 min sont largement manquées** par le système final : 2/7
+  exécutions en laboratoire. Le trou de rafales (≈ 396 Ko/jour sous v6) reste ouvert.
+- **Le remplissage de requêtes (padding) contourne le comptage de noms rares.** 500 noms
+  bénins de remplissage font tomber l'unicité d'une unité de 30 requêtes de 1,0 à 0,058
+  (`v13_padding_evasion.csv`) ; un tunnel à la fois rempli *et* à base de mots échapperait aux
+  deux couches.
+- Tous les tunnels viennent de laboratoires ou sont SYNTHÉTIQUES ; les tunnels rapides de labo
+  sont plus faciles qu'un vrai attaquant prudent.
+- v3 ne voit pas un tunnel qui envoie **moins de 5 requêtes par minute** et dépend des réseaux
+  qui fixent ses seuils. Le trafic bénin de test est souvent un script (GraphTunnel) ou un seul
+  campus (Tu).
+- Sept tentatives (v7–v13) de combler le trou de rafales ont échoué (fausses alertes, charge
+  REVIEW ou validation) ; aucune n'a été retenue.
 
 ## 12. Reproductibilité et éthique
 
@@ -232,7 +316,11 @@ La contribution de DEXAI n'est pas un énième score de laboratoire, mais une **
 d'évaluation honnête de la robustesse** : tests à l'aveugle pré-enregistrés, distinction
 stricte entre données réelles et synthétiques, mesure explicite de la **capacité
 d'exfiltration résiduelle**, et publication intégrale des **échecs** (v2, v4, v5, v7–v10)
-au même titre que des succès. Le système final v3+v6 est simple, explicable, à très faible
-taux de fausses alertes, et a **passé un test à l'aveugle** (GraphTunnel) tout en déclarant
-exactement ses angles morts. C'est une base fiable pour la détection d'exfiltration DNS en
-conditions réelles.
+au même titre que des succès. Le système final v3+v6 est simple, explicable et à faible taux
+de fausses alertes. Il **atteint sa cible de fausses alertes sur plusieurs tests à l'aveugle**
+(détection et bénin de GraphTunnel, bénin v6 du FAI de Belgrade, bénin et rappel du trafic
+propre, iPhone CTU) et **la manque sur d'autres** (bénin v3 du FAI, poste Windows d'entreprise
+CTU, rafales courtes en laboratoire), chaque résultat étant déclaré avec son objectif atteint ou
+manqué (section 6). Sa valeur n'est pas un score parfait mais une **évaluation honnête** qui
+nomme exactement ses angles morts — une base fiable et mesurée pour la détection d'exfiltration
+DNS en conditions réelles.

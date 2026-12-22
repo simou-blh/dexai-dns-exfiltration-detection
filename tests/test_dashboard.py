@@ -33,7 +33,7 @@ def text(at):
     ("Alerts & Hosts", ["DRY-RUN", "Nothing is blocked", "REVIEW never alerts", "NOT EXECUTED", "5 of 6 tunnels"]),
     ("Explainability", ["not evidence of a cause", "needs no SHAP"]),
     ("Reliability", ["no probability is claimed", "exchangeable", "SYNTHETIC"]),
-    ("Results", ["missed its blind target by a little", "Not a blind test", "v6 has no blind result", "16 fixed names", "SYNTHETIC"]),
+    ("Results", ["missed its blind target by a little", "Not a blind test", "there is no claim that it passed all", "future work", "16 fixed names", "SYNTHETIC"]),
     ("About", ["not a product", "sends no usage statistics"])])
 def test_page_runs_and_shows_its_caveat(page, words):
     shown = text(open_page(page))

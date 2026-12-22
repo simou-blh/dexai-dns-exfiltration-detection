@@ -1,10 +1,11 @@
 # Results: detecting DNS exfiltration under traffic shift
 
 This chapter reports what DEXAI detects, how it was tested, and where it fails. Every
-number here is already in the repository; its source table is named next to it. Two
-results are not yet filled in — the test on the author's own traffic and the closed
-lab — and are marked as placeholders. SYNTHETIC marks generated names, never captured
-traffic.
+number here is already in the repository; its source table is named next to it. The
+final detector v3+v6 is frozen (2026-12-19); no detector is tuned, scored or changed in
+this chapter. SYNTHETIC marks generated names, never captured traffic. The final system
+did **not** pass every blind test: the table in section 4 lists each met and each missed
+target, and section 10 collects the limitations.
 
 ## 1. Problem
 
@@ -62,6 +63,36 @@ on every development network.
 
 A detector earns a claim only here. Source: `results/tables/final_blind_tests.csv`,
 `final_v3_tools.csv`, and `docs/FINDINGS.md`.
+
+### 4.0 Every blind test of the final system, met and missed
+
+The final system **v3+v6** was run once, frozen, on each independent dataset below. This is
+the summary; each test has its own section with the detail. Source:
+`results/tables/blind_tests_overview.csv` (each row cites the table it is copied from).
+**The final system does not pass every target** — it meets the false-alarm target on a real
+ISP, a phone and the author's own traffic, and misses it on a corporate Windows host and on
+one benign variant of two tests.
+
+| Test | Detector | Target | Result | Verdict |
+|---|---|---|---|---|
+| GraphTunnel (10 lab tools, 3 new) | v3 (AND) | detect ≥80% | 23 of 24 tunnels (95.8%) | **met** |
+| GraphTunnel benign (script) | v3 (AND) | FP <2% | 0.38% of 3,815 windows | **met** |
+| GraphTunnel wildcard probe | v3 (AND) | not alerted | 5.83% of 515 windows alerted | **missed** |
+| Belgrade ISP benign (real) | v6 | FP <1% | 0.48% of 860,781 units | **met** |
+| Belgrade ISP benign (real) | v3 (AND) | FP <1% | 1.34% of 600,776 windows | **missed** |
+| Belgrade ISP attack domains | v6 | recall (no pre-set target) | 11.0–91.7% MALICIOUS by domain | reported |
+| Own capture benign (real) | v3 (AND) | FP <2% | 0.00% of 1,916 windows | **met** |
+| Own capture benign (real) | v6 | FP <1% | 0.75% of 1,070 units | **met** |
+| Own capture SYNTHETIC tunnels | v6 | recall ≥80% | 80.0% (240/300) | **met** |
+| Own capture SYNTHETIC tunnels | v3 (AND) | recall ≥80% | 0.0% (0/300) | **missed** |
+| Lab test 1, short bursts | v3+v6 | detect ≥80% | 2 of 7 runs MALICIOUS (3/7 with REVIEW) | **missed** |
+| Lab test 1 benign (script, n=2) | v3+v6 | FP <1% | 2 of 2 units MALICIOUS (weak evidence) | **missed** |
+| CTU-SME-11 Windows7AD benign (real) | v3+v6 | FP <1% | 1.63% of 8,400 units | **missed** |
+| CTU-SME-11 iPhone-Xs benign (real) | v3+v6 | FP <1% | 0.00% of 874 units | **met** |
+
+The lab benign is a script and n=2, which the protocol (`docs/blind_test_protocol_v11.md`
+§1) states plainly is weak evidence; the real benign evidence is the ISP, the phone and the
+author's own capture. Sections 4.1 and 7–9 give the detail.
 
 | Test | Detector | Tools | Found | False positives | Target | Verdict |
 |---|---|---|---|---|---|---|
@@ -148,7 +179,7 @@ names; "burst" = speak only in short windows. Source: `results/tables/v6_capacit
 
 | Strategy | What the attacker does | Room per day (v6) |
 |---|---|---|
-| steady, fresh names | one new name per interval | ≈ 13–39 KB/day (bytes_words) across networks |
+| steady, fresh names | one new name per interval | ≈ 13–39 KB/day (bytes_long_names) across networks; ≈ 4–5 KB/day with word-length names |
 | fixed set of ≤128 names | reuse names so none looks rare | up to ≈ 5 KB/day; collapses once the set is large and re-queried |
 | burst, 3 h in 6 | speak only in short windows | ≈ 396 KB/day (bytes_long_names) — the widest hole |
 
@@ -181,33 +212,92 @@ looking names in a few minutes) is shared by benign wildcard/CDN traffic, so eve
 that catches more bursts also raises more false alarms. v3+v6 remains the final system
 because it refuses to pay that price.
 
-## 7. Own-traffic blind test (placeholder — runs until Monday 2026-12-22, 15:20)
+## 7. Own-traffic blind test
 
-The final system is being run once, blind, on 48 hours of the author's own captured DNS
-traffic (query names and timestamps only; no addresses, payloads, or answer data were
-recorded). The protocol was frozen before capture (`docs/blind_test_protocol_own.md`),
-and SYNTHETIC adversarial tunnels are injected at a fixed seed so the test also measures
-recall. The scoring pipeline was dry-run end to end on a synthetic fixture before the real
-run (`scripts/score_own_capture.ps1`, `tests/fixtures/own_capture_sample/`).
+The final system was run once, blind, on 48 hours of the author's own captured DNS traffic
+(59,372 queries, 603 distinct names; query names and timestamps only — no addresses,
+payloads, or answer data; `blind_own_counts.csv`). The protocol was frozen before capture
+(`docs/blind_test_protocol_own.md`), and SYNTHETIC adversarial tunnels were injected at a
+fixed seed so the test also measures recall. The scoring pipeline was dry-run end to end on
+a synthetic fixture first. Only counts and rates are reported — never a name, domain, or
+address from the real traffic. Source: `results/tables/blind_own_summary*.csv`.
 
-> **To be filled in after Monday 15:20.** Per detector and rule: units, false-alarm rate
-> with Wilson interval, whether the <2% (v3) / <1% (v5, v6) target was met; and the share
-> of injected SYNTHETIC tunnels alerted (v6 target ≥80%). Only counts and rates will be
-> reported — never a name, domain, or address from the real traffic.
+**False alarms on the real benign traffic.**
 
-## 8. Closed-lab blind test (placeholder — lab built, not yet run)
+| Detector | Unit | Units | Alerts | FP rate | Target | Verdict |
+|---|---|---|---|---|---|---|
+| v3 (AND) | 60-second window | 1,916 | 0 | **0.00%** | <2% | **met** |
+| v6 (persistence) | domain and hour | 1,070 | 8 | **0.75%** | <1% | **met** |
+| v5 (count) | domain and hour | 1,070 | 19 | 1.78% | <1% | **missed** |
 
-A closed Docker lab (`lab/`, internal network, no published ports, zone `lab.test`) runs
-six real tunnelling tools — dns2tcp, dnscat2, OzymanDNS, DNS-Shell, dnscapy-style and
-iodine-style clients — against a BIND resolver, with benign and wildcard traffic, and a
-collector that logs only timestamp, source, query name, qtype, rcode and size (no
-payload). The v11 protocol (`docs/blind_test_protocol_v11.md`) adds qtype mix,
-NXDOMAIN-rate and response-size features and a leave-one-tool-out blind test. The lab is
-built but has not been started, to avoid adding DNS traffic to the running own-capture.
+**Recall on the SYNTHETIC injected tunnels** (300 tunnels).
 
-> **To be filled in after the lab is run.** Per tool: tunnels alerted (target ≥80%),
-> false-positive rate on benign + wildcard traffic (target <1%), and whether wildcard
-> traffic is correctly not alerted.
+| Detector | Tunnels alerted | Recall | Target | Verdict |
+|---|---|---|---|---|
+| v6 (persistence) | 240 of 300 | **80.0%** | ≥80% | **met** |
+| v3 (AND) | 0 of 300 | **0.0%** | ≥80% | **missed** |
+
+v6 meets both its targets on the author's own machine — the first real benign evidence that
+its false-alarm rate holds off a scripted test set. v3 sees none of the injected tunnels:
+they are slow and sparse, below the 5-queries-a-minute floor a 60-second window needs. This
+is one home PC, not a network.
+
+## 8. Closed-lab blind test (lab test 1)
+
+A closed Docker lab (`lab/`, internal network, no published ports, zone `lab.test`) ran
+five real tunnelling tools — iodine, dns2tcp, dnscat2, OzymanDNS and DNS-Shell — plus a
+dictionary-word tunnel, against a BIND resolver for 3 hours, with a benign client and a
+collector that logs only timestamp, source, query name and query type (no payload, no
+rcode, no response size — BIND's query log carries none of those, so v11's rcode and
+size features are marked missing, a limitation, not a result; `blind_test_protocol_v11.md`
+§7–8). The benign traffic is a script, which the protocol states is **weak evidence**; the
+real benign evidence is sections 7 and 9. Source: `results/tables/lab_v11_detection.csv`,
+`lab_v11_fp.csv`.
+
+**Detection on the measured runs (final system vs. the v11 query-type layer).**
+
+| Detector | Runs MALICIOUS | with REVIEW | Target | Verdict |
+|---|---|---|---|---|
+| v3+v6 (final) | 2 of 7 | 3 of 7 | ≥80% of runs | **missed** |
+| v11 (v3+v6 + query-type) | 7 of 7 | 7 of 7 | ≥80% of runs | met on measured tools |
+
+**False alarms on the lab benign client.**
+
+| Detector | Units | MALICIOUS | FP rate | Target | Verdict |
+|---|---|---|---|---|---|
+| v3+v6 | 2 | 2 | 100% (n=2) | <1% | **missed (weak, n=2)** |
+| v11 | 2 | 2 | 100% (n=2) | <1% | **missed (weak, n=2)** |
+
+The lab is where the final system is weakest: on the short 5-to-10-minute bursts it was
+built to probe, **v3+v6 alerts on only 2 of 7 runs** (3 with REVIEW). The v11 query-type
+layer (frozen on the odd runs, scored here on the held-out even runs) raises every measured
+run to MALICIOUS — its one clear win. But v11 is **not adopted**, for two reasons recorded
+below in §8.1. The lab benign is 2 units and both are flagged; with n=2 and a scripted
+client this is weak evidence either way, and the own-capture and CTU benign carry the real
+false-alarm result.
+
+### 8.1 v11, v12, v13: development only, not validated
+
+**v11** (the query-type layer) is the one extension with a blind detection result — §8
+above, 7 of 7 lab runs. Its **missed targets**: (1) on real corporate benign traffic
+(CTU-SME-11 Windows7AD, §9) its false-alarm rate is **1.71%**, worse than v3+v6's 1.63% and
+over the <1% target; (2) **two tools — dns2tcp and OzymanDNS — produced no traffic in the
+3-hour run and could not be measured** at all (`lab_v11_detection.csv`, status "no traffic"),
+and the 1-query-per-10-minute slow tunnels were too sparse to form units (protocol §7), so
+v11's detection claim covers only iodine, dnscat2, DNS-Shell and the word tunnel; (3) the
+lab's wildcard-probe target could not be tested — no wildcard units were captured. Because
+v11 adds false alarms on a real network without a validated detection gain, **v3+v6 stays
+the final system.**
+
+**v12** and **v13** were two further attempts, built and scored on development data only,
+and are **not validated and not part of the final system — they are future work.** v12
+failed its pre-registered development gates (`docs/v12_dev_pass_conditions.md`). v13
+(`docs/v13_dev_pass_conditions.md`) fixed v12's specific failures on held-out CTU data (the
+Windows7AD false-alarm rate fell to 0.84% and its REVIEW load to 3 per source-day) but still
+failed the development gates on every network: on GraphTunnel the held-out benign REVIEW load
+is 236 per source-day — produced by the frozen v3/v6 stack, which v13 may not change — and
+one development network (CIC) was never processed, so its gate was untested. v13 was
+therefore **not frozen** and no blind data was scored with it.
 
 ## 9. CTU-SME-11 real-benign blind test (test 2)
 
@@ -238,6 +328,24 @@ service discovery (`_tcp.local`, PTR+TXT). Both devices are now development data
 
 ## 10. Limitations
 
+- **False alarms on a corporate Windows network.** On the CTU-SME-11 Windows7AD host v3+v6
+  raises 1.63% of benign units as MALICIOUS — over the <1% target (§9). The cause is v6's
+  burst rule firing on high-volume benign look-ups to Google service domains and on NetBIOS
+  single-label queries. Active-Directory / Windows telemetry is a known false-alarm source,
+  and the target is missed there; a human must triage.
+- **High REVIEW volume on GraphTunnel.** On GraphTunnel's benign traffic v6 puts ≈235
+  source-domain-hour units into REVIEW (the wildcard/CDN look-ups), and held-out benign there
+  reaches 236 REVIEW per source per day — far above the 5-per-source-day load a reviewer can
+  absorb. REVIEW never alerts, but the queue is not free; this is why every v7–v13 attempt to
+  tighten the burst layer failed on REVIEW or false alarms.
+- **Short 5-to-10-minute bursts are mostly missed by the final system.** In the closed lab
+  v3+v6 alerts on only 2 of 7 short-burst runs (§8); v6 needs several high hours, and a
+  60-second window needs ≥5 queries a minute. The burst hole (≈396 KB/day) stays open.
+- **Query padding evades the rare-name count.** An attacker who pads a tunnel with repeated
+  benign names drives its rare-name share down: in the v13 development test 500 benign pads
+  took a 30-query unit's uniqueness from 1.0 to 0.058 (`v13_padding_evasion.csv`). It still
+  scored MALICIOUS there, but only because the per-query name model (v3) caught the random
+  names, not because the count held — so a padded *and* word-based tunnel would evade both.
 - **All tunnels are from laboratories.** Three tools have one or two tunnels, so a single
   tunnel is worth 50 or 100 percentage points. Fast lab tunnels are easier than a careful
   real attacker.
@@ -252,5 +360,5 @@ service discovery (`_tcp.local`, PTR+TXT). Both devices are now development data
   whole point of the own-traffic and lab tests still outstanding.
 - **CIC names are visible only to 41 characters** (captures cut at 96 bytes), and CIC
   labels come from the project's own packet rule.
-- **The short-burst hole remains open** (≈396 KB/day under v6); four attempts to close it
-  failed on false alarms.
+- **The short-burst hole remains open** (≈396 KB/day under v6); seven attempts to close it
+  (v7–v13) failed on false alarms, REVIEW load, or validation — none was adopted.

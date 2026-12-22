@@ -140,26 +140,53 @@ def page_reliability():
 # ---- Results
 
 def blind_tests():
-    st.warning("Detector v3 passed its first blind test (GraphTunnel: 23 of 24 fast laboratory tunnels, 0.38% false positives). Detector v5 missed its blind target by a little "
-               "(1.11%, limit 1%). The benign traffic of that test comes from a script, not from people.")
+    st.warning("The final system v3+v6 met its target on some blind tests and missed it on others — there is no claim that it passed all of them. Detector v5 missed its blind target by a little "
+               "(1.11%, limit 1%). Each row below shows the target met or missed; the lab benign is a script, not people.")
+    o = table("blind_tests_overview")
+    if o is not None:
+        with ui.glass("overview"):
+            st.subheader("Every blind test of the final system, met and missed", help="One row per target. 'met' or 'missed' is the verdict against the written target.")
+            st.dataframe(o, hide_index=True)
+            st.caption("Source: results/tables/blind_tests_overview.csv; each row cites the table it was copied from. The lab benign is a script with only 2 units — weak evidence, "
+                       "as its protocol states. The real benign evidence is the Belgrade ISP, the iPhone and the owner's own capture.")
     b = table("final_blind_tests")
     if b is not None:
         with ui.glass("blind"):
-            st.subheader("Every test on independent data", help="found: higher is better. fpr, the false positives: lower is better.")
+            st.subheader("Detail per detector family on independent data", help="found: higher is better. fpr, the false positives: lower is better.")
             st.dataframe(percent(b, ["found", "fpr"], 2), hide_index=True)
             st.caption("found = share of names, or of tunnels with at least one alert (see unit); these two must not be compared. fpr = share of benign names, or of benign windows or hours. "
                        "Korving-F has no benign traffic.")
     if (OUT_DIR / "blind_own_summary.csv").exists():
         with ui.glass("own"):
-            st.subheader("The owner's own traffic")
+            st.subheader("The owner's own traffic (real benign)")
+            st.caption("v3 false alarms 0.00% (under 2%), v6 0.75% (under 1%): both met. v6 found 80.0% of the SYNTHETIC injected tunnels (target 80%, met); v3 found none (they are slower than it can see).")
             for n in ("blind_own_summary", "blind_own_summary_tunnels"):
                 st.dataframe(table(n).round(4), hide_index=True)
-    else:
-        st.info("Still open: the blind test of v3, v5 and v6 on the owner's own traffic. The protocol is locked and nothing has been scored.")
+    lab = table("lab_v11_detection")
+    if lab is not None:
+        with ui.glass("lab"):
+            st.subheader("Closed lab (lab test 1): short 5-to-10-minute bursts")
+            st.caption("On the short bursts it was built to probe, v3+v6 alerts on only 2 of 7 measured runs (3 with REVIEW). The v11 query-type layer raises every measured run to MALICIOUS — "
+                       "but two tools (dns2tcp, OzymanDNS) sent no traffic in 3 hours and could not be measured, and v11 is not adopted (see below). Lab benign is a script, weak evidence.")
+            st.dataframe(lab, hide_index=True)
+    ctu = table("ctu_v11_fp")
+    if ctu is not None:
+        with ui.glass("ctu"):
+            st.subheader("CTU-SME-11: real benign traffic, no tunnels")
+            st.caption("Both v3+v6 and v11 miss the under-1% false-alarm target on the corporate Windows 7 Active-Directory host (1.63% and 1.71%); both meet it on the iPhone. v11 is slightly worse, not better.")
+            st.dataframe(percent(ctu, ["malicious_rate"], 2), hide_index=True)
+    with ui.glass("extensions"):
+        st.subheader("v11, v12, v13: development only, not validated")
+        st.markdown(
+            "- **v11** (v3+v6 + a query-type layer) is the only extension with a blind detection result — 7 of 7 measured lab runs. It is **not adopted**: on the real corporate Windows host "
+            "its false-alarm rate is 1.71%, worse than v3+v6 and over the 1% target, and two lab tools could not be measured.\n"
+            "- **v12** failed its pre-registered development gates. **v13** fixed v12's CTU failures on held-out development data but still failed on GraphTunnel (236 REVIEW per source-day, from the frozen "
+            "v3/v6 stack) and one network (CIC) was never processed, so it was **not frozen**. No blind data was scored with v12 or v13.\n"
+            "- **v3+v6 remains the final system.** These are future work.")
 
 
 def both_detectors():
-    st.warning(NOT_BLIND + "Development results: one tool and one network held out for v3, one network held out for v6. v6 has no blind result yet.")
+    st.warning(NOT_BLIND + "Development results: one tool and one network held out for v3, one network held out for v6. These held-out numbers are not blind; v6's blind results are on the Blind tests tab.")
     s = table("v6_summary")
     if s is not None:
         with ui.glass("v6"):
@@ -210,15 +237,17 @@ def limits():
     with ui.glass("limits"):
         st.subheader("What these results do not show")
         st.markdown(
-            "- **v6 has no blind result.** Its numbers are from development data that shaped it.\n"
-            "- **All tunnels come from laboratories or are SYNTHETIC.** No real attack was ever scored.\n"
-            "- **v3 sees fast tunnels only:** at least 5 queries a minute to one domain. Its blind test used scripted benign traffic.\n"
-            "- **v6 misses short activity.** It needs 4 high hours in 6, and alerts 3 to 5% of the short recorded tunnels.\n"
-            "- **A set of 16 fixed names escapes v6** at any speed, and bursts can carry about 396 KB a day.\n"
-            "- **v6 needs clean first hours.** A tunnel that is already running raises the limit.\n"
+            "- **False alarms on a corporate Windows network.** On the CTU-SME-11 Windows 7 host v3+v6 flags 1.63% of benign units (target under 1%) — v6's burst rule fires on high-volume Google-service "
+            "and NetBIOS look-ups. Windows / Active-Directory telemetry is a known false-alarm source.\n"
+            "- **High REVIEW volume on GraphTunnel.** v6 puts about 235 units into REVIEW there, and held-out benign reaches 236 REVIEW per source per day — far above the 5-per-source-day a reviewer can absorb. "
+            "REVIEW never alerts, but the queue is not free.\n"
+            "- **Short 5-to-10-minute bursts are mostly missed:** v3+v6 alerts on only 2 of 7 lab runs. A set of 16 fixed names also escapes v6 at any speed, and bursts can carry about 396 KB a day.\n"
+            "- **Query padding evades the rare-name count:** 500 benign pad names drop a 30-query unit's uniqueness from 1.0 to 0.058; a padded, word-based tunnel would evade both layers.\n"
+            "- **v3 sees fast tunnels only:** at least 5 queries a minute to one domain. v6 needs clean first hours — a tunnel already running raises the limit.\n"
+            "- **All tunnels come from laboratories or are SYNTHETIC;** only benign traffic (Belgrade ISP, iPhone, own capture, CTU Windows) is real.\n"
             "- **Encrypted DNS is invisible** (browsers with secure DNS, VPNs).\n"
             "- **False alarms are normal.** Content networks, security products and telemetry can look like tunnels. A person must decide.\n"
-            "- **Several blind tests failed before:** the first full detector (v2) on Tu et al., v5 on GraphTunnel, the name models on Korving-F.\n"
+            "- **Several blind tests were missed:** v2 on Tu et al., v5 on GraphTunnel, the name models on Korving-F, v3 on the Belgrade ISP benign, v3+v6 on the CTU Windows host.\n"
             "- **No novelty is claimed** for counting names, persistence or calibration.")
 
 
