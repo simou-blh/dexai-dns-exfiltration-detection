@@ -281,8 +281,9 @@ false-alarm result.
 
 **v11** (v3+v6 plus the query-type layer) was **frozen and blind-tested twice**: on the
 held-out lab (blind test 1, §8) and on CTU-SME-11 real benign traffic (blind test 2, §9).
-Its one clear success is lab detection — **7 of 7 measured runs MALICIOUS**, where v3+v6
-alone reached 2. But it **missed every other target, each recorded**:
+It had **two successes**: lab detection — **7 of 7 measured runs MALICIOUS**, where v3+v6
+alone reached 2 — and it **met the false-alarm target on the CTU iPhone-Xs (0.11%**, under
+1%; §9). But it **missed its other targets, each recorded**:
 
 1. **Lab benign false alarms:** 2 of 2 lab benign units MALICIOUS (100%, target <1%; weak
    evidence, n=2, scripted client) — `lab_v11_fp.csv`.
@@ -376,6 +377,6 @@ service discovery (`_tcp.local`, PTR+TXT). Both devices are now development data
   were built to close it and none was adopted, each for a different reason recorded in its
   own outcome (§6 for v7–v10, §8.1 for v11–v13): v7 and v8 raised false alarms on
   GraphTunnel's wildcard look-ups, v9 and v13 broke a REVIEW limit that the frozen v3/v6
-  layers already break on GraphTunnel, v10 failed the shortcut/leak checks on most of its
-  features, v11 added false alarms on a real corporate network, and v12 failed its
-  development gates.
+  layers already break on GraphTunnel, v10 raised GraphTunnel false alarms (0.99%→3.63%) and
+  left OzymanDNS detection below target (76%, target 80%), v11 added false alarms on a real
+  corporate network, and v12 failed its development gates.

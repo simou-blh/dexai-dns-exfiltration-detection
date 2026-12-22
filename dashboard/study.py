@@ -178,9 +178,10 @@ def blind_tests():
     with ui.glass("extensions"):
         st.subheader("v11 (frozen and blind-tested, not adopted); v12 and v13 (development only)")
         st.markdown(
-            "- **v11** (v3+v6 + a query-type layer) was **frozen and blind-tested twice** (held-out lab, and CTU real benign). Its one success is lab detection — **7 of 7 measured runs** (v3+v6 reached 2). "
-            "It **missed every other target**: lab benign false alarms (2 of 2 units, n=2, weak); the wildcard-probe target could not be tested (no wildcard units captured); two tools (dns2tcp, OzymanDNS) "
-            "sent no traffic and could not be measured; and on the real corporate Windows host its false-alarm rate is 1.71%, over the 1% target. It adds false alarms without a validated detection gain, so it is **not adopted**.\n"
+            "- **v11** (v3+v6 + a query-type layer) was **frozen and blind-tested twice** (held-out lab, and CTU real benign). It had two successes: lab detection — **7 of 7 measured runs** (v3+v6 reached 2) — "
+            "and it met the false-alarm target on the CTU iPhone (0.11%, under 1%). It **missed its other targets**: lab benign false alarms (2 of 2 units, n=2, weak); the wildcard-probe target could not be tested "
+            "(no wildcard units captured); two tools (dns2tcp, OzymanDNS) sent no traffic and could not be measured; and on the real corporate Windows host its false-alarm rate is 1.71%, over the 1% target. "
+            "It adds false alarms without a validated detection gain, so it is **not adopted**.\n"
             "- **v12** and **v13** are **development only, not validated — future work.** v12 failed its pre-registered development gates. v13 **met its limits on both CTU devices** (Windows7AD false alarms down to 0.84%, "
             "REVIEW to 3 per source-day), but was not frozen for reasons not of its own making: on GraphTunnel the held-out REVIEW load is 236 per source-day, produced by the **frozen v3/v6 layers** it may not change, and "
             "the CIC gate could not be tested (that network was never processed). No blind data was scored with v12 or v13.\n"

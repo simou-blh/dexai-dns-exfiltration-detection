@@ -233,9 +233,10 @@ faible). Source :
 **v11 (gelé et testé à l'aveugle, non retenu) ; v12 et v13 (développement seulement).**
 
 - **v11** (v3+v6 + couche « type de requête ») a été **gelé et testé à l'aveugle deux fois** :
-  sur le labo retenu (test 1) et sur le bénin réel CTU-SME-11 (test 2, §9.1). Sa seule réussite
-  est la détection en labo : **7 exécutions mesurées sur 7** en MALVEILLANT (contre 2 pour
-  v3+v6). Mais il **manque tous ses autres objectifs, chacun consigné** : (1) **fausses alertes
+  sur le labo retenu (test 1) et sur le bénin réel CTU-SME-11 (test 2, §9.1). Il a **deux
+  réussites** : la détection en labo — **7 exécutions mesurées sur 7** en MALVEILLANT (contre 2
+  pour v3+v6) — et il **atteint la cible de fausses alertes sur l'iPhone CTU (0,11 %**, sous
+  1 %). Mais il **manque ses autres objectifs, chacun consigné** : (1) **fausses alertes
   bénignes en labo** — 2 unités sur 2 en MALVEILLANT (objectif <1 % ; preuve faible, n=2,
   client scripté) ; (2) **l'objectif de la sonde wildcard n'a pas pu être testé** — aucune unité
   wildcard n'a été capturée (`lab_v11_fp.csv`, `wildcard_units` = 0) ; (3) **deux outils —
@@ -309,8 +310,9 @@ confiance**.
 - Sept détecteurs (v7–v13) ont visé le trou de rafales ; aucun n'a été retenu, chacun pour une
   raison propre consignée dans son résultat : v7 et v8 lèvent des fausses alertes sur les
   requêtes wildcard de GraphTunnel, v9 et v13 dépassent une limite de REVIEW que les couches
-  gelées v3/v6 dépassent déjà sur GraphTunnel, v10 échoue aux contrôles de raccourci/fuite sur
-  la plupart de ses attributs, v11 ajoute des fausses alertes sur un réseau d'entreprise réel,
+  gelées v3/v6 dépassent déjà sur GraphTunnel, v10 lève des fausses alertes sur GraphTunnel (0,99 % → 3,63 %)
+  et laisse la détection d'OzymanDNS sous la cible (76 %, objectif 80 %), v11 ajoute des fausses
+  alertes sur un réseau d'entreprise réel,
   et v12 échoue à ses conditions de développement.
 
 ## 12. Reproductibilité et éthique
