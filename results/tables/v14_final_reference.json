@@ -1,0 +1,46 @@
+{
+  "detector": "v14",
+  "date": "2026-12-22",
+  "note": "Frozen v13 with exactly one change: the condition under which the query-type layer may raise REVIEW. v3, v6, the raw-name scope filter, the v6 plain uniqueness floor, the query-type model weights and the query-type MALICIOUS threshold (alert) are byte-for-byte v13, so v14's MALICIOUS decision is identical to v13 on every unit. v14 adds no fitted model; it wraps the frozen v13 artifacts below.",
+  "rule": "c",
+  "rule_definition": "A unit's query-type column is WEAK (REVIEW) only if at least PERSIST of its 10-minute windows reach the doubt score; the ALERT (MALICIOUS) path, model weights, s_min and c_min are unchanged from v13.",
+  "persist": 2,
+  "inherited_from_v13": {
+    "alert_malicious_threshold": 0.429322487,
+    "doubt_review_threshold": 0.349786009,
+    "s_min": 0.367166213,
+    "c_min": 5.0,
+    "uniq_floor": 0.45
+  },
+  "wraps_v13_artifacts": {
+    "v13_final_reference_json_sha256": "eb0117e59a24ee8e6189648c9aae6c449bf1731f823a594821bb2e735501047b",
+    "v13_final_joblib_sha256": "49f4e17586bfb57b8072ed4b779017b9c5dba4ec9eee050e1db35013bed093bd"
+  },
+  "frozen_code_git_blob_sha1": {
+    "src/v3/__init__.py": "df14fd2ec6716458ddd8db58115fed5a45324fcb",
+    "src/v3/core.py": "50e3b01e4fccb290608479010f9420c2642b56af",
+    "src/v3/final.py": "f8595a422e0bc0e0bb2b10a385b5ba20a2b2fd08",
+    "src/v3/pipeline.py": "f88e73d535c2af277ec572adb685a4ea547cba42",
+    "src/v6/__init__.py": "b4c51756fc6e079d39e6ead110d581e89769ee12",
+    "src/v6/core.py": "c27ae0013607cc3fefbbdae2091608f70c8a5f3e",
+    "src/v6/final.py": "b8485729fa153734c2531996601af6848fc3ff79",
+    "src/v6/select.py": "5b31aebff38c67ee914d271881b155b94178ebc3",
+    "src/v11/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "src/v11/core.py": "4124196f33081d465124aaa5f5035e43a1bc0b21",
+    "src/v11/final.py": "4f30333dba7e63ac244f31e1cb634b418380bc97",
+    "src/v12/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "src/v12/core.py": "cff25253a9be8a9882df3122126be150e5019da3",
+    "src/v12/final.py": "0afc7ce2753d2df60f49e2eea7c7f15b16497fe5",
+    "src/v13/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "src/v13/core.py": "5b14ac060b12b24e46b3dc66e5d22a3299af426f",
+    "src/v13/final.py": "916b4bed52824c647223e414edc28fddee529b01",
+    "src/v14/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "src/v14/final.py": "d6611350938d6b3508eccfc3fa0a48e083948e8a"
+  },
+  "dev_pass": "FAILED D1 as committed (Windows7AD worst source-day REVIEW = 7, above the D1 limit of 3 and above the adoption limit of 5; held-out days give 3). Frozen under an owner-approved, disclosed deviation, not a pass. The worst group is entirely v6-WEAK (7/7), which v14 cannot change. See docs/v14_dev_pass_conditions.md (Outcome + Owner deviation).",
+  "dev_result_anchor": {
+    "max_review_per_src_day": {"Windows7AD": 7, "iPhone-Xs": 0, "Windows7full-2": 3, "Nokia-TA1043-1": 0},
+    "malicious_lost_vs_v13": 0,
+    "tunnel_review_to_benign": 0
+  }
+}
