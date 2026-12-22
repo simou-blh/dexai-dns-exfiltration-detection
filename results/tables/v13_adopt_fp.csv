@@ -1,0 +1,9 @@
+device,method,scope,benign_units,malicious,review,malicious_rate,max_review_per_src_day,rule1_FP_lt_1pct,rule2_REVIEW_lt_5
+Windows7full-2,v3+v6,all_benign,423,68,12,0.16076,3,False,True
+Windows7full-2,v3+v6,in_scope_only,115,36,5,0.31304,,,
+Windows7full-2,v13,all_benign,423,0,14,0.0,9,True,False
+Windows7full-2,v13,in_scope_only,115,0,14,0.0,,,
+Nokia-TA1043-1,v3+v6,all_benign,333,0,0,0.0,0,True,True
+Nokia-TA1043-1,v3+v6,in_scope_only,241,0,0,0.0,,,
+Nokia-TA1043-1,v13,all_benign,333,0,0,0.0,0,True,True
+Nokia-TA1043-1,v13,in_scope_only,241,0,0,0.0,,,

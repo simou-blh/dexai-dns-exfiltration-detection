@@ -1,0 +1,3 @@
+device,dns_rows,days,sources,label_benign,label_unknown,label_malicious,md5_matches_zenodo
+Windows7full-2,73952,7,5,73950,2,0,yes
+Nokia-TA1043-1,47928,7,1,47928,0,0,yes
