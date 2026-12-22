@@ -1,0 +1,17 @@
+detector,device,malicious,benign_units,fp_rate,held_out_only
+v13,Windows7AD,24,6953,0.00345,True
+v13,iPhone-Xs,0,859,0.0,True
+v13,Windows7full-2,0,423,0.0,False
+v13,Nokia-TA1043-1,0,333,0.0,False
+v14-a,Windows7AD,24,6953,0.00345,True
+v14-a,iPhone-Xs,0,859,0.0,True
+v14-a,Windows7full-2,0,423,0.0,False
+v14-a,Nokia-TA1043-1,0,333,0.0,False
+v14-b,Windows7AD,24,6953,0.00345,True
+v14-b,iPhone-Xs,0,859,0.0,True
+v14-b,Windows7full-2,0,423,0.0,False
+v14-b,Nokia-TA1043-1,0,333,0.0,False
+v14-c,Windows7AD,24,6953,0.00345,True
+v14-c,iPhone-Xs,0,859,0.0,True
+v14-c,Windows7full-2,0,423,0.0,False
+v14-c,Nokia-TA1043-1,0,333,0.0,False

@@ -95,3 +95,35 @@ separately, and v3+v6 and v13 beside v14 for information. Windows7full-3 shares 
 the calibration dates, so it is a near domain, not independent; and where in-scope units are few, a pass
 is weak evidence. Scoring happens only after that protocol is committed and the Windows7full-3 archive's
 MD5 is verified against Zenodo without reading its contents.
+
+## Outcome (2026-12-22)
+
+Evaluated with `src/experiments/score_v14_dev.py` (`FinalV14`, rules a/b/c), scoring frozen v13 and
+each candidate once on the four CTU devices, the dev tunnels and lab test 1. Tables:
+`results/tables/v14_dev_review.csv`, `v14_dev_fp.csv`, `v14_dev_tunnel_cost.csv`,
+`v14_w7ad_review_origin.csv`.
+
+All three candidates do exactly what the diagnosis predicted:
+- **D4 / tunnel cost — all three lose 0 tunnel REVIEW units** (the REVIEW band holds no tunnels).
+- **D3 — 0 MALICIOUS lost vs v13** on every device, the dev tunnels and lab test 1 (by construction).
+- **D2 — MALICIOUS FP < 1% on each device** (identical to v13): Windows7AD 0.345% on held-out days
+  (24/6,953), iPhone-Xs 0%, Windows7full-2 0%, Nokia 0%.
+- Each **reduces Windows7full-2 REVIEW from 9 to 3** per source-day.
+
+**But all three FAIL D1**, and not on Windows7full-2 — on **Windows7AD, which stays at 7 REVIEW per
+source-day** under every candidate, unchanged from v13. The reason is structural: of Windows7AD's 22
+benign REVIEW units, **21 are v6-WEAK and only 1 is query-type** (`v14_w7ad_review_origin.csv`). v14's
+one permitted change touches only the query-type REVIEW path, so it cannot move a v6-driven REVIEW load.
+
+**No candidate passes. v14 is not frozen; v3+v6 stays the final system. No fourth candidate is added,**
+as pre-registered. `docs/blind_test_protocol_v14.md` is not written and no blind data or Windows7full-3
+is touched.
+
+**Note on the D1 definition (flagged for the owner).** D1 was pre-registered over the *whole* device
+stream (the held-out qualifier was attached only to D2, the MALICIOUS-FP condition). Windows7AD's worst
+source-day (7) falls on a calibration (early) day; on **held-out days only** Windows7AD's v13 REVIEW is
+**3** per source-day (`results/tables/v13_review_per_src_day.csv`), which would pass D1. Under a reading
+of D1 that uses held-out days for the two fitted devices, all three candidates would pass D1 and the
+tie-break would select rule (c). This interpretation was **not** adopted here, because changing the gate
+after seeing that it decides the outcome is exactly the move pre-registration exists to prevent. The
+choice between the two readings is the owner's; it is recorded here rather than made unilaterally.
