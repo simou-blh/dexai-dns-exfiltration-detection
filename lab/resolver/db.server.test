@@ -1,0 +1,15 @@
+; Central DNS server demo: the only zone is "test" (RFC 6761, never resolves on the Internet).
+$TTL 60
+@ IN SOA ns.test. admin.test. (1 3600 600 86400 60)
+@ IN NS ns.test.
+ns.test. IN A 10.55.0.2
+
+; the ordinary sites the normal clients visit (each client has its own pool, see the compose file)
+*.b1.test. IN A 10.55.0.50
+*.b2.test. IN A 10.55.0.51
+*.b3.test. IN A 10.55.0.52
+*.b4.test. IN A 10.55.0.53
+*.b5.test. IN A 10.55.0.54
+
+; exfil.test is NOT delegated anywhere: every question under it gets NXDOMAIN from this server. The
+; attacking client's "stolen" data is random bytes made in its container; it reaches only this log.

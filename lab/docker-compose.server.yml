@@ -1,0 +1,80 @@
+# Central DNS server demo of DEXAI (docs/DEPLOYMENT.md, lab/README_server.md). CLOSED lab:
+# the only network has internal: true, NO service publishes a port, the server has no upstream.
+# Only .test names. The attacking client sends random bytes made in its container, encoded in names
+# that the lab server answers with NXDOMAIN. Nothing here runs until you choose to start it.
+#
+# One BIND server, four normal clients, one attacking client, and a "copier" that copies the server's
+# query log every 30 s into ./out/server/copie/ -- DEXAI reads that COPY on the host, never the server.
+
+name: dexai-lab-server
+
+networks:
+  dnsnet:
+    internal: true            # no route to the host or the Internet; removing this line is not allowed
+    ipam:
+      config:
+        - subnet: 10.55.0.0/24
+
+x-client: &client
+  image: dexai-lab-server-client
+  dns: ["10.55.0.2"]
+  depends_on: [dns]
+  logging: &logs
+    driver: json-file
+    options: {max-size: 5m, max-file: "2"}
+
+services:
+  dns:                        # the central DNS server: BIND 9, query logging on
+    build: {context: ./resolver, dockerfile: Dockerfile.server}
+    image: dexai-lab-server-dns
+    container_name: dexai-srv-dns
+    networks: {dnsnet: {ipv4_address: 10.55.0.2}}
+    volumes: [dnslog:/var/log/dexai]
+    logging: *logs
+    # no "ports:" on purpose
+
+  copier:                     # a copy job, as a real deployment would run one (rsync, a log collector)
+    image: dexai-lab-server-dns
+    container_name: dexai-srv-copier
+    network_mode: none        # it needs no network at all
+    depends_on: [dns]
+    entrypoint: ["/bin/sh", "-c", "while true; do cp /log/queries.log /copie/queries.log.tmp 2>/dev/null && mv -f /copie/queries.log.tmp /copie/queries.log; sleep 30; done"]
+    volumes:
+      - dnslog:/log:ro
+      - ./out/server/copie:/copie
+    logging: *logs
+
+  pc1:
+    <<: *client
+    build: ./benign
+    container_name: dexai-srv-pc1
+    networks: {dnsnet: {ipv4_address: 10.55.0.11}}
+    environment: [RUN=1, RESOLVER=10.55.0.2, "DOMAINS=www.b1.test,news.b1.test,shop.b1.test", "QTYPES=A,AAAA,HTTPS", "RUN_SECONDS=${RUN_SECONDS:-4500}"]
+  pc2:
+    <<: *client
+    container_name: dexai-srv-pc2
+    networks: {dnsnet: {ipv4_address: 10.55.0.12}}
+    environment: [RUN=1, RESOLVER=10.55.0.2, "DOMAINS=portal.b2.test,api.b2.test,docs.b2.test", "QTYPES=A,AAAA,MX", "RUN_SECONDS=${RUN_SECONDS:-4500}"]
+  pc3:
+    <<: *client
+    container_name: dexai-srv-pc3
+    networks: {dnsnet: {ipv4_address: 10.55.0.13}}
+    environment: [RUN=1, RESOLVER=10.55.0.2, "DOMAINS=media.b3.test,cdn.b3.test,mail.b3.test", "QTYPES=A,AAAA,HTTPS,TXT", "RUN_SECONDS=${RUN_SECONDS:-4500}"]
+  pc4:
+    <<: *client
+    container_name: dexai-srv-pc4
+    networks: {dnsnet: {ipv4_address: 10.55.0.14}}
+    environment: [RUN=1, RESOLVER=10.55.0.2, "DOMAINS=intra.b4.test,wiki.b4.test,git.b4.test", "QTYPES=A,AAAA,SRV", "RUN_SECONDS=${RUN_SECONDS:-4500}"]
+  pc5:                        # the attacking client: browses like the others, plus an emulated theft
+    <<: *client
+    container_name: dexai-srv-pc5
+    networks: {dnsnet: {ipv4_address: 10.55.0.15}}
+    command: ["python3", "/opt/attack.py"]
+    volumes:
+      - ./attacker/attack.py:/opt/attack.py:ro
+      - ./out/server:/out
+    environment: [RUN=1, RESOLVER=10.55.0.2, "DOMAINS=home.b5.test,mail.b5.test,erp.b5.test", "RUN_SECONDS=${RUN_SECONDS:-4500}",
+                  "FAST_AT=${FAST_AT:-2400}", "SLOW_AT=${SLOW_AT:-88200}"]
+
+volumes:
+  dnslog:

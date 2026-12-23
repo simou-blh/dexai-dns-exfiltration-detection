@@ -1,0 +1,6 @@
+FROM internetsystemsconsortium/bind9:9.18
+# The central DNS server of the demo (lab/docker-compose.server.yml): authoritative for .test, recursive
+# for the lab subnet only, query logging on. Also used as the "copier" (it has sh and cp).
+COPY named_server.conf /etc/bind/named.conf
+COPY db.server.test /etc/bind/db.server.test
+RUN mkdir -p /var/log/dexai && chmod 0777 /var/log/dexai /var/cache/bind

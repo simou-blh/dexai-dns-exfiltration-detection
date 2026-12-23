@@ -557,7 +557,9 @@ dexai-dns-exfiltration-detection/
 
 ## 📄 License
 
-Released under the [MIT License](LICENSE).
+DEXAI's own code and documents are released under the [MIT License](LICENSE), © 2026 BOULOUH Ahmed Ouassim.
+
+**Third-party datasets are not covered by this licence and are not redistributed.** They keep their own licences (or have none). This repository holds no copy of them: each user downloads them from the original source with the scripts in `src/data/` and cites that source. Only counts and rates computed from them are committed.
 
 <div align="center">
 

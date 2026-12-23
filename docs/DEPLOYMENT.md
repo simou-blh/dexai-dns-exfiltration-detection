@@ -192,9 +192,11 @@ DEXAI garde le moins de données possible.
   dernières lignes de cet ancien fichier sont perdues. DEXAI le compte (`lost_rotation` dans
   `status.json`).
 - **L'apprentissage.** Pendant les 24 premières heures de chaque poste, seul Rapide décide.
-- **Il fait des erreurs.** Sur l'enregistrement de démonstration, DEXAI a trouvé 5 vols ajoutés sur 6, et
+- **Il fait des erreurs.** Sur l'enregistrement « Démonstration » du tableau de bord, DEXAI a trouvé 5 vols ajoutés sur 6, et
   il a aussi donné l'alerte sur 5 postes où rien n'avait été ajouté (de fausses alertes). Une alerte se
   vérifie toujours.
+- **Le laboratoire Docker du serveur central n'a pas encore été lancé.** Ses fichiers sont écrits
+  (`lab/README_server.md`), mais il n'a donné aucun résultat.
 - **La performance n'est pas mesurée** sur un très gros serveur. Chaque poste est rescoré quand il
   envoie de nouvelles requêtes.
 
