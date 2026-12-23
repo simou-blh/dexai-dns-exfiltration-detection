@@ -75,7 +75,7 @@ def message(demo, counts, where, detectors=None):
 
 def scene_data(v):
     """The data for the large Simulation panel, from a scored scenario view `v` (or None for an idle, normal scene)."""
-    counts = {d: monitor.total(v, d) for d in ui.MARK} if v else None
+    counts = monitor.scene_counts(v) if v else None   # the real v14 verdict when present, so the state matches the lit detectors
     s = state_of(counts)
     dets = monitor.scene_detectors(v) if v else monitor.scene_detectors(None)
     # the compact panel shows each detector's short watch window, not the long one-line job (which overflows)

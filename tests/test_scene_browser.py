@@ -117,3 +117,27 @@ def test_scene_renders_in_a_real_browser(server):
 
         browser.close()
     assert not errors, "the scene logged a browser error:\n" + "\n".join(errors)
+
+
+def test_standalone_background_html_works_offline():
+    """The exported docs/prize/dexai_background.html must open from file:// with no server, show the scene
+    in each state, and log no console error -- the regression guard for the standalone illustration."""
+    html = ROOT / "docs" / "prize" / "dexai_background.html"
+    assert html.exists(), "run `python -m dashboard.export_background`"
+    errors = []
+    with sync_playwright() as pw:
+        browser = _launch_browser(pw)
+        for state in ("normal", "review", "attack"):
+            page = browser.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
+            page.on("console", lambda m, s=state: errors.append(f"{s}: {m.type}: {m.text}") if m.type == "error" else None)
+            page.on("pageerror", lambda e, s=state: errors.append(f"{s}: pageerror: {e}"))
+            page.goto(html.as_uri() + f"?state={state}")
+            page.wait_for_function(
+                "() => { const l = document.getElementById('dexai-net-bg'); const c = l && l.querySelector('canvas'); return c && c.width > 1000; }",
+                timeout=20000)
+            got = page.evaluate("() => window.__dexaiNetworkBackground && window.__dexaiNetworkBackground.state")
+            assert got == {"normal": "SAFE", "review": "REVIEW", "attack": "ATTACK"}[state], f"{state} -> {got}"
+            assert page.locator("#dx-controls button").count() == 3, "the three state buttons are missing"
+            page.close()
+        browser.close()
+    assert not errors, "the standalone background logged a browser error:\n" + "\n".join(errors)

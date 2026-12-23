@@ -208,6 +208,16 @@ def _det(name, level):
     return {"name": name, "sub": names.SUBTITLES[name], "level": level}
 
 
+def scene_counts(v):
+    """The decision counts that set the scene STATE, so the badge agrees with the lit detectors: the real
+    Gardien DEXAI (v14) verdict when present -- it alone sees the Déguisement layer, which v3/v6 cannot --
+    otherwise the per-detector engine output (v3, v6)."""
+    info = v.get("v14") if v else None
+    if info is not None:
+        return {"MALICIOUS": info["MALICIOUS"], "REVIEW": info["REVIEW"], "BENIGN": info["BENIGN"]}
+    return {d: total(v, d) for d in ui.MARK} if v else None
+
+
 def scene_detectors(v, overall=None):
     """The three detectors (Rapide, Déguisement, Patient), in scene order, each with a level
     drawn from the REAL decisions: red (fired MALICIOUS), amber (REVIEW/doute), grey (inactive:
@@ -233,7 +243,7 @@ def latest():
         sim, key = st.session_state.get("sim", {}), st.session_state.get("sim_pick")
         v = sim.get(key)
         if v:
-            return {d: total(v, d) for d in ui.MARK}, f"simulation · {key}", scene_detectors(v)
+            return scene_counts(v), f"simulation · {key}", scene_detectors(v)
         return None, "simulation", scene_detectors(None)
     pick = st.session_state.get("source", DEMO)
     if pick == LIVE:
@@ -248,7 +258,7 @@ def latest():
     where = "uploaded file" if pick == UPLOAD else "recorded traffic, not live"
     if not v:
         return None, where, scene_detectors(None)
-    return {d: total(v, d) for d in ui.MARK}, where, scene_detectors(v)
+    return scene_counts(v), where, scene_detectors(v)
 
 
 def total(v, decision):
