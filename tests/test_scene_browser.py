@@ -1,0 +1,119 @@
+"""The animated scene must actually render in a real browser -- this is the regression guard for the
+bug where it was invisible (a JS error left the canvas unsized, so only a blank gradient showed).
+
+It launches the real dashboard, opens it in Microsoft Edge (headless) at 1920x1080, and fails if:
+  - the fixed background layer #dexai-net-bg is missing or its canvas was never sized to the viewport,
+  - the Simulation page does not add the large in-flow scene panel (a second canvas),
+  - the page logged any console error or threw (the original failure mode).
+
+It is skipped where Playwright or an Edge/Chrome channel is not installed, so it never breaks a
+headless CI without a browser. The frozen detectors are not needed: the scene is pure front-end.
+"""
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+PY = Path(sys.executable)
+
+pytest.importorskip("playwright.sync_api", reason="Playwright is not installed")
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+
+def _free_port():
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    p = s.getsockname()[1]
+    s.close()
+    return p
+
+
+def _wait_up(port, timeout=90):
+    end = time.time() + timeout
+    while time.time() < end:
+        try:
+            with socket.create_connection(("127.0.0.1", port), 1):
+                return True
+        except OSError:
+            time.sleep(0.5)
+    return False
+
+
+def _launch_browser(pw):
+    """The first Edge/Chrome channel that launches, else skip."""
+    for channel in ("msedge", "chrome"):
+        try:
+            return pw.chromium.launch(channel=channel, headless=True)
+        except Exception:
+            continue
+    try:
+        return pw.chromium.launch(headless=True)          # bundled Chromium, if it was installed
+    except Exception:
+        pytest.skip("no Edge/Chrome/Chromium available for Playwright")
+
+
+@pytest.fixture(scope="module")
+def server():
+    port = _free_port()
+    proc = subprocess.Popen(
+        [str(PY), "-m", "streamlit", "run", "dashboard/app.py",
+         "--server.headless", "true", "--server.port", str(port),
+         "--browser.gatherUsageStats", "false", "--server.runOnSave", "false"],
+        cwd=str(ROOT), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        if not _wait_up(port):
+            proc.terminate()
+            pytest.skip("the Streamlit server did not start")
+        time.sleep(4)
+        yield f"http://localhost:{port}"
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(10)
+        except Exception:
+            proc.kill()
+
+
+def test_scene_renders_in_a_real_browser(server):
+    errors = []
+    with sync_playwright() as pw:
+        browser = _launch_browser(pw)
+        page = browser.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
+        page.on("console", lambda m: errors.append(f"{m.type}: {m.text}") if m.type == "error" else None)
+        page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
+        page.goto(server, wait_until="networkidle")
+        # wait for the scene to mount (Streamlit finishes its first script run after networkidle)
+        page.wait_for_function(
+            "() => { const l = document.getElementById('dexai-net-bg'); const c = l && l.querySelector('canvas'); return c && c.width > 1000; }",
+            timeout=30000)
+
+        # the fixed background layer exists and its canvas was sized to (near) the viewport, not left at 300x150
+        bg = page.evaluate("""() => {
+            const l = document.getElementById('dexai-net-bg');
+            const c = l && l.querySelector('canvas');
+            return {layer: !!l, w: c ? c.width : 0, h: c ? c.height : 0,
+                    pos: l ? getComputedStyle(l).position : null};
+        }""")
+        assert bg["layer"], "the background layer #dexai-net-bg is missing (the scene did not mount)"
+        assert bg["pos"] == "fixed", "the background layer is not a fixed full-page layer"
+        assert bg["w"] > 1000 and bg["h"] > 600, f"the background canvas was never sized to the viewport: {bg}"
+
+        # the frame advances (the animation is running), unless reduced motion is on
+        frames = "() => (window.__dexaiNetworkBackground && window.__dexaiNetworkBackground.frames) || 0"
+        f1 = page.evaluate(frames)
+        page.wait_for_timeout(1200)
+        f2 = page.evaluate(frames)
+        assert f2 >= f1, "the scene frame counter went backwards"
+
+        # the Simulation page adds the large in-flow scene panel: a second canvas appears
+        page.locator('[data-testid="stSidebar"]').get_by_text("Simulation", exact=True).click()
+        page.wait_for_timeout(3500)
+        canvases = page.locator("canvas").count()
+        assert canvases >= 2, f"the Simulation page is missing the large scene panel (canvases={canvases})"
+
+        browser.close()
+    assert not errors, "the scene logged a browser error:\n" + "\n".join(errors)

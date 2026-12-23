@@ -155,9 +155,9 @@ def state_badge(state, title, note):
 
 
 def legend():
-    states = (("MALICIOUS", "UNDER ATTACK", "at least one MALICIOUS decision"), ("REVIEW", "REVIEW NEEDED", "unsure, not an alert"), ("BENIGN", "SAFE", "no alert, which is not proof"))
+    states = (("MALICIOUS", "ATTAQUE DÉTECTÉE", "at least one MALICIOUS decision"), ("REVIEW", "À VÉRIFIER", "unsure, not an alert"), ("BENIGN", "NORMAL", "no alert, which is not proof"))
     marks = "".join(f'<span><i style="color:{STATUS[d]};font-style:normal">{MARK[d]}</i> <b>{a}</b> {b}</span>' for d, a, b in states)
-    st.markdown(f'<div class="dx-legend">{marks}<span>○ <b>NO DECISIONS YET</b> nothing scored</span>'
+    st.markdown(f'<div class="dx-legend">{marks}<span>○ <b>AUCUNE DÉCISION</b> nothing scored</span>'
                 "<span>Background follows the latest detector decisions: MALICIOUS &gt; REVIEW &gt; SAFE</span></div>", unsafe_allow_html=True)
 
 

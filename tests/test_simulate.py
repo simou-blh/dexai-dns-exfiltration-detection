@@ -9,7 +9,7 @@ from src.live import engine
 
 
 def _all_events():
-    return [(k, gen()) for k, (_lbl, gen, _t) in simulate.SCENARIOS.items()]
+    return [(k, gen()) for k, (_lbl, gen, _t, _d) in simulate.SCENARIOS.items()]
 
 
 @pytest.mark.parametrize("key", list(simulate.SCENARIOS))
@@ -26,10 +26,28 @@ def test_generators_are_safe_and_deterministic(key):
     assert a["qtype"].astype(str).str.match(r"[A-Z]+$").all()
 
 
-def test_scenarios_cover_the_six_buttons():
-    # five scenarios + a reset button on the page
-    assert set(simulate.SCENARIOS) == {"normal", "fast", "slow", "words", "all"}
+def test_scenarios_cover_the_buttons():
+    # six scenarios (incl. the short fast one) + a reset button on the page
+    assert set(simulate.SCENARIOS) == {"normal", "fast", "fast_short", "slow", "words", "all"}
     assert simulate.SCENARIOS["normal"][2].startswith("aucun")   # built to stay BENIGN
+    # every scenario carries a human-readable simulated duration (4th field)
+    assert all(isinstance(v[3], str) and v[3] for v in simulate.SCENARIOS.values())
+
+
+def test_fast_short_is_minutes_not_hours():
+    """The short fast scenario lasts a few minutes -- too short for Patient (v6), which needs hours."""
+    ev = simulate.fast_short()
+    assert (ev["ts"].max() - ev["ts"].min()) < 3600          # under one hour
+    assert "min" in simulate.SCENARIOS["fast_short"][3]       # its duration says minutes
+
+
+@pytest.mark.skipif(not engine.ready(), reason="the frozen detectors are not stored on this computer")
+def test_fast_short_fires_rapide_only_not_patient():
+    """Honest truth of the short scenario via the frozen engine: Rapide reacts, Patient cannot (no baseline)."""
+    det = engine.detectors()
+    rows, _shap, info = engine.score(simulate.fast_short(), det)
+    assert info["v6"] == "no baseline yet"                    # Patient has no baseline over minutes
+    assert len(rows) and (rows["detector"] == "v3").all()     # only Rapide (v3) fires
 
 
 @pytest.mark.skipif(not engine.ready(), reason="the frozen detectors are not stored on this computer")

@@ -37,7 +37,7 @@ def app():
 def test_the_worst_decision_wins_and_no_data_is_not_safe(counts, state):
     m = background.message("Off", counts, "x")
     assert m["state"] == state and "DEMO" not in m["title"]
-    assert ("SAFE" in m["title"]) == (state == "SAFE")
+    assert ("NORMAL" in m["title"]) == (state == "SAFE")        # French state word for the SAFE state
 
 
 def test_a_review_is_never_called_an_alert_and_nothing_is_called_blocked():
@@ -50,8 +50,16 @@ def test_a_review_is_never_called_an_alert_and_nothing_is_called_blocked():
 def test_the_recorded_demonstration_sets_the_state_on_every_page(shown):
     at = app()
     for page in at.sidebar.radio[0].options:
+        if page == "Simulation":
+            continue                                        # the Simulation page follows its own scenario, not the recorded demo
         at.sidebar.radio[0].set_value(page).run()
         assert not at.exception and shown[-1]["state"] == "ATTACK" and "not live" in shown[-1]["note"]
+
+
+def test_the_simulation_page_scene_follows_its_scenario_not_the_demo(shown):
+    at = app()
+    at.sidebar.radio[0].set_value("Simulation").run()        # nothing run yet: no decision, not the demo attack
+    assert not at.exception and shown[-1]["state"] == "NONE" and "simulation" in shown[-1]["note"]
 
 
 @pytest.mark.parametrize("name,state", background.DEMO.items())
@@ -121,7 +129,7 @@ def test_the_sidebar_never_shows_an_error_when_the_lookup_fails(shown, monkeypat
     at.sidebar.segmented_control[0].set_value(name).run()
     assert not at.exception and at.sidebar.radio[0].options
     assert shown[-1]["state"] == background.DEMO.get(name, "NONE")
-    assert ("NO DECISIONS YET" in shown[-1]["title"]) == (name == "Off")
+    assert ("AUCUNE DÉCISION" in shown[-1]["title"]) == (name == "Off")
 
 
 @pytest.mark.parametrize("name", ["Off", *background.DEMO])
@@ -149,7 +157,7 @@ def test_demo_off_the_recorded_demonstration_is_an_attack(shown):
 
 
 @pytest.mark.skipif(not engine.ready(), reason="the frozen detectors are not stored on this computer")
-@pytest.mark.parametrize("review,state,title", [(False, "SAFE", "● SAFE"), (True, "REVIEW", "◆ REVIEW NEEDED")])
+@pytest.mark.parametrize("review,state,title", [(False, "SAFE", "● NORMAL"), (True, "REVIEW", "◆ À VÉRIFIER")])
 def test_demo_off_an_uploaded_file_sets_the_state(shown, review, state, title):
     """Through the real upload control and the real frozen detectors."""
     at = app()

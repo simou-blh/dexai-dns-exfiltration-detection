@@ -83,7 +83,7 @@ def test_a_hint_is_escaped_and_reachable_by_keyboard(monkeypatch):
 
 def test_the_legend_explains_every_state():
     shown = text(open_page("Overview"))
-    assert not [w for w in ("UNDER ATTACK", "REVIEW NEEDED", "SAFE", "NO DECISIONS YET", "A person decides") if w not in shown]
+    assert not [w for w in ("ATTAQUE DÉTECTÉE", "À VÉRIFIER", "NORMAL", "AUCUNE DÉCISION", "A person decides") if w not in shown]
 
 
 def test_the_dashboard_stays_on_this_computer():

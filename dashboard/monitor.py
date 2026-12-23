@@ -229,6 +229,12 @@ def scene_detectors(v, overall=None):
 def latest():
     """(counts, name, detectors) of the traffic chosen on the two pages, for the scene behind the dashboard.
     `detectors` is the three-detector level list (scene_detectors); the scene lights red only those that really fired."""
+    if st.session_state.get("page") == "Simulation":        # on the Simulation page the background follows the chosen scenario
+        sim, key = st.session_state.get("sim", {}), st.session_state.get("sim_pick")
+        v = sim.get(key)
+        if v:
+            return {d: total(v, d) for d in ui.MARK}, f"simulation · {key}", scene_detectors(v)
+        return None, "simulation", scene_detectors(None)
     pick = st.session_state.get("source", DEMO)
     if pick == LIVE:
         labels = log.labels()

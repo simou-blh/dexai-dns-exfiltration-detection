@@ -56,6 +56,11 @@ def score(ev, det, fv14, which="main"):
     evf = ev.assign(src=codes)
     t0 = float(evf["ts"].min())
     base = baseline_of(evf, t0)
+    if len(base) == 0:
+        # Patient (v6) needs a clean baseline of hours; the frozen live engine reports "no baseline yet"
+        # for a stream under two hours. v14 cannot score such a stream, so we say so rather than crash
+        # inside the frozen v6 limit (np.quantile on an empty baseline). Callers fall back to engine.score.
+        raise ValueError("Gardien DEXAI needs at least two hours of traffic for its Patient layer (no baseline).")
     u, L, _, _ = fv14.levels(evf, t0, det, which=which, baseline=base)
     L = np.asarray(L).copy()
     if not active:

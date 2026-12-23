@@ -249,7 +249,7 @@ function plan(W, H, left) {
   hosts.forEach((h, i) => hosts.slice(i + 1).filter((o) => gap(o.p, h.p) < 110 * K).slice(0, 3).forEach((o) => mesh.push(curve(h.p, o.p, (rnd() - 0.5) * 0.2))))
   // flow: DNS -> firewall gate -> each detector -> Internet. One flow per detector, so traffic visibly crosses all three.
   const flow = dets.map((d) => route(curve(dns, gate, 0.03), curve(gate, d.p), curve(d.p, exitNode)))
-  const leak = dets.map((d) => route(...hosts[0].path, gate, d.p, exitNode))   // the infected host's path through one detector to the attacker
+  const leak = dets.map((d) => route(...hosts[0].path, [gate, d.p, exitNode]))   // the infected host's path through one detector to the attacker
   return { K, pad, left, w, dns, gate, fwX, fwTop, fwBot, frame, dets, exitNode, exitS, roots, hosts, links, mesh, wires: Object.values(wire),
     usual: hosts.map((h) => route(...h.path)), flow, leak }
 }
@@ -513,7 +513,7 @@ function create() {
     frames: 0,
     labels: [],                                                // where the last frame wrote text, for the browser check
     count: () => N.hosts.length,
-    weight,
+    get state() { return data && data.state },                 // the current scene state, for the browser check
     update(next) {
       clearTimeout(leaving)
       col = Object.fromEntries(Object.entries(next.colours).map(([k, v]) => [k, rgb(v)]))

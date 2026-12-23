@@ -18,7 +18,7 @@ import streamlit as st
 
 from dashboard import monitor, names, ui
 
-TITLES = {"ATTACK": "▲ UNDER ATTACK", "REVIEW": "◆ REVIEW NEEDED", "SAFE": "● SAFE", "NONE": "○ NO DECISIONS YET"}
+TITLES = {"ATTACK": "▲ ATTAQUE DÉTECTÉE", "REVIEW": "◆ À VÉRIFIER", "SAFE": "● NORMAL", "NONE": "○ AUCUNE DÉCISION"}
 VERDICT = {"ATTACK": "attaque détectée", "REVIEW": "à vérifier", "SAFE": "normal", "NONE": "rien scoré"}
 DEMO = {"Safe": "SAFE", "Attack": "ATTACK", "Review": "REVIEW"}
 # which detectors a DEMO view lights: a presentation only, and the demo has no query type, so Déguisement is inactive (grey)
@@ -28,6 +28,8 @@ COLOURS = {"blue": ui.CYAN, "aqua": "#7fd3e3", "red": ui.STATUS["MALICIOUS"], "a
 
 _scene = st.components.v2.component("dexai_network_background", html="<span hidden></span>",
                                     js=(Path(__file__).parent / "assets" / "network_bg.js").read_text(encoding="utf-8"))
+_panel = st.components.v2.component("dexai_scene_panel", html="<span hidden></span>",
+                                   js=(Path(__file__).parent / "assets" / "scene_panel.js").read_text(encoding="utf-8"))
 
 
 def state_of(counts):
@@ -69,6 +71,23 @@ def message(demo, counts, where, detectors=None):
     note = {"ATTACK": "alert raised, nothing blocked", "REVIEW": "unsure, not an alert", "SAFE": "no alert", "NONE": "nothing scored"}[s]
     return {"state": s, "verdict": VERDICT[s], "demo": False, "attacker": s == "ATTACK",
             "detectors": detectors or demo_detectors("SAFE"), "title": TITLES[s], "note": f"{note} · {where}"}
+
+
+def scene_data(v):
+    """The data for the large Simulation panel, from a scored scenario view `v` (or None for an idle, normal scene)."""
+    counts = {d: monitor.total(v, d) for d in ui.MARK} if v else None
+    s = state_of(counts)
+    dets = monitor.scene_detectors(v) if v else monitor.scene_detectors(None)
+    # the compact panel shows each detector's short watch window, not the long one-line job (which overflows)
+    dets = [{**d, "sub": names.WINDOWS.get(d["name"], d["sub"])} for d in dets]
+    return {"state": s, "verdict": VERDICT[s], "attacker": s == "ATTACK", "colours": COLOURS, "detectors": dets}
+
+
+def panel(v, height=380):
+    """A large, in-flow version of the scene, for the Simulation page: the audience plainly sees the PCs,
+    the ordinary FIREWALL, the three detectors of the GARDIEN DEXAI frame, and the path to the attacker.
+    It reflects the real decision of the scenario in `v`; it reads nothing and decides nothing."""
+    _panel(data=scene_data(v), key="scene-panel", height=height)
 
 
 def switch():

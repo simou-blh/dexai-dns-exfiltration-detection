@@ -9,7 +9,7 @@ from dashboard.study import table
 def page_overview():
     ui.hero("DEXAI", "Attackers can hide stolen data inside DNS; DEXAI watches the names computers look up, flags the hidden channels, explains each alert and says when it is unsure.")
     ui.guide("The final system is **v14** = **v3** (fast tunnels) + **v6** (slow tunnels) + a **query-type layer** (the mix of record types). All frozen; this is a dry-run and nothing is ever blocked.",
-             "Background colour follows the latest decisions: ▲ **UNDER ATTACK** (a MALICIOUS decision) > ◆ **REVIEW NEEDED** (unsure) > ● **SAFE** (no alert) > ○ **NO DECISIONS YET**.",
+             "Background colour follows the latest decisions: ▲ **ATTAQUE DÉTECTÉE** (a MALICIOUS decision) > ◆ **À VÉRIFIER** (unsure) > ● **NORMAL** (no alert) > ○ **AUCUNE DÉCISION**.",
              "**Found** is the share of hidden channels (tunnels) that raised at least one alert. Higher is better.",
              "**False alarms** are harmless traffic that raised an alert. Lower is better.",
              "**Blind test** means the data was never used to build the detector: the strongest evidence here.")
