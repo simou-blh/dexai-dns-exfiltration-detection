@@ -304,33 +304,98 @@ def host_chart(v):
     fig = go.Figure()
     for d, c, s in (("v3", ui.CYAN, "circle"), ("v6", ui.ORANGE, "diamond")):
         g = t[(t["detector"] == d) & t["host"].isin(order)]
-        fig.add_scatter(x=g["hour"], y=g["host"], mode="markers", name=f"{d} alert", customdata=g["rows"],
-                        marker={"color": c, "symbol": s, "size": 11, "line": {"color": ui.SURFACE, "width": 2}}, hovertemplate="%{y}, hour %{x}: %{customdata} alerts<extra>" + d + "</extra>")
+        fig.add_scatter(x=g["hour"], y=g["host"], mode="markers", name=f"{names.shown(d)} alerte", customdata=g["rows"],
+                        marker={"color": c, "symbol": s, "size": 11, "line": {"color": ui.SURFACE, "width": 2}}, hovertemplate="%{y}, heure %{x} : %{customdata} alertes<extra>" + names.shown(d) + "</extra>")
     fig.update_yaxes(categoryorder="array", categoryarray=order)
     ui.chart(fig, "hosts", height=120 + 30 * len(order), x="hours since the start of the recording", y="")
 
 
-def incident_card(i, n):
-    with st.expander(f"{n}. {ui.MARK['MALICIOUS']} {i['host']} and {i['domain']}".replace("_", "\\_").replace("*", "\\*").replace("[", "(").replace("]", ")"), expanded=n == 1):
-        ui.badges(*(f"{d}: {at.count(k, 'alert')}" for d, k in i["alerts"].items()), f"hour {i['start_h']:.1f} to {i['end_h']:.1f}", f"{i['review_rows']} REVIEW nearby, not counted")
-        a, b = st.columns(2)
-        with a:
-            st.markdown("**Why**")
+def _duration(h):
+    """A span in hours as plain French."""
+    return f"{h * 60:.0f} min" if h < 1 else f"{h:.1f} h"
+
+
+def _cell(label, value, big=False):
+    size = "1.45rem" if big else "1rem"
+    return (f'<div class="dx-card"><div class="dx-label">{ui.esc(label)}</div>'
+            f'<div class="dx-value" style="font-size:{size};word-break:break-word">{value}</div></div>')
+
+
+def incident_fields(i, found):
+    """The seven plain-French facts of one attack, each as (label, html value). Readable in ten seconds."""
+    host, domain, ev, al = i["host"], i["domain"], i.get("evidence", {}), i["alerts"]
+    dets = [names.shown(d) for d in al]                                    # Rapide / Patient
+    others = sorted({j["host"] for j in found if j["domain"] == domain and j["host"] != host})
+    # Comment: attack style in plain words; no tool is named (the tool is not known on live/uploaded traffic)
+    style = []
+    if "v3" in al:
+        style.append("des noms à l'allure encodée, envoyés en rafale (vol rapide)")
+    if "v6" in al:
+        style.append("un même domaine revu heure après heure (vol lent)")
+    # Combien: queries and max data volume, both estimates
+    parts = []
+    if "v3" in ev:
+        parts.append(f"≈ {ev['v3']['windows'] * ev['v3']['median_queries']:,.0f} requêtes")
+    if "v6" in ev:
+        parts.append(f"≈ {ev['v6']['info_bytes']:,.0f} octets/jour")
+    combien = "<br>".join(ui.esc(p) for p in parts) + '<div class="dx-note">estimation</div>' if parts else '<span class="dx-note">estimation indisponible</span>'
+    pcs = f'<div class="dx-note">aussi : {ui.esc(", ".join(others))}</div>' if others else '<div class="dx-note">seul PC concerné</div>'
+    return [
+        ("Quand", f'heure {i["start_h"]:.1f} → {i["end_h"]:.1f}<div class="dx-note">durée {ui.esc(_duration(i["end_h"] - i["start_h"]))} · depuis le début de l\'enregistrement</div>'),
+        ("Quel PC", f'{ui.esc(host)}{pcs}', True),
+        ("Vers où", f'{ui.esc(domain)}<div class="dx-note">résolveur : inconnu (non capturé)</div>'),
+        ("Comment", (" ; ".join(ui.esc(s) for s in style) or "activité suspecte")),
+        ("Combien", combien),
+        ("Pourquoi", f'Détecté par : <b>{ui.esc(" + ".join(dets))}</b>'),
+    ]
+
+
+def incident_why(i):
+    """Two or three simple sentences: why it was flagged."""
+    ev, al, out = i.get("evidence", {}), i["alerts"], []
+    if "v3" in ev:
+        e = ev["v3"]
+        out.append(f"{names.RAPIDE} : les noms ressemblent plus à un tunnel que {100 * e['name_percentile']:.1f} % du trafic normal, et le volume aussi.")
+    if "v6" in ev:
+        e = ev["v6"]
+        out.append(f"{names.PATIENT} : le domaine a dépassé la limite du réseau ({e['limit']:.0f} noms rares/jour) pendant plusieurs heures de suite.")
+    if len(al) > 1:
+        out.append("Deux méthodes différentes sont d'accord : c'est le plus solide.")
+    return out[:3]
+
+
+def incident_actions(i):
+    """Text-only recommendations, plain French. Nothing is run or blocked."""
+    host, domain = i["host"], i["domain"]
+    return [f"Regarder le journal DNS de {host} entre l'heure {i['start_h']:.1f} et {i['end_h']:.1f}, et confirmer les noms envoyés à {domain}.",
+            f"Trouver le programme sur {host} qui demande {domain}, et interroger la personne qui utilise la machine.",
+            f"Vérifier qui gère {domain} : un réseau de contenu ou un produit de sécurité utilise aussi beaucoup de noms nouveaux."]
+
+
+def incident_card(i, n, found):
+    head = f"{n}. {ui.MARK['MALICIOUS']} {i['host']} · {i['domain']}".replace("_", "\\_").replace("*", "\\*").replace("[", "(").replace("]", ")")
+    with st.expander(head, expanded=n == 1):
+        cells = incident_fields(i, found)
+        st.markdown(f'<div class="dx-row">{"".join(_cell(a, b, *rest) for a, b, *rest in cells)}</div>', unsafe_allow_html=True)
+        st.markdown("**Pourquoi** — " + " ".join(incident_why(i)))
+        st.markdown("**Que faire** (texte seulement, rien n'est bloqué automatiquement) :")
+        for k, x in enumerate(incident_actions(i), 1):
+            st.markdown(f"{k}. {x}")
+        if i["review_rows"]:
+            st.caption(f"◆ {i['review_rows']} décision(s) *à vérifier* à proximité (REVIEW) — ce n'est pas une attaque, seulement compté ici.")
+        with st.expander("Détails techniques (v3 / v6, SHAP, exemples de règles)"):
             for x in i["reasons"]:
                 st.text(x)
-        with b:
-            st.markdown("**What an analyst can do**")
-            for k, x in enumerate(i["recommendations"], 1):
-                st.text(f"{k}. {x}")
-        r = i["suggested_rules"]
-        st.markdown(f"**Example rules: {r['status']}**")
-        st.code("\n\n".join(f"{k}:\n{x}" for k, x in r.items() if k != "status"), language="text")
+            r = i["suggested_rules"]
+            st.markdown(f"**Exemples de règles : {r['status']}**")
+            st.code("\n\n".join(f"{k}:\n{x}" for k, x in r.items() if k != "status"), language="text")
 
 
 def page_alerts():
     ui.hero("Alerts & Hosts", "Which computer (host) contacted which suspicious domain, why it was flagged, and what a person could check next.")
-    ui.guide("An **incident** groups the alerts of one host and one domain that are close in time.", "Start with hosts that **both detectors** name, at the top of the table.",
-             "Open an incident to see the reasons and suggested checks. Example rules are text: nothing is run.", "An alert can be wrong. Content networks and security products can look like a hidden channel.")
+    ui.guide("An **incident** groups the alerts of one host and one domain that are close in time.", f"Start with hosts that **both detectors** ({names.RAPIDE} and {names.PATIENT}) name, at the top of the table.",
+             "Each card is readable in ten seconds: **Quand, Quel PC, Vers où, Comment, Combien, Pourquoi, Que faire**. The technical details are in a closed panel.",
+             "**REVIEW** means *à vérifier*, never an attack. Example rules are text: nothing is run. An alert can be wrong — content networks and security products can look like a hidden channel.")
     st.error("DRY-RUN. Recommendations only. Nothing is blocked and no command is executed. REVIEW never alerts.")
     _, v = source("alerts")
     if v is None:
@@ -350,7 +415,7 @@ def page_alerts():
         st.success("No incident. This does not prove that the traffic is clean.")
         return
     with ui.glass("hosts"):
-        st.subheader("Hosts by time", help="Each mark is an hour with at least one alert for this host. Circle: v3. Diamond: v6.")
+        st.subheader("Hosts by time", help=f"Each mark is an hour with at least one alert for this host. Circle: {names.RAPIDE}. Diamond: {names.PATIENT}.")
         host_chart(v)
         st.dataframe(hosts.rename(columns={"first_h": "first alert (hour)"}).round(1), hide_index=True)
         st.caption("Order: number of detectors that agree, then number of alerts. This is a rule for reading, not a probability of infection.")
@@ -365,6 +430,6 @@ def page_alerts():
             st.dataframe(t.round(2).rename(columns=names), hide_index=True)
     st.subheader("Incidents")
     for n, i in enumerate(found[:30], 1):
-        incident_card(i, n)
+        incident_card(i, n, found)
     if len(found) > 30:
         st.caption(f"First 30 of {len(found)} incidents.")
