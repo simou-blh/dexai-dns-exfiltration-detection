@@ -2,9 +2,10 @@
 bug where it was invisible (a JS error left the canvas unsized, so only a blank gradient showed).
 
 It launches the real dashboard, opens it in Microsoft Edge (headless) at 1920x1080, and fails if:
-  - the simple home page does not draw exactly one scene (the in-flow panel, no full-page layer),
-  - with "Mode expert" on, the fixed background layer #dexai-net-bg is missing or its canvas was never sized to the viewport,
-  - the simple Simulation page does not draw its scene panel after a button,
+  - a page does not draw exactly ONE scene, the fixed full-page layer #dexai-net-bg: full strength on Accueil and
+    Simulation (headline in a clear band, no page text over a PC, the firewall, a detector or the attacker), dimmed on
+    Aide and the expert pages (text on a solid panel), and the same layer kept when the page changes,
+  - the scene does not follow the simulation just run,
   - the page logged any console error or threw (the original failure mode).
 
 It is skipped where Playwright or an Edge/Chrome channel is not installed, so it never breaks a
@@ -87,49 +88,57 @@ def test_scene_renders_in_a_real_browser(server):
         page.on("console", lambda m: errors.append(f"{m.type}: {m.text}") if m.type == "error" else None)
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         page.goto(server, wait_until="networkidle")
-        # the simple home page: one scene in the page, never a second one behind it
-        page.locator("canvas").first.wait_for(state="attached", timeout=30000)     # the locator also looks inside the component's shadow root
+        scene = "() => window.__dexaiNetworkBackground"
+        layer_ok = "() => { const l = document.getElementById('dexai-net-bg'); const c = l && l.querySelector('canvas'); return c && c.width > 1000; }"
+        page.wait_for_function(layer_ok, timeout=30000)
         page.wait_for_timeout(2500)
-        assert page.locator("canvas").count() == 1 and page.locator("#dexai-net-bg").count() == 0, "the home page shows two scenes"
-        assert page.get_by_text("Attaque détectée sur client-029").count() >= 1
 
-        # the simple Simulation page: four large buttons, then one sentence and its scene
+        def one_scene(mode):
+            got = page.evaluate("""() => ({layers: document.querySelectorAll('#dexai-net-bg').length, canvases: document.querySelectorAll('#dexai-net-bg canvas').length,
+                                         pos: getComputedStyle(document.getElementById('dexai-net-bg')).position, mode: window.__dexaiNetworkBackground.mode})""")
+            assert got == {"layers": 1, "canvases": 1, "pos": "fixed", "mode": mode}, got
+
+        def nothing_covered():
+            hits = page.evaluate("""() => { const api = window.__dexaiNetworkBackground, H = innerHeight, out = []
+              for (const e of document.querySelectorAll('[data-testid="stMain"] :is(.dx-big, .dx-say, button)')) {
+                const r = e.getBoundingClientRect(); if (!r.width || r.top >= H) continue
+                for (const o of api.objects) if (r.left < o.x + o.w && o.x < r.right && r.top < o.y + o.h && o.y < r.bottom) out.push(o.what) }
+              return out }""")
+            assert not hits, f"page text covers {set(hits)}"
+
+        # Accueil: the full-page scene is the background, the headline sits in a clear band above it
+        one_scene("full")
+        assert page.get_by_text("Attaque détectée sur client-029").count() >= 1
+        assert page.evaluate(scene + ".top") > 100, "no clear band for the headline"
+        nothing_covered()
+        page.evaluate("() => { document.getElementById('dexai-net-bg').dataset.kept = 'yes' }")     # the same scene must survive a change of page
+
+        # Simulation: four large buttons; the scene follows the scenario
         page.locator('[data-testid="stSidebar"]').get_by_text("Simulation", exact=True).click()
         page.get_by_role("button", name="Vol rapide").click()
-        page.wait_for_timeout(4000)
-        assert page.get_by_text("Attaque détectée").count() >= 1 and page.locator("canvas").count() == 1
+        page.wait_for_function("() => (window.__dexaiNetworkBackground.fired || []).join() === 'Rapide'", timeout=120000)
+        page.wait_for_timeout(1500)
+        one_scene("full")
+        nothing_covered()
 
-        # "Mode expert" adds the full-page scene behind the expert pages
+        # Aide and an expert page: the same scene, dimmed, the text on a solid panel
+        page.locator('[data-testid="stSidebar"]').get_by_text("Aide", exact=True).click()
+        page.wait_for_timeout(3000)
+        one_scene("dim")
         page.locator('[data-testid="stSidebar"]').get_by_text("Mode expert").click()
+        page.wait_for_timeout(2000)
         page.locator('[data-testid="stSidebar"]').get_by_text("Live Monitor", exact=True).click()
-        # wait for the scene to mount (Streamlit finishes its first script run after networkidle)
-        page.wait_for_function(
-            "() => { const l = document.getElementById('dexai-net-bg'); const c = l && l.querySelector('canvas'); return c && c.width > 1000; }",
-            timeout=30000)
-
-        # the fixed background layer exists and its canvas was sized to (near) the viewport, not left at 300x150
-        bg = page.evaluate("""() => {
-            const l = document.getElementById('dexai-net-bg');
-            const c = l && l.querySelector('canvas');
-            return {layer: !!l, w: c ? c.width : 0, h: c ? c.height : 0,
-                    pos: l ? getComputedStyle(l).position : null};
-        }""")
-        assert bg["layer"], "the background layer #dexai-net-bg is missing (the scene did not mount)"
-        assert bg["pos"] == "fixed", "the background layer is not a fixed full-page layer"
-        assert bg["w"] > 1000 and bg["h"] > 600, f"the background canvas was never sized to the viewport: {bg}"
+        page.wait_for_timeout(3500)
+        one_scene("dim")
+        assert page.evaluate("() => document.getElementById('dexai-net-bg').dataset.kept") == "yes", "the scene was rebuilt on a change of page"
+        panel = page.evaluate("""() => getComputedStyle(document.querySelector('[data-testid="stMainBlockContainer"]')).backgroundColor""")
+        assert panel.startswith("rgba(8, 11, 17"), f"the expert page text is not on a solid panel: {panel}"
 
         # the frame advances (the animation is running), unless reduced motion is on
         frames = "() => (window.__dexaiNetworkBackground && window.__dexaiNetworkBackground.frames) || 0"
         f1 = page.evaluate(frames)
         page.wait_for_timeout(1200)
-        f2 = page.evaluate(frames)
-        assert f2 >= f1, "the scene frame counter went backwards"
-
-        # the expert Simulation page adds the large in-flow scene panel: a second canvas appears
-        page.locator('[data-testid="stSidebar"]').get_by_text("Simulation (tous les scénarios)", exact=True).click()
-        page.wait_for_timeout(3500)
-        canvases = page.locator("canvas").count()
-        assert canvases >= 2, f"the Simulation page is missing the large scene panel (canvases={canvases})"
+        assert page.evaluate(frames) >= f1, "the scene frame counter went backwards"
 
         browser.close()
     assert not errors, "the scene logged a browser error:\n" + "\n".join(errors)

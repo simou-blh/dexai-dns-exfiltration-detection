@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from dashboard import background, monitor
+from dashboard import background, monitor, names
 from src.live import engine
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,7 +100,7 @@ def test_the_layer_cannot_take_clicks_or_run_text_from_outside():
 def test_the_scene_tells_the_dry_run_story():
     drawn = JS.split('"')[1::2]
     # PCs -> ordinary firewall (lets DNS through, never blocks) -> Gardien DEXAI frame with three detectors -> Internet or attacker
-    assert {"Gardien DEXAI", "pare-feu du réseau", "laisse tout passer · ne bloque pas", "Internet", "attaquant",
+    assert {"Gardien DEXAI", "Firewall", "laisse tout passer · ne bloque pas", "Internet", "attaquant",
             "PC infecté", "▲ alerte", "◆ à vérifier", "inactif"} <= set(drawn)
     # why a detector is grey comes from the real data (no query type, or a baseline still being learned)
     assert "d.note ||" in JS and "pas possible sur ce trafic" in (ROOT / "dashboard" / "monitor.py").read_text(encoding="utf-8")
@@ -108,6 +108,30 @@ def test_the_scene_tells_the_dry_run_story():
     assert "Under attack" not in JS and "keydown" not in JS       # the badge is a part of the page, and the scene has no controls
     used = set(re.findall(r"\bcol\.(\w+)", JS))
     assert used <= set(background.COLOURS), "a colour is missing"
+
+
+def test_the_red_path_starts_at_the_red_pc_and_forks_through_each_detector_that_fired():
+    # one trunk from the infected PC (hosts[0], the one drawn red) to the firewall, then one branch per fired detector to the attacker
+    assert "const victimPath = hosts[0].path" in JS and "const hosts = [{ p: xy(0.05, 0.47) }]" in JS
+    assert "[...N.victimPath, curve(N.dns, N.gate, 0.03)]" in JS
+    assert "fired.map((i) => route(...trunk, curve(N.gate, N.dets[i].p), curve(N.dets[i].p, N.exitNode)))" in JS
+
+
+def test_the_demo_says_why_deguisement_waits(monkeypatch):
+    monkeypatch.setattr(monitor.st, "session_state", {"source": monitor.DEMO, "page": "Accueil"})
+    dets = {d["name"]: d for d in monitor.latest()[2]}
+    assert dets[names.DEGUISEMENT]["level"] == "grey" and dets[names.DEGUISEMENT]["note"] == "non testé dans cette démo"
+
+
+def test_one_scene_on_every_page_full_or_dimmed(monkeypatch):
+    sent = []
+    monkeypatch.setattr(background, "_scene", lambda data, **k: sent.append(data["mode"]))
+    at = AppTest.from_file(str(ROOT / "dashboard" / "app.py"), default_timeout=120).run()
+    for page in ("Simulation", "Aide"):
+        at.sidebar.radio[0].set_value(page).run()
+    at.sidebar.toggle[0].set_value(True).run()
+    at.sidebar.radio[0].set_value("Results").run()
+    assert not at.exception and sent[0] == "full" and "full" in sent and sent[-1] == "dim" and "dim" in sent
 
 
 def stale(monkeypatch):

@@ -79,20 +79,44 @@ def _live():
             "t0": status.get("t0"), "who": who}
 
 
+def demo_hosts(v):
+    """Every flagged PC of the demonstration with its STORED verdict (MALICIOUS beats REVIEW), and whether a theft was
+    added on it. A MALICIOUS PC where nothing was added is a false alarm: it is shown, and called so. A PC where a
+    theft was added but nothing fired is shown too ("non vu"). Returns [(host, state, word)], the counts, and the
+    number of other PCs, all normal."""
+    t, truth = v["timeline"], v["truth"]
+    added = set(truth["host"]) if len(truth) else set()
+    order = list(dict.fromkeys(i["host"] for i in v["incidents"])) + [h for h in dict.fromkeys(t["host"]) if h not in {i["host"] for i in v["incidents"]}]
+    mal = set(t.loc[t["decision"] == "MALICIOUS", "host"]) if len(t) else set()
+    rows = []
+    for h in order:
+        if h in mal:
+            rows.append((h, "ATTACK", "alerte · vol ajouté" if h in added else "alerte · rien ajouté : fausse alerte"))
+        else:
+            rows.append((h, "REVIEW", "à vérifier"))
+    seen = {h for h, _, _ in rows}
+    missed = [h for h in truth["host"] if h not in mal] if len(truth) else []
+    rows.sort(key=lambda r: {"alerte · vol ajouté": 0, "alerte · rien ajouté : fausse alerte": 1, "à vérifier": 2}[r[2]])
+    rows += [(h, "SAFE", "vol ajouté, non vu") for h in missed if h not in seen]
+    counts = {"added": len(added), "seen": len(added & mal), "false": len(mal - added)}
+    rest = max(0, int(v.get("clients") or 0) - len({h for h, _, _ in rows}))
+    return rows, counts, rest
+
+
 def _demo():
     v = monitor.demo()
     if v is None:
         return _empty("Pas de démonstration", "Le fichier de démonstration manque sur cet ordinateur.")
     found = v["incidents"]
-    attacked = list(dict.fromkeys(i["host"] for i in found))
-    t = v["timeline"]
-    doubt = [h for h in dict.fromkeys(t.loc[t["decision"] == "REVIEW", "host"]) if h not in attacked] if len(t) else []
-    state = "ATTACK" if attacked else "REVIEW" if doubt else "SAFE"
-    head = {"ATTACK": f"Attaque détectée sur {attacked[0] if attacked else ''}", "REVIEW": "À vérifier", "SAFE": "Tout va bien"}[state]
-    hosts = [(h, "ATTACK") for h in attacked] + [(h, "REVIEW") for h in doubt]
-    return {"state": state, "headline": head, "hosts": hosts, "card": found[0] if found else None, "last": None, "t0": None,
-            "sub": "Enregistrement de démonstration : le trafic d'un campus, avec six vols ajoutés exprès. Les autres postes signalés sont à vérifier.",
-            "rest": max(0, int(v.get("clients", 0) or 0) - len(hosts)) if "clients" in v else None, "who": lambda host: host}
+    rows, n, rest = demo_hosts(v)
+    attacked = [h for h, s, _ in rows if s == "ATTACK"]
+    state = "ATTACK" if attacked else "REVIEW" if any(s == "REVIEW" for _, s, _ in rows) else "SAFE"
+    head = {"ATTACK": f"Attaque détectée sur {found[0]['host'] if found else attacked[0] if attacked else ''}", "REVIEW": "À vérifier", "SAFE": "Tout va bien"}[state]
+    honest = (f"{n['added']} vols ont été ajoutés exprès. DEXAI en voit {n['seen']}."
+              + (f" Il donne aussi l'alerte sur {n['false']} postes où rien n'a été ajouté : ce sont de fausses alertes." if n["false"] else ""))
+    return {"state": state, "headline": head, "hosts": [(h, s) for h, s, _ in rows], "words": [w for _, _, w in rows], "card": found[0] if found else None,
+            "last": None, "t0": None, "sub": f"Démonstration : le trafic d'un campus, avec {n['added']} vols ajoutés exprès.", "honest": honest,
+            "rest": rest, "who": lambda host: host}
 
 
 # ---- drawing --------------------------------------------------------------------------------------------
@@ -104,15 +128,15 @@ def big(s):
 
 
 def hosts(s):
+    """Every flagged PC, none hidden, each with a coloured mark and a word."""
     if not s["hosts"]:
         return
-    items = "".join(f'<span><i style="color:{DOT[st8]}">{MARK[st8]}</i><b>{ui.esc(h)}</b> · {WORD[st8]}</span>' for h, st8 in s["hosts"][:8])
-    more = len(s["hosts"]) - 8
-    if more > 0:
-        items += f"<span>+ {more} autres postes signalés</span>"
+    words = s.get("words") or [WORD[st8] for _, st8 in s["hosts"]]
+    items = "".join(f'<span><i style="color:{DOT[st8]}">{MARK[st8]}</i><b>{ui.esc(h)}</b> · {ui.esc(w)}</span>' for (h, st8), w in zip(s["hosts"], words))
     if s.get("rest"):
         items += f'<span><i style="color:{DOT["SAFE"]}">●</i>{s["rest"]} autres postes · normal</span>'
-    st.markdown(f'<div class="dx-block">Postes</div><div class="dx-hosts">{items}</div>', unsafe_allow_html=True)
+    honest = f'<p class="dx-say">{ui.esc(s["honest"])}</p>' if s.get("honest") else ""
+    st.markdown(f'<div class="dx-block">Postes</div>{honest}<div class="dx-hosts">{items}</div>', unsafe_allow_html=True)
 
 
 def card(i, s, key, open_details=False):
@@ -148,18 +172,21 @@ def source_picker():
 
 def page_home():
     def body():
+        # first screen: the headline in a clear band (dx-top), then the scene of the page (background.mount) below it;
+        # the PCs and the card come on scroll, on a solid panel (dx-below)
         s = situation()
-        big(s)
-        counts, _, dets = background.current()       # a failed lookup shows a grey scene, never an error
-        background.panel_state(counts, dets)
-        hosts(s)
-        if s["card"] is not None:
-            card(s["card"], s, "now")
-        elif s["last"] is not None:
-            st.markdown(f'<div class="dx-block">Dernière attaque</div>', unsafe_allow_html=True)
-            with st.expander(f"{_when(s['last'], s['t0'])[0].upper()}{_when(s['last'], s['t0'])[1:]}, {s['who'](s['last']['host'])} — voir les détails",
-                             key="last-attack"):
-                card(s["last"], s, "last", open_details=True)
+        with st.container(key="dx-first"):
+            with st.container(key="dx-top"):
+                big(s)
+        with st.container(key="dx-below"):
+            hosts(s)
+            if s["card"] is not None:
+                card(s["card"], s, "now")
+            elif s["last"] is not None:
+                st.markdown('<div class="dx-block">Dernière attaque</div>', unsafe_allow_html=True)
+                with st.expander(f"{_when(s['last'], s['t0'])[0].upper()}{_when(s['last'], s['t0'])[1:]}, {s['who'](s['last']['host'])} — voir les détails",
+                                 key="last-attack"):
+                    card(s["last"], s, "last", open_details=True)
     if st.session_state.get("source") == monitor.LIVE:
         st.fragment(run_every="20s")(body)()                     # a live log is read again every 20 seconds
     else:
@@ -191,6 +218,11 @@ def outcome(v):
 
 
 def page_simulation():
+    with st.container(key="dx-top"):                   # the clear band; the scene of the page follows the scenario below it
+        _simulation()
+
+
+def _simulation():
     st.markdown('<p class="dx-say">Choisissez un trafic. Il est inventé ici, sans réseau, et le vrai détecteur décide.</p>', unsafe_allow_html=True)
     cache = st.session_state.setdefault("sim", {})
     for col, (key, (label, _)) in zip(st.columns(len(SIMPLE)), SIMPLE.items()):
@@ -202,11 +234,9 @@ def page_simulation():
     pick = st.session_state.get("sim_pick")
     v = cache.get(pick) if pick in SIMPLE else None
     if v is None:
-        background.panel(None)
         return
     state, said = outcome(v)
     big({"state": state, "headline": said, "sub": SIMPLE[pick][1]})
-    background.panel(v)
 
 
 def page_help():

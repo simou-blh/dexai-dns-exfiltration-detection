@@ -19,7 +19,7 @@ import streamlit as st
 from dashboard import monitor, names, ui
 
 TITLES = {"ATTACK": "▲ ATTAQUE DÉTECTÉE", "REVIEW": "◆ À VÉRIFIER", "SAFE": "● NORMAL", "LEARNING": "⏳ APPRENTISSAGE EN COURS", "NONE": "○ AUCUNE DÉCISION"}
-VERDICT = {"ATTACK": "attaque détectée", "REVIEW": "à vérifier", "SAFE": "normal", "LEARNING": "apprentissage en cours", "NONE": "rien scoré"}
+VERDICT = {"ATTACK": "attaque détectée", "REVIEW": "à vérifier", "SAFE": "normal", "LEARNING": "apprentissage en cours", "NONE": "en attente"}
 DEMO = {"Safe": "SAFE", "Attack": "ATTACK", "Review": "REVIEW"}
 # which detectors a DEMO view lights: a presentation only, and the demo has no query type, so Déguisement is inactive (grey)
 DEMO_LEVEL = {"SAFE": "idle", "ATTACK": "red", "REVIEW": "amber"}
@@ -28,8 +28,6 @@ COLOURS = {"blue": ui.CYAN, "aqua": "#7fd3e3", "red": ui.STATUS["MALICIOUS"], "a
 
 _scene = st.components.v2.component("dexai_network_background", html="<span hidden></span>",
                                     js=(Path(__file__).parent / "assets" / "network_bg.js").read_text(encoding="utf-8"))
-_panel = st.components.v2.component("dexai_scene_panel", html="<span hidden></span>",
-                                   js=(Path(__file__).parent / "assets" / "scene_panel.js").read_text(encoding="utf-8"))
 
 
 def state_of(counts):
@@ -76,30 +74,6 @@ def message(demo, counts, where, detectors=None):
             "detectors": detectors or demo_detectors("SAFE"), "title": TITLES[s], "note": f"{note} · {where}"}
 
 
-def scene_data(v):
-    """The data for the large Simulation panel, from a scored scenario view `v` (or None for an idle, normal scene)."""
-    counts = monitor.scene_counts(v) if v else None   # the real v14 verdict when present, so the state matches the lit detectors
-    s = state_of(counts)
-    dets = monitor.scene_detectors(v) if v else monitor.scene_detectors(None)
-    # the compact panel shows each detector's short watch window, not the long one-line job (which overflows)
-    dets = [{**d, "sub": names.WINDOWS.get(d["name"], d["sub"])} for d in dets]
-    return {"state": s, "verdict": VERDICT[s], "attacker": s == "ATTACK", "colours": COLOURS, "detectors": dets}
-
-
-def panel_state(counts, dets, key="home-scene", height=380):
-    """The large in-flow scene from the state the background shows (monitor.latest()), for the Accueil page."""
-    s = state_of(counts)
-    dets = [{**d, "sub": names.WINDOWS.get(d["name"], d["sub"])} for d in (dets or monitor.scene_detectors(None))]
-    _panel(data={"state": s, "verdict": VERDICT[s], "attacker": s == "ATTACK", "colours": COLOURS, "detectors": dets}, key=key, height=height)
-
-
-def panel(v, height=380):
-    """A large, in-flow version of the scene, for the Simulation page: the audience plainly sees the PCs,
-    the ordinary FIREWALL, the three detectors of the GARDIEN DEXAI frame, and the path to the attacker.
-    It reflects the real decision of the scenario in `v`; it reads nothing and decides nothing."""
-    _panel(data=scene_data(v), key="scene-panel", height=height)
-
-
 def switch():
     """The sidebar control."""
     pick = st.segmented_control("DEMO background", ["Off", *DEMO], default="Off", required=True, key="demo_state", width="stretch",
@@ -120,21 +94,28 @@ def legend():
     """The scene legend: a colour is never alone -- its state is always written next to it."""
     chips = "".join(f'<span><i style="color:{COLOURS[c]};font-style:normal">■</i> <b>{n}</b> {w}</span>' for c, n, w in LEGEND)
     st.markdown(f'<div class="dx-legend">{chips}'
-                f'<span>PC → pare-feu (laisse passer le DNS) → {ui.esc(names.GARDIEN)} ({ui.esc(names.RAPIDE)}, {ui.esc(names.DEGUISEMENT)}, {ui.esc(names.PATIENT)}) → Internet</span></div>',
+                f'<span>PC → Firewall (laisse passer le DNS) → {ui.esc(names.GARDIEN)} ({ui.esc(names.RAPIDE)}, {ui.esc(names.DEGUISEMENT)}, {ui.esc(names.PATIENT)}) → Internet</span></div>',
                 unsafe_allow_html=True)
 
 
+FULL = ("Accueil", "Simulation")                        # the scene is the page there; elsewhere it is dimmed behind a solid panel
+
+
 def mount(slot):
-    """Called after the page, so that a new choice of traffic is seen in the same run. A live log is read again every 20 seconds."""
-    if not st.session_state.get("expert"):                 # the simple pages draw the in-flow scene themselves: never two scenes
-        return
+    """The ONE scene of every page. Called after the page, so that a new choice of traffic (or a simulation just run)
+    is seen in the same run; a live log is read again every 20 seconds. The slot stands at the same place on every
+    page, so the scene is updated, never rebuilt, when the page changes. The badge and the legend are expert only:
+    the simple pages say the state in one large sentence."""
+    expert = st.session_state.get("expert")
+    mode = "full" if st.session_state.get("page", "Accueil") in FULL else "dim"
 
     @st.fragment(run_every="20s" if st.session_state.get("source") == monitor.LIVE else None)
     def scene():
-        m = message(st.session_state.get("demo_state"), *current())
-        ui.state_badge(m["state"], m["title"], m["note"])
-        legend()
-        _scene(data={"state": m["state"], "verdict": m["verdict"], "demo": m["demo"], "attacker": m["attacker"],
+        m = message(st.session_state.get("demo_state") if expert else None, *current())
+        if expert:
+            ui.state_badge(m["state"], m["title"], m["note"])
+            legend()
+        _scene(data={"state": m["state"], "verdict": m["verdict"], "demo": m["demo"], "attacker": m["attacker"], "mode": mode,
                      "colours": COLOURS, "detectors": m["detectors"]}, key="network-background", height=1)
     with slot:
         scene()

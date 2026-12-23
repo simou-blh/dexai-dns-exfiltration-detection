@@ -311,7 +311,10 @@ def latest():
     where = "uploaded file" if pick == UPLOAD else "recorded traffic, not live"
     if not v:
         return None, where, scene_detectors(None)
-    return scene_counts(v), where, scene_detectors(v)
+    dets = scene_detectors(v)
+    if pick == DEMO:                                       # the recording keeps time, client and name only: no query type
+        dets = [{**d, "note": d.get("note") or "non testé dans cette démo"} if d["level"] == "grey" else d for d in dets]
+    return scene_counts(v), where, dets
 
 
 def total(v, decision):

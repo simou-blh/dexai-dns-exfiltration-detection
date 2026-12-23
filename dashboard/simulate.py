@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from dashboard import background, monitor, names, ui, verdict
+from dashboard import monitor, names, ui, verdict
 from src.live import engine
 from src.v4.longwin import HOUR
 
@@ -230,13 +230,10 @@ def page_simulation():
              "Les résultats restent dans cette session. Ils ne sont jamais mêlés aux alertes en direct ni aux résultats scientifiques.")
     cache = st.session_state.setdefault("sim", {})
 
-    # the large, plainly visible scene for the audience: PCs -> pare-feu -> Gardien DEXAI (3 détecteurs) -> attaquant/Internet
-    pick = st.session_state.get("sim_pick")
-    with ui.glass("sim-scene"):
-        st.caption(f"Le chemin du DNS : **PC → pare-feu** (laisse passer, ne bloque pas) **→ {names.GARDIEN}** "
-                   f"({names.RAPIDE}, {names.DEGUISEMENT}, {names.PATIENT}) **→ Internet / attaquant**. "
-                   "Seul un détecteur qui s'allume vraiment passe au rouge.")
-        background.panel(cache.get(pick))
+    # the one scene of the page (background.mount) follows the scenario: PCs -> Firewall -> Gardien DEXAI -> attaquant/Internet
+    st.caption(f"La scène derrière la page suit le scénario choisi : **PC → Firewall** (laisse passer, ne bloque pas) **→ {names.GARDIEN}** "
+               f"({names.RAPIDE}, {names.DEGUISEMENT}, {names.PATIENT}) **→ Internet / attaquant**. "
+               "Seul un détecteur qui s'allume vraiment passe au rouge.")
 
     def run_button(container, key, label):
         if container.button(label, key=f"sim_{key}", width="stretch"):

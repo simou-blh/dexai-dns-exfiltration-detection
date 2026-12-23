@@ -3,6 +3,7 @@
 Pages whose data are missing (for example in a fresh clone without the datasets) must
 show a message, not fail.
 """
+import html
 import re
 from pathlib import Path
 
@@ -114,6 +115,22 @@ def test_home_says_the_state_in_one_sentence_and_one_card():
     shown = text(simple("Accueil"))
     assert "Attaque détectée sur client-029" in shown and not [w for w in ("Quoi", "Quel PC", "Que faire") if w not in shown]
     assert "Voir les détails" in [e.label for e in simple("Accueil").expander]
+
+
+def test_the_demo_list_tells_the_truth():
+    """Every flagged PC is listed with its stored verdict; an alert where no theft was added is called a false alarm."""
+    from dashboard import monitor, simple as pages
+    v = monitor.demo()
+    rows, n, rest = pages.demo_hosts(v)
+    t = v["timeline"]
+    flagged = set(t["host"])
+    assert flagged <= {h for h, _, _ in rows}                                   # none hidden
+    for h, state, word in rows:
+        if h in set(t.loc[t["decision"] == "MALICIOUS", "host"]):
+            assert state == "ATTACK" and (("vol ajouté" in word) == (h in set(v["truth"]["host"])))
+    shown = html.unescape(text(simple("Accueil")))
+    assert f"Il donne aussi l'alerte sur {n['false']} postes où rien n'a été ajouté : ce sont de fausses alertes." in shown
+    assert "Les autres postes signalés sont à vérifier" not in shown              # the old sentence contradicted the list
 
 
 def test_simulation_has_four_large_buttons_and_says_what_happens():

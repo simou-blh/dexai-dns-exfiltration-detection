@@ -121,10 +121,28 @@ h1, h2, h3, .dx-label, .dx-value, .dx-state, .dx-badge, .dx-legend, .dx-step str
 .dx-help > div { padding: 1.4rem 1.5rem; border-radius: 16px; background: var(--dx-card); border: 1px solid var(--dx-line); font-size: 1.2rem; }
 .dx-help .dx-icon { font-size: 2.4rem; line-height: 1; display: block; margin-bottom: .6rem; }
 .dx-help b { font-size: 1.4rem; display: block; margin-bottom: .3rem; }
-[class*="st-key-simbtn"] button { min-height: 5.6rem; border-radius: 16px; }
+[class*="st-key-simbtn"] button { min-height: 4.4rem; border-radius: 16px; background: rgba(11,14,20,.92); }
 [class*="st-key-simbtn"] button p { font-size: 1.35rem; font-weight: 600; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.2; }
 [class*="st-key-simbtn"] button div { white-space: normal !important; overflow: visible !important; }
 .dx-say { font-size: 1.3rem; margin: .4rem 0 1.2rem; }
+/* One scene per page. "full" pages (Accueil, Simulation): the headline in a clear band (.st-key-dx-top), the scene fills the
+   rest of the first screen, and what follows (.st-key-dx-below) is on a solid panel. "dim" pages: the whole column is solid. */
+.st-key-dx-first { min-height: calc(100vh - 3.4rem - 2rem); }
+.st-key-dx-top .dx-big { margin-bottom: .4rem; background: rgba(9,12,18,.94); }
+.st-key-dx-top .dx-say { display: inline-block; padding: .3rem .8rem; border-radius: 10px; background: rgba(9,12,18,.9); }
+.st-key-dx-below { padding: 1.4rem 2rem 1.6rem; border-radius: 18px; background: rgba(9,12,18,.95); border: 1px solid var(--dx-line); box-shadow: 0 -10px 40px rgba(0,0,0,.5); }
+.st-key-dx-below .dx-block:first-child { margin-top: 0; }
+@media (max-height: 860px) {                 /* a laptop screen: the band stays small enough to leave the scene most of the window */
+  .st-key-dx-top .dx-big { padding: .9rem 1.5rem; border-left-width: 6px; }
+  .st-key-dx-top .dx-big h1 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+  .st-key-dx-top .dx-big p { font-size: 1.08rem; margin-top: .35rem; }
+  .st-key-dx-top .dx-say { font-size: 1.05rem; margin: 0 0 .5rem; }
+  [class*="st-key-simbtn"] button { min-height: 3.3rem; }
+  [class*="st-key-simbtn"] button p { font-size: 1.1rem; }
+  .block-container { padding-top: 2.4rem; }
+}
+html[data-dx-mode="dim"] [data-testid="stMainBlockContainer"] { background: rgba(8,11,17,.93); border: 1px solid var(--dx-line); border-radius: 18px;
+  margin-top: 1.2rem; margin-bottom: 2rem; padding: 2rem 2.4rem 2.4rem; box-shadow: 0 10px 50px rgba(0,0,0,.55); }
 </style>
 """
 
