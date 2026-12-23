@@ -131,8 +131,13 @@ def test_scene_renders_in_a_real_browser(server):
         page.wait_for_timeout(3500)
         one_scene("dim")
         assert page.evaluate("() => document.getElementById('dexai-net-bg').dataset.kept") == "yes", "the scene was rebuilt on a change of page"
-        panel = page.evaluate("""() => getComputedStyle(document.querySelector('[data-testid="stMainBlockContainer"]')).backgroundColor""")
-        assert panel.startswith("rgba(8, 11, 17"), f"the expert page text is not on a solid panel: {panel}"
+        # no panel over the whole page: only the blocks of text, tables and charts have their own panel; Deploy is hidden
+        look = page.evaluate("""() => ({page: getComputedStyle(document.querySelector('[data-testid="stMainBlockContainer"]')).backgroundColor,
+            text: getComputedStyle([...document.querySelectorAll('[data-testid="stMain"] [data-testid="stMarkdown"]')].find(e => e.innerText.trim().length > 40 && !e.closest('[class*="st-key-glass"], [data-testid="stExpander"]') && !e.querySelector('[class*="dx-"], style'))).backgroundColor,
+            deploy: [...document.querySelectorAll('[data-testid="stAppDeployButton"]')].filter(e => getComputedStyle(e).display !== "none").length})""")
+        assert look["page"] in ("rgba(0, 0, 0, 0)", "transparent"), f"a panel covers the whole page: {look}"
+        assert look["text"].startswith("rgba(9, 12, 18, 0.7"), f"a block of text has no panel of its own: {look}"
+        assert look["deploy"] == 0, "Streamlit's Deploy button is visible"
 
         # the frame advances (the animation is running), unless reduced motion is on
         frames = "() => (window.__dexaiNetworkBackground && window.__dexaiNetworkBackground.frames) || 0"

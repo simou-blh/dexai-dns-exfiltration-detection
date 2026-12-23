@@ -38,13 +38,13 @@ def app():
                                           ({"MALICIOUS": 0, "REVIEW": 0, "BENIGN": 5}, "SAFE"), ({"BENIGN": 5}, "SAFE"), ({}, "NONE"), (None, "NONE"), ({"BENIGN": 0}, "NONE")])
 def test_the_worst_decision_wins_and_no_data_is_not_safe(counts, state):
     m = background.message("Off", counts, "x")
-    assert m["state"] == state and "DEMO" not in m["title"]
+    assert m["state"] == state and "DÉMO" not in m["title"]
     assert ("NORMAL" in m["title"]) == (state == "SAFE")        # French state word for the SAFE state
 
 
 def test_a_review_is_never_called_an_alert_and_nothing_is_called_blocked():
-    assert "not an alert" in background.message(None, {"REVIEW": 1}, "x")["note"]
-    assert "alert raised, nothing blocked" in background.message(None, {"MALICIOUS": 1}, "x")["note"]
+    assert "ce n'est pas une alerte" in background.message(None, {"REVIEW": 1}, "x")["note"]
+    assert "alerte donnée, rien n'est bloqué" in background.message(None, {"MALICIOUS": 1}, "x")["note"]
     drawn = [x for x in JS.split('"')[1::2]]
     assert "▲ alerte" in drawn and not [x for x in drawn if "blocked" in x.lower()]   # the firewall "ne bloque pas"; no detector claims to block
 
@@ -55,7 +55,7 @@ def test_the_recorded_demonstration_sets_the_state_on_every_page(shown):
         if page in monitor.SIM_PAGES:
             continue                                        # the Simulation page follows its own scenario, not the recorded demo
         at.sidebar.radio[0].set_value(page).run()
-        assert not at.exception and shown[-1]["state"] == "ATTACK" and "not live" in shown[-1]["note"]
+        assert not at.exception and shown[-1]["state"] == "ATTACK" and "pas en direct" in shown[-1]["note"]
 
 
 def test_the_simulation_page_scene_follows_its_scenario_not_the_demo(shown):
@@ -69,10 +69,10 @@ def test_the_demo_switch_is_labelled_and_changes_no_number(shown, name, state):
     at = app()
     before = [m.value for m in at.main.markdown]
     at.sidebar.segmented_control[0].set_value(name).run()
-    assert shown[-1]["state"] == state and shown[-1]["title"].startswith("DEMO: ") and "not real decisions" in shown[-1]["note"]
-    assert any("DEMO is on" in c.value for c in at.sidebar.caption) and [m.value for m in at.main.markdown] == before
+    assert shown[-1]["state"] == state and shown[-1]["title"].startswith("DÉMO : ") and "pas de vraies décisions" in shown[-1]["note"]
+    assert any("La DÉMO est active" in c.value for c in at.sidebar.caption) and [m.value for m in at.main.markdown] == before
     at.sidebar.segmented_control[0].set_value("Off").run()
-    assert "DEMO" not in shown[-1]["title"]
+    assert "DÉMO" not in shown[-1]["title"]
 
 
 def test_the_state_follows_the_chosen_live_log(shown, monkeypatch, tmp_path):
@@ -86,7 +86,7 @@ def test_the_state_follows_the_chosen_live_log(shown, monkeypatch, tmp_path):
     monkeypatch.setattr(monitor.st, "session_state", state)
     assert background.state_of(monitor.latest()[0]) == "SAFE"
     state["label"] = "b"
-    assert background.state_of(monitor.latest()[0]) == "REVIEW" and monitor.latest()[1] == "live log b"
+    assert background.state_of(monitor.latest()[0]) == "REVIEW" and monitor.latest()[1] == "journal en direct b"
     monkeypatch.setattr(log, "labels", lambda *a: [])
     state.pop("label")
     assert background.state_of(monitor.latest()[0]) == "NONE"
@@ -121,6 +121,26 @@ def test_the_demo_says_why_deguisement_waits(monkeypatch):
     monkeypatch.setattr(monitor.st, "session_state", {"source": monitor.DEMO, "page": "Accueil"})
     dets = {d["name"]: d for d in monitor.latest()[2]}
     assert dets[names.DEGUISEMENT]["level"] == "grey" and dets[names.DEGUISEMENT]["note"] == "non testé dans cette démo"
+
+
+def test_the_dimmed_pages_have_one_light_layer_and_the_firewall_label_stands_below_the_wall():
+    assert 'ctx.fillStyle = "rgba(0,0,0,0.10)"' in JS and "lens" not in JS            # ONE black layer at 10%, no other dimming
+    assert 'words("Firewall", N.fwX, N.fwBot + px + 6' in JS                          # below the foot of the wall, never on the bricks
+
+
+def test_live_without_a_log_shows_three_inactive_detectors_and_no_traffic(monkeypatch, tmp_path):
+    from src.live import log
+    monkeypatch.setattr(log, "labels", lambda *a: [])
+    monkeypatch.setattr(monitor.st, "session_state", {"source": monitor.LIVE, "page": "Accueil"})
+    counts, where, dets = monitor.latest()
+    assert counts is None and [d["level"] for d in dets] == ["grey"] * 3 and not any(d.get("note") for d in dets)   # drawn "inactif"
+    assert "if (!quiet) N.flow.forEach" in JS                                         # every detector grey: no moving dots
+
+
+def test_the_badge_speaks_plain_french():
+    for counts in ({"MALICIOUS": 1}, {"REVIEW": 1}, {"BENIGN": 1}, {"LEARNING": 1}, None):
+        note = background.message(None, counts, "enregistrement, pas en direct")["note"]
+        assert not [w for w in ("alert raised", "nothing", "unsure", "no alert", "scored", "live log", "baseline") if w in note], note
 
 
 def test_one_scene_on_every_page_full_or_dimmed(monkeypatch):
@@ -199,7 +219,7 @@ def test_demo_off_an_uploaded_file_sets_the_state(shown, review, state, title):
     n = at.session_state["upload"]["decisions"]
     assert sum(d.get("BENIGN", 0) for d in n.values()) and not sum(d.get("MALICIOUS", 0) for d in n.values())
     assert bool(sum(d.get("REVIEW", 0) for d in n.values())) == review
-    assert (shown[-1]["state"], shown[-1]["title"]) == (state, title) and "uploaded file" in shown[-1]["note"]
+    assert (shown[-1]["state"], shown[-1]["title"]) == (state, title) and "fichier envoyé" in shown[-1]["note"]
     at.sidebar.radio[0].set_value("Overview").run()              # and it stays on the other pages
     assert shown[-1]["state"] == state
 

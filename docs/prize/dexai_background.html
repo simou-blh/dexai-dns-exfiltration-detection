@@ -55,7 +55,8 @@
 // Déguisement is grey when the traffic has no query type. Nothing is ever drawn as blocked: DEXAI is dry-run only.
 // One layer per page (window[KEY]); Streamlit calls the default export again when the state changes.
 // Two strengths: "full" (Accueil, Simulation: the scene is the page, the headline sits in a clear band above it,
-// measured from the element .st-key-dx-top) and "dim" (every other page: dimmed, the page text is on a solid panel).
+// measured from the element .st-key-dx-top) and "dim" (every other page: the same scene under one black layer at 10%,
+// each text block, card, table and chart on its own semi-transparent panel, ui.CSS).
 const KEY = "__dexaiNetworkBackground"
 const FRAME_MS = 1000 / 30
 const FADE_S = 0.9                       // time constant of the change between two states
@@ -464,7 +465,8 @@ function create() {
     api.fired = fired.map((i) => dets[i].name)                   // for the browser check
 
     // Ordinary DNS flow: it crosses the firewall and every detector on its way out. Coloured, never stopped.
-    N.flow.forEach((r, i) => { for (let j = 0; j < 2; j++) { const k = (t * 70 * K / r.length + i * 0.3 + j * 0.5) % 1; packet(along(r, k), tint(k < 0.5 ? col.blue : col.aqua), 0.72, r0 * 0.85) } })
+    const quiet = dets.length > 0 && dets.every((d) => d.level === "grey")   // nothing is watched: no traffic is drawn
+    if (!quiet) N.flow.forEach((r, i) => { for (let j = 0; j < 2; j++) { const k = (t * 70 * K / r.length + i * 0.3 + j * 0.5) % 1; packet(along(r, k), tint(k < 0.5 ? col.blue : col.aqua), 0.72, r0 * 0.85) } })
 
     if (lk) {                                                    // the tunnel leaving through the detectors that fired; nothing stops it
       for (const leg of legs) { trace(ctx, leg.points, css(col.red, 0.16), 5); trace(ctx, leg.points, css(col.red), 2.2) }
@@ -489,8 +491,9 @@ function create() {
     })
 
     // The ordinary firewall: it lets DNS through and never blocks.
-    words("Firewall", N.fwX, N.gate[1] + 40 * K + px, bright(col.muted), 0.85, px, 600)
-    words("laisse tout passer · ne bloque pas", N.fwX, N.gate[1] + 40 * K + 2 * px + 2, bright(col.muted), 0.8, px - 1, 500)
+    // below the foot of the wall, never on the bricks
+    words("Firewall", N.fwX, N.fwBot + px + 6, bright(col.orange), 1, px + 1, 700)
+    words("laisse tout passer · ne bloque pas", N.fwX, N.fwBot + 2 * px + 10, bright(col.muted), 0.9, px - 1, 500)
 
     // The frame: its name above, the overall decision below.
     const f = N.frame, vcol = attack ? col.red : review ? col.amber : st8 === "NONE" ? col.muted : col.blue
@@ -537,19 +540,12 @@ function create() {
         api.labels.push({ text, x: x - w / 2, y: y - fs * 0.85, w, h: fs * 1.7, moving: true })   // for the browser check
       })
     }
-    if (data && data.demo) words("DEMO", N.left + 56, 22, bright(col.amber), 0.9, 13, 700)
+    if (data && data.demo) words("DÉMO", N.left + 56, 22, bright(col.amber), 0.9, 13, 700)
 
-    if (!data || data.mode !== "dim") return                    // "full": the text is in the clear band, the scene stays bright
-    ctx.fillStyle = css(DARK, 0.5)                               // "dim": the whole scene is veiled, the page text is on a solid panel
-    ctx.fillRect(N.left, 0, W - N.left, H)
-    // A soft dark lens over the content column: the scene stays bright in the side margins and dims behind the text.
-    const cx = N.left + (W - N.left) / 2, cy = H / 2, span = W - N.left
-    const lens = ctx.createRadialGradient(cx, cy, Math.min(span, H) * 0.1, cx, cy, Math.max(span, H) * 0.62)
-    lens.addColorStop(0, css(DARK, 0.42))
-    lens.addColorStop(0.55, css(DARK, 0.26))
-    lens.addColorStop(1, css(DARK, 0))
-    ctx.fillStyle = lens
-    ctx.fillRect(N.left, 0, span, H)
+    if (data && data.mode === "dim") {                           // the pages with more text: ONE black layer at 10%, nothing else;
+      ctx.fillStyle = "rgba(0,0,0,0.10)"                         // their text sits on its own panels (ui.CSS)
+      ctx.fillRect(N.left, 0, W - N.left, H)
+    }
   }
 
   function tick(now) {

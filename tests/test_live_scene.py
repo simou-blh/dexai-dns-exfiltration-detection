@@ -67,7 +67,7 @@ def test_a_log_without_query_type_keeps_deguisement_grey_and_says_why():
 
 def test_a_status_from_the_older_scorer_still_works():
     counts, where, dets = monitor.live_scene({"decisions": {"REVIEW": 1, "BENIGN": 3}}, "pc")
-    assert background.state_of(counts) == "REVIEW" and where == "live log pc" and levels(dets)[D] == "grey"
+    assert background.state_of(counts) == "REVIEW" and where == "journal en direct pc" and levels(dets)[D] == "grey"
 
 
 def test_quiet_last_hour_is_normal_not_nothing_scored():

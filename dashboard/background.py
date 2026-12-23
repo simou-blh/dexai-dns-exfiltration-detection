@@ -49,7 +49,7 @@ def current():
         return monitor.latest()
     except Exception:
         logging.getLogger(__name__).warning("The background state could not be read. If the code has changed, restart the dashboard.", exc_info=True)
-        return None, "state not available", None
+        return None, "état indisponible", None
 
 
 def demo_detectors(state):
@@ -66,10 +66,10 @@ def message(demo, counts, where, detectors=None):
         s = DEMO[demo]
         dets = demo_detectors(s)
         return {"state": s, "verdict": VERDICT[s], "demo": True, "attacker": s == "ATTACK", "detectors": dets,
-                "title": f"DEMO: {TITLES[s]}", "note": "presentation view, not real decisions"}
+                "title": f"DÉMO : {TITLES[s]}", "note": "vue de présentation, pas de vraies décisions"}
     s = state_of(counts)
-    note = {"ATTACK": "alert raised, nothing blocked", "REVIEW": "unsure, not an alert", "SAFE": "no alert",
-            "LEARNING": "baseline en cours · Rapide décide déjà", "NONE": "nothing scored"}[s]
+    note = {"ATTACK": "alerte donnée, rien n'est bloqué", "REVIEW": "un doute, ce n'est pas une alerte", "SAFE": "aucune alerte",
+            "LEARNING": "apprentissage en cours · Rapide surveille déjà", "NONE": "rien d'analysé"}[s]
     return {"state": s, "verdict": VERDICT[s], "demo": False, "attacker": s == "ATTACK",
             "detectors": detectors or demo_detectors("SAFE"), "title": TITLES[s], "note": f"{note} · {where}"}
 
@@ -79,7 +79,7 @@ def switch():
     pick = st.segmented_control("DEMO background", ["Off", *DEMO], default="Off", required=True, key="demo_state", width="stretch",
                                 help="For presentations. It changes only the background and its badge, never a decision or a number on a page.")
     if pick in DEMO:
-        st.caption("DEMO is on: the background does not show real decisions.")
+        st.caption("La DÉMO est active : le fond ne montre pas de vraies décisions.")
 
 
 def place():

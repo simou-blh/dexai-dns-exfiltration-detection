@@ -141,8 +141,25 @@ h1, h2, h3, .dx-label, .dx-value, .dx-state, .dx-badge, .dx-legend, .dx-step str
   [class*="st-key-simbtn"] button p { font-size: 1.1rem; }
   .block-container { padding-top: 2.4rem; }
 }
-html[data-dx-mode="dim"] [data-testid="stMainBlockContainer"] { background: rgba(8,11,17,.93); border: 1px solid var(--dx-line); border-radius: 18px;
-  margin-top: 1.2rem; margin-bottom: 2rem; padding: 2rem 2.4rem 2.4rem; box-shadow: 0 10px 50px rgba(0,0,0,.55); }
+/* Aide and the expert pages: the scene at full strength under one black layer at 10% (network_bg.js). Only the blocks of text,
+   the tables, the charts and the controls get their own semi-transparent panel; the gaps and the margins stay clear. */
+html[data-dx-mode="dim"] [data-testid="stMain"] :is(
+    [data-testid="stMarkdown"]:not(:has(.dx-card, .dx-row, .dx-steps, .dx-legend, .dx-state, .dx-hero, .dx-help, .dx-hosts, .dx-badge, .dx-block, .dx-say, style)),
+    [data-testid="stDataFrame"], [data-testid="stTable"], [data-testid="stPlotlyChart"], [data-testid="stVegaLiteChart"], [data-testid="stCode"], [data-testid="stJson"],
+    [data-testid="stRadio"], [data-testid="stSelectbox"], [data-testid="stMultiSelect"], [data-testid="stSlider"], [data-testid="stFileUploader"], [data-testid="stMetric"],
+    [data-testid="stTabs"] [role="tabpanel"], .dx-block, .dx-hosts, .dx-say
+  ):not([class*="st-key-glass"] *, [data-testid="stExpander"] *, .dx-card *) {
+  background: var(--dx-panel); backdrop-filter: blur(11px); border-radius: 12px; padding: .55rem .9rem; }
+html[data-dx-mode="dim"] [data-testid="stMain"] :is(
+    [data-testid="stMarkdown"]:not(:has(.dx-card, .dx-row, .dx-steps, .dx-legend, .dx-state, .dx-hero, .dx-help, .dx-hosts, .dx-badge, .dx-block, .dx-say, style)),
+    [data-testid="stRadio"], [data-testid="stSelectbox"], [data-testid="stSlider"], .dx-block, .dx-hosts, .dx-say
+  ):not([class*="st-key-glass"] *, [data-testid="stExpander"] *) { width: fit-content; max-width: 100%; box-sizing: border-box; }
+/* the cards of those pages: the same panel, a little denser than elsewhere, so that a moving line behind a text is only a soft glow */
+html[data-dx-mode="dim"] { --dx-panel: rgba(9,12,18,.76); --dx-card: rgba(9,12,18,.76); --dx-pill: rgba(7,9,14,.76); }
+html[data-dx-mode="dim"] :is([class*="st-key-glass"], .dx-card, [data-testid="stExpander"] details, [data-testid="stAlertContainer"], .dx-help > div) { backdrop-filter: blur(11px); }
+html[data-dx-mode="dim"] .dx-hosts { flex-direction: column; }
+/* Streamlit's own Deploy button is not part of this dashboard */
+[data-testid="stAppDeployButton"] { display: none !important; }
 </style>
 """
 

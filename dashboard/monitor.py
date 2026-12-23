@@ -273,6 +273,11 @@ def scene_detectors(v, overall=None):
     return [_det(names.RAPIDE, rap), _det(names.DEGUISEMENT, deg, deg_note), _det(names.PATIENT, pat)]
 
 
+def inactive():
+    """The three detectors when there is nothing to watch (no live log yet): all grey, "inactif"."""
+    return [_det(n, "grey") for n in (names.RAPIDE, names.DEGUISEMENT, names.PATIENT)]
+
+
 def live_scene(status, label="live"):
     """(counts, where, detectors) of a live status.json, for the scene. The scene shows the state NOW
     (decisions whose window ended in the last hour), so it returns to normal once an attack is over; the
@@ -281,7 +286,7 @@ def live_scene(status, label="live"):
     now = status.get("now")
     if now is None:                                        # a status written by an older scorer: aggregate only
         counts = status.get("decisions") or {}
-        return counts, f"live log {label}", scene_detectors(None, overall=counts)
+        return counts, f"journal en direct {label}", scene_detectors(None, overall=counts)
     # the real v14 verdict once the baseline is ready, otherwise the per-detector v3/v6 counts,
     # so Rapide and Patient are told apart instead of being lit together
     v = {"v14": now.get("v14"), "decisions": now.get("per_detector") or {}}
@@ -294,7 +299,7 @@ def live_scene(status, label="live"):
             counts = {"LEARNING": 1}                       # nothing fired: say "learning", never "normal"
     if counts is not None and not sum(counts.values()) and status.get("queries"):
         counts = {"BENIGN": 1}                             # traffic scored, nothing in the last hour: normal now, not "nothing scored"
-    return counts, f"live log {label} · dernière heure", dets
+    return counts, f"journal en direct {label} · dernière heure", dets
 
 
 def latest():
@@ -313,9 +318,9 @@ def latest():
         f = log.folder(label) / "status.json" if label else None
         if f and f.exists():
             return live_scene(json.loads(f.read_text(encoding="utf-8")), label)
-        return None, "live log", scene_detectors(None)
+        return None, "pas de journal en direct", inactive()        # nothing to watch: all three grey, no traffic drawn
     v = st.session_state.get("upload") if pick == UPLOAD else demo()
-    where = "uploaded file" if pick == UPLOAD else "recorded traffic, not live"
+    where = "fichier envoyé" if pick == UPLOAD else "enregistrement, pas en direct"
     if not v:
         return None, where, scene_detectors(None)
     dets = scene_detectors(v)

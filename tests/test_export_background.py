@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "docs" / "prize" / "dexai_background.html"
-FROZEN_SHA256 = "aef86453c89fd16ac92a213d6307d612fa47a1fa8cc35fed96cd54f2f38084d9"
+FROZEN_SHA256 = "969ac7f0a2f8142bd07bdc756c4d2f1d66283ca9d6624cbc5dd56f4a70c79219"
 
 
 def test_the_standalone_html_is_left_as_it_is():
