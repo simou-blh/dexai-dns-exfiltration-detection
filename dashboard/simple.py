@@ -9,8 +9,8 @@ from datetime import datetime
 
 import streamlit as st
 
-from dashboard import background, monitor, names, simulate, ui
-from src.live import log
+from dashboard import background, central, monitor, names, simulate, ui
+from src.live import log, server
 
 WORD = {"ATTACK": "attaque", "REVIEW": "à vérifier", "SAFE": "normal", "LEARNING": "apprentissage", "NONE": "pas de données"}
 DOT = {"ATTACK": background.COLOURS["red"], "REVIEW": background.COLOURS["amber"], "SAFE": background.COLOURS["blue"],
@@ -20,7 +20,7 @@ QUOI = {"v3": "Vol de données rapide", "qtype": "Données cachées dans des mot
 POURQUOI = {"v3": "Beaucoup de noms bizarres, envoyés en très peu de temps.",
             "qtype": "Des mots ordinaires, mais envoyés d'une façon inhabituelle.",
             "v6": "Le même site reçoit des noms nouveaux, heure après heure."}
-SOURCES = {"Démonstration": monitor.DEMO, "En direct": monitor.LIVE}
+SOURCES = {"Démonstration": monitor.DEMO, "Ce poste": monitor.LIVE, "Serveur DNS central": monitor.CENTRAL}
 
 
 # ---- what is happening, in plain words ---------------------------------------------------------------
@@ -45,8 +45,11 @@ def _combien(i):
 def situation():
     """Everything the Accueil page says. `who(host)` names a machine; a live log covers the whole source,
     so it is "ce poste (label)", never one identified PC among several."""
-    if st.session_state.get("source", monitor.DEMO) == monitor.LIVE:
+    pick = st.session_state.get("source", monitor.DEMO)
+    if pick == monitor.LIVE:
         return _live()
+    if pick == monitor.CENTRAL:
+        return _central()
     return _demo()
 
 
@@ -77,6 +80,57 @@ def _live():
     last = found[0] if state != "ATTACK" and found else None
     return {"state": state, "headline": head, "sub": sub, "hosts": [(f"Ce poste ({label})", state)], "card": card, "last": last,
             "t0": status.get("t0"), "who": who}
+
+
+def _plural(n, words):
+    """'3 lignes illisibles', '1 poste', '0 ligne illisible' (French: no plural under 2)."""
+    return f"{n} " + (" ".join(w + "s" for w in words.split()) if n > 1 else words)
+
+
+def _central():
+    """A central DNS server: every PC it has seen, each judged on its own. The headline names the PC that is
+    attacked, with its address, so that a person can find it; the list shows every PC that is not normal."""
+    label = central.chosen()
+    if label is None:
+        return _empty("Pas encore de données", "Aucun serveur central n'est lu sur cet ordinateur. Choisissez « Démonstration » à gauche.")
+    s, pcs = central.read(label)
+    if not pcs:
+        return _empty("Pas encore analysé", "Le journal du serveur est lu, mais aucun poste n'y a encore été vu.")
+    state = central.overall(pcs)
+    by = {k: [p for p in pcs if p["state"] == k] for k in central.RANK}
+    learning = by["LEARNING"]
+    left = max((int(p["status"].get("baseline_needed", 24)) - int(p["status"].get("baseline_hours", 0)) for p in learning if p["status"]), default=0)
+    bad = by["ATTACK"]
+    head = {"ATTACK": f"Attaque détectée sur le poste {central.name(bad[0])}" + (f" et {_plural(len(bad) - 1, 'autre poste')}" if len(bad) > 1 else "")
+            if bad else "", "REVIEW": "À vérifier", "SAFE": "Tout va bien", "LEARNING": "Apprentissage en cours", "NONE": "Pas encore analysé"}[state]
+    still = f" {_plural(len(learning), 'poste')} encore en apprentissage : {names.RAPIDE} les protège déjà." if learning else ""
+    sub = {"ATTACK": "", "REVIEW": f"Un comportement inhabituel est suivi sur {_plural(len(by['REVIEW']), 'poste')}. Ce n'est pas encore une attaque.",
+           "SAFE": "Aucune attaque dans la dernière heure, sur aucun poste." + still,
+           "LEARNING": f"Encore environ {left} h pour apprendre ce qui est normal sur chaque poste. {names.RAPIDE} protège déjà.",
+           "NONE": "Le détecteur n'a encore lu aucun poste."}[state]
+    who_of = {p["label"]: central.name(p) for p in pcs}
+    card, last, t0 = None, None, None
+    if bad:
+        status, v = central.live(label, bad[0])
+        found = (v or {}).get("incidents") or []
+        card, t0 = (found[0] if found else None), (status or {}).get("t0")
+    else:                                                       # the newest past attack, on any PC
+        best = None
+        for p in pcs:
+            if p["status"] and (p["status"].get("decisions") or {}).get("MALICIOUS"):
+                status, v = central.live(label, p)
+                for i in (v or {}).get("incidents") or []:
+                    when = float(status.get("t0") or 0) + float(i["end_h"]) * 3600
+                    if best is None or when > best[0]:
+                        best = (when, i, status.get("t0"))
+        if best:
+            _, last, t0 = best
+    shown = [p for p in pcs if p["state"] != "SAFE"] if len(pcs) > 12 else pcs   # a big network: the normal PCs are counted
+    c = s["counts"]
+    honest = (f"Serveur central « {label} » : {c['queries']:,} requêtes lues".replace(",", " ") + f", {_plural(len(pcs), 'poste')}, "
+              f"{_plural(c['unreadable'], 'ligne illisible')}. Chaque poste est jugé seul ; des postes derrière un même routeur comptent pour un seul.")
+    return {"state": state, "headline": head, "sub": sub, "hosts": [(central.name(p), p["state"]) for p in shown], "card": card, "last": last,
+            "t0": t0, "who": lambda host: who_of.get(host, host), "honest": honest, "rest": len(pcs) - len(shown)}
 
 
 FAUSSE, AJOUTE, DOUTE, MANQUE = "alerte · rien ajouté : fausse alerte", "alerte · vol ajouté", "à vérifier", "vol ajouté, non vu"
@@ -157,7 +211,8 @@ def card(i, s, key, open_details=False):
 
 
 def source_picker():
-    """In the sidebar, on Accueil: the recorded demonstration, or the live log of this computer."""
+    """In the sidebar, on Accueil: the recorded demonstration, the live log of this computer ("Ce poste"), or a
+    central DNS server, where every PC is judged on its own."""
     now = next((k for k, v in SOURCES.items() if v == st.session_state.get("source")), "Démonstration")
     pick = st.radio("Regarder", list(SOURCES), index=list(SOURCES).index(now), key="simple_source")
     st.session_state["source"] = SOURCES[pick]
@@ -165,6 +220,9 @@ def source_picker():
     if SOURCES[pick] == monitor.LIVE and len(labels) > 1:
         kept = st.session_state.get("label")
         st.session_state["label"] = st.selectbox("Poste", labels, index=labels.index(kept) if kept in labels else 0, key="simple_label")
+    servers = server.labels()
+    if SOURCES[pick] == monitor.CENTRAL and len(servers) > 1:
+        st.session_state["server_label"] = st.selectbox("Serveur", servers, index=servers.index(central.chosen()), key="simple_server")
 
 
 # ---- the three pages ------------------------------------------------------------------------------------
@@ -186,7 +244,7 @@ def page_home():
                 with st.expander(f"{_when(s['last'], s['t0'])[0].upper()}{_when(s['last'], s['t0'])[1:]}, {s['who'](s['last']['host'])} — voir les détails",
                                  key="last-attack"):
                     card(s["last"], s, "last", open_details=True)
-    if st.session_state.get("source") == monitor.LIVE:
+    if st.session_state.get("source") in monitor.REFRESH:
         st.fragment(run_every="20s")(body)()                     # a live log is read again every 20 seconds
     else:
         body()

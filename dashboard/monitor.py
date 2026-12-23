@@ -12,6 +12,8 @@ from src.live import engine, log, reader
 from src.response import attribution as at
 
 DEMO, LIVE, UPLOAD = "Recorded demo", "Live log", "Upload a file"
+CENTRAL = "Central DNS server"            # every PC of a server's query log, each judged alone (src.live.server)
+REFRESH = (LIVE, CENTRAL)                   # the sources that are read again every 20 seconds
 SIM_PAGES = ("Simulation", "Simulation (tous les scénarios)")   # the simple page and the expert one share the scenario
 MAX_TABLE = 2000
 COMMANDS = """# 1. Only after the 48-hour capture has ended. Administrator window, leave it open:
@@ -22,7 +24,11 @@ powershell -ExecutionPolicy Bypass -File scripts\\live_capture.ps1 start -OwnCap
 
 # Stop the capture, from any window:
 powershell -ExecutionPolicy Bypass -File scripts\\live_capture.ps1 stop"""
-SERVER = """# On a server you own and are allowed to monitor: queries only, one file an hour
+SERVER = """# A central DNS server you are allowed to monitor (docs/DEPLOYMENT.md): turn its query log on, copy the log
+# here (read-only), then follow the copy. Every PC is judged on its own: source "Central DNS server".
+.venv\\Scripts\\python.exe -m src.live.server C:\\dexai\\copie\\queries.log --label my-server --kind bind --tz Africa/Algiers
+
+# Or, without a query log: capture queries only, one file an hour
 tcpdump -i any -s 400 -G 3600 -w dns_%Y%m%d%H.pcap 'udp dst port 53 or tcp dst port 53'
 
 # Here, for every copied file. Delete the file afterwards:
@@ -142,8 +148,10 @@ def deguisement_incidents(records, existing):
     return [i for i in found if (i["host"], i["domain"]) not in seen]
 
 
-def live(label):
-    d = log.folder(label)
+def live(label, d=None, note=None):
+    """(status, view) of one live source: a "Ce poste" log (data/live/<label>), or one PC of a central server
+    (d = its folder, src.live.server). Both were written by the same scorer, src.live.watch.run_once."""
+    d = log.folder(label) if d is None else d
     if not (d / "decisions.json").exists():
         return None, None
     status, x = (json.loads((d / f"{n}.json").read_text(encoding="utf-8")) for n in ("status", "decisions"))
@@ -151,7 +159,7 @@ def live(label):
         return status, None
     shap = tuple(pd.DataFrame.from_dict(x[k], orient="index").rename(index=int) for k in ("name_shap", "volume_shap"))
     rule = {"k": 4, "n": 6} if not engine.ready() else frozen()["rule"]
-    v = view(label, "DNS names and times of this source. The log has no client address, so every query belongs to the source as a whole.",
+    v = view(label, note or "DNS names and times of this source. The log has no client address, so every query belongs to the source as a whole.",
              pd.DataFrame(x["rows"], columns=[*engine.COLUMNS, "window"]), shap, {"queries": status["queries"], "hours": x["info"]["hours"], "limit": x["info"]["limit"], "v6": x["info"]["v6"]}, rule)
     v["learning"] = status.get("learning", False)
     info = status.get("v14")
@@ -195,10 +203,12 @@ def upload():
 
 def source(page):
     """The traffic both pages look at."""
-    srcs = [DEMO, LIVE, UPLOAD]
+    srcs = [DEMO, LIVE, CENTRAL, UPLOAD]
     with ui.glass(f"source-{page}"):
         pick = st.radio("Traffic", srcs, horizontal=True, help="The background and both traffic pages follow this choice.", key=f"source_{page}", index=srcs.index(st.session_state.get("source", DEMO)))
         st.session_state["source"] = pick
+        if pick == CENTRAL:
+            return pick, central_source(page)
         if pick == DEMO:
             v = demo()
             if v is None:
@@ -224,6 +234,38 @@ def source(page):
             last = datetime.fromtimestamp(status["last_query"], timezone.utc).strftime("%Y-%m-%d %H:%M UTC") if status.get("last_query") else "none"
             st.caption(f"Last query {last}. Scored {status['scored_at']}. Baseline of v6: {status['baseline_hours']} of {status['baseline_needed']} hours.")
         return pick, v
+
+
+def central_source(page):
+    """A central DNS server: pick the server, then one of its PCs (worst first). Its view is read exactly as a
+    "Ce poste" source is (live)."""
+    from dashboard import central
+    from src.live import server
+    labels = server.labels()
+    if not labels:
+        st.info("No central DNS server log has been read on this computer. See docs/DEPLOYMENT.md: "
+                "`python -m src.live.server <copy of the query log> --label <name>`.")
+        return None
+    kept = central.chosen()
+    label = st.selectbox("Server", labels, key=f"server_{page}", index=labels.index(kept))
+    st.session_state["server_label"] = label
+    s, pcs = central.read(label)
+    if not pcs:
+        st.info("The server log is read, but no PC has been seen yet.")
+        return None
+    words = {"ATTACK": "MALICIOUS now", "REVIEW": "REVIEW now", "SAFE": "normal now", "LEARNING": "learning", "NONE": "not scored yet"}
+    names_ = [f"{central.name(p)} · {words[p['state']]}" for p in pcs]
+    kept_pc = st.session_state.get("server_pc")
+    i = next((k for k, p in enumerate(pcs) if p["label"] == kept_pc), 0)
+    pc = pcs[names_.index(st.selectbox("PC", names_, key=f"server_pc_{page}", index=i))]
+    st.session_state["server_pc"] = pc["label"]
+    c = s["counts"]
+    st.caption(f"{s['kind']} log {s['file']}, read {s['read_at']}: {c['queries']:,} queries from {len(pcs)} PCs, {c['other']:,} other lines, "
+               f"{c['unreadable']:,} unreadable lines, {c['rotations']} rotations. Each PC is judged alone; its address only names the group.")
+    status, v = central.live(label, pc)
+    if status is None:
+        st.info("This PC has not been scored yet.")
+    return v
 
 
 LEVEL_FROM_WORD = {"alerte": "red", "doute": "amber", "—": "idle"}
@@ -312,6 +354,9 @@ def latest():
             return scene_counts(v), f"simulation · {key}", scene_detectors(v)
         return None, "simulation", scene_detectors(None)
     pick = st.session_state.get("source", DEMO)
+    if pick == CENTRAL:                                    # the PC whose state is the state of the network
+        from dashboard import central
+        return central.scene(central.chosen())
     if pick == LIVE:
         labels = log.labels()
         label = st.session_state.get("label") or (labels[0] if labels else None)

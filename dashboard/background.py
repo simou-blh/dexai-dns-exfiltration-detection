@@ -109,7 +109,7 @@ def mount(slot):
     expert = st.session_state.get("expert")
     mode = "full" if st.session_state.get("page", "Accueil") in FULL else "dim"
 
-    @st.fragment(run_every="20s" if st.session_state.get("source") == monitor.LIVE else None)
+    @st.fragment(run_every="20s" if st.session_state.get("source") in monitor.REFRESH else None)
     def scene():
         m = message(st.session_state.get("demo_state") if expert else None, *current())
         if expert:
