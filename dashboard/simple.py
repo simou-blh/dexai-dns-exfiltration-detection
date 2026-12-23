@@ -79,26 +79,21 @@ def _live():
             "t0": status.get("t0"), "who": who}
 
 
-def demo_hosts(v):
-    """Every flagged PC of the demonstration with its STORED verdict (MALICIOUS beats REVIEW), and whether a theft was
-    added on it. A MALICIOUS PC where nothing was added is a false alarm: it is shown, and called so. A PC where a
-    theft was added but nothing fired is shown too ("non vu"). Returns [(host, state, word)], the counts, and the
-    number of other PCs, all normal."""
-    t, truth = v["timeline"], v["truth"]
-    added = set(truth["host"]) if len(truth) else set()
-    order = list(dict.fromkeys(i["host"] for i in v["incidents"])) + [h for h in dict.fromkeys(t["host"]) if h not in {i["host"] for i in v["incidents"]}]
-    mal = set(t.loc[t["decision"] == "MALICIOUS", "host"]) if len(t) else set()
-    rows = []
-    for h in order:
-        if h in mal:
-            rows.append((h, "ATTACK", "alerte · vol ajouté" if h in added else "alerte · rien ajouté : fausse alerte"))
-        else:
-            rows.append((h, "REVIEW", "à vérifier"))
-    seen = {h for h, _, _ in rows}
-    missed = [h for h in truth["host"] if h not in mal] if len(truth) else []
-    rows.sort(key=lambda r: {"alerte · vol ajouté": 0, "alerte · rien ajouté : fausse alerte": 1, "à vérifier": 2}[r[2]])
-    rows += [(h, "SAFE", "vol ajouté, non vu") for h in missed if h not in seen]
-    counts = {"added": len(added), "seen": len(added & mal), "false": len(mal - added)}
+FAUSSE, AJOUTE, DOUTE, MANQUE = "alerte · rien ajouté : fausse alerte", "alerte · vol ajouté", "à vérifier", "vol ajouté, non vu"
+
+
+def demo_hosts(v, v14):
+    """Every flagged PC of the demonstration with its v14 verdict (the display run, attribution_demo_v14.json), and
+    whether a theft was added on it. A MALICIOUS PC where nothing was added is a false alarm: it is shown, and called
+    so. A PC where a theft was added but v14 did not alert is shown too ("non vu"). The counts come from the file.
+    Returns [(host, state, word)], the counts, and the number of other PCs of the recording, all normal."""
+    rows = [(r["host"], "ATTACK" if r["v14"] == "MALICIOUS" else "REVIEW",
+             (AJOUTE if r["theft_added"] else FAUSSE) if r["v14"] == "MALICIOUS" else DOUTE) for r in v14["hosts"]]
+    rows.sort(key=lambda r: [AJOUTE, FAUSSE, DOUTE].index(r[2]))              # stable: the file's order inside each group
+    mal = {h for h, s, _ in rows if s == "ATTACK"}
+    rows += [(p["host"], "SAFE", MANQUE) for p in v14["placed_tunnels"] if p["v14"] != "MALICIOUS" and p["host"] not in mal]
+    s = v14["summary"]
+    counts = {"added": s["thefts_added"], "seen": s["thefts_found"], "false": s["false_alarm_hosts"]}
     rest = max(0, int(v.get("clients") or 0) - len({h for h, _, _ in rows}))
     return rows, counts, rest
 
@@ -107,8 +102,12 @@ def _demo():
     v = monitor.demo()
     if v is None:
         return _empty("Pas de démonstration", "Le fichier de démonstration manque sur cet ordinateur.")
-    found = v["incidents"]
-    rows, n, rest = demo_hosts(v)
+    v14 = monitor.demo_v14()
+    if v14 is None:
+        return _empty("Pas de démonstration", "Le verdict du détecteur final manque sur cet ordinateur.")
+    rows, n, rest = demo_hosts(v, v14)
+    bad = {h for h, s, _ in rows if s == "ATTACK"}
+    found = [i for i in v["incidents"] if i["host"] in bad]                    # the cards follow the v14 verdict
     attacked = [h for h, s, _ in rows if s == "ATTACK"]
     state = "ATTACK" if attacked else "REVIEW" if any(s == "REVIEW" for _, s, _ in rows) else "SAFE"
     head = {"ATTACK": f"Attaque détectée sur {found[0]['host'] if found else attacked[0] if attacked else ''}", "REVIEW": "À vérifier", "SAFE": "Tout va bien"}[state]

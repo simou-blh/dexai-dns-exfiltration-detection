@@ -93,6 +93,13 @@ def demo():
             "timeline": pd.DataFrame(d["timeline"]), "incidents": d["incident_list"], "truth": pd.DataFrame(d["placed_tunnels"]), "rows": None, "has_local": local.exists(), "clients": d.get("clients")}
 
 
+def demo_v14():
+    """The frozen v14 verdict per client on the same recording (src/experiments/attribution_demo_v14.py, a display
+    run: docs/v14_demo_display_run.md), or None when the file is missing."""
+    f = ROOT / "results" / "tables" / "attribution_demo_v14.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+
+
 def view(title, note, rows, shap, info, rule):
     """Everything the two pages show, from engine.score."""
     found = at.describe(at.incidents(rows), rows, lambda r: engine.evidence(r, shap, rule))

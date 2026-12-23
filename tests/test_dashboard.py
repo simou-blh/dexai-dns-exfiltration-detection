@@ -117,20 +117,34 @@ def test_home_says_the_state_in_one_sentence_and_one_card():
     assert "Voir les détails" in [e.label for e in simple("Accueil").expander]
 
 
-def test_the_demo_list_tells_the_truth():
-    """Every flagged PC is listed with its stored verdict; an alert where no theft was added is called a false alarm."""
+def test_the_demo_list_shows_the_v14_verdict_and_tells_the_truth():
+    """Every PC v14 flagged is listed with its v14 verdict (the display run); an alert where no theft was added is
+    called a false alarm; a theft v14 did not alert on is listed as not seen; the sentence's counts come from the file."""
     from dashboard import monitor, simple as pages
-    v = monitor.demo()
-    rows, n, rest = pages.demo_hosts(v)
-    t = v["timeline"]
-    flagged = set(t["host"])
-    assert flagged <= {h for h, _, _ in rows}                                   # none hidden
-    for h, state, word in rows:
-        if h in set(t.loc[t["decision"] == "MALICIOUS", "host"]):
-            assert state == "ATTACK" and (("vol ajouté" in word) == (h in set(v["truth"]["host"])))
+    v, v14 = monitor.demo(), monitor.demo_v14()
+    rows, n, rest = pages.demo_hosts(v, v14)
+    listed = {h: (s, w) for h, s, w in rows}
+    for r in v14["hosts"]:                                                       # none hidden, verdict as in the file
+        s, w = listed[r["host"]]
+        assert s == ("ATTACK" if r["v14"] == "MALICIOUS" else "REVIEW")
+        if r["v14"] == "MALICIOUS":
+            assert w == (pages.AJOUTE if r["theft_added"] else pages.FAUSSE)
+    for p in v14["placed_tunnels"]:
+        if p["v14"] != "MALICIOUS" and listed.get(p["host"], ("", ""))[0] != "ATTACK":
+            assert listed[p["host"]] == ("SAFE", pages.MANQUE)
+    s = v14["summary"]
+    assert n == {"added": s["thefts_added"], "seen": s["thefts_found"], "false": s["false_alarm_hosts"]}
     shown = html.unescape(text(simple("Accueil")))
-    assert f"Il donne aussi l'alerte sur {n['false']} postes où rien n'a été ajouté : ce sont de fausses alertes." in shown
+    assert f"{s['thefts_added']} vols ont été ajoutés exprès. DEXAI en voit {s['thefts_found']}." in shown
+    assert f"Il donne aussi l'alerte sur {s['false_alarm_hosts']} postes où rien n'a été ajouté : ce sont de fausses alertes." in shown
     assert "Les autres postes signalés sont à vérifier" not in shown              # the old sentence contradicted the list
+
+
+def test_the_v14_display_file_names_no_real_domain():
+    import json
+    d = json.loads((APP.parents[1] / "results" / "tables" / "attribution_demo_v14.json").read_text(encoding="utf-8"))
+    assert all(p["domain"].endswith(".test") for p in d["placed_tunnels"]) and "domain" not in json.dumps(d["hosts"])
+    assert "Not a benchmark" in d["note"] and "Déguisement did not run" in d["note"]
 
 
 def test_simulation_has_four_large_buttons_and_says_what_happens():

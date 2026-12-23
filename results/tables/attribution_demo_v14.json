@@ -1,0 +1,202 @@
+{
+  "note": "Display run of the frozen v14 on the demonstration recording (docs/v14_demo_display_run.md). Not a benchmark. No query type in this recording: D\u00e9guisement did not run; v14 decided with Rapide and Patient only.",
+  "system": "v14 (rule c), D\u00e9guisement not run",
+  "hours": 28,
+  "clients": 58,
+  "decisions": {
+    "BENIGN": 14647,
+    "MALICIOUS": 41,
+    "REVIEW": 9
+  },
+  "summary": {
+    "thefts_added": 6,
+    "thefts_found": 5,
+    "hosts_malicious": 10,
+    "false_alarm_hosts": 5,
+    "hosts_review_only": 2
+  },
+  "hosts": [
+    {
+      "host": "client-011",
+      "v14": "MALICIOUS",
+      "theft_added": true,
+      "malicious_units": 15,
+      "review_units": 3,
+      "malicious_on_added_theft": 15,
+      "malicious_elsewhere": 0,
+      "rapide_alert": false,
+      "patient_alert": true,
+      "first_hour": 30
+    },
+    {
+      "host": "client-013",
+      "v14": "MALICIOUS",
+      "theft_added": true,
+      "malicious_units": 1,
+      "review_units": 0,
+      "malicious_on_added_theft": 1,
+      "malicious_elsewhere": 0,
+      "rapide_alert": true,
+      "patient_alert": false,
+      "first_hour": 45
+    },
+    {
+      "host": "client-019",
+      "v14": "MALICIOUS",
+      "theft_added": true,
+      "malicious_units": 14,
+      "review_units": 3,
+      "malicious_on_added_theft": 14,
+      "malicious_elsewhere": 0,
+      "rapide_alert": false,
+      "patient_alert": true,
+      "first_hour": 31
+    },
+    {
+      "host": "client-029",
+      "v14": "MALICIOUS",
+      "theft_added": true,
+      "malicious_units": 3,
+      "review_units": 0,
+      "malicious_on_added_theft": 2,
+      "malicious_elsewhere": 1,
+      "rapide_alert": true,
+      "patient_alert": false,
+      "first_hour": 24
+    },
+    {
+      "host": "client-058",
+      "v14": "MALICIOUS",
+      "theft_added": true,
+      "malicious_units": 1,
+      "review_units": 0,
+      "malicious_on_added_theft": 1,
+      "malicious_elsewhere": 0,
+      "rapide_alert": true,
+      "patient_alert": false,
+      "first_hour": 42
+    },
+    {
+      "host": "client-003",
+      "v14": "MALICIOUS",
+      "theft_added": false,
+      "malicious_units": 1,
+      "review_units": 0,
+      "malicious_on_added_theft": 0,
+      "malicious_elsewhere": 1,
+      "rapide_alert": true,
+      "patient_alert": false,
+      "first_hour": 48
+    },
+    {
+      "host": "client-006",
+      "v14": "MALICIOUS",
+      "theft_added": false,
+      "malicious_units": 2,
+      "review_units": 0,
+      "malicious_on_added_theft": 0,
+      "malicious_elsewhere": 2,
+      "rapide_alert": true,
+      "patient_alert": false,
+      "first_hour": 24
+    },
+    {
+      "host": "client-009",
+      "v14": "MALICIOUS",
+      "theft_added": false,
+      "malicious_units": 1,
+      "review_units": 0,
+      "malicious_on_added_theft": 0,
+      "malicious_elsewhere": 1,
+      "rapide_alert": true,
+      "patient_alert": false,
+      "first_hour": 48
+    },
+    {
+      "host": "client-052",
+      "v14": "MALICIOUS",
+      "theft_added": false,
+      "malicious_units": 2,
+      "review_units": 1,
+      "malicious_on_added_theft": 0,
+      "malicious_elsewhere": 2,
+      "rapide_alert": true,
+      "patient_alert": false,
+      "first_hour": 30
+    },
+    {
+      "host": "client-054",
+      "v14": "MALICIOUS",
+      "theft_added": false,
+      "malicious_units": 1,
+      "review_units": 0,
+      "malicious_on_added_theft": 0,
+      "malicious_elsewhere": 1,
+      "rapide_alert": true,
+      "patient_alert": false,
+      "first_hour": 48
+    },
+    {
+      "host": "client-001",
+      "v14": "REVIEW",
+      "theft_added": false,
+      "malicious_units": 0,
+      "review_units": 1,
+      "malicious_on_added_theft": 0,
+      "malicious_elsewhere": 0,
+      "rapide_alert": false,
+      "patient_alert": false,
+      "first_hour": 51
+    },
+    {
+      "host": "client-002",
+      "v14": "REVIEW",
+      "theft_added": false,
+      "malicious_units": 0,
+      "review_units": 1,
+      "malicious_on_added_theft": 0,
+      "malicious_elsewhere": 0,
+      "rapide_alert": false,
+      "patient_alert": false,
+      "first_hour": 30
+    }
+  ],
+  "placed_tunnels": [
+    {
+      "tunnel": "iodine128_txt_up (recorded)",
+      "host": "client-058",
+      "domain": "t0.test",
+      "v14": "MALICIOUS"
+    },
+    {
+      "tunnel": "dnsshell_txt_up (recorded)",
+      "host": "client-029",
+      "domain": "t1.test",
+      "v14": "MALICIOUS"
+    },
+    {
+      "tunnel": "dnsexfiltrator_txt_up (recorded)",
+      "host": "client-013",
+      "domain": "t2.test",
+      "v14": "MALICIOUS"
+    },
+    {
+      "tunnel": "once, 1_per_10min (SYNTHETIC)",
+      "host": "client-011",
+      "domain": "t3.test",
+      "v14": "MALICIOUS"
+    },
+    {
+      "tunnel": "twice, 1_per_5min (SYNTHETIC)",
+      "host": "client-019",
+      "domain": "t4.test",
+      "v14": "MALICIOUS"
+    },
+    {
+      "tunnel": "set_16, 1_per_min (SYNTHETIC)",
+      "host": "client-020",
+      "domain": "t5.test",
+      "v14": "BENIGN"
+    }
+  ]
+}
