@@ -381,7 +381,7 @@ confiance**.
 - **v14 a été adopté comme système final malgré une porte de développement non satisfaite.** D1
   (≤ 3 REVIEW/source/jour) échoue sur Windows7AD (7, issu de la couche gelée v6) ; v14 — v13 gelé
   avec un seul changement (porte REVIEW) — a été **gelé et testé comme déviation déclarée**. v14
-  est le dixième détecteur numéroté, après neuf tentatives non retenues (v4, v5, v7–v13).
+  est la **quatorzième version numérotée** du détecteur, après plusieurs tentatives non retenues (v4, v5, v7–v13).
 - **La preuve d'adoption de laboratoire (règles 3–4) vient de notre propre générateur fermé, pas
   de trafic réel**, et chaque exécution est jugée **sans trafic autour** (cadre plus facile qu'un
   vrai réseau). **dns2tcp et OzymanDNS n'ont produit aucun trafic (NON MESURÉS, 6 exécutions sur
