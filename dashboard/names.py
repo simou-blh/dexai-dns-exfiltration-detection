@@ -45,7 +45,7 @@ SUBTITLES = {
 }
 
 # maps a technical detector/method key to the name shown to a user
-DETECTOR_NAME = {"v3": RAPIDE, "v6": PATIENT, "qtype layer": DEGUISEMENT, "v14": GARDIEN, "v13": GARDIEN}
+DETECTOR_NAME = {"v3": RAPIDE, "v6": PATIENT, "qtype": DEGUISEMENT, "qtype layer": DEGUISEMENT, "v14": GARDIEN, "v13": GARDIEN}
 
 
 def shown(key):

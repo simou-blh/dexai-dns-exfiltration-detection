@@ -97,14 +97,15 @@ function create(parentElement) {
     const vcol = attack ? col.red : review ? col.amber : data.state === "NONE" ? col.muted : col.blue
     text(ctx, (data.verdict || "").toUpperCase(), cx, box.y1 + 18, mix(vcol, [255, 255, 255], 0.3), 14, 700)
 
-    // leak path for a fired detector
-    const redIdx = dets.findIndex((d) => d.level === "red")
-    if (attack && redIdx >= 0) {
-      const pts = [[pcs[0] + 24, pcs[1] - 46], gate, dpos[redIdx], exit]
+    // leak path: ONE red path that crosses every detector that really fired, in order, to the attacker
+    const fired = dets.map((d, i) => (d.level === "red" && dpos[i] ? i : -1)).filter((i) => i >= 0)
+    const lastIdx = fired[fired.length - 1]
+    if (attack && fired.length) {
+      const pts = [[pcs[0] + 24, pcs[1] - 46], gate, ...fired.map((i) => dpos[i]), exit]
       ctx.strokeStyle = css(col.red); ctx.lineWidth = 2.4; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.stroke()
       const seg = (t * 0.25) % 1, n = pts.length - 1, si = Math.min(n - 1, Math.floor(seg * n)), p = lerp(pts[si], pts[si + 1], seg * n - si)
       dot(ctx, p[0], p[1], 3.4, col.red, 0.95)
-      if (!reduced.matches) NAMES.forEach((nm, i) => { const k = (t / 6 + i / NAMES.length) % 1, q = lerp([box.x1 + 8, dpos[redIdx][1]], exit, k); text(ctx, nm, q[0], q[1] - 12, col.ink, 10, 600) })
+      if (!reduced.matches) NAMES.forEach((nm, i) => { const k = (t / 6 + i / NAMES.length) % 1, q = lerp([box.x1 + 8, dpos[lastIdx][1]], exit, k); text(ctx, nm, q[0], q[1] - 12, col.ink, 10, 600) })
     }
 
     // the three detectors: name to the LEFT of the hex, status + watch window to the RIGHT (no overlap)

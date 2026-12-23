@@ -65,11 +65,12 @@ def _det_card(name, info):
             f'<div class="dx-note">{ui.esc(note)}</div></div>')
 
 
-def gardien_panel(info):
-    """The final system v14 (Gardien DEXAI) verdict: overall decision + its three detectors."""
+def gardien_panel(info, when=""):
+    """The final system v14 (Gardien DEXAI) verdict: overall decision + its three detectors. `when` names the
+    time span when it is not the whole traffic (a live log shows the last hour, like the scene)."""
     word, color = VERDICT_FR[info.get("decision")]
     st.markdown(
-        f'<div class="dx-label" style="margin-bottom:.4rem">{ui.esc(names.GARDIEN)} — décision finale (v14) : '
+        f'<div class="dx-label" style="margin-bottom:.4rem">{ui.esc(names.GARDIEN)} — décision finale (v14){ui.esc(when)} : '
         f'<b style="color:{color}">{ui.esc(word)}</b></div>'
         f'<div class="dx-row">{"".join(_det_card(n, info) for n in DET_ORDER)}</div>', unsafe_allow_html=True)
     if not info["qtype_active"]:
@@ -118,6 +119,21 @@ def why(rows, shap, rule):
     return out
 
 
+def deguisement_incidents(records, existing):
+    """Incidents from the Déguisement (query-type) layer, which v3 and v6 cannot see. Built from the units
+    the live scorer stored; a unit is an attack when Déguisement alerted there. Deduplicated against the
+    v3/v6 incidents of the same host and domain, so an attack found by several layers is one card."""
+    if not records:
+        return []
+    u = pd.DataFrame(records)
+    seen = {(i["host"], i["domain"]) for i in existing}
+    dec = u[names.DEGUISEMENT].map({"alerte": at.ALERT, "doute": at.REVIEW}).fillna("BENIGN")
+    rows = pd.DataFrame({"detector": "qtype", "host": u["host"].astype(str), "domain": u["domain"].astype(str),
+                         "start": u["hour"].astype(float), "end": u["hour"].astype(float) + 1.0, "decision": dec}).reset_index(drop=True)   # v14 units are hourly
+    found = at.describe(at.incidents(rows), rows, lambda r: {})
+    return [i for i in found if (i["host"], i["domain"]) not in seen]
+
+
 def live(label):
     d = log.folder(label)
     if not (d / "decisions.json").exists():
@@ -127,8 +143,18 @@ def live(label):
         return status, None
     shap = tuple(pd.DataFrame.from_dict(x[k], orient="index").rename(index=int) for k in ("name_shap", "volume_shap"))
     rule = {"k": 4, "n": 6} if not engine.ready() else frozen()["rule"]
-    return status, view(label, "DNS names and times of this source. The log has no client address, so every query belongs to the source as a whole.",
-                        pd.DataFrame(x["rows"], columns=[*engine.COLUMNS, "window"]), shap, {"queries": status["queries"], "hours": x["info"]["hours"], "limit": x["info"]["limit"], "v6": x["info"]["v6"]}, rule)
+    v = view(label, "DNS names and times of this source. The log has no client address, so every query belongs to the source as a whole.",
+             pd.DataFrame(x["rows"], columns=[*engine.COLUMNS, "window"]), shap, {"queries": status["queries"], "hours": x["info"]["hours"], "limit": x["info"]["limit"], "v6": x["info"]["v6"]}, rule)
+    v["learning"] = status.get("learning", False)
+    info = status.get("v14")
+    if info is not None:                                   # the full Gardien DEXAI (v14) ran: show it and add Déguisement incidents
+        now = (status.get("now") or {}).get("v14")
+        v["v14"], v["v14_window"] = (now, info) if now is not None else (info, None)   # the panel agrees with the scene: NOW
+        extra = deguisement_incidents(x.get("deg_units") or [], v["incidents"])
+        if extra:
+            v["incidents"] = v["incidents"] + extra
+    v["incidents"] = sorted(v["incidents"], key=lambda i: -i["end_h"])   # a live monitor: the newest incident first
+    return status, v
 
 
 def upload():
@@ -204,8 +230,8 @@ def _level(counts):
     return "idle"
 
 
-def _det(name, level):
-    return {"name": name, "sub": names.SUBTITLES[name], "level": level}
+def _det(name, level, note=None):
+    return {"name": name, "sub": names.WINDOWS[name], "level": level, "note": note}   # short: a long job line overlaps the scene
 
 
 def scene_counts(v):
@@ -225,15 +251,42 @@ def scene_detectors(v, overall=None):
     `overall` (its aggregate counts) then sets Rapide and Patient together; Déguisement stays grey."""
     info = v.get("v14") if v else None
     dec = (v or {}).get("decisions", {})
-    if info is not None:                                   # upload: the real v14 per-layer level
+    deg_note = None
+    if info is not None:                                   # upload / live with a ready baseline: the real v14 per-layer level
         rap, pat = LEVEL_FROM_WORD[info["level"][names.RAPIDE]], LEVEL_FROM_WORD[info["level"][names.PATIENT]]
         deg = LEVEL_FROM_WORD[info["level"][names.DEGUISEMENT]] if info["qtype_active"] else "grey"
-    elif overall is not None:                              # live log: only the aggregate is kept
+        if not info["qtype_active"]:
+            deg_note = "inactif : type de requête absent"
+    elif overall is not None:                              # old live log: only the aggregate is kept
         rap = pat = _level(overall)
         deg = "grey"
-    else:                                                  # demo / recorded: per-detector v3, v6; no query type
+    else:                                                  # demo / recorded / learning: per-detector v3, v6; no v14 yet
         rap, pat, deg = _level(dec.get("v3", {})), _level(dec.get("v6", {})), "grey"
-    return [_det(names.RAPIDE, rap), _det(names.DEGUISEMENT, deg), _det(names.PATIENT, pat)]
+    return [_det(names.RAPIDE, rap), _det(names.DEGUISEMENT, deg, deg_note), _det(names.PATIENT, pat)]
+
+
+def live_scene(status, label="live"):
+    """(counts, where, detectors) of a live status.json, for the scene. The scene shows the state NOW
+    (decisions whose window ended in the last hour), so it returns to normal once an attack is over; the
+    pages keep the whole 72-hour window. While the 24 h baseline is being learned, and nothing fired, the
+    state is LEARNING ("apprentissage en cours"), never "normal"."""
+    now = status.get("now")
+    if now is None:                                        # a status written by an older scorer: aggregate only
+        counts = status.get("decisions") or {}
+        return counts, f"live log {label}", scene_detectors(None, overall=counts)
+    # the real v14 verdict once the baseline is ready, otherwise the per-detector v3/v6 counts,
+    # so Rapide and Patient are told apart instead of being lit together
+    v = {"v14": now.get("v14"), "decisions": now.get("per_detector") or {}}
+    counts, dets = scene_counts(v), scene_detectors(v)
+    if status.get("learning"):                             # baseline not ready: Patient learns it, Déguisement waits for it
+        for dd in dets:
+            if dd["name"] in (names.PATIENT, names.DEGUISEMENT) and dd["level"] in ("grey", "idle"):
+                dd["level"], dd["note"] = "grey", "apprentissage en cours" if dd["name"] == names.PATIENT else "en attente de la baseline"
+        if not (counts and (counts.get("MALICIOUS") or counts.get("REVIEW"))):
+            counts = {"LEARNING": 1}                       # nothing fired: say "learning", never "normal"
+    if counts is not None and not sum(counts.values()) and status.get("queries"):
+        counts = {"BENIGN": 1}                             # traffic scored, nothing in the last hour: normal now, not "nothing scored"
+    return counts, f"live log {label} · dernière heure", dets
 
 
 def latest():
@@ -251,8 +304,7 @@ def latest():
         label = st.session_state.get("label") or (labels[0] if labels else None)
         f = log.folder(label) / "status.json" if label else None
         if f and f.exists():
-            counts = json.loads(f.read_text(encoding="utf-8"))["decisions"]
-            return counts, f"live log {label}", scene_detectors(None, overall=counts)
+            return live_scene(json.loads(f.read_text(encoding="utf-8")), label)
         return None, "live log", scene_detectors(None)
     v = st.session_state.get("upload") if pick == UPLOAD else demo()
     where = "uploaded file" if pick == UPLOAD else "recorded traffic, not live"
@@ -292,10 +344,20 @@ def monitor_body(v, key):
     with ui.glass(f"gardien-{key}"):
         st.subheader(f"{names.GARDIEN} — le système final", help="v14 = les trois détecteurs réunis. Une seule couche qui alerte suffit. Rien n'est bloqué.")
         if v.get("v14") is not None:
-            gardien_panel(v["v14"])
+            if v.get("v14_window") is not None:          # live: the state NOW, as the scene; the 72 h summary on one line
+                gardien_panel(v["v14"], " · état actuel, dernière heure")
+                w = v["v14_window"]
+                st.caption("Sur toute la fenêtre (72 h) : " + " · ".join(f"{n} {w['level'][n] if w['level'][n] != '—' else 'rien'}" for n in DET_ORDER)
+                           + ". Les incidents de ces 72 h restent listés sur Alerts & Hosts, le plus récent en premier.")
+            else:
+                gardien_panel(v["v14"])
+        elif v.get("learning"):
+            st.info(f"⏳ **apprentissage en cours** — {names.PATIENT} (v6) apprend la normale de ce réseau sur ses "
+                    f"**24 premières heures** ; {names.GARDIEN} au complet (dont {names.DEGUISEMENT}) démarre ensuite. "
+                    f"En attendant, **{names.RAPIDE}** (v3) décide déjà, minute par minute. Ce n'est pas « normal » : c'est l'apprentissage.")
         else:
-            st.caption(f"Ce flux ({'enregistrement' if v['title'] == DEMO else 'journal en direct'}) n'a que l'heure et le nom : "
-                       f"**{names.DEGUISEMENT} est inactif** (pas de type de requête). Les décisions ci-dessous sont les couches "
+            st.caption(f"Ce flux ({'enregistrement' if v['title'] == DEMO else 'journal en direct, sans verdict v14 sur cet ordinateur'}) : "
+                       f"**{names.DEGUISEMENT} est inactif**. Les décisions ci-dessous sont les couches "
                        f"**{names.RAPIDE}** (v3) et **{names.PATIENT}** (v6) de {names.GARDIEN}. Pour voir {names.GARDIEN} au complet, "
                        f"avec {names.DEGUISEMENT}, chargez une capture qui garde le type de requête (page *Upload*), ou voyez les résultats du labo (page Results).")
     numbers(v)
@@ -328,10 +390,11 @@ def page_live():
              "**MALICIOUS**: a detector sees a hidden channel. **REVIEW** (*à vérifier*): unsure, and this is never an alert. **BENIGN**: nothing suspicious was found, which is not proof.",
              f"One decision covers one domain during one minute ({names.RAPIDE}) or one hour ({names.PATIENT}). It is not one query.", "In the chart, tall bars show the hours to look at first.")
     st.info(f"Final system **{names.GARDIEN}** (v14) = **{names.RAPIDE}** (v3) + **{names.PATIENT}** (v6) + the **{names.DEGUISEMENT}** layer (query-type mix). "
-            f"A live log and the demo keep only the **time and the name, not the query type**, so **{names.DEGUISEMENT} is inactive** there: the verdict is "
-            f"{names.GARDIEN} with {names.RAPIDE} and {names.PATIENT} only. A MALICIOUS here is a true v14 MALICIOUS; {names.DEGUISEMENT} can only *add* detections, "
-            f"so a live/demo result is a lower bound. Upload a capture that keeps the query type (CSV with a `qtype` column, or a PCAP) to run **{names.GARDIEN} in full**.  \n"
-            f"*Système final **{names.GARDIEN}** (v14) : la couche {names.DEGUISEMENT} a besoin du type de requête, absent d'un journal en direct — elle **ne peut pas fonctionner là**.*")
+            f"A live log now records the **time, the name and the query type** (A, TXT, …, read from the question section), so {names.GARDIEN} runs **in full** on it "
+            f"once {names.PATIENT} has learned its **24-hour baseline**; until then the scene says *apprentissage en cours* and only {names.RAPIDE} decides. "
+            f"A live log written before this change, and the recorded demo, have no query type: there **{names.DEGUISEMENT} is inactive** (grey) and the verdict uses "
+            f"{names.RAPIDE} and {names.PATIENT} only — a lower bound, since {names.DEGUISEMENT} can only *add* detections.  \n"
+            f"*Le fond montre l'état **actuel** (décisions de la dernière heure) ; les incidents restent listés sur 72 h.*")
     pick, v = source("live")
     if pick == LIVE and v is not None:
         @st.fragment(run_every="20s")
@@ -345,7 +408,7 @@ def page_live():
         monitor_body(v, "still")
     with st.expander("How to collect live DNS names"):
         st.warning("Do not start this while the 48-hour capture runs. The script refuses to start in that case, and it needs the switch -OwnCaptureStopped.")
-        st.write("Only monitor a PC or server that you own or are allowed to monitor. The log holds times and names, no answers and no addresses. It still shows which sites are used: keep it private.")
+        st.write("Only monitor a PC or server that you own or are allowed to monitor. The log holds times, names and query types, no answers and no addresses. It still shows which sites are used: keep it private.")
         st.code(COMMANDS, language="text")
         st.code(SERVER, language="text")
         st.caption("This page does not run these commands. Files rotate in data/live (git-ignored), at most about 100 MB per source. Encrypted DNS in browsers and VPNs is not visible.")
@@ -386,6 +449,8 @@ def incident_fields(i, found):
         style.append("des noms à l'allure encodée, envoyés en rafale (vol rapide)")
     if "v6" in al:
         style.append("un même domaine revu heure après heure (vol lent)")
+    if "qtype" in al:
+        style.append("un mélange de types de requête inhabituel : des données cachées dans des noms ordinaires (déguisement)")
     # Combien: queries and max data volume, both estimates
     parts = []
     if "v3" in ev:
@@ -413,6 +478,8 @@ def incident_why(i):
     if "v6" in ev:
         e = ev["v6"]
         out.append(f"{names.PATIENT} : le domaine a dépassé la limite du réseau ({e['limit']:.0f} noms rares/jour) pendant plusieurs heures de suite.")
+    if "qtype" in al:
+        out.append(f"{names.DEGUISEMENT} : la part des types de requête (A, TXT, NULL…) s'écarte de l'habitude — le signe de données cachées dans des noms d'apparence ordinaire.")
     if len(al) > 1:
         out.append("Deux méthodes différentes sont d'accord : c'est le plus solide.")
     return out[:3]

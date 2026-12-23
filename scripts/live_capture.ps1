@@ -1,6 +1,7 @@
 <#
 Live Monitor: logs the DNS queries of this PC, or of an authorized Windows server you own.
-Time and name only, in data\live\<label> (ignored by git).
+Time, name and DNS query type (A, TXT, ...), read from the question section, in data\live\<label>
+(ignored by git). No addresses, no answers, no payloads. The query type lets the Deguisement layer run.
 
   start -OwnCaptureStopped   run in an ADMINISTRATOR window and leave it open
   stop                       run in any other window
@@ -77,7 +78,7 @@ try {
             if (-not $seen) { Write-Host "The check FAILED: a test query was not seen. Nothing is logged." -ForegroundColor Red; exit 1 }
             Write-Host "The check passed." -ForegroundColor Green
             if ($Action -eq "test") { exit 0 }
-            Write-Host "Logging DNS times and names. Leave this window open. To end: live_capture.ps1 stop"
+            Write-Host "Logging DNS times, names and query type. Leave this window open. To end: live_capture.ps1 stop"
             $first = $false
         } elseif (Test-Path $pcap) {
             $n = & $python -I $run src.live.collect add $pcap $Label

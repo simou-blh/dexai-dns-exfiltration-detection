@@ -1,0 +1,246 @@
+[
+ {
+  "checkpoint": "learning",
+  "expected": "LEARNING",
+  "scene_state": "LEARNING",
+  "red_path_through": [],
+  "badge": "⏳ APPRENTISSAGE EN COURS · baseline en cours · Rapide décide déjà · live log rehearsal · dernière heure",
+  "levels": {
+   "Rapide": "idle",
+   "Déguisement": "grey",
+   "Patient": "grey"
+  },
+  "overlaps": [],
+  "window_line": "",
+  "expanders": [
+   "keyboard_arrow_right\n\nHow to read this"
+  ],
+  "first_card": ""
+ },
+ {
+  "checkpoint": "normal",
+  "expected": "SAFE",
+  "scene_state": "SAFE",
+  "red_path_through": [],
+  "badge": "● NORMAL · no alert · live log rehearsal · dernière heure",
+  "levels": {
+   "Rapide": "idle",
+   "Déguisement": "idle",
+   "Patient": "idle"
+  },
+  "overlaps": [],
+  "window_line": "Sur toute la fenêtre (72 h) : Rapide rien · Déguisement rien · Patient rien. Les incidents de ces 72 h restent listés sur Alerts & Hosts, le plus récent en premier.",
+  "expanders": [
+   "keyboard_arrow_right\n\nHow to read this"
+  ],
+  "first_card": ""
+ },
+ {
+  "checkpoint": "rapide",
+  "expected": "ATTACK",
+  "scene_state": "ATTACK",
+  "red_path_through": [
+   "Rapide"
+  ],
+  "badge": "▲ ATTAQUE DÉTECTÉE · alert raised, nothing blocked · live log rehearsal · dernière heure",
+  "levels": {
+   "Rapide": "red",
+   "Déguisement": "idle",
+   "Patient": "amber"
+  },
+  "overlaps": [],
+  "window_line": "Sur toute la fenêtre (72 h) : Rapide alerte · Déguisement rien · Patient doute. Les incidents de ces 72 h restent listés sur Alerts & Hosts, le plus récent en premier.",
+  "expanders": [
+   "keyboard_arrow_right\n\nHow to read this",
+   "keyboard_arrow_down\n\n1. ▲ rehearsal · c2.test",
+   "keyboard_arrow_right\n\nDétails techniques (v3 / v6, SHAP, exemples de règles)"
+  ],
+  "first_card": "keyboard_arrow_down\n\n1. ▲ rehearsal · c2.test\n\nQuand\nheure 26.0 → 26.1\ndurée 5 min · depuis le début de l'enregistrement\nQuel PC\nrehearsal\nseul PC concerné\nVers où\nc2.test\nrésolveur : inconnu (non capturé)\nComment\ndes noms à l'allure encodée, envoyés en rafale (vol rapide)\nCombien\n≈ 100 requêtes\nestimation\nPourquoi\nDétecté par : Rapide\n\nPourquoi — Rapide : les noms ressemblent plus à un tunnel que 99.9 % du trafic normal, et le volume aussi.\n\nQue faire (texte seulement, rien n'est bloqué automatiquement) :\n\nRegarder le journal DNS de rehearsal entre l'heure 26.0 et 26.1, et confirmer les noms envoyés à c2.test.\nTrouver le programme sur rehearsal qui demande c2.test, et interroger la personne qui utilise la machine.\nVérifier qui gère c2.test : un réseau de contenu ou un produit de sécurité utilise aussi beaucoup de noms nouveaux.\n\n◆ 1 décision(s) à vérifier à proximité (REVIEW) — ce n'est"
+ },
+ {
+  "checkpoint": "after-rapide",
+  "expected": "SAFE",
+  "scene_state": "SAFE",
+  "red_path_through": [],
+  "badge": "● NORMAL · no alert · live log rehearsal · dernière heure",
+  "levels": {
+   "Rapide": "idle",
+   "Déguisement": "idle",
+   "Patient": "idle"
+  },
+  "overlaps": [],
+  "window_line": "Sur toute la fenêtre (72 h) : Rapide alerte · Déguisement rien · Patient doute. Les incidents de ces 72 h restent listés sur Alerts & Hosts, le plus récent en premier.",
+  "expanders": [
+   "keyboard_arrow_right\n\nHow to read this",
+   "keyboard_arrow_down\n\n1. ▲ rehearsal · c2.test",
+   "keyboard_arrow_right\n\nDétails techniques (v3 / v6, SHAP, exemples de règles)"
+  ],
+  "first_card": "keyboard_arrow_down\n\n1. ▲ rehearsal · c2.test\n\nQuand\nheure 26.0 → 26.1\ndurée 5 min · depuis le début de l'enregistrement\nQuel PC\nrehearsal\nseul PC concerné\nVers où\nc2.test\nrésolveur : inconnu (non capturé)\nComment\ndes noms à l'allure encodée, envoyés en rafale (vol rapide)\nCombien\n≈ 100 requêtes\nestimation\nPourquoi\nDétecté par : Rapide\n\nPourquoi — Rapide : les noms ressemblent plus à un tunnel que 99.9 % du trafic normal, et le volume aussi.\n\nQue faire (texte seulement, rien n'est bloqué automatiquement) :\n\nRegarder le journal DNS de rehearsal entre l'heure 26.0 et 26.1, et confirmer les noms envoyés à c2.test.\nTrouver le programme sur rehearsal qui demande c2.test, et interroger la personne qui utilise la machine.\nVérifier qui gère c2.test : un réseau de contenu ou un produit de sécurité utilise aussi beaucoup de noms nouveaux.\n\n◆ 1 décision(s) à vérifier à proximité (REVIEW) — ce n'est"
+ },
+ {
+  "checkpoint": "deguisement",
+  "expected": "ATTACK",
+  "scene_state": "ATTACK",
+  "red_path_through": [
+   "Déguisement"
+  ],
+  "badge": "▲ ATTAQUE DÉTECTÉE · alert raised, nothing blocked · live log rehearsal · dernière heure",
+  "levels": {
+   "Rapide": "idle",
+   "Déguisement": "red",
+   "Patient": "idle"
+  },
+  "overlaps": [],
+  "window_line": "Sur toute la fenêtre (72 h) : Rapide alerte · Déguisement alerte · Patient doute. Les incidents de ces 72 h restent listés sur Alerts & Hosts, le plus récent en premier.",
+  "expanders": [
+   "keyboard_arrow_right\n\nHow to read this",
+   "keyboard_arrow_down\n\n1. ▲ rehearsal · words.test",
+   "keyboard_arrow_right\n\nDétails techniques (v3 / v6, SHAP, exemples de règles)",
+   "keyboard_arrow_right\n\n2. ▲ rehearsal · c2.test",
+   ""
+  ],
+  "first_card": "keyboard_arrow_down\n\n1. ▲ rehearsal · words.test\n\nQuand\nheure 29.0 → 30.0\ndurée 1.0 h · depuis le début de l'enregistrement\nQuel PC\nrehearsal\nseul PC concerné\nVers où\nwords.test\nrésolveur : inconnu (non capturé)\nComment\nun mélange de types de requête inhabituel : des données cachées dans des noms ordinaires (déguisement)\nCombien\nestimation indisponible\nPourquoi\nDétecté par : Déguisement\n\nPourquoi — Déguisement : la part des types de requête (A, TXT, NULL…) s'écarte de l'habitude — le signe de données cachées dans des noms d'apparence ordinaire.\n\nQue faire (texte seulement, rien n'est bloqué automatiquement) :\n\nRegarder le journal DNS de rehearsal entre l'heure 29.0 et 30.0, et confirmer les noms envoyés à words.test.\nTrouver le programme sur rehearsal qui demande words.test, et interroger la personne qui utilise la machine.\nVérifier qui gère words.test : un réseau de contenu ou un produi"
+ },
+ {
+  "checkpoint": "after-deguisement",
+  "expected": "SAFE",
+  "scene_state": "SAFE",
+  "red_path_through": [],
+  "badge": "● NORMAL · no alert · live log rehearsal · dernière heure",
+  "levels": {
+   "Rapide": "idle",
+   "Déguisement": "idle",
+   "Patient": "idle"
+  },
+  "overlaps": [],
+  "window_line": "Sur toute la fenêtre (72 h) : Rapide alerte · Déguisement alerte · Patient doute. Les incidents de ces 72 h restent listés sur Alerts & Hosts, le plus récent en premier.",
+  "expanders": [
+   "keyboard_arrow_right\n\nHow to read this",
+   "keyboard_arrow_down\n\n1. ▲ rehearsal · words.test",
+   "keyboard_arrow_right\n\nDétails techniques (v3 / v6, SHAP, exemples de règles)",
+   "keyboard_arrow_right\n\n2. ▲ rehearsal · c2.test",
+   ""
+  ],
+  "first_card": "keyboard_arrow_down\n\n1. ▲ rehearsal · words.test\n\nQuand\nheure 29.0 → 30.0\ndurée 1.0 h · depuis le début de l'enregistrement\nQuel PC\nrehearsal\nseul PC concerné\nVers où\nwords.test\nrésolveur : inconnu (non capturé)\nComment\nun mélange de types de requête inhabituel : des données cachées dans des noms ordinaires (déguisement)\nCombien\nestimation indisponible\nPourquoi\nDétecté par : Déguisement\n\nPourquoi — Déguisement : la part des types de requête (A, TXT, NULL…) s'écarte de l'habitude — le signe de données cachées dans des noms d'apparence ordinaire.\n\nQue faire (texte seulement, rien n'est bloqué automatiquement) :\n\nRegarder le journal DNS de rehearsal entre l'heure 29.0 et 30.0, et confirmer les noms envoyés à words.test.\nTrouver le programme sur rehearsal qui demande words.test, et interroger la personne qui utilise la machine.\nVérifier qui gère words.test : un réseau de contenu ou un produi"
+ },
+ {
+  "checkpoint": "patient-review",
+  "expected": "REVIEW",
+  "scene_state": "REVIEW",
+  "red_path_through": [],
+  "badge": "◆ À VÉRIFIER · unsure, not an alert · live log rehearsal · dernière heure",
+  "levels": {
+   "Rapide": "idle",
+   "Déguisement": "idle",
+   "Patient": "amber"
+  },
+  "overlaps": [],
+  "window_line": "Sur toute la fenêtre (72 h) : Rapide alerte · Déguisement alerte · Patient doute. Les incidents de ces 72 h restent listés sur Alerts & Hosts, le plus récent en premier.",
+  "expanders": [
+   "keyboard_arrow_right\n\nHow to read this",
+   "keyboard_arrow_down\n\n1. ▲ rehearsal · words.test",
+   "keyboard_arrow_right\n\nDétails techniques (v3 / v6, SHAP, exemples de règles)",
+   "keyboard_arrow_right\n\n2. ▲ rehearsal · c2.test",
+   ""
+  ],
+  "first_card": "keyboard_arrow_down\n\n1. ▲ rehearsal · words.test\n\nQuand\nheure 29.0 → 30.0\ndurée 1.0 h · depuis le début de l'enregistrement\nQuel PC\nrehearsal\nseul PC concerné\nVers où\nwords.test\nrésolveur : inconnu (non capturé)\nComment\nun mélange de types de requête inhabituel : des données cachées dans des noms ordinaires (déguisement)\nCombien\nestimation indisponible\nPourquoi\nDétecté par : Déguisement\n\nPourquoi — Déguisement : la part des types de requête (A, TXT, NULL…) s'écarte de l'habitude — le signe de données cachées dans des noms d'apparence ordinaire.\n\nQue faire (texte seulement, rien n'est bloqué automatiquement) :\n\nRegarder le journal DNS de rehearsal entre l'heure 29.0 et 30.0, et confirmer les noms envoyés à words.test.\nTrouver le programme sur rehearsal qui demande words.test, et interroger la personne qui utilise la machine.\nVérifier qui gère words.test : un réseau de contenu ou un produi"
+ },
+ {
+  "checkpoint": "patient",
+  "expected": "ATTACK",
+  "scene_state": "ATTACK",
+  "red_path_through": [
+   "Patient"
+  ],
+  "badge": "▲ ATTAQUE DÉTECTÉE · alert raised, nothing blocked · live log rehearsal · dernière heure",
+  "levels": {
+   "Rapide": "idle",
+   "Déguisement": "idle",
+   "Patient": "red"
+  },
+  "overlaps": [],
+  "window_line": "Sur toute la fenêtre (72 h) : Rapide alerte · Déguisement alerte · Patient alerte. Les incidents de ces 72 h restent listés sur Alerts & Hosts, le plus récent en premier.",
+  "expanders": [
+   "keyboard_arrow_right\n\nHow to read this",
+   "keyboard_arrow_down\n\n1. ▲ rehearsal · slow.test",
+   "keyboard_arrow_right\n\nDétails techniques (v3 / v6, SHAP, exemples de règles)",
+   "keyboard_arrow_right\n\n2. ▲ rehearsal · words.test",
+   "",
+   "keyboard_arrow_right\n\n3. ▲ rehearsal · c2.test"
+  ],
+  "first_card": "keyboard_arrow_down\n\n1. ▲ rehearsal · slow.test\n\nQuand\nheure 37.0 → 38.0\ndurée 1.0 h · depuis le début de l'enregistrement\nQuel PC\nrehearsal\nseul PC concerné\nVers où\nslow.test\nrésolveur : inconnu (non capturé)\nComment\nun même domaine revu heure après heure (vol lent)\nCombien\n≈ 155 octets/jour\nestimation\nPourquoi\nDétecté par : Patient\n\nPourquoi — Patient : le domaine a dépassé la limite du réseau (20 noms rares/jour) pendant plusieurs heures de suite.\n\nQue faire (texte seulement, rien n'est bloqué automatiquement) :\n\nRegarder le journal DNS de rehearsal entre l'heure 37.0 et 38.0, et confirmer les noms envoyés à slow.test.\nTrouver le programme sur rehearsal qui demande slow.test, et interroger la personne qui utilise la machine.\nVérifier qui gère slow.test : un réseau de contenu ou un produit de sécurité utilise aussi beaucoup de noms nouveaux.\n\n◆ 1 décision(s) à vérifier à proximité (REV"
+ },
+ {
+  "checkpoint": "after-patient",
+  "expected": "SAFE",
+  "scene_state": "SAFE",
+  "red_path_through": [],
+  "badge": "● NORMAL · no alert · live log rehearsal · dernière heure",
+  "levels": {
+   "Rapide": "idle",
+   "Déguisement": "idle",
+   "Patient": "idle"
+  },
+  "overlaps": [],
+  "window_line": "Sur toute la fenêtre (72 h) : Rapide alerte · Déguisement alerte · Patient alerte. Les incidents de ces 72 h restent listés sur Alerts & Hosts, le plus récent en premier.",
+  "expanders": [
+   "keyboard_arrow_right\n\nHow to read this",
+   "keyboard_arrow_down\n\n1. ▲ rehearsal · slow.test",
+   "keyboard_arrow_right\n\nDétails techniques (v3 / v6, SHAP, exemples de règles)",
+   "keyboard_arrow_right\n\n2. ▲ rehearsal · words.test",
+   "",
+   "keyboard_arrow_right\n\n3. ▲ rehearsal · c2.test"
+  ],
+  "first_card": "keyboard_arrow_down\n\n1. ▲ rehearsal · slow.test\n\nQuand\nheure 37.0 → 41.0\ndurée 4.0 h · depuis le début de l'enregistrement\nQuel PC\nrehearsal\nseul PC concerné\nVers où\nslow.test\nrésolveur : inconnu (non capturé)\nComment\nun même domaine revu heure après heure (vol lent)\nCombien\n≈ 233 octets/jour\nestimation\nPourquoi\nDétecté par : Patient\n\nPourquoi — Patient : le domaine a dépassé la limite du réseau (20 noms rares/jour) pendant plusieurs heures de suite.\n\nQue faire (texte seulement, rien n'est bloqué automatiquement) :\n\nRegarder le journal DNS de rehearsal entre l'heure 37.0 et 41.0, et confirmer les noms envoyés à slow.test.\nTrouver le programme sur rehearsal qui demande slow.test, et interroger la personne qui utilise la machine.\nVérifier qui gère slow.test : un réseau de contenu ou un produit de sécurité utilise aussi beaucoup de noms nouveaux.\n\n◆ 1 décision(s) à vérifier à proximité (REV"
+ },
+ {
+  "checkpoint": "all",
+  "expected": "ATTACK",
+  "scene_state": "ATTACK",
+  "red_path_through": [
+   "Rapide",
+   "Déguisement",
+   "Patient"
+  ],
+  "badge": "▲ ATTAQUE DÉTECTÉE · alert raised, nothing blocked · live log rehearsal · dernière heure",
+  "levels": {
+   "Rapide": "red",
+   "Déguisement": "red",
+   "Patient": "red"
+  },
+  "overlaps": [],
+  "window_line": "Sur toute la fenêtre (72 h) : Rapide alerte · Déguisement alerte · Patient alerte. Les incidents de ces 72 h restent listés sur Alerts & Hosts, le plus récent en premier.",
+  "expanders": [
+   "keyboard_arrow_right\n\nHow to read this",
+   "keyboard_arrow_down\n\n1. ▲ rehearsal · slow.test",
+   "keyboard_arrow_right\n\nDétails techniques (v3 / v6, SHAP, exemples de règles)",
+   "keyboard_arrow_right\n\n2. ▲ rehearsal · words.test",
+   "",
+   "keyboard_arrow_right\n\n3. ▲ rehearsal · c2.test"
+  ],
+  "first_card": "keyboard_arrow_down\n\n1. ▲ rehearsal · slow.test\n\nQuand\nheure 37.0 → 51.0\ndurée 14.0 h · depuis le début de l'enregistrement\nQuel PC\nrehearsal\nseul PC concerné\nVers où\nslow.test\nrésolveur : inconnu (non capturé)\nComment\nun même domaine revu heure après heure (vol lent)\nCombien\n≈ 414 octets/jour\nestimation\nPourquoi\nDétecté par : Patient\n\nPourquoi — Patient : le domaine a dépassé la limite du réseau (20 noms rares/jour) pendant plusieurs heures de suite.\n\nQue faire (texte seulement, rien n'est bloqué automatiquement) :\n\nRegarder le journal DNS de rehearsal entre l'heure 37.0 et 51.0, et confirmer les noms envoyés à slow.test.\nTrouver le programme sur rehearsal qui demande slow.test, et interroger la personne qui utilise la machine.\nVérifier qui gère slow.test : un réseau de contenu ou un produit de sécurité utilise aussi beaucoup de noms nouveaux.\n\n◆ 4 décision(s) à vérifier à proximité (RE"
+ },
+ {
+  "checkpoint": "after-all",
+  "expected": "SAFE",
+  "scene_state": "SAFE",
+  "red_path_through": [],
+  "badge": "● NORMAL · no alert · live log rehearsal · dernière heure",
+  "levels": {
+   "Rapide": "idle",
+   "Déguisement": "idle",
+   "Patient": "idle"
+  },
+  "overlaps": [],
+  "window_line": "Sur toute la fenêtre (72 h) : Rapide alerte · Déguisement alerte · Patient alerte. Les incidents de ces 72 h restent listés sur Alerts & Hosts, le plus récent en premier.",
+  "expanders": [
+   "keyboard_arrow_right\n\nHow to read this",
+   "keyboard_arrow_down\n\n1. ▲ rehearsal · slow.test",
+   "keyboard_arrow_right\n\nDétails techniques (v3 / v6, SHAP, exemples de règles)",
+   "keyboard_arrow_right\n\n2. ▲ rehearsal · words.test",
+   "",
+   "keyboard_arrow_right\n\n3. ▲ rehearsal · c2.test"
+  ],
+  "first_card": "keyboard_arrow_down\n\n1. ▲ rehearsal · slow.test\n\nQuand\nheure 37.0 → 53.0\ndurée 16.0 h · depuis le début de l'enregistrement\nQuel PC\nrehearsal\nseul PC concerné\nVers où\nslow.test\nrésolveur : inconnu (non capturé)\nComment\nun même domaine revu heure après heure (vol lent)\nCombien\n≈ 465 octets/jour\nestimation\nPourquoi\nDétecté par : Patient\n\nPourquoi — Patient : le domaine a dépassé la limite du réseau (20 noms rares/jour) pendant plusieurs heures de suite.\n\nQue faire (texte seulement, rien n'est bloqué automatiquement) :\n\nRegarder le journal DNS de rehearsal entre l'heure 37.0 et 53.0, et confirmer les noms envoyés à slow.test.\nTrouver le programme sur rehearsal qui demande slow.test, et interroger la personne qui utilise la machine.\nVérifier qui gère slow.test : un réseau de contenu ou un produit de sécurité utilise aussi beaucoup de noms nouveaux.\n\n◆ 4 décision(s) à vérifier à proximité (RE"
+ }
+]

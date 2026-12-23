@@ -1,18 +1,21 @@
-"""The standalone background illustration (docs/prize/dexai_background.html) must stay in step with the
-dashboard scene it is generated from, and must be truly self-contained (works offline, no network)."""
+"""The standalone background illustration (docs/prize/dexai_background.html) is FROZEN as exported in commit
+3665144 (the owner asked to leave it as it is), and must be truly self-contained (works offline, no network).
+The live dashboard scene (assets/network_bg.js) has moved on since: one red path now crosses every fired
+detector and a grey detector says why it is grey. Re-exporting would change the illustration, so the file
+is pinned by its hash instead of being compared with a fresh export."""
+import hashlib
 from pathlib import Path
-
-from dashboard import export_background as ex
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "docs" / "prize" / "dexai_background.html"
+FROZEN_SHA256 = "bfb0a041604624de2fb5dde25e5cd1b39544a4eaa6004f9e7cf9d16ee4b8497a"
 
 
-def test_committed_html_matches_the_exporter():
-    """If this fails, run `python -m dashboard.export_background` and commit the result."""
-    assert HTML.exists(), "docs/prize/dexai_background.html is missing; run the exporter"
-    assert HTML.read_text(encoding="utf-8") == ex.build_html(), \
-        "dexai_background.html is stale; re-run `python -m dashboard.export_background`"
+def test_the_standalone_html_is_left_as_it_is():
+    """If this fails the illustration changed. It is frozen on purpose: restore it from git, or, only if a
+    new illustration is wanted, run `python -m dashboard.export_background` and update FROZEN_SHA256."""
+    assert HTML.exists(), "docs/prize/dexai_background.html is missing"
+    assert hashlib.sha256(HTML.read_bytes()).hexdigest() == FROZEN_SHA256
 
 
 def test_it_is_self_contained_and_offline():

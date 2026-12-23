@@ -11,9 +11,10 @@ from pathlib import Path
 from src.live import log, reader
 
 
-def add(capture, label, root=log.LIVE):
+def add(capture, label, root=None):
     d = reader.read_pcap(Path(capture).read_bytes())
-    log.append(list(zip(d["ts"], d["name"])), log.folder(label, root))
+    qt = d["qtype"] if "qtype" in d.columns else [""] * len(d)   # the query type read from the question section
+    log.append(list(zip(d["ts"], d["name"], qt)), log.folder(label, root))
     return len(d)
 
 

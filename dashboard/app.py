@@ -14,6 +14,13 @@ if str(ROOT) not in sys.path:
 import streamlit as st
 
 from dashboard import background, home, monitor, simulate, study, ui
+from src.live import log
+
+# `streamlit run dashboard/app.py -- --live-root <folder>`: read the live logs from a throw-away folder
+# (a rehearsal, src.live.rehearse) instead of data/live
+REHEARSAL = sys.argv[sys.argv.index("--live-root") + 1] if "--live-root" in sys.argv[:-1] else None
+if REHEARSAL:
+    log.use_root(REHEARSAL)
 
 PAGES = {"Overview": home.page_overview, "Live Monitor": monitor.page_live, "Alerts & Hosts": monitor.page_alerts, "Simulation": simulate.page_simulation,
          "Explainability": study.page_explainability, "Reliability": study.page_reliability, "Results": study.page_results, "About": home.page_about}
@@ -29,6 +36,8 @@ def main():
         st.divider()
         background.switch()
         st.caption("Dry-run only. Nothing is blocked. Models v3, v5 and v6 are frozen.")
+        if REHEARSAL:
+            st.warning("Live logs read from a REHEARSAL folder (synthetic .test traffic), not data/live.")
     slot = background.place()
     PAGES[choice]()
     background.mount(slot)

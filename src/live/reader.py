@@ -23,8 +23,8 @@ def qtype_str(n):
 
 
 def clean(d):
-    """Sorted events with usable names. A `qtype` column is kept when the input has one (uploads, PCAP);
-    the live log has only time and name, so it stays absent there and the query-type layer is inactive."""
+    """Sorted events with usable names. A `qtype` column is kept when the input has one (uploads, PCAP, and
+    the live log since it records the query type); an old live log has it empty, and the query-type layer is then inactive."""
     d = d.assign(name=pd.Series([normalise(str(n)) for n in d["name"]], index=d.index, dtype=object))
     d = d[d["name"].notna() & (d["name"] != "") & d["ts"].notna()]
     if len(d) > MOST:

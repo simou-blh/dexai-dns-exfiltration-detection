@@ -75,26 +75,31 @@ def score(ev, det, fv14, which="main"):
         names.PATIENT: [LEVEL_WORD[v] for v in L[:, COLS[names.PATIENT]]],
         "decision": decision,
     })
-    counts = pd.Series(decision).value_counts().to_dict()
+    return out, info_of(out, active)
+
+
+def info_of(units, active):
+    """The verdict summary of some units (all of them, or only the recent ones): which layers are active,
+    the decision counts, each detector's highest level as a word, and which detector reached an alert."""
+    counts = units["decision"].value_counts().to_dict() if len(units) else {}
 
     def top(layer):
-        col = L[:, COLS[layer]]
-        return v8core.ALERT if (col == v8core.ALERT).any() else v8core.WEAK if (col == v8core.WEAK).any() else v8core.NO
+        col = units[layer] if len(units) else pd.Series([], dtype=str)
+        return "alerte" if (col == "alerte").any() else "doute" if (col == "doute").any() else "—"
 
     tops = {n: top(n) for n in (names.RAPIDE, names.DEGUISEMENT, names.PATIENT)}
-    info = {
+    return {
         "qtype_active": active,
-        "units": len(out),
+        "units": len(units),
         "MALICIOUS": int(counts.get(v8core.MALICIOUS, 0)),
         "REVIEW": int(counts.get(v8core.REVIEW, 0)),
         "BENIGN": int(counts.get(v8core.BENIGN, 0)),
-        "decision": v8core.MALICIOUS if counts.get(v8core.MALICIOUS, 0) else v8core.REVIEW if counts.get(v8core.REVIEW, 0) else v8core.BENIGN if len(out) else None,
-        # per detector: its highest level in this traffic, as a word (Déguisement is NO when inactive)
-        "level": {n: LEVEL_WORD[t] for n, t in tops.items()},
+        "decision": v8core.MALICIOUS if counts.get(v8core.MALICIOUS, 0) else v8core.REVIEW if counts.get(v8core.REVIEW, 0) else v8core.BENIGN if len(units) else None,
+        # per detector: its highest level in these units, as a word (Déguisement is NO when inactive)
+        "level": tops,
         # which detector reached ALERT (MALICIOUS) on at least one unit, by user-facing name
-        "fired": {n: bool(t == v8core.ALERT) for n, t in tops.items()},
+        "fired": {n: t == "alerte" for n, t in tops.items()},
     }
-    return out, info
 
 
 def state(info):

@@ -165,3 +165,8 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 ## Detector v10 (2026-12-20)
 - Amendment for the own-traffic and the lab test, error analysis, plan, code, feature checks, selection, outer test and raw results, each committed in this order.
 - v10 fails on false positives (GraphTunnel 3.63%) and on ozymandns (76%), and is not adopted. Its final layer never alerts. It is frozen for one score in each blind test, for information. v3, v5 to v9, their protocols and the capture are unchanged.
+
+## Live path follows each attack type (2026-12-23)
+- The live log records the DNS query type from the question section (no address, answer or payload); old two-column logs still read, with Déguisement grey. The live scorer runs the frozen v14 once the 24 h baseline is complete and stores the state of the last hour for the scene.
+- The scene now says "apprentissage en cours" during the baseline, tells Rapide, Déguisement and Patient apart, draws one red path through every detector that fired, and returns to normal once an attack is over. Déguisement incidents appear on Alerts & Hosts. The scorer retries when Windows holds status.json open.
+- `src.live.rehearse` replays synthetic `.test` traffic through the real live path into a throw-away folder; an end-to-end test pins its result. Detectors unchanged (frozen); the standalone background HTML is unchanged and pinned by its hash.

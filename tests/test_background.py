@@ -99,7 +99,9 @@ def test_the_scene_tells_the_dry_run_story():
     drawn = JS.split('"')[1::2]
     # PCs -> ordinary firewall (lets DNS through, never blocks) -> Gardien DEXAI frame with three detectors -> Internet or attacker
     assert {"Gardien DEXAI", "pare-feu du réseau", "laisse passer le DNS · ne bloque pas", "Internet", "attaquant",
-            "PC infecté", "▲ alerte", "◆ à vérifier", "inactif : type de requête absent"} <= set(drawn)
+            "PC infecté", "▲ alerte", "◆ à vérifier", "inactif"} <= set(drawn)
+    # why a detector is grey comes from the real data (no query type, or a baseline still being learned)
+    assert "d.note ||" in JS and "inactif : type de requête absent" in (ROOT / "dashboard" / "monitor.py").read_text(encoding="utf-8")
     assert "firewall" in JS and "blocks nothing" not in JS        # the firewall is the ordinary network firewall, separate from DEXAI; nothing claims to block
     assert "Under attack" not in JS and "keydown" not in JS       # the badge is a part of the page, and the scene has no controls
     used = set(re.findall(r"\bcol\.(\w+)", JS))

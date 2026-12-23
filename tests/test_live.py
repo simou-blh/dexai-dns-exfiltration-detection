@@ -82,12 +82,12 @@ def test_pcap_and_pcapng_give_the_same_queries():
     assert reader.pseudonyms(["9.9.9.9", "1.1.1.1", "9.9.9.9"]) == {"9.9.9.9": "client-001", "1.1.1.1": "client-002"}
 
 
-def test_log_rotates_and_holds_times_and_names_only(tmp_path):
+def test_log_rotates_and_holds_times_names_and_types_only(tmp_path):
     d, t = log.folder("pc", tmp_path), datetime(2026, 1, 1, tzinfo=timezone.utc)
     for i in range(6):
         log.append([(i, f"n{i}.com")] * 5, d, t + timedelta(seconds=i), max_bytes=60, max_files=3)
     f = log.files(d)
-    assert len(f) == 3 and f[0].read_text().splitlines()[0] == "ts,name"
+    assert len(f) == 3 and f[0].read_text().splitlines()[0] == "ts,name,qtype"
     assert log.read(d)["name"].tolist() == ["n3.com", "n4.com", "n5.com"] and log.labels(tmp_path) == ["pc"]
     for bad in ("../x", "A b", ""):
         with pytest.raises(ValueError):
@@ -203,3 +203,39 @@ def test_live_folder_is_ignored_and_the_script_protects_the_own_capture():
         c = "$e=$null;[void][Management.Automation.Language.Parser]::ParseFile($args[0],[ref]$null,[ref]$e);$e.Count"
         r = subprocess.run([ps, "-NoProfile", "-Command", f"& {{{c}}} '{ROOT / 'scripts' / 'live_capture.ps1'}'"], capture_output=True, text=True)
         assert r.stdout.strip() == "0", r.stdout + r.stderr
+
+
+def question(name, qtype, src="10.0.0.9"):
+    """One Ethernet frame holding one DNS question of the given numeric type (1 A, 16 TXT, 28 AAAA, 10 NULL)."""
+    q = dpkt.dns.DNS(id=1, qd=[dpkt.dns.DNS.Q(name=name, type=qtype, cls=1)])
+    u = dpkt.udp.UDP(sport=5353, dport=53, data=bytes(q))
+    u.ulen = len(u)
+    p = dpkt.ip.IP(src=bytes(map(int, src.split("."))), dst=bytes([10, 0, 0, 1]), p=dpkt.ip.IP_PROTO_UDP, data=u)
+    p.len = len(p)
+    return bytes(dpkt.ethernet.Ethernet(dst=b"\x00" * 6, src=b"\x00" * 6, type=dpkt.ethernet.ETH_TYPE_IP, data=p))
+
+
+def test_the_live_log_records_the_query_type_from_the_question_section(tmp_path):
+    """Generated packets only. The type is read from the question; the address, any answer and any payload are not kept."""
+    want = [("a.words.test", 16, "TXT"), ("b.words.test", 28, "AAAA"), ("c.words.test", 10, "NULL"), ("d.words.test", 1, "A")]
+    c = tmp_path / "q.pcap"
+    c.write_bytes(classic([(100.0 + i, question(n, t)) for i, (n, t, _) in enumerate(want)]))
+    assert reader.read(c.name, c.read_bytes())["qtype"].tolist() == [w for *_, w in want]
+    assert collect.add(c, "pc", tmp_path) == 4
+    f = log.files(tmp_path / "pc")
+    text = f[0].read_text(encoding="utf-8")
+    assert text.splitlines()[0] == "ts,name,qtype" and "10.0.0" not in text
+    assert log.read(tmp_path / "pc")[["name", "qtype"]].values.tolist() == [[n, w] for n, _, w in want]
+
+
+def test_an_old_log_without_query_type_keeps_working(tmp_path):
+    from dashboard import verdict
+    d = log.folder("old", tmp_path)
+    d.mkdir()
+    (d / "queries_20260101T000000000000.csv").write_text("ts,name\n1.0,a.test\n2.0,b.test\n", encoding="utf-8")
+    old = log.read(d)
+    assert old["qtype"].tolist() == ["", ""] and not verdict.has_qtype(old)          # Déguisement stays grey
+    log.append([(3.0, "c.test", "TXT")], d, datetime(2026, 1, 2, tzinfo=timezone.utc))
+    assert len(log.files(d)) == 2                                                    # a new file: never two schemas in one
+    both = log.read(d)
+    assert both["qtype"].tolist() == ["", "", "TXT"] and verdict.has_qtype(both)

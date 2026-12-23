@@ -61,7 +61,7 @@ def page_about():
                     "protocols and expectations written before each test, and failures reported like successes. This dashboard is only a window on it.\n\n"
                     "It is a research prototype, not a product. It does not replace a security team.")
         st.subheader("Privacy")
-        st.markdown("- The Live Monitor keeps times and names only. No answer, no payload.\n- Addresses group queries and are never a feature.\n"
+        st.markdown("- The Live Monitor keeps times, names and query types only. No answer, no address, no payload.\n- Addresses group queries and are never a feature.\n"
                     "- Uploaded files stay in memory.\n- Captures and logs are git-ignored and never shared.\n- The dashboard listens on this computer only and sends no usage statistics.")
     with b, ui.glass("data"):
         st.subheader("Data")

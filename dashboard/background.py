@@ -18,8 +18,8 @@ import streamlit as st
 
 from dashboard import monitor, names, ui
 
-TITLES = {"ATTACK": "▲ ATTAQUE DÉTECTÉE", "REVIEW": "◆ À VÉRIFIER", "SAFE": "● NORMAL", "NONE": "○ AUCUNE DÉCISION"}
-VERDICT = {"ATTACK": "attaque détectée", "REVIEW": "à vérifier", "SAFE": "normal", "NONE": "rien scoré"}
+TITLES = {"ATTACK": "▲ ATTAQUE DÉTECTÉE", "REVIEW": "◆ À VÉRIFIER", "SAFE": "● NORMAL", "LEARNING": "⏳ APPRENTISSAGE EN COURS", "NONE": "○ AUCUNE DÉCISION"}
+VERDICT = {"ATTACK": "attaque détectée", "REVIEW": "à vérifier", "SAFE": "normal", "LEARNING": "apprentissage en cours", "NONE": "rien scoré"}
 DEMO = {"Safe": "SAFE", "Attack": "ATTACK", "Review": "REVIEW"}
 # which detectors a DEMO view lights: a presentation only, and the demo has no query type, so Déguisement is inactive (grey)
 DEMO_LEVEL = {"SAFE": "idle", "ATTACK": "red", "REVIEW": "amber"}
@@ -35,6 +35,8 @@ _panel = st.components.v2.component("dexai_scene_panel", html="<span hidden></sp
 def state_of(counts):
     """counts: {decision: number} of the traffic shown, or None."""
     counts = counts or {}
+    if counts.get("LEARNING"):
+        return "LEARNING"                                  # baseline not complete: not normal, still learning
     if counts.get("MALICIOUS", 0):
         return "ATTACK"
     if counts.get("REVIEW", 0):
@@ -55,9 +57,9 @@ def current():
 def demo_detectors(state):
     """The three detectors for a DEMO view. Déguisement stays grey: the demo has no query type."""
     lvl = DEMO_LEVEL[state]
-    return [{"name": names.RAPIDE, "sub": names.SUBTITLES[names.RAPIDE], "level": lvl},
-            {"name": names.DEGUISEMENT, "sub": names.SUBTITLES[names.DEGUISEMENT], "level": "grey"},
-            {"name": names.PATIENT, "sub": names.SUBTITLES[names.PATIENT], "level": lvl}]
+    return [{"name": names.RAPIDE, "sub": names.WINDOWS[names.RAPIDE], "level": lvl},
+            {"name": names.DEGUISEMENT, "sub": names.WINDOWS[names.DEGUISEMENT], "level": "grey"},
+            {"name": names.PATIENT, "sub": names.WINDOWS[names.PATIENT], "level": lvl}]
 
 
 def message(demo, counts, where, detectors=None):
@@ -68,7 +70,8 @@ def message(demo, counts, where, detectors=None):
         return {"state": s, "verdict": VERDICT[s], "demo": True, "attacker": s == "ATTACK", "detectors": dets,
                 "title": f"DEMO: {TITLES[s]}", "note": "presentation view, not real decisions"}
     s = state_of(counts)
-    note = {"ATTACK": "alert raised, nothing blocked", "REVIEW": "unsure, not an alert", "SAFE": "no alert", "NONE": "nothing scored"}[s]
+    note = {"ATTACK": "alert raised, nothing blocked", "REVIEW": "unsure, not an alert", "SAFE": "no alert",
+            "LEARNING": "baseline en cours · Rapide décide déjà", "NONE": "nothing scored"}[s]
     return {"state": s, "verdict": VERDICT[s], "demo": False, "attacker": s == "ATTACK",
             "detectors": detectors or demo_detectors("SAFE"), "title": TITLES[s], "note": f"{note} · {where}"}
 

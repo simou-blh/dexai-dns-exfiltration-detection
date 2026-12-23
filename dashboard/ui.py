@@ -60,6 +60,7 @@ h1, h2, h3 { letter-spacing: -.01em; }
 .dx-state strong { letter-spacing: .02em; }
 .dx-state span { color: var(--dx-soft); }
 .dx-state[data-state="SAFE"] { --dx-mark: #0aac23; }
+.dx-state[data-state="LEARNING"] { --dx-mark: #4ea3d6; }
 .dx-state[data-state="REVIEW"] { --dx-mark: #fbb315; }
 .dx-state[data-state="ATTACK"] { --dx-mark: #dc3c3d; animation: dx-pulse 1.8s ease-in-out infinite; }
 @keyframes dx-pulse { 50% { box-shadow: 0 0 0 4px rgba(220,60,61,.24), 0 0 18px rgba(220,60,61,.45); } }
