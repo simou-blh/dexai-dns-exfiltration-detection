@@ -424,7 +424,7 @@ function create() {
 
     // The ordinary firewall: it lets DNS through and never blocks.
     words("pare-feu du réseau", N.fwX, N.gate[1] + 40 * K + px, bright(col.muted), 0.85, px, 600)
-    words("laisse passer le DNS · ne bloque pas", N.fwX, N.gate[1] + 40 * K + 2 * px + 2, bright(col.muted), 0.8, px - 1, 500)
+    words("laisse tout passer · ne bloque pas", N.fwX, N.gate[1] + 40 * K + 2 * px + 2, bright(col.muted), 0.8, px - 1, 500)
 
     // The frame: its name above, the overall decision below.
     const f = N.frame, vcol = attack ? col.red : review ? col.amber : st8 === "NONE" ? col.muted : col.blue

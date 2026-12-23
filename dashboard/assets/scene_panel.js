@@ -89,7 +89,7 @@ function create(parentElement) {
     for (const [a, b] of [[fwT, gate[1] - gapH / 2], [gate[1] + gapH / 2, fwB]]) { ctx.beginPath(); ctx.rect(fwX - 11, a, 22, b - a); ctx.fill(); ctx.stroke() }
     for (let y = fwT; y < fwB; y += 14) { if (y > gate[1] - gapH / 2 && y < gate[1] + gapH / 2) continue; ctx.strokeStyle = css(col.orange, 0.4); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(fwX - 11, y); ctx.lineTo(fwX + 11, y); ctx.stroke() }
     text(ctx, "pare-feu du réseau", fwX, fwB + 20, mix(col.muted, [255, 255, 255], 0.3), 13, 700)
-    text(ctx, "laisse passer le DNS · ne bloque pas", fwX, fwB + 38, col.muted, 11, 500)
+    text(ctx, "laisse tout passer · ne bloque pas", fwX, fwB + 38, col.muted, 11, 500)
 
     // the Gardien DEXAI frame
     ctx.strokeStyle = css(col.aqua, 0.55); ctx.lineWidth = 1.6; ctx.setLineDash([6, 7]); ctx.beginPath(); ctx.roundRect(box.x0, box.y0, box.x1 - box.x0, box.y1 - box.y0, 14); ctx.stroke(); ctx.setLineDash([])
@@ -105,7 +105,13 @@ function create(parentElement) {
       ctx.strokeStyle = css(col.red); ctx.lineWidth = 2.4; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.stroke()
       const seg = (t * 0.25) % 1, n = pts.length - 1, si = Math.min(n - 1, Math.floor(seg * n)), p = lerp(pts[si], pts[si + 1], seg * n - si)
       dot(ctx, p[0], p[1], 3.4, col.red, 0.95)
-      if (!reduced.matches) NAMES.forEach((nm, i) => { const k = (t / 6 + i / NAMES.length) % 1, q = lerp([box.x1 + 8, dpos[lastIdx][1]], exit, k); text(ctx, nm, q[0], q[1] - 12, col.ink, 10, 600) })
+      // two short coded names leave towards the attacker, half a path apart; they fade before the attacker and its label
+      if (!reduced.matches) NAMES.slice(0, 2).forEach((nm, i) => {
+        const k = (t / 6 + i / 2) % 1, q = lerp([box.x1 + 8, dpos[lastIdx][1]], exit, k)
+        ctx.globalAlpha = Math.max(0, Math.min(1, k * 6, (0.72 - k) * 6))
+        if (ctx.globalAlpha > 0.02) text(ctx, nm.slice(0, 10) + "…", q[0], q[1] - 14, col.ink, 10, 600)
+        ctx.globalAlpha = 1
+      })
     }
 
     // the three detectors: name to the LEFT of the hex, status + watch window to the RIGHT (no overlap)
@@ -113,12 +119,15 @@ function create(parentElement) {
       const [x, y] = dpos[i], c = col[LEVEL[d.level]] || col.blue, grey = d.level === "grey", on = d.level === "red" || d.level === "amber"
       if (on) { ctx.globalAlpha = (d.level === "red" ? 0.5 : 0.34) * (0.6 + 0.4 * pulse); hexagon(ctx, x, y, 42, null, css(c)); ctx.globalAlpha = 1 }
       hexagon(ctx, x, y, 22, css(c, grey ? 0.5 : 1), css(DARK, 0.96), grey ? 1.6 : 2.6)
-      text(ctx, d.name, x - 34, y, mix(c, [255, 255, 255], 0.3), 13, 700, "right")
+      // every line leaves a hexagon towards the exit (Rapide: down, Déguisement: flat, Patient: up) and arrives from the
+      // firewall the other way, so each label sits on the side where no line passes
+      const up = i < 2, ny = y + (up ? -13 : 13), a = up ? y - 21 : y + 9, b = up ? y - 7 : y + 23
+      text(ctx, d.name, x - 34, ny, mix(c, [255, 255, 255], 0.3), 13, 700, "right")
       const rx = x + 34
-      if (d.level === "red") { text(ctx, "▲ alerte", rx, y - 8, mix(col.red, [255, 255, 255], 0.3), 12, 700, "left"); text(ctx, d.sub, rx, y + 8, col.muted, 11, 500, "left") }
-      else if (d.level === "amber") { text(ctx, "◆ à vérifier", rx, y - 8, mix(col.amber, [255, 255, 255], 0.3), 12, 700, "left"); text(ctx, d.sub, rx, y + 8, col.muted, 11, 500, "left") }
-      else if (grey) { text(ctx, "inactif", rx, y - 8, col.grey, 12, 700, "left"); text(ctx, "type de requête absent", rx, y + 8, col.muted, 10, 500, "left") }
-      else text(ctx, d.sub, rx, y, col.muted, 11, 500, "left")
+      if (d.level === "red") { text(ctx, "▲ alerte", rx, a, mix(col.red, [255, 255, 255], 0.3), 12, 700, "left"); text(ctx, d.sub, rx, b, col.muted, 11, 500, "left") }
+      else if (d.level === "amber") { text(ctx, "◆ à vérifier", rx, a, mix(col.amber, [255, 255, 255], 0.3), 12, 700, "left"); text(ctx, d.sub, rx, b, col.muted, 11, 500, "left") }
+      else if (grey) { text(ctx, "en attente", rx, a, col.grey, 12, 700, "left"); if (d.note) text(ctx, d.note, rx, b, col.muted, 10, 500, "left") }
+      else text(ctx, d.sub, rx, up ? y - 14 : y + 14, col.muted, 11, 500, "left")
     })
 
     // moving packets on the normal flow (coloured, never stopped)

@@ -12,6 +12,7 @@ from src.live import engine, log, reader
 from src.response import attribution as at
 
 DEMO, LIVE, UPLOAD = "Recorded demo", "Live log", "Upload a file"
+SIM_PAGES = ("Simulation", "Simulation (tous les scénarios)")   # the simple page and the expert one share the scenario
 MAX_TABLE = 2000
 COMMANDS = """# 1. Only after the 48-hour capture has ended. Administrator window, leave it open:
 powershell -ExecutionPolicy Bypass -File scripts\\live_capture.ps1 start -OwnCaptureStopped
@@ -89,7 +90,7 @@ def demo():
         return None
     d = json.loads(f.read_text(encoding="utf-8"))
     return {"title": DEMO, "note": d["note"], "queries": d["queries"], "hours": d["hours"], "decisions": d["decisions"], "limit": d["limit_v6"], "v6": "active",
-            "timeline": pd.DataFrame(d["timeline"]), "incidents": d["incident_list"], "truth": pd.DataFrame(d["placed_tunnels"]), "rows": None, "has_local": local.exists()}
+            "timeline": pd.DataFrame(d["timeline"]), "incidents": d["incident_list"], "truth": pd.DataFrame(d["placed_tunnels"]), "rows": None, "has_local": local.exists(), "clients": d.get("clients")}
 
 
 def view(title, note, rows, shap, info, rule):
@@ -256,7 +257,7 @@ def scene_detectors(v, overall=None):
         rap, pat = LEVEL_FROM_WORD[info["level"][names.RAPIDE]], LEVEL_FROM_WORD[info["level"][names.PATIENT]]
         deg = LEVEL_FROM_WORD[info["level"][names.DEGUISEMENT]] if info["qtype_active"] else "grey"
         if not info["qtype_active"]:
-            deg_note = "inactif : type de requête absent"
+            deg_note = "pas possible sur ce trafic"
     elif overall is not None:                              # old live log: only the aggregate is kept
         rap = pat = _level(overall)
         deg = "grey"
@@ -281,7 +282,7 @@ def live_scene(status, label="live"):
     if status.get("learning"):                             # baseline not ready: Patient learns it, Déguisement waits for it
         for dd in dets:
             if dd["name"] in (names.PATIENT, names.DEGUISEMENT) and dd["level"] in ("grey", "idle"):
-                dd["level"], dd["note"] = "grey", "apprentissage en cours" if dd["name"] == names.PATIENT else "en attente de la baseline"
+                dd["level"], dd["note"] = "grey", "apprend ce qui est normal" if dd["name"] == names.PATIENT else "après l'apprentissage"
         if not (counts and (counts.get("MALICIOUS") or counts.get("REVIEW"))):
             counts = {"LEARNING": 1}                       # nothing fired: say "learning", never "normal"
     if counts is not None and not sum(counts.values()) and status.get("queries"):
@@ -292,7 +293,7 @@ def live_scene(status, label="live"):
 def latest():
     """(counts, name, detectors) of the traffic chosen on the two pages, for the scene behind the dashboard.
     `detectors` is the three-detector level list (scene_detectors); the scene lights red only those that really fired."""
-    if st.session_state.get("page") == "Simulation":        # on the Simulation page the background follows the chosen scenario
+    if st.session_state.get("page") in SIM_PAGES:          # on a Simulation page the background follows the chosen scenario
         sim, key = st.session_state.get("sim", {}), st.session_state.get("sim_pick")
         v = sim.get(key)
         if v:

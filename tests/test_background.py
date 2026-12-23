@@ -27,7 +27,9 @@ def shown(monkeypatch):
 
 
 def app():
+    """The badge, the full-page scene and the DEMO switch belong to "Mode expert"; the simple pages draw one scene in the page."""
     at = AppTest.from_file(str(ROOT / "dashboard" / "app.py"), default_timeout=120).run()
+    at.sidebar.toggle[0].set_value(True).run()
     assert not at.exception
     return at
 
@@ -50,7 +52,7 @@ def test_a_review_is_never_called_an_alert_and_nothing_is_called_blocked():
 def test_the_recorded_demonstration_sets_the_state_on_every_page(shown):
     at = app()
     for page in at.sidebar.radio[0].options:
-        if page == "Simulation":
+        if page in monitor.SIM_PAGES:
             continue                                        # the Simulation page follows its own scenario, not the recorded demo
         at.sidebar.radio[0].set_value(page).run()
         assert not at.exception and shown[-1]["state"] == "ATTACK" and "not live" in shown[-1]["note"]
@@ -58,7 +60,7 @@ def test_the_recorded_demonstration_sets_the_state_on_every_page(shown):
 
 def test_the_simulation_page_scene_follows_its_scenario_not_the_demo(shown):
     at = app()
-    at.sidebar.radio[0].set_value("Simulation").run()        # nothing run yet: no decision, not the demo attack
+    at.sidebar.radio[0].set_value(monitor.SIM_PAGES[1]).run()   # nothing run yet: no decision, not the demo attack
     assert not at.exception and shown[-1]["state"] == "NONE" and "simulation" in shown[-1]["note"]
 
 
@@ -98,10 +100,10 @@ def test_the_layer_cannot_take_clicks_or_run_text_from_outside():
 def test_the_scene_tells_the_dry_run_story():
     drawn = JS.split('"')[1::2]
     # PCs -> ordinary firewall (lets DNS through, never blocks) -> Gardien DEXAI frame with three detectors -> Internet or attacker
-    assert {"Gardien DEXAI", "pare-feu du réseau", "laisse passer le DNS · ne bloque pas", "Internet", "attaquant",
+    assert {"Gardien DEXAI", "pare-feu du réseau", "laisse tout passer · ne bloque pas", "Internet", "attaquant",
             "PC infecté", "▲ alerte", "◆ à vérifier", "inactif"} <= set(drawn)
     # why a detector is grey comes from the real data (no query type, or a baseline still being learned)
-    assert "d.note ||" in JS and "inactif : type de requête absent" in (ROOT / "dashboard" / "monitor.py").read_text(encoding="utf-8")
+    assert "d.note ||" in JS and "pas possible sur ce trafic" in (ROOT / "dashboard" / "monitor.py").read_text(encoding="utf-8")
     assert "firewall" in JS and "blocks nothing" not in JS        # the firewall is the ordinary network firewall, separate from DEXAI; nothing claims to block
     assert "Under attack" not in JS and "keydown" not in JS       # the badge is a part of the page, and the scene has no controls
     used = set(re.findall(r"\bcol\.(\w+)", JS))
@@ -128,6 +130,7 @@ def empty(monkeypatch):
 def test_the_sidebar_never_shows_an_error_when_the_lookup_fails(shown, monkeypatch, lookup, name):
     lookup(monkeypatch)
     at = AppTest.from_file(str(ROOT / "dashboard" / "app.py"), default_timeout=120).run()
+    at.sidebar.toggle[0].set_value(True).run()
     at.sidebar.segmented_control[0].set_value(name).run()
     assert not at.exception and at.sidebar.radio[0].options
     assert shown[-1]["state"] == background.DEMO.get(name, "NONE")
@@ -185,4 +188,6 @@ def test_both_detectors_count_for_the_state(monkeypatch, decisions, state):
 
 
 def test_the_overview_explains_the_background(shown):
-    assert any("Background colour follows the latest decisions" in m.value for m in app().main.markdown)
+    at = app()
+    at.sidebar.radio[0].set_value("Overview").run()
+    assert any("Background colour follows the latest decisions" in m.value for m in at.main.markdown)

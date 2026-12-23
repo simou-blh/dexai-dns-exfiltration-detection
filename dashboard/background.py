@@ -86,6 +86,13 @@ def scene_data(v):
     return {"state": s, "verdict": VERDICT[s], "attacker": s == "ATTACK", "colours": COLOURS, "detectors": dets}
 
 
+def panel_state(counts, dets, key="home-scene", height=380):
+    """The large in-flow scene from the state the background shows (monitor.latest()), for the Accueil page."""
+    s = state_of(counts)
+    dets = [{**d, "sub": names.WINDOWS.get(d["name"], d["sub"])} for d in (dets or monitor.scene_detectors(None))]
+    _panel(data={"state": s, "verdict": VERDICT[s], "attacker": s == "ATTACK", "colours": COLOURS, "detectors": dets}, key=key, height=height)
+
+
 def panel(v, height=380):
     """A large, in-flow version of the scene, for the Simulation page: the audience plainly sees the PCs,
     the ordinary FIREWALL, the three detectors of the GARDIEN DEXAI frame, and the path to the attacker.
@@ -119,6 +126,9 @@ def legend():
 
 def mount(slot):
     """Called after the page, so that a new choice of traffic is seen in the same run. A live log is read again every 20 seconds."""
+    if not st.session_state.get("expert"):                 # the simple pages draw the in-flow scene themselves: never two scenes
+        return
+
     @st.fragment(run_every="20s" if st.session_state.get("source") == monitor.LIVE else None)
     def scene():
         m = message(st.session_state.get("demo_state"), *current())

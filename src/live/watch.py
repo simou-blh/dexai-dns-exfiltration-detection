@@ -95,7 +95,7 @@ def run_once(d, det, fv14=None):
                  "volume_shap": json.loads(shap[1].to_json(orient="index")), "info": info}
         now_h = (float(ev["ts"].max()) - t0) / HOUR                         # the last query, in hours of this log
         recent = rows[rows["end"].astype(float) >= now_h - NOW_HOURS] if len(rows) else rows
-        status |= {"last_query": float(ev["ts"].max()), "decisions": rows["decision"].value_counts().to_dict(),
+        status |= {"t0": t0, "last_query": float(ev["ts"].max()), "decisions": rows["decision"].value_counts().to_dict(),
                    "per_detector": by_detector(rows), "v6": info["v6"],
                    # the scene shows the state NOW (decisions of the last hour); the pages keep the whole window
                    "now": {"hours": NOW_HOURS, "per_detector": by_detector(recent), "v14": None}}

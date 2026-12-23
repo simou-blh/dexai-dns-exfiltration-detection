@@ -297,9 +297,9 @@ function plan(W, H, left) {
   hosts.forEach((h, i) => hosts.slice(i + 1).filter((o) => gap(o.p, h.p) < 110 * K).slice(0, 3).forEach((o) => mesh.push(curve(h.p, o.p, (rnd() - 0.5) * 0.2))))
   // flow: DNS -> firewall gate -> each detector -> Internet. One flow per detector, so traffic visibly crosses all three.
   const flow = dets.map((d) => route(curve(dns, gate, 0.03), curve(gate, d.p), curve(d.p, exitNode)))
-  const leak = dets.map((d) => route(...hosts[0].path, [gate, d.p, exitNode]))   // the infected host's path through one detector to the attacker
+  const victimPath = hosts[0].path                              // the infected host's wires up to the resolver; the leak continues from there
   return { K, pad, left, w, dns, gate, fwX, fwTop, fwBot, frame, dets, exitNode, exitS, roots, hosts, links, mesh, wires: Object.values(wire),
-    usual: hosts.map((h) => route(...h.path)), flow, leak }
+    usual: hosts.map((h) => route(...h.path)), flow, victimPath }
 }
 
 function create() {
@@ -439,13 +439,15 @@ function create() {
     api.labels.length = 0
     const px = small ? 11 : 13, bright = (c) => mix(c, [255, 255, 255], 0.3), r0 = 2.1 + 0.6 * K
     const tint = (c) => (review ? mix(c, col.amber, 0.3) : c), victim = N.hosts[0]
-    const redIdx = dets.findIndex((d) => d.level === "red")      // a fired detector: draw the path through it to the attacker
+    // every detector that really fired: ONE red path from the infected PC crosses each of them, in order, to the attacker
+    const fired = dets.map((d, i) => (d.level === "red" && N.dets[i] ? i : -1)).filter((i) => i >= 0)
+    const lk = attack && fired.length ? route(...N.victimPath, [N.gate, ...fired.map((i) => N.dets[i].p), N.exitNode]) : null
+    api.fired = fired.map((i) => dets[i].name)                   // for the browser check
 
     // Ordinary DNS flow: it crosses the firewall and every detector on its way out. Coloured, never stopped.
     N.flow.forEach((r, i) => { for (let j = 0; j < 2; j++) { const k = (t * 70 * K / r.length + i * 0.3 + j * 0.5) % 1; packet(along(r, k), tint(k < 0.5 ? col.blue : col.aqua), 0.72, r0 * 0.85) } })
 
-    if (attack && redIdx >= 0) {                                 // the tunnel leaving through the detector that fired; nothing stops it
-      const lk = N.leak[redIdx]
+    if (lk) {                                                    // the tunnel leaving through the detectors that fired; nothing stops it
       trace(ctx, lk.points, css(col.red, 0.16), 5)
       trace(ctx, lk.points, css(col.red), 2.2)
       halo(ctx, victim.p, 44 * K, col.red, 0.3 * pulse)
@@ -463,14 +465,14 @@ function create() {
       hexagon(ctx, x, y, 24 * K, css(c, grey ? 0.2 : 0.4), null, 1)
       words(d.name, x, y, bright(c), grey ? 0.7 : 1, small ? 11 : 12.5, 700)
       words(d.sub, x, y + 30 * K + px, bright(col.muted), 0.82, px - 1, 500)
-      if (grey) words("inactif : type de requête absent", x, y + 30 * K + 2 * px + 1, bright(col.grey), 0.85, px - 2, 600)
+      if (grey) words(d.note || "inactif", x, y + 30 * K + 2 * px + 1, bright(col.grey), 0.85, px - 2, 600)
       else if (lvl === "red") words("▲ alerte", x, y - 30 * K - 11, bright(col.red), 1, px, 700)
       else if (lvl === "amber") words("◆ à vérifier", x, y - 30 * K - 11, col.amber, 1, px, 700)
     })
 
     // The ordinary firewall: it lets DNS through and never blocks.
     words("pare-feu du réseau", N.fwX, N.gate[1] + 40 * K + px, bright(col.muted), 0.85, px, 600)
-    words("laisse passer le DNS · ne bloque pas", N.fwX, N.gate[1] + 40 * K + 2 * px + 2, bright(col.muted), 0.8, px - 1, 500)
+    words("laisse tout passer · ne bloque pas", N.fwX, N.gate[1] + 40 * K + 2 * px + 2, bright(col.muted), 0.8, px - 1, 500)
 
     // The frame: its name above, the overall decision below.
     const f = N.frame, vcol = attack ? col.red : review ? col.amber : st8 === "NONE" ? col.muted : col.blue
@@ -489,13 +491,17 @@ function create() {
     }
 
     // Coded names leaving during an attack, along the leak path.
-    if (attack && redIdx >= 0) {
-      const out = N.leak[redIdx]
+    if (lk) {
+      const out = lk
       NAMES.forEach((name, i) => {
         const k = (t / 18 + i / NAMES.length) % 1, [x, y] = along(out, k), fs = small ? 9 : 10.5
         ctx.font = `600 ${fs}px Consolas, ui-monospace, monospace`
         const text = name.slice(0, 10) + "…", w = ctx.measureText(text).width + 12
-        const a = Math.min(1, k * 12, (1 - k) * 12)
+        // moving text never sits on fixed text: every fixed label of this frame is already drawn (api.labels), so a tag
+        // fades out over the last 12 px before one and is not drawn at all where it would touch it
+        const box = { x: x - w / 2, y: y - fs * 0.85, w, h: fs * 1.7 }
+        const gap = Math.min(Infinity, ...api.labels.filter((l) => !l.moving).map((l) => Math.max(l.x - (box.x + box.w), box.x - (l.x + l.w), l.y - (box.y + box.h), box.y - (l.y + l.h))))
+        const a = Math.min(1, k * 12, (1 - k) * 12, Math.max(0, (gap - 2) / 12))
         if (a < 0.05) return
         ctx.globalAlpha = 0.95 * a
         ctx.beginPath()
@@ -510,6 +516,7 @@ function create() {
         ctx.fillStyle = css(col.ink)
         ctx.fillText(text, x, y + 0.5)
         ctx.globalAlpha = 1
+        api.labels.push({ text, x: x - w / 2, y: y - fs * 0.85, w, h: fs * 1.7, moving: true })   // for the browser check
       })
     }
     if (data && data.demo) words("DEMO", N.left + 56, 22, bright(col.amber), 0.9, 13, 700)

@@ -1,8 +1,10 @@
 """DEXAI dashboard: a window on the frozen detectors and the results of the experiments.
 
 Run from the project root:  python -m streamlit run dashboard/app.py
-The contribution is the experimental method and its results, not this interface.
-REVIEW means "unsure"; it is not an attack label and never alerts. Nothing is blocked.
+The normal menu has three simple pages (Accueil, Simulation, Aide) for a person who knows nothing about AI.
+Everything technical -- the live monitor in detail, alerts, explanations, reliability, results -- is behind
+the "Mode expert" switch, off by default, unchanged. REVIEW means "unsure"; it is not an attack label and
+never alerts. Nothing is blocked.
 """
 import sys
 from pathlib import Path
@@ -13,7 +15,7 @@ if str(ROOT) not in sys.path:
 
 import streamlit as st
 
-from dashboard import background, home, monitor, simulate, study, ui
+from dashboard import background, home, monitor, simple, simulate, study, ui
 from src.live import log
 
 # `streamlit run dashboard/app.py -- --live-root <folder>`: read the live logs from a throw-away folder
@@ -22,24 +24,36 @@ REHEARSAL = sys.argv[sys.argv.index("--live-root") + 1] if "--live-root" in sys.
 if REHEARSAL:
     log.use_root(REHEARSAL)
 
-PAGES = {"Overview": home.page_overview, "Live Monitor": monitor.page_live, "Alerts & Hosts": monitor.page_alerts, "Simulation": simulate.page_simulation,
-         "Explainability": study.page_explainability, "Reliability": study.page_reliability, "Results": study.page_results, "About": home.page_about}
+PAGES = {"Accueil": simple.page_home, "Simulation": simple.page_simulation, "Aide": simple.page_help}
+EXPERT = {"Live Monitor": monitor.page_live, "Alerts & Hosts": monitor.page_alerts, monitor.SIM_PAGES[1]: simulate.page_simulation,
+          "Explainability": study.page_explainability, "Reliability": study.page_reliability, "Results": study.page_results,
+          "Overview": home.page_overview, "About": home.page_about}
 
 
 def main():
     st.set_page_config(page_title="DEXAI", layout="wide")
     ui.style()
+    expert = st.session_state.get("expert", False)
+    pages = {**PAGES, **(EXPERT if expert else {})}
+    if st.session_state.get("page") not in pages:          # the switch was turned off on an expert page
+        st.session_state["page"] = "Accueil"
     with st.sidebar:
         st.markdown("## DEXAI")
-        st.caption("DNS exfiltration detection, research prototype")
-        choice = st.radio("Page", list(PAGES), label_visibility="collapsed", key="page")
+        st.caption("Repère les vols de données cachés dans le trafic Internet.")
+        choice = st.radio("Page", list(pages), label_visibility="collapsed", key="page")
+        if choice == "Accueil":
+            simple.source_picker()
         st.divider()
-        background.switch()
-        st.caption("Dry-run only. Nothing is blocked. Models v3, v5 and v6 are frozen.")
+        st.toggle("Mode expert", key="expert", help="Les pages techniques : chiffres, versions des modèles, explications, résultats.")
+        if expert:
+            background.switch()
+            st.caption("Dry-run only. Nothing is blocked. Models v3, v5 and v6 are frozen.")
+        else:
+            st.caption("DEXAI prévient. Il ne bloque rien.")
         if REHEARSAL:
-            st.warning("Live logs read from a REHEARSAL folder (synthetic .test traffic), not data/live.")
+            st.warning("Trafic de répétition, inventé : ce n'est pas le vrai journal.")
     slot = background.place()
-    PAGES[choice]()
+    pages[choice]()
     background.mount(slot)
 
 

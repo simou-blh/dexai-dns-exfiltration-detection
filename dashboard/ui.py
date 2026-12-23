@@ -106,6 +106,25 @@ h1, h2, h3, .dx-label, .dx-value, .dx-state, .dx-badge, .dx-legend, .dx-step str
 .st-key-page [role="radiogroup"] label:hover { background: rgba(255,255,255,.04); }
 .st-key-page [role="radiogroup"] label:focus-within { outline: 2px solid var(--dx-soft); outline-offset: -2px; }
 .st-key-page [role="radiogroup"] label:has(input:checked) { background: rgba(255,255,255,.065); box-shadow: inset 3px 0 0 0 var(--dx-accent); }
+
+/* The simple pages (Accueil, Simulation, Aide): large text, a lot of empty space, one idea per block. */
+.dx-big { margin: .2rem 0 1.6rem; padding: 1.5rem 2rem; border-radius: 18px; background: var(--dx-card); border-left: 8px solid var(--dx-mark, #1a9fba); }
+.dx-big h1 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.12; margin: 0; padding: 0; }
+.dx-big p { font-size: 1.3rem; color: var(--dx-soft); margin: .55rem 0 0; }
+.dx-block { margin: 1.6rem 0 .6rem; font-size: 1.05rem; color: var(--dx-soft); letter-spacing: .04em; text-transform: uppercase; }
+.dx-hosts { display: flex; flex-wrap: wrap; gap: .7rem 2.2rem; font-size: 1.3rem; margin: 0 0 1.4rem; }
+.dx-hosts span b { font-weight: 600; } .dx-hosts i { font-style: normal; margin-right: .45rem; }
+.dx-simple { padding: 1.3rem 1.8rem; border-radius: 16px; background: var(--dx-card); border: 1px solid var(--dx-line); font-size: 1.3rem; }
+.dx-simple div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .45rem 0; }
+.dx-simple div > span:first-child { color: var(--dx-soft); }
+.dx-help { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.2rem; margin: .6rem 0 1.4rem; }
+.dx-help > div { padding: 1.4rem 1.5rem; border-radius: 16px; background: var(--dx-card); border: 1px solid var(--dx-line); font-size: 1.2rem; }
+.dx-help .dx-icon { font-size: 2.4rem; line-height: 1; display: block; margin-bottom: .6rem; }
+.dx-help b { font-size: 1.4rem; display: block; margin-bottom: .3rem; }
+[class*="st-key-simbtn"] button { min-height: 5.6rem; border-radius: 16px; }
+[class*="st-key-simbtn"] button p { font-size: 1.35rem; font-weight: 600; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.2; }
+[class*="st-key-simbtn"] button div { white-space: normal !important; overflow: visible !important; }
+.dx-say { font-size: 1.3rem; margin: .4rem 0 1.2rem; }
 </style>
 """
 

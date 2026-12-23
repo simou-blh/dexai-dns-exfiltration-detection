@@ -31,7 +31,7 @@ def test_learning_says_so_and_never_normal():
     assert background.state_of(counts) == "LEARNING" and "dernière heure" in where
     assert levels(dets) == {R: "idle", D: "grey", P: "grey"}
     notes = {d["name"]: d["note"] for d in dets}
-    assert notes[P] == "apprentissage en cours" and notes[D] == "en attente de la baseline"
+    assert notes[P] == "apprend ce qui est normal" and notes[D] == "après l'apprentissage"
     assert background.TITLES["LEARNING"] == "⏳ APPRENTISSAGE EN COURS" and background.VERDICT["LEARNING"] == "apprentissage en cours"
 
 
@@ -62,7 +62,7 @@ def test_each_attack_type_lights_its_own_detector(info, want, state):
 def test_a_log_without_query_type_keeps_deguisement_grey_and_says_why():
     _, _, dets = monitor.live_scene(status({"per_detector": {}, "v14": v14info(active=False)}))
     d = {x["name"]: x for x in dets}
-    assert d[D]["level"] == "grey" and d[D]["note"] == "inactif : type de requête absent"
+    assert d[D]["level"] == "grey" and d[D]["note"] == "pas possible sur ce trafic"
 
 
 def test_a_status_from_the_older_scorer_still_works():
