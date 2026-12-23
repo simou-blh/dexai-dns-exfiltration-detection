@@ -149,7 +149,11 @@ def upload():
             v = view(UPLOAD, "Offline analysis of one file. It stays in the memory of this session and is not saved.", rows, shap, info, frozen()["rule"])
             fv14 = v14_model()
             if fv14 is not None:                     # the real final system v14 on the raw events (Gardien DEXAI)
-                _, v["v14"] = verdict.score(aliased, frozen(), fv14)
+                try:
+                    _, v["v14"] = verdict.score(aliased, frozen(), fv14)
+                except Exception:                    # the verdict panel is a view: never let it break the page
+                    import logging
+                    logging.getLogger(__name__).warning("v14 verdict failed on the uploaded file", exc_info=True)
         st.session_state["upload"] = v
         st.session_state["alias"] = {v2: str(k) for k, v2 in alias.items()}
     return st.session_state.get("upload")
@@ -157,9 +161,9 @@ def upload():
 
 def source(page):
     """The traffic both pages look at."""
-    names = [DEMO, LIVE, UPLOAD]
+    srcs = [DEMO, LIVE, UPLOAD]
     with ui.glass(f"source-{page}"):
-        pick = st.radio("Traffic", names, horizontal=True, help="The background and both traffic pages follow this choice.", key=f"source_{page}", index=names.index(st.session_state.get("source", DEMO)))
+        pick = st.radio("Traffic", srcs, horizontal=True, help="The background and both traffic pages follow this choice.", key=f"source_{page}", index=srcs.index(st.session_state.get("source", DEMO)))
         st.session_state["source"] = pick
         if pick == DEMO:
             v = demo()
@@ -188,23 +192,57 @@ def source(page):
         return pick, v
 
 
+LEVEL_FROM_WORD = {"alerte": "red", "doute": "amber", "—": "idle"}
+
+
+def _level(counts):
+    """A detector's scene level from its decision counts: red > amber > idle."""
+    if counts.get("MALICIOUS", 0):
+        return "red"
+    if counts.get("REVIEW", 0):
+        return "amber"
+    return "idle"
+
+
+def _det(name, level):
+    return {"name": name, "sub": names.SUBTITLES[name], "level": level}
+
+
+def scene_detectors(v, overall=None):
+    """The three detectors (Rapide, Déguisement, Patient), in scene order, each with a level
+    drawn from the REAL decisions: red (fired MALICIOUS), amber (REVIEW/doute), grey (inactive:
+    Déguisement without a query type), idle (normal). A live log stores no per-detector split, so
+    `overall` (its aggregate counts) then sets Rapide and Patient together; Déguisement stays grey."""
+    info = v.get("v14") if v else None
+    dec = (v or {}).get("decisions", {})
+    if info is not None:                                   # upload: the real v14 per-layer level
+        rap, pat = LEVEL_FROM_WORD[info["level"][names.RAPIDE]], LEVEL_FROM_WORD[info["level"][names.PATIENT]]
+        deg = LEVEL_FROM_WORD[info["level"][names.DEGUISEMENT]] if info["qtype_active"] else "grey"
+    elif overall is not None:                              # live log: only the aggregate is kept
+        rap = pat = _level(overall)
+        deg = "grey"
+    else:                                                  # demo / recorded: per-detector v3, v6; no query type
+        rap, pat, deg = _level(dec.get("v3", {})), _level(dec.get("v6", {})), "grey"
+    return [_det(names.RAPIDE, rap), _det(names.DEGUISEMENT, deg), _det(names.PATIENT, pat)]
+
+
 def latest():
-    """({decision: number}, name, {detector: raised MALICIOUS}) of the traffic chosen on the two pages, for the scene behind the dashboard. Draws nothing.
-    The per-detector map tells the scene which firewall to turn red; it is None for a live log, where only the totals are kept."""
+    """(counts, name, detectors) of the traffic chosen on the two pages, for the scene behind the dashboard.
+    `detectors` is the three-detector level list (scene_detectors); the scene lights red only those that really fired."""
     pick = st.session_state.get("source", DEMO)
     if pick == LIVE:
         labels = log.labels()
         label = st.session_state.get("label") or (labels[0] if labels else None)
         f = log.folder(label) / "status.json" if label else None
         if f and f.exists():
-            return json.loads(f.read_text(encoding="utf-8"))["decisions"], f"live log {label}", None
-        return None, "live log", None
+            counts = json.loads(f.read_text(encoding="utf-8"))["decisions"]
+            return counts, f"live log {label}", scene_detectors(None, overall=counts)
+        return None, "live log", scene_detectors(None)
     v = st.session_state.get("upload") if pick == UPLOAD else demo()
     where = "uploaded file" if pick == UPLOAD else "recorded traffic, not live"
     if not v:
-        return None, where, None
-    mal = {det: c.get("MALICIOUS", 0) > 0 for det, c in v["decisions"].items()}
-    return {d: total(v, d) for d in ui.MARK}, where, mal
+        return None, where, scene_detectors(None)
+    return {d: total(v, d) for d in ui.MARK}, where, scene_detectors(v)
 
 
 def total(v, decision):
@@ -402,9 +440,9 @@ def page_alerts():
         return
     found = v["incidents"]
     if st.session_state.get("alias") and v["title"] == UPLOAD and st.checkbox("Show the addresses of the uploaded file (this session only)"):
-        names = st.session_state["alias"]
+        alias = st.session_state["alias"]
         with ui.glass("alias"):
-            st.dataframe(pd.DataFrame({"host": list(names), "address or source": list(names.values())}), hide_index=True)
+            st.dataframe(pd.DataFrame({"host": list(alias), "address or source": list(alias.values())}), hide_index=True)
             st.caption("Addresses group the queries. They are never a model feature.")
     hosts = at.rank_hosts(found)
     ui.kpis([("Hosts to check", len(hosts), "with at least one incident", "Computers or sources with at least one MALICIOUS decision."), ("Incidents", len(found), f"same host and domain, less than {at.GAP_H} hours apart", "Alerts about the same computer and the same domain are counted once when they are close in time."),
@@ -426,8 +464,8 @@ def page_alerts():
             carriers = set(t["host"])
             others = int((~hosts["host"].isin(carriers)).sum())
             st.write(f"{int(t['right_host'].sum())} of {len(t)} tunnels were found on the right host. {others} other hosts were named although no tunnel was placed there: these are false alarms or unknown traffic.")
-            names = {"start_h": "start (hour)", "found_by": "found by", "right_host": "right host", "rank_of_host": "rank of host", "hours_to_alert": "hours to alert"}
-            st.dataframe(t.round(2).rename(columns=names), hide_index=True)
+            cols = {"start_h": "start (hour)", "found_by": "found by", "right_host": "right host", "rank_of_host": "rank of host", "hours_to_alert": "hours to alert"}
+            st.dataframe(t.round(2).rename(columns=cols), hide_index=True)
     st.subheader("Incidents")
     for n, i in enumerate(found[:30], 1):
         incident_card(i, n, found)

@@ -44,7 +44,7 @@ def test_a_review_is_never_called_an_alert_and_nothing_is_called_blocked():
     assert "not an alert" in background.message(None, {"REVIEW": 1}, "x")["note"]
     assert "alert raised, nothing blocked" in background.message(None, {"MALICIOUS": 1}, "x")["note"]
     drawn = [x for x in JS.split('"')[1::2]]
-    assert "▲ alert raised" in drawn and not [x for x in drawn if "blocked" in x.lower()]
+    assert "▲ alerte" in drawn and not [x for x in drawn if "blocked" in x.lower()]   # the firewall "ne bloque pas"; no detector claims to block
 
 
 def test_the_recorded_demonstration_sets_the_state_on_every_page(shown):
@@ -89,8 +89,10 @@ def test_the_layer_cannot_take_clicks_or_run_text_from_outside():
 
 def test_the_scene_tells_the_dry_run_story():
     drawn = JS.split('"')[1::2]
-    assert {"DNS resolver", "DEXAI", "blocks nothing", "infected host", "attacker", "?", "lab, pending"} <= set(drawn)
-    assert "firewall \u00b7" in JS                                 # each wall is labelled "firewall \u00b7 <detector>"
+    # PCs -> ordinary firewall (lets DNS through, never blocks) -> Gardien DEXAI frame with three detectors -> Internet or attacker
+    assert {"Gardien DEXAI", "pare-feu du réseau", "laisse passer le DNS · ne bloque pas", "Internet", "attaquant",
+            "PC infecté", "▲ alerte", "◆ à vérifier", "inactif : type de requête absent"} <= set(drawn)
+    assert "firewall" in JS and "blocks nothing" not in JS        # the firewall is the ordinary network firewall, separate from DEXAI; nothing claims to block
     assert "Under attack" not in JS and "keydown" not in JS       # the badge is a part of the page, and the scene has no controls
     used = set(re.findall(r"\bcol\.(\w+)", JS))
     assert used <= set(background.COLOURS), "a colour is missing"

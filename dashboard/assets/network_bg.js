@@ -1,7 +1,10 @@
-// Animated DNS scene behind the dashboard. Decoration only: it receives a state and colours, and reads nothing else.
-// Drawn after the owner's reference page (isometric racks, small workstations, brick wall, hooded attacker), with the story of DEXAI:
-// hosts > switches > DNS resolver > DEXAI > firewall > attacker. One composition fills the window.
-// Nothing here is ever drawn as blocked: DEXAI is dry-run only, so an attack shows "alert raised" and the packets still leave.
+// Animated DNS scene behind the dashboard. Decoration only: it receives the real state, the verdict and the
+// three detector levels, and reads nothing else.
+// Left to right: PCs > the network's ordinary FIREWALL (one long vertical wall that lets DNS through and never
+// blocks or detects) > the GARDIEN DEXAI frame with its three detectors, ordered by the window they watch
+// (Rapide each minute, Déguisement every 10 minutes, Patient over hours) > the Internet, or an attacker when an
+// attack is detected. Traffic crosses all three detectors; only a detector that really fired lights up red;
+// Déguisement is grey when the traffic has no query type. Nothing is ever drawn as blocked: DEXAI is dry-run only.
 // One layer per page (window[KEY]); Streamlit calls the default export again when the state changes.
 const KEY = "__dexaiNetworkBackground"
 const FRAME_MS = 1000 / 30
@@ -106,6 +109,36 @@ function wall(g, x, y, w, c) {                                // brick wall with
   shield(g, x, y, w / 105, c)
 }
 
+function firewall(g, x, yTop, yBot, c, gapY, gapH) {         // the network's ordinary firewall: one long vertical brick wall with a gap where DNS passes
+  const w = Math.max(26, (yBot - yTop) * 0.05), row = 26, brick = w / 2
+  const seg = (y0, y1) => {
+    g.save()
+    g.translate(x, 0)
+    const box = `M${-w / 2} ${y0}h${w}v${y1 - y0}h${-w}z`
+    g.save()
+    g.clip(new Path2D(box))
+    shape(g, box, shade(g, y0, y1, mix(DARK, c, 0.10), mix(DARK, c, 0.30)))
+    for (let y = y0; y < y1; y += row) {
+      shape(g, `M${-w / 2} ${y}h${w}`, null, css(c, 0.45), 1)
+      for (let i = 0; i < 2; i++) shape(g, `M${-w / 2 + (i + (Math.round((y - y0) / row) % 2) / 2) * brick} ${y}v${row}`, null, css(c, 0.45), 1)
+    }
+    g.restore()
+    shape(g, box, null, css(c, 0.9), 1.8)
+    g.restore()
+  }
+  seg(yTop, gapY - gapH / 2)
+  seg(gapY + gapH / 2, yBot)
+}
+
+function internet(g, x, y, s, c) {                            // a neutral globe: shown when there is no attack
+  at(g, x, y, s, () => {
+    shape(g, "M0-32a32 32 0 1 0 0.01 0z", css(DARK, 0.92), css(c, 0.9), 2)
+    shape(g, "M-32 0h64M0-32v64", null, css(c, 0.45), 1.2)
+    shape(g, "M-26-15q26 16 52 0M-26 15q26-16 52 0", null, css(c, 0.45), 1.2)
+    shape(g, "M-13-29a38 38 0 0 0 0 58M13-29a38 38 0 0 1 0 58", null, css(c, 0.45), 1.2)
+  })
+}
+
 function attacker(g, x, y, s, c, awake) {                     // hooded figure behind a monitor
   at(g, x, y, s, () => {
     at(g, 0, -70, 1, () => {
@@ -173,26 +206,30 @@ function trace(g, points, colour, width, dash = []) {
 function plan(W, H, left) {
   const w = W - left, K = Math.min(w / 1280, H / 700), pad = Math.max(0, w - CONTENT) / 2 + PADDING      // K: size of the objects, 1 in the reference
   const rnd = seeded(20260), xy = (u, v) => [left + u * w, v * H], gap = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1])
-  const dns = xy(0.565, 0.13), detector = xy(0.695, 0.13), foe = [W - pad / 2, 0.37 * H]
-  const walls = [xy(0.815, 0.13), xy(0.83, 0.54), xy(0.815, 0.86)]
-  const foes = [[foe, Math.min(0.95 * K, pad * 0.9 / 128)], [[W - pad * 0.55, 0.64 * H], Math.min(0.62 * K, pad * 0.8 / 128)], [[W - pad * 0.45, 0.9 * H], Math.min(0.78 * K, pad * 0.9 / 128)]]
-  const roots = { A: xy(0.17, 0.31), B: xy(0.36, 0.33), C: xy(0.15, 0.76), D: xy(0.36, 0.9), E: xy(0.6, 0.4), F: xy(0.63, 0.88), hub: xy(0.39, 0.61), hub2: xy(0.66, 0.64) }
+  // LEFT: the PCs and their network, converging on the DNS resolver
+  const roots = { A: xy(0.09, 0.28), B: xy(0.25, 0.33), C: xy(0.08, 0.74), D: xy(0.27, 0.88), E: xy(0.38, 0.42), F: xy(0.40, 0.84), hub: xy(0.26, 0.58), hub2: xy(0.40, 0.63) }
+  const dns = xy(0.47, 0.5)
+  // MIDDLE: the network's ordinary firewall, one long vertical wall with a gap where DNS passes
+  const fwX = left + 0.585 * w, fwTop = 0.13 * H, fwBot = 0.87 * H, gate = [fwX, 0.5 * H]
+  // RIGHT: the Gardien DEXAI frame with its three detectors, ordered top->bottom by the window they watch
+  const fx0 = left + 0.64 * w, fx1 = left + 0.88 * w, fy0 = 0.14 * H, fy1 = 0.86 * H, cx = (fx0 + fx1) / 2
+  const dets = [{ p: [cx, 0.30 * H] }, { p: [cx, 0.50 * H] }, { p: [cx, 0.70 * H] }]
+  const frame = { x0: fx0, y0: fy0, x1: fx1, y1: fy1, cx }
+  const exitNode = [W - pad * 0.5, 0.5 * H], exitS = Math.min(0.95 * K, pad * 0.95 / 128)
   const pairs = [["A", "B", 0.06], ["C", "hub", -0.08], ["D", "hub", 0.1], ["hub", "B", -0.1], ["F", "hub2", 0.08], ["hub2", "E", -0.08], ["hub", "hub2", 0.08]]
   const wire = Object.fromEntries(pairs.map(([a, b, bend]) => [a + b, curve(roots[a], roots[b], bend)]))
-  wire.BDNS = curve(roots.B, dns, 0.08)
-  wire.EDNS = curve(roots.E, dns, 0.06)
+  wire.BDNS = curve(roots.B, dns, 0.06)
+  wire.EDNS = curve(roots.E, dns, 0.05)
   const way = { A: ["AB", "BDNS"], B: ["BDNS"], C: ["Chub", "hubB", "BDNS"], D: ["Dhub", "hubB", "BDNS"], E: ["EDNS"], F: ["Fhub2", "hub2E", "EDNS"], hub: ["hubB", "BDNS"], hub2: ["hub2E", "EDNS"] }
-  const exit = [curve(dns, detector), curve(detector, walls[0]), curve(walls[0], foe, -0.35)]
-  const gates = [curve(roots.hub2, walls[1], 0.06), curve(roots.F, walls[2], -0.06)]
 
-  // Workstations: spread evenly over the inside of the network, with air around the larger nodes. The first one is the infected host.
-  const keep = [[dns, 120], [detector, 100], [roots.hub, 125], [roots.hub2, 95], ...["A", "B", "C", "D", "E", "F"].map((k) => [roots[k], 62])]
-  const hosts = [{ p: [left + pad * 0.48, 0.47 * H] }]
+  // Workstations: spread over the LEFT of the window only (u < 0.45), so the firewall and the frame stay clear. The first one is the infected host.
+  const keep = [[dns, 110], [roots.hub, 120], [roots.hub2, 90], ...["A", "B", "C", "D", "E", "F"].map((k) => [roots[k], 60])]
+  const hosts = [{ p: [left + 0.05 * w, 0.47 * H] }]
   while (hosts.length < HOSTS) {
     let best = null, far = -1
     for (let i = 0; i < 60; i++) {
-      const u = 0.025 + 0.715 * rnd(), v = 0.06 + 0.88 * rnd(), p = xy(u, v)
-      if ((u > 0.47 && v < 0.27) || keep.some(([q, r]) => gap(p, q) < r * K)) continue
+      const u = 0.02 + 0.43 * rnd(), v = 0.06 + 0.88 * rnd(), p = xy(u, v)
+      if (keep.some(([q, r]) => gap(p, q) < r * K)) continue
       const d = Math.min(...hosts.map((h) => gap(h.p, p)))
       if (d > far) { far = d; best = p }
     }
@@ -209,9 +246,12 @@ function plan(W, H, left) {
     h.path = up ? [h.link, ...up.path] : [h.link, ...way[h.root].map((k) => wire[k])]
     links.push(h.link)
   })
-  hosts.forEach((h, i) => hosts.slice(i + 1).filter((o) => gap(o.p, h.p) < 118 * K).slice(0, 3).forEach((o) => mesh.push(curve(h.p, o.p, (rnd() - 0.5) * 0.2))))
-  return { K, pad, left, w, dns, detector, walls, foe, foes, roots, hosts, links, mesh, wires: Object.values(wire), exit, gates: gates.map((p) => route(p)),
-    leak: route(...hosts[0].path, ...exit), out: route(...exit), check: route(exit[0], exit[1]), usual: hosts.map((h) => route(...h.path)) }
+  hosts.forEach((h, i) => hosts.slice(i + 1).filter((o) => gap(o.p, h.p) < 110 * K).slice(0, 3).forEach((o) => mesh.push(curve(h.p, o.p, (rnd() - 0.5) * 0.2))))
+  // flow: DNS -> firewall gate -> each detector -> Internet. One flow per detector, so traffic visibly crosses all three.
+  const flow = dets.map((d) => route(curve(dns, gate, 0.03), curve(gate, d.p), curve(d.p, exitNode)))
+  const leak = dets.map((d) => route(...hosts[0].path, gate, d.p, exitNode))   // the infected host's path through one detector to the attacker
+  return { K, pad, left, w, dns, gate, fwX, fwTop, fwBot, frame, dets, exitNode, exitS, roots, hosts, links, mesh, wires: Object.values(wire),
+    usual: hosts.map((h) => route(...h.path)), flow, leak }
 }
 
 function create() {
@@ -227,9 +267,8 @@ function create() {
 
   const ctx = canvas.getContext("2d")
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)")
-  const weight = { SAFE: 1, ATTACK: 0, REVIEW: 0 }
-  let target = "SAFE", col = null, walls = [], wallsKey = "", frame = 0, last = 0, clock = 0, leaving = 0
-  let W = 0, H = 0, dpr = 1, N = null, made = "", still = {}, halos = {}
+  let col = null, data = null, frame = 0, last = 0, clock = 0, leaving = 0
+  let W = 0, H = 0, dpr = 1, N = null, made = "", base = null, halos = {}
 
   function layout() {
     W = window.innerWidth
@@ -244,7 +283,7 @@ function create() {
     canvas.width = Math.round(W * dpr)
     canvas.height = Math.round(H * dpr)
     N = plan(W, H, left)
-    still = {}
+    base = null
     halos = {}
   }
 
@@ -265,52 +304,27 @@ function create() {
     g.globalAlpha = was
   }
 
-  // Everything that does not move, drawn once for each state.
-  function picture(state) {
-    if (still[state]) return still[state]
-    const c = (still[state] = document.createElement("canvas"))
+  // Everything that does not move or change colour: the PCs and their network, the DNS resolver, the
+  // ordinary firewall and the empty Gardien DEXAI frame. Drawn once, reused every frame (low CPU).
+  function picture() {
+    if (base) return base
+    const c = (base = document.createElement("canvas"))
     c.width = canvas.width
     c.height = canvas.height
-    const g = c.getContext("2d"), attack = state === "ATTACK", review = state === "REVIEW", K = N.K
+    const g = c.getContext("2d"), K = N.K
     g.setTransform(dpr, 0, 0, dpr, 0, 0)
-    const tone = (k) => mix(mix(col.blue, col.aqua, k), col.amber, review ? 0.5 : 0), node = tone(0.25)
-    const light = attack ? col.red : review ? col.amber : null
+    const node = mix(col.blue, col.aqua, 0.25)
 
-    halo(g, N.roots.hub, 620 * K, col.blue, 0.42)                // the lights of the reference: network, wall, attacker
-    halo(g, N.walls[0], 230 * K, col.orange, 0.2)
-    halo(g, N.walls[1], 260 * K, col.orange, 0.2)
-    if (light) halo(g, N.foe, (attack ? 240 : 360) * K, light, attack ? 0.28 : 0.4)   // under attack the red is a thin glow, not a broad wash
+    halo(g, N.roots.hub, 560 * K, col.blue, 0.4)
+    halo(g, N.gate, 220 * K, col.orange, 0.16)
     for (let x = N.left; x < W; x += 48) trace(g, [[x, 0], [x, H]], css(node, 0.06), 1)
     for (let y = 0; y < H; y += 48) trace(g, [[N.left, y], [W, y]], css(node, 0.06), 1)
-    trace(g, [N.walls[0], N.walls[1], N.walls[2], [N.walls[2][0], H]], css(col.orange, 0.4), 1.4, [3, 9])   // the perimeter
-
     for (const p of N.mesh) trace(g, p, css(node, 0.26), 1)
     for (const p of N.links) trace(g, p, css(node, 0.5), 1.3)
-    for (const p of [...N.wires, ...N.exit.slice(0, 2), ...N.gates.map((r) => r.points)]) trace(g, p, css(node, 0.75), 2)
-    if (attack) {
-      trace(g, N.leak.points, css(col.red, 0.16), 5)
-      trace(g, N.leak.points, css(col.red), 2.2)
-    }
-    if (review) trace(g, N.exit[2], css(col.amber), 2.6, [9, 8])   // a possible link that nobody has confirmed: no packet is ever drawn on it
+    for (const p of N.wires) trace(g, p, css(node, 0.75), 2)
+    for (const r of N.flow) trace(g, r.points, css(node, 0.45), 1.5)   // the DNS flow crosses each detector
 
-    const foeColour = attack ? col.red : review ? col.amber : mix(col.muted, col.red, 0.25)
-    N.foes.forEach(([p, s], i) => {
-      g.globalAlpha = i ? (attack ? 0.7 : 0.45) : light ? 1 : 0.6
-      attacker(g, ...p, s, foeColour, attack || (review && !i))
-    })
-    g.globalAlpha = 1
-    N.walls.forEach((p, i) => {                                  // one detector per wall; red only where that detector decided MALICIOUS; v11 is the lab, not yet run
-      const info = walls[i] || {}
-      wall(g, ...p, (i ? 118 : 84) * K, info.red ? col.red : info.pending ? col.grey : col.orange)
-    })
-
-    g.globalAlpha = attack ? 0.8 : 1
-    ;[...N.hosts].sort((a, b) => a.p[1] - b.p[1]).forEach((h) => { if (!attack || h !== N.hosts[0]) workstation(g, ...h.p, h.s, tone(h.shade)) })
-    g.globalAlpha = 1
-    if (attack) {
-      halo(g, N.hosts[0].p, 62 * K, col.red, 0.45)
-      workstation(g, ...N.hosts[0].p, N.hosts[0].s * 1.15, col.red)
-    }
+    ;[...N.hosts].sort((a, b) => a.p[1] - b.p[1]).forEach((h) => workstation(g, ...h.p, h.s, mix(col.blue, col.aqua, h.shade)))
     for (const k of "ABCDEF") switchbox(g, ...N.roots[k], 0.6 * K, node)
     for (const [p, s, glow] of clusters()) {
       halo(g, p, 230 * s, node, glow)
@@ -318,12 +332,18 @@ function create() {
       rack(g, p[0] + 82 * s, p[1] - 22 * s, s * 0.82, node)
       rack(g, p[0] - 3 * s, p[1] + 8 * s, s, node)
     }
-
-    const [dx, dy] = N.detector, dc = light ?? col.aqua
-    halo(g, N.detector, 100 * K, dc, 0.6)
-    shape(g, `M${dx - 38 * K} ${dy + 38 * K}l${15 * K}${-9 * K}h${46 * K}l${15 * K} ${9 * K}l${-15 * K} ${9 * K}h${-46 * K}z`, css(EDGE), css(dc, 0.7), 1.4)
-    hexagon(g, dx, dy, 38 * K, css(dc), css(DARK, 0.96), 2.6)
-    hexagon(g, dx, dy, 32 * K, css(dc, 0.4), null, 1)
+    const [qx, qy] = N.dns                                       // the DNS resolver
+    halo(g, N.dns, 90 * K, col.aqua, 0.5)
+    hexagon(g, qx, qy, 30 * K, css(col.aqua), css(DARK, 0.96), 2.4)
+    firewall(g, N.fwX, N.fwTop, N.fwBot, col.orange, N.gate[1], 64 * K)   // the ordinary firewall: one long vertical wall, never red
+    const f = N.frame                                            // the Gardien DEXAI frame, drawn empty here; the detectors are coloured live
+    g.strokeStyle = css(col.aqua, 0.5)
+    g.lineWidth = 1.6
+    g.setLineDash([6, 7])
+    g.beginPath()
+    g.roundRect(f.x0, f.y0, f.x1 - f.x0, f.y1 - f.y0, 16)
+    g.stroke()
+    g.setLineDash([])
     return c
   }
 
@@ -356,107 +376,97 @@ function create() {
     ctx.globalAlpha = 1
   }
 
+  const LEVEL = { red: "red", amber: "amber", grey: "grey", idle: "blue" }   // a detector's colour by its level
+
   function draw() {
-    const t = reduced.matches ? STILL_T : clock
-    const { ATTACK: wa, REVIEW: wr } = weight, K = N.K, small = K < 1
-    const pulse = reduced.matches ? 0.7 : 0.5 + 0.5 * Math.sin(t * 2.6)
+    const t = reduced.matches ? STILL_T : clock, K = N.K, small = K < 1
+    const st8 = (data && data.state) || "NONE", attack = st8 === "ATTACK", review = st8 === "REVIEW"
+    const dets = (data && data.detectors) || [], pulse = reduced.matches ? 0.7 : 0.5 + 0.5 * Math.sin(t * 2.6)
     ctx.setTransform(1, 0, 0, 1, 0, 0)
     ctx.clearRect(0, 0, canvas.width, canvas.height)
-    for (const k in weight) if (weight[k] > 0.01) {
-      ctx.globalAlpha = weight[k] * INTENSITY
-      ctx.drawImage(picture(k), 0, 0)
-    }
+    ctx.globalAlpha = INTENSITY
+    ctx.drawImage(picture(), 0, 0)
+    ctx.globalAlpha = 1
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    ctx.globalAlpha = 1
     api.labels.length = 0
+    const px = small ? 11 : 13, bright = (c) => mix(c, [255, 255, 255], 0.3), r0 = 2.1 + 0.6 * K
+    const tint = (c) => (review ? mix(c, col.amber, 0.3) : c), victim = N.hosts[0]
+    const redIdx = dets.findIndex((d) => d.level === "red")      // a fired detector: draw the path through it to the attacker
 
-    // Ordinary DNS: a query goes to the resolver and its answer comes back. Some are checked by DEXAI.
-    const calm = 0.75 - 0.3 * wa, tint = (c) => mix(c, col.amber, wr * 0.35), r0 = 2.1 + 0.6 * K
-    N.usual.forEach((r, i) => {
-      if (i % 2 === 0) return
-      const k = (t * 85 * K / r.length + i * 0.37) % 1.1
-      if (k < 1) packet(along(r, k < 0.5 ? 2 * k : 2 - 2 * k), tint(k < 0.5 ? col.blue : col.aqua), calm, r0 * 0.85)
-    })
-    for (let i = 0; i < 3; i++) { const k = (t / 7 + i / 3) % 1; packet(along(N.check, k), tint(col.aqua), calm * Math.min(1, (1 - k) * 10), r0 * 0.85) }
-    N.gates.forEach((r, n) => { for (let i = 0; i < 2; i++) { const k = (t / 6 + i / 2 + n * 0.3) % 1; packet(along(r, k), tint(col.blue), calm * Math.min(1, (1 - k) * 10), r0 * 0.85) } })
+    // Ordinary DNS flow: it crosses the firewall and every detector on its way out. Coloured, never stopped.
+    N.flow.forEach((r, i) => { for (let j = 0; j < 2; j++) { const k = (t * 70 * K / r.length + i * 0.3 + j * 0.5) % 1; packet(along(r, k), tint(k < 0.5 ? col.blue : col.aqua), 0.72, r0 * 0.85) } })
 
-    // Small lights on the racks and the switches.
-    const led = (x, y, i, d) => {
-      ctx.globalAlpha = 0.7 * (reduced.matches ? 0.8 : 0.35 + 0.65 * (Math.sin(t * 2.8 + i * 1.7) > -0.2))
-      ctx.fillStyle = css(i % 3 ? tint(col.aqua) : [74, 222, 128])
-      ctx.fillRect(x - d / 2, y - d / 2, d, d)
-    }
-    clusters().forEach(([p, s], m) => {
-      for (const [x, y, z] of [[-88, -22, 0.82], [82, -22, 0.82], [-3, 8, 1]])
-        for (let i = 0; i < 5; i++) for (const q of [14, 23]) led(p[0] + (x + q * z) * s, p[1] + (y + (-64.5 + 32 * i) * z) * s, m * 7 + x + i + q, 5 * s)
-    })
-    ;[..."ABCDEF"].forEach((k, n) => { for (const q of [32, 41]) led(N.roots[k][0] + q * 0.6 * K, N.roots[k][1] + 0.6 * K, n * 4 + q, 3 * K) })
-    ctx.globalAlpha = 1
-
-    const [dx, dy] = N.detector, signal = mix(mix(col.aqua, col.red, wa), col.amber, wr), victim = N.hosts[0]
-    if (wa > 0.01) {                                             // the tunnel: packets leave through DNS, and nothing stops them
-      halo(ctx, victim.p, 44 * K, col.red, 0.28 * pulse * wa)
-      halo(ctx, N.detector, 72 * K, col.red, 0.26 * pulse * wa)
-      halo(ctx, N.foe, 92 * K, col.red, 0.18 * pulse * wa)
-      if (!reduced.matches) { const k = (t * 0.55) % 1; hexagon(ctx, dx, dy, (38 + 28 * k) * K, css(col.red, 0.6 * wa * (1 - k))) }
-      for (let i = 0; i < 20; i++) { const k = (t / 14 + i / 20) % 1; packet(along(N.leak, k), col.red, 0.95 * wa * Math.min(1, k * 20, (1 - k) * 20), r0 * 1.15) }
+    if (attack && redIdx >= 0) {                                 // the tunnel leaving through the detector that fired; nothing stops it
+      const lk = N.leak[redIdx]
+      trace(ctx, lk.points, css(col.red, 0.16), 5)
+      trace(ctx, lk.points, css(col.red), 2.2)
+      halo(ctx, victim.p, 44 * K, col.red, 0.3 * pulse)
+      workstation(ctx, ...victim.p, victim.s * 1.15, col.red)
+      words("PC infecté", victim.p[0], victim.p[1] + 62 * victim.s + 11, bright(col.red), 1, 11, 600)
+      for (let i = 0; i < 16; i++) { const k = (t / 14 + i / 16) % 1; packet(along(lk, k), col.red, 0.95 * Math.min(1, k * 20, (1 - k) * 20), r0 * 1.1) }
     }
 
-    // Labels on the key nodes only.
-    const px = small ? 11 : 13, bright = (c) => mix(c, [255, 255, 255], 0.3)
-    words("DNS resolver", N.dns[0], N.dns[1] - 54 * K - 12, bright(col.muted), 0.85, px)
-    words("DEXAI", dx, dy, signal, 1, 16 * K, 700)
-    N.walls.forEach((p, i) => {                                   // each wall carries its detector, written below the wall so it stays clear of the top-right toolbar
-      const info = walls[i] || {}, below = p[1] + (i ? 118 : 84) * K * 0.625 + px + 6
-      words(`firewall · ${info.label || ""}`, p[0], below, info.red ? bright(col.red) : bright(col.muted), 0.85, px)
-      if (info.pending) words("lab, pending", p[0], below + px + 3, bright(col.muted), 0.85, px - 1, 600)
-      else words("blocks nothing", p[0], below + px + 3, bright(col.red), Math.max(wa, info.red ? 1 : 0), px - 1, 600)
+    // The three detectors inside the Gardien DEXAI frame. Only a detector that really fired is red; Déguisement greys out when inactive.
+    dets.forEach((d, i) => {
+      if (!N.dets[i]) return
+      const [x, y] = N.dets[i].p, lvl = d.level, c = col[LEVEL[lvl]] || col.blue, grey = lvl === "grey", on = lvl === "red" || lvl === "amber"
+      if (on) halo(ctx, N.dets[i].p, 70 * K, c, (lvl === "red" ? 0.5 : 0.34) * (0.7 + 0.3 * pulse))
+      hexagon(ctx, x, y, 30 * K, css(c, grey ? 0.5 : 1), css(DARK, 0.96), grey ? 1.6 : 2.6)
+      hexagon(ctx, x, y, 24 * K, css(c, grey ? 0.2 : 0.4), null, 1)
+      words(d.name, x, y, bright(c), grey ? 0.7 : 1, small ? 11 : 12.5, 700)
+      words(d.sub, x, y + 30 * K + px, bright(col.muted), 0.82, px - 1, 500)
+      if (grey) words("inactif : type de requête absent", x, y + 30 * K + 2 * px + 1, bright(col.grey), 0.85, px - 2, 600)
+      else if (lvl === "red") words("▲ alerte", x, y - 30 * K - 11, bright(col.red), 1, px, 700)
+      else if (lvl === "amber") words("◆ à vérifier", x, y - 30 * K - 11, col.amber, 1, px, 700)
     })
-    words("attacker", N.foe[0], N.foe[1] + 58 * N.foes[0][1] + 12, mix(mix(bright(col.muted), bright(col.red), wa), col.amber, wr), 0.7 + 0.3 * Math.max(wa, wr), px)
-    words("infected host", victim.p[0], victim.p[1] + 62 * victim.s + 11, bright(col.red), wa, 11, 600)
-    words("▲ alert raised", dx, dy - 38 * K - 13, bright(col.red), wa, px + 1, 700)
-    words("◆ unsure", dx, dy - 38 * K - 13, col.amber, wr, px + 1, 700)
 
-    if (wr > 0.01) {
-      const q = along(route(N.exit[2]), 0.5), r = 17 * K
-      halo(ctx, q, 50 * K, col.amber, (0.3 + 0.3 * pulse) * wr)
-      ctx.globalAlpha = wr
-      ctx.beginPath()
-      ctx.arc(...q, r, 0, 7)
-      ctx.fillStyle = css(DARK)
-      ctx.fill()
-      ctx.strokeStyle = css(col.amber)
-      ctx.lineWidth = 2
-      ctx.stroke()
-      ctx.globalAlpha = 1
-      words("?", q[0], q[1] + 1, col.amber, wr, 21 * K, 700)
+    // The ordinary firewall: it lets DNS through and never blocks.
+    words("pare-feu du réseau", N.fwX, N.gate[1] + 40 * K + px, bright(col.muted), 0.85, px, 600)
+    words("laisse passer le DNS · ne bloque pas", N.fwX, N.gate[1] + 40 * K + 2 * px + 2, bright(col.muted), 0.8, px - 1, 500)
+
+    // The frame: its name above, the overall decision below.
+    const f = N.frame, vcol = attack ? col.red : review ? col.amber : st8 === "NONE" ? col.muted : col.blue
+    words("Gardien DEXAI", f.cx, f.y0 - px, bright(col.aqua), 0.95, small ? 12 : 14, 700)
+    words((data && data.verdict) || "", f.cx, f.y1 + px + 2, bright(vcol), 0.95, small ? 12 : 14, 700)
+
+    // The far right: the attacker only during a detected attack, otherwise a neutral Internet.
+    const [ex, ey] = N.exitNode
+    if (attack) {
+      halo(ctx, N.exitNode, 120 * K, col.red, 0.22 * pulse)
+      attacker(ctx, ex, ey, N.exitS, col.red, true)
+      words("attaquant", ex, ey + 58 * N.exitS + 12, bright(col.red), 1, px, 700)
+    } else {
+      internet(ctx, ex, ey, N.exitS * 0.9, review ? col.amber : col.muted)
+      words("Internet", ex, ey + 40 * N.exitS + 12, bright(col.muted), 0.85, px, 600)
     }
 
-    // Coded names on the way out, readable between two nodes and faded where they would cover a node.
-    const nodes = [[N.dns, 70], [N.detector, 46], [N.walls[0], 54], [N.foe, 60]]
-    if (wa > 0.01) NAMES.forEach((name, i) => {
-      const k = (t / 18 + i / NAMES.length) % 1, [x, y] = along(N.out, k), fs = small ? 9 : 10.5
-      ctx.font = `600 ${fs}px Consolas, ui-monospace, monospace`
-      const text = name.slice(0, 10) + "…", w = ctx.measureText(text).width + 12
-      let a = wa
-      for (const [p, r] of nodes) a *= Math.min(1, Math.max(0, (Math.hypot(x - p[0], y - p[1]) - r * K) / (14 * K)))
-      if (a < 0.02) return
-      ctx.globalAlpha = 0.95 * a
-      ctx.beginPath()
-      ctx.roundRect(x - w / 2, y - fs * 0.85, w, fs * 1.7, fs * 0.85)
-      ctx.fillStyle = css(mix(DARK, col.red, 0.28))
-      ctx.fill()
-      ctx.strokeStyle = css(col.red)
-      ctx.lineWidth = 1.2
-      ctx.stroke()
-      ctx.textAlign = "center"
-      ctx.textBaseline = "middle"
-      ctx.fillStyle = css(col.ink)
-      ctx.fillText(text, x, y + 0.5)
-      ctx.globalAlpha = 1
-    })
+    // Coded names leaving during an attack, along the leak path.
+    if (attack && redIdx >= 0) {
+      const out = N.leak[redIdx]
+      NAMES.forEach((name, i) => {
+        const k = (t / 18 + i / NAMES.length) % 1, [x, y] = along(out, k), fs = small ? 9 : 10.5
+        ctx.font = `600 ${fs}px Consolas, ui-monospace, monospace`
+        const text = name.slice(0, 10) + "…", w = ctx.measureText(text).width + 12
+        const a = Math.min(1, k * 12, (1 - k) * 12)
+        if (a < 0.05) return
+        ctx.globalAlpha = 0.95 * a
+        ctx.beginPath()
+        ctx.roundRect(x - w / 2, y - fs * 0.85, w, fs * 1.7, fs * 0.85)
+        ctx.fillStyle = css(mix(DARK, col.red, 0.28))
+        ctx.fill()
+        ctx.strokeStyle = css(col.red)
+        ctx.lineWidth = 1.2
+        ctx.stroke()
+        ctx.textAlign = "center"
+        ctx.textBaseline = "middle"
+        ctx.fillStyle = css(col.ink)
+        ctx.fillText(text, x, y + 0.5)
+        ctx.globalAlpha = 1
+      })
+    }
+    if (data && data.demo) words("DEMO", N.left + 56, 22, bright(col.amber), 0.9, 13, 700)
 
-    // A soft dark lens over the content column: the scene stays bright in the side margins and dims to about a third behind the text.
+    // A soft dark lens over the content column: the scene stays bright in the side margins and dims behind the text.
     const cx = N.left + (W - N.left) / 2, cy = H / 2, span = W - N.left
     const lens = ctx.createRadialGradient(cx, cy, Math.min(span, H) * 0.1, cx, cy, Math.max(span, H) * 0.62)
     lens.addColorStop(0, css(DARK, 0.42))
@@ -466,11 +476,6 @@ function create() {
     ctx.fillRect(N.left, 0, span, H)
   }
 
-  function settle(dt) {
-    const f = reduced.matches ? 1 : 1 - Math.exp(-dt / FADE_S)
-    for (const k in weight) weight[k] += ((k === target ? 1 : 0) - weight[k]) * f
-  }
-
   function tick(now) {
     if (reduced.matches) return run()                          // the change event can be missed
     frame = requestAnimationFrame(tick)
@@ -478,17 +483,17 @@ function create() {
     const dt = Math.min(0.1, (now - last) / 1000)
     last = now
     clock += dt
-    settle(dt)
     api.frames++
     draw()
   }
 
-  function run() {                                             // one place decides: moving, one still picture, or nothing
+  function run() {                                             // one place decides: moving or a single still frame
     cancelAnimationFrame(frame)
     frame = 0
     if (!col || document.hidden) return
     layout()
-    if (reduced.matches) { settle(0); draw() } else { last = performance.now(); frame = requestAnimationFrame(tick) }
+    if (reduced.matches) draw()
+    else { last = performance.now(); frame = requestAnimationFrame(tick) }
   }
 
   const watch = new ResizeObserver(run)
@@ -509,13 +514,11 @@ function create() {
     labels: [],                                                // where the last frame wrote text, for the browser check
     count: () => N.hosts.length,
     weight,
-    update(data) {
+    update(next) {
       clearTimeout(leaving)
-      col = Object.fromEntries(Object.entries(data.colours).map(([k, v]) => [k, rgb(v)]))
-      const key = JSON.stringify(data.walls || [])
-      if (key !== wallsKey) { wallsKey = key; walls = data.walls || []; still = {} }   // a wall's colour follows its detector, so a new decision redraws the still picture
-      target = data.state in weight ? data.state : "SAFE"
-      document.documentElement.dataset.dxState = data.state     // the accent colour of the page (ui.CSS)
+      col = Object.fromEntries(Object.entries(next.colours).map(([k, v]) => [k, rgb(v)]))
+      data = next                                                // state, verdict, demo, attacker, the three detectors
+      document.documentElement.dataset.dxState = next.state     // the accent colour of the page (ui.CSS)
       follow()
       run()
     },
