@@ -13,10 +13,10 @@ if str(ROOT) not in sys.path:
 
 import streamlit as st
 
-from dashboard import background, home, monitor, study, ui
+from dashboard import background, home, monitor, simulate, study, ui
 
-PAGES = {"Overview": home.page_overview, "Live Monitor": monitor.page_live, "Alerts & Hosts": monitor.page_alerts, "Explainability": study.page_explainability,
-         "Reliability": study.page_reliability, "Results": study.page_results, "About": home.page_about}
+PAGES = {"Overview": home.page_overview, "Live Monitor": monitor.page_live, "Alerts & Hosts": monitor.page_alerts, "Simulation": simulate.page_simulation,
+         "Explainability": study.page_explainability, "Reliability": study.page_reliability, "Results": study.page_results, "About": home.page_about}
 
 
 def main():

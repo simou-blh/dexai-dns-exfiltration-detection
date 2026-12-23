@@ -11,7 +11,7 @@ from streamlit.testing.v1 import AppTest
 from dashboard import ui
 
 APP = Path(__file__).resolve().parents[1] / "dashboard" / "app.py"
-PAGES = ["Overview", "Live Monitor", "Alerts & Hosts", "Explainability", "Reliability", "Results", "About"]
+PAGES = ["Overview", "Live Monitor", "Alerts & Hosts", "Simulation", "Explainability", "Reliability", "Results", "About"]
 
 
 def open_page(page):
