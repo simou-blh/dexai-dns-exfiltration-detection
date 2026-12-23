@@ -66,8 +66,10 @@ def append(rows, d, now=None, max_bytes=MAX_BYTES, max_files=MAX_FILES):
     return f
 
 
-def read(d):
-    """All rows, with a `qtype` column. Old two-column files have no query type, so theirs reads as "" ."""
+def read(d, dedupe=True):
+    """All rows, with a `qtype` column. Old two-column files have no query type, so theirs reads as "" .
+    dedupe: drop a row whose time and name were already seen (capture chunks of a PC can overlap). A
+    central server's log has one line per query, so its client logs are read with dedupe=False."""
     parts = []
     for f in files(d):
         df = pd.read_csv(f, dtype={"name": str, "qtype": str}, keep_default_na=False)
@@ -76,7 +78,8 @@ def read(d):
         parts.append(df[HEADER])
     if not parts:
         return pd.DataFrame({"ts": pd.Series(dtype=float), "name": pd.Series(dtype=object), "qtype": pd.Series(dtype=object)})
-    return pd.concat(parts, ignore_index=True).drop_duplicates(["ts", "name"])
+    rows = pd.concat(parts, ignore_index=True)
+    return rows.drop_duplicates(["ts", "name"]) if dedupe else rows
 
 
 def labels(root=None):

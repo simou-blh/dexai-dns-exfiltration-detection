@@ -70,14 +70,15 @@ def learn(d, ev):
     return b, BASE_HOURS
 
 
-def run_once(d, det, fv14=None):
+def run_once(d, det, fv14=None, dedupe=True):
     """Score the log of one source, write decisions.json and status.json, and return the status.
 
     v3 (Rapide) decides from the first query. v6 (Patient) decides only once its 24 h baseline is complete;
     until then the status is "learning". When the baseline is complete and the frozen v14 is available, the
     full Gardien DEXAI is scored too (verdict.score): its per-detector levels drive the dashboard scene and
-    its Déguisement units become incidents. The Déguisement layer stays off while the log has no query type."""
-    ev = clean(log.read(d).assign(src=d.name))
+    its Déguisement units become incidents. The Déguisement layer stays off while the log has no query type.
+    dedupe=False for the client logs of a central DNS server (one line per query, see src.live.server)."""
+    ev = clean(log.read(d, dedupe).assign(src=d.name))
     status = {"scored_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "queries": len(ev), "baseline_hours": 0,
               "baseline_needed": BASE_HOURS, "learning": len(ev) > 0, "decisions": {}, "per_detector": {}, "v14": None}
     found = {}
@@ -108,6 +109,8 @@ def run_once(d, det, fv14=None):
                 status["now"]["v14"] = verdict.info_of(units[units["hour"] + 1 >= now_h - NOW_HOURS], v14info["qtype_active"])
                 deg = units[units[names.DEGUISEMENT] != "—"]                # units where Déguisement is doute/alerte -> incidents
                 found["deg_units"] = json.loads(deg[["host", "domain", "hour", names.DEGUISEMENT]].to_json(orient="records"))
+                found["v14_units"] = json.loads(units[["domain", "hour", names.RAPIDE, names.DEGUISEMENT, names.PATIENT,
+                                                       "decision"]].to_json(orient="records"))   # every v14 unit, as decided
             except Exception:                                              # never let the scene break the scorer
                 logging.getLogger(__name__).warning("Gardien DEXAI (v14) could not score this log", exc_info=True)
                 status["v14"] = None
