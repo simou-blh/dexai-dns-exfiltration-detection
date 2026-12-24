@@ -194,7 +194,7 @@ def test_nothing_in_the_monitor_or_dashboard_can_run_commands():
 def test_live_folder_is_ignored_and_the_script_protects_the_own_capture():
     assert subprocess.run(["git", "check-ignore", "-q", "data/live/pc/queries_1.csv"], cwd=ROOT).returncode == 0
     text = (ROOT / "scripts" / "live_capture.ps1").read_text(encoding="utf-8")
-    lock = "Global\\DEXAI-own-capture"
+    lock = "Global\\DexGuardDz-own-capture"
     assert text.isascii() and lock in text and lock in (ROOT / "scripts" / "own_capture.ps1").read_text(encoding="utf-8")
     body = text[text.index("$root ="):]
     assert body.index("if (-not $OwnCaptureStopped)") < body.index("WaitOne") < body.index("pktmon")                # both checks come before any capture command

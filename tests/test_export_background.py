@@ -2,7 +2,9 @@
 3665144 (the owner asked to leave it as it is), and must be truly self-contained (works offline, no network).
 The live dashboard scene (assets/network_bg.js) has moved on since: one red path now crosses every fired
 detector and a grey detector says why it is grey. Re-exporting would change the illustration, so the file
-is pinned by its hash instead of being compared with a fresh export."""
+is pinned by its hash instead of being compared with a fresh export. It keeps its name and its text from
+before the project was renamed DexGuardDz (it shows "Gardien DEXAI"); a new export would be written to
+docs/prize/dexguarddz_background.html."""
 import hashlib
 from pathlib import Path
 
@@ -13,7 +15,8 @@ FROZEN_SHA256 = "969ac7f0a2f8142bd07bdc756c4d2f1d66283ca9d6624cbc5dd56f4a70c7921
 
 def test_the_standalone_html_is_left_as_it_is():
     """If this fails the illustration changed. It is frozen on purpose: restore it from git, or, only if a
-    new illustration is wanted, run `python -m dashboard.export_background` and update FROZEN_SHA256."""
+    new illustration is wanted, run `python -m dashboard.export_background` (it writes dexguarddz_background.html), point HTML at it
+    and update FROZEN_SHA256."""
     assert HTML.exists(), "docs/prize/dexai_background.html is missing"
     assert hashlib.sha256(HTML.read_bytes()).hexdigest() == FROZEN_SHA256
 
@@ -30,7 +33,7 @@ def test_it_embeds_the_dashboard_scene_itself():
     html = HTML.read_text(encoding="utf-8")
     scene = (ROOT / "dashboard" / "assets" / "network_bg.js").read_text(encoding="utf-8")
     # a distinctive chunk of the real scene code must be present verbatim (so both stay identical)
-    assert "function firewall(g, x, yTop, yBot" in html and "Gardien DEXAI" in scene
+    assert "function firewall(g, x, yTop, yBot" in html and "DexGuardDz" in scene
     assert 'firewall(g, x, yTop, yBot' in scene and 'firewall(g, x, yTop, yBot' in html
     # the module export was turned into a callable global, nothing else of the scene changed
     assert "export default" not in html and "window.__dexaiMountScene = function" in html

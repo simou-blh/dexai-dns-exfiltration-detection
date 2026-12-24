@@ -1,4 +1,4 @@
-"""Generate docs/prize/dexai_background.html: the dashboard's animated DNS scene as a standalone,
+"""Generate docs/prize/dexguarddz_background.html: the dashboard's animated DNS scene as a standalone,
 offline, single-file illustration.
 
 The scene is the dashboard's OWN assets/network_bg.js, inlined unchanged except that its ES-module
@@ -18,10 +18,10 @@ from dashboard import background, names
 
 HERE = Path(__file__).resolve().parent
 SCENE_JS = HERE / "assets" / "network_bg.js"
-OUT = HERE.parent / "docs" / "prize" / "dexai_background.html"
+OUT = HERE.parent / "docs" / "prize" / "dexguarddz_background.html"
 
 EXPORT_LINE = "export default function ({ data }) {"
-GLOBAL_LINE = "window.__dexaiMountScene = function ({ data }) {"
+GLOBAL_LINE = "window.__dexguarddzMountScene = function ({ data }) {"
 
 
 def scene_code():
@@ -47,7 +47,7 @@ def constants_js():
 HARNESS = r"""
 // --- Illustration harness. VISUAL ILLUSTRATION ONLY: the state and the detectors that light up are
 // --- chosen here BY HAND (buttons / URL / data attributes), NOT decided by the detector. The same scene,
-// --- driven by the real frozen engine, is in the DEXAI dashboard (Simulation page).
+// --- driven by the real frozen engine, is in the DexGuardDz dashboard (Simulation page).
 const STATE_KEY = { normal: "SAFE", review: "REVIEW", attack: "ATTACK" };
 const ALL_DETS = ["rapide", "deguisement", "patient"];
 const DET_NAME = { rapide: DX.names.rapide, deguisement: DX.names.deguisement, patient: DX.names.patient };
@@ -76,7 +76,7 @@ const current = readConfig();
 
 function render() {
   const sk = STATE_KEY[current.state];
-  window.__dexaiMountScene({ data: {
+  window.__dexguarddzMountScene({ data: {
     state: sk, verdict: DX.verdict[sk], demo: false, attacker: sk === "ATTACK",
     colours: DX.colours, detectors: detectors(sk, current.sel),
   } });
@@ -105,25 +105,25 @@ render();
 
 TEMPLATE = """<!DOCTYPE html>
 <!--
-  DEXAI - standalone animated DNS scene.
+  DexGuardDz - standalone animated DNS scene.
 
   VISUAL ILLUSTRATION ONLY: here the three states (NORMAL, A VERIFIER, ATTAQUE DETECTEE) and which
   detectors light up are chosen BY HAND, not decided by the detector. For the real, engine-driven
-  scene, use the DEXAI dashboard (Simulation page).
+  scene, use the DexGuardDz dashboard (Simulation page).
 
   Offline: just double-click this file. No Streamlit, no library, no web font, no network request.
 
   Switch state: the three buttons, or the keys 1 / 2 / 3. Key H hides the buttons (clean recording).
 
   Preset the view from the URL, or from data attributes on the <html> tag:
-      dexai_background.html?state=attack&detectors=rapide,deguisement,patient
+      dexguarddz_background.html?state=attack&detectors=rapide,deguisement,patient
       state     = normal | review | attack
       detectors = any of rapide, deguisement, patient (comma-separated)
     In the attack state, only the chosen detectors light up red.
 
   Embed it in another page with an iframe (the URL carries the preset):
-      <iframe src="dexai_background.html?state=attack&detectors=rapide,patient"
-              style="border:0;width:100%;height:100%" title="DEXAI scene"></iframe>
+      <iframe src="dexguarddz_background.html?state=attack&detectors=rapide,patient"
+              style="border:0;width:100%;height:100%" title="DexGuardDz scene"></iframe>
 
   GENERATED from dashboard/assets/network_bg.js by dashboard/export_background.py, so the scene stays
   identical to the dashboard. Do not edit by hand; re-run the exporter.
@@ -132,7 +132,7 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DEXAI - sc\u00e8ne (illustration)</title>
+<title>DexGuardDz - sc\u00e8ne (illustration)</title>
 <style>
   html { height: 100%; background: #04080e; }
   body { margin: 0; min-height: 100vh; background: transparent; overflow: hidden;

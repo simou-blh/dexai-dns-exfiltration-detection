@@ -165,7 +165,7 @@ def _demo():
     attacked = [h for h, s, _ in rows if s == "ATTACK"]
     state = "ATTACK" if attacked else "REVIEW" if any(s == "REVIEW" for _, s, _ in rows) else "SAFE"
     head = {"ATTACK": f"Attaque détectée sur {found[0]['host'] if found else attacked[0] if attacked else ''}", "REVIEW": "À vérifier", "SAFE": "Tout va bien"}[state]
-    honest = (f"{n['added']} vols ont été ajoutés exprès. DEXAI en voit {n['seen']}."
+    honest = (f"{n['added']} vols ont été ajoutés exprès. DexGuardDz en voit {n['seen']}."
               + (f" Il donne aussi l'alerte sur {n['false']} postes où rien n'a été ajouté : ce sont de fausses alertes." if n["false"] else ""))
     return {"state": state, "headline": head, "hosts": [(h, s) for h, s, _ in rows], "words": [w for _, _, w in rows], "card": found[0] if found else None,
             "last": None, "t0": None, "sub": f"Démonstration : le trafic d'un campus, avec {n['added']} vols ajoutés exprès.", "honest": honest,
@@ -308,4 +308,4 @@ def page_help():
     st.markdown('<div class="dx-block">Les couleurs</div><div class="dx-hosts" style="flex-direction:column;gap:.6rem">'
                 + "".join(f'<span><i style="color:{DOT[s]}">{MARK[s]}</i><b>{c}</b> · {ui.esc(w)}</span>' for s, c, w in colours) + "</div>",
                 unsafe_allow_html=True)
-    st.markdown('<p class="dx-say">DEXAI prévient. Il ne bloque rien : une personne décide.</p>', unsafe_allow_html=True)
+    st.markdown('<p class="dx-say">DexGuardDz prévient. Il ne bloque rien : une personne décide.</p>', unsafe_allow_html=True)

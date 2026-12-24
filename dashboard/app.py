@@ -1,4 +1,4 @@
-"""DEXAI dashboard: a window on the frozen detectors and the results of the experiments.
+"""DexGuardDz dashboard: a window on the frozen detectors and the results of the experiments.
 
 Run from the project root:  python -m streamlit run dashboard/app.py
 The normal menu has three simple pages (Accueil, Simulation, Aide) for a person who knows nothing about AI.
@@ -31,14 +31,14 @@ EXPERT = {"Live Monitor": monitor.page_live, "Alerts & Hosts": monitor.page_aler
 
 
 def main():
-    st.set_page_config(page_title="DEXAI", layout="wide")
+    st.set_page_config(page_title="DexGuardDz", layout="wide")
     ui.style()
     expert = st.session_state.get("expert", False)
     pages = {**PAGES, **(EXPERT if expert else {})}
     if st.session_state.get("page") not in pages:          # the switch was turned off on an expert page
         st.session_state["page"] = "Accueil"
     with st.sidebar:
-        st.markdown("## DEXAI")
+        st.markdown("## DexGuardDz")
         st.caption("Repère les vols de données cachés dans le trafic Internet.")
         choice = st.radio("Page", list(pages), label_visibility="collapsed", key="page")
         if choice == "Accueil":
@@ -49,7 +49,7 @@ def main():
             background.switch()
             st.caption("Dry-run only. Nothing is blocked. Models v3, v5 and v6 are frozen.")
         else:
-            st.caption("DEXAI prévient. Il ne bloque rien.")
+            st.caption("DexGuardDz prévient. Il ne bloque rien.")
         if REHEARSAL:
             st.warning("Trafic de répétition, inventé : ce n'est pas le vrai journal.")
     slot = background.place()

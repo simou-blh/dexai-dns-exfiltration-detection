@@ -1,6 +1,6 @@
-# DEXAI: key findings
+# DexGuardDz: key findings
 
-DEXAI detects DNS exfiltration from single query names and asks whether its decisions stay reliable when the traffic changes. Training data: CIC-Bell-DNS-EXF-2021 (tool: DNSExfiltrator). Independent tests: UFU-Do53-EXF (tool: dnscat2) and, as blind tests, Korving-F (tools: iodine, dns2tcp), Bubnov v2 (tools: dnscapy, tuns; names only) and Tu et al. (tools: cobaltstrike, det, dnsshell, ozymandns; campus benign traffic). Numbers are means of five seeds at threshold 0.5 unless stated. SYNTHETIC marks generated names, not traffic. Details: [DEXAI_report.md](DEXAI_report.md).
+DexGuardDz detects DNS exfiltration from single query names and asks whether its decisions stay reliable when the traffic changes. Training data: CIC-Bell-DNS-EXF-2021 (tool: DNSExfiltrator). Independent tests: UFU-Do53-EXF (tool: dnscat2) and, as blind tests, Korving-F (tools: iodine, dns2tcp), Bubnov v2 (tools: dnscapy, tuns; names only) and Tu et al. (tools: cobaltstrike, det, dnsshell, ozymandns; campus benign traffic). Numbers are means of five seeds at threshold 0.5 unless stated. SYNTHETIC marks generated names, not traffic. Details: [dexguarddz_report.md](dexguarddz_report.md).
 
 **1. A near-perfect lab score did not mean a reliable detector.**
 All models exceed 99.9% accuracy on held-out CIC traffic. On the other tool's tunnel, Random Forest finds 70.8% and XGBoost 71.5% of tunnel names; Logistic Regression keeps 99.95%.

@@ -8,7 +8,7 @@ with the single mapping table MAPPING (shown once, in About).
   Rapide        = v3   (the shape of names, judged every minute; fast tunnels)
   Deguisement   = the query-type layer of v14 (the mix of record types; data hidden in ordinary words)
   Patient       = v6   (persistence over hours; slow tunnels)
-  Gardien DEXAI = v14  (the three above together: the final system)
+  DexGuardDz = v14  (the three above together: the final system)
 
 The three detectors are ordered by the time window they watch (minute, ten minutes, hours),
 which is also the order of the animated scene.
@@ -17,7 +17,7 @@ which is also the order of the animated scene.
 RAPIDE = "Rapide"
 DEGUISEMENT = "Déguisement"
 PATIENT = "Patient"
-GARDIEN = "Gardien DEXAI"
+GARDIEN = "DexGuardDz"
 
 # version number -> the name a user sees (the one mapping table, shown in About)
 MAPPING = [

@@ -98,7 +98,7 @@ def recommendations(incident):
     return [f"Check the DNS log of {host} from hour {incident['start_h']:.1f} to hour {incident['end_h']:.1f} and confirm the names sent to {domain}.",
             f"Find the program on {host} that asks for {domain}, and ask the user or owner of the machine about it.",
             f"Find out who runs {domain}. Content networks, security products and telemetry also use many new names.", which,
-            "If it is confirmed, the responsible person decides about isolating the host or blocking the domain. DEXAI does neither.",
+            "If it is confirmed, the responsible person decides about isolating the host or blocking the domain. DexGuardDz does neither.",
             "Write down the decision and its reason."]
 
 

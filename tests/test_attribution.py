@@ -38,7 +38,7 @@ def test_reasons_and_rules_are_text_marked_not_executed():
     i = incident()
     text = " ".join(i["reasons"])
     assert "entropy" in text and "switching" not in text and "90 rarely repeated names" in text
-    assert "DEXAI does neither" in " ".join(i["recommendations"])
+    assert "DexGuardDz does neither" in " ".join(i["recommendations"])
     assert i["suggested_rules"]["status"].startswith("NOT EXECUTED") and "real.org CNAME ." in i["suggested_rules"]["resolver zone (RPZ)"]
 
 

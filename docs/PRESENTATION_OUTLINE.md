@@ -1,4 +1,4 @@
-# DEXAI: presentation outline (about 10 slides)
+# DexGuardDz: presentation outline (about 10 slides)
 
 Outline only, no slides yet. Every number is copied from the file named after it (paths relative to `results/tables/` unless they start with `docs/`). Figures are in `docs/figures/`. Format (pptx or web deck) and language are still to be decided.
 
@@ -15,7 +15,7 @@ Outline only, no slides yet. Every number is copied from the file named after it
 - Figure: none (a small table of these three facts).
 
 ## 3. Method
-- Six lexical features of the lowercased visible name (entropy, digit ratio, special ratio, unique-character ratio, vowel ratio, longest digit run); timestamps, addresses and capture artefacts are never features (`docs/DEXAI_report.md`, section 4).
+- Six lexical features of the lowercased visible name (entropy, digit ratio, special ratio, unique-character ratio, vowel ratio, longest digit run); timestamps, addresses and capture artefacts are never features (`docs/dexguarddz_report.md`, section 4).
 - Three models (Logistic Regression, Random Forest, XGBoost), probability calibration (sigmoid, isotonic), and a third answer, REVIEW, when confidence is below a threshold chosen on validation data for a 0.5% error target.
 - SHAP explanations; split 214,470 / 71,490 / 71,490 unique names (`phase1_features_report.txt`); five random seeds for stability (`seed_stability_summary.csv`).
 - Figure: none, or the "three-outcome decision" table of the README.
@@ -52,7 +52,7 @@ Outline only, no slides yet. Every number is copied from the file named after it
 
 ## 9. From decisions to alerts (demonstration)
 - Decisions are counted per host in time windows; settings chosen on the light-day captures (10 s windows, at least 5 MALICIOUS queries and a 0.9 share) and tested once on the heavy-day captures (`alerts_report.txt`).
-- Test: 6 of 6 attack sessions flagged, mean delay 6.6 s (max 9.3 s), 0 false-alert windows in 17.2 benign hours when grouping by source only (`alerts_summary.csv`). One benign burst of internationalised domain names reached 11 of 14 MALICIOUS (share 0.79) and stayed just under the rule (`docs/DEXAI_report.md`, section 5.8).
+- Test: 6 of 6 attack sessions flagged, mean delay 6.6 s (max 9.3 s), 0 false-alert windows in 17.2 benign hours when grouping by source only (`alerts_summary.csv`). One benign burst of internationalised domain names reached 11 of 14 MALICIOUS (share 0.79) and stayed just under the rule (`docs/dexguarddz_report.md`, section 5.8).
 - Honest frame: one client, and the destination address alone separates the classes, so this shows how the layer works, not how well it would work on a real network. Recommendations are text only; nothing is blocked (`response_plan.txt`).
 - Figure: `alerts_timeline.png`.
 

@@ -1,4 +1,4 @@
-# DEXAI initial dependencies (CPU only, no CUDA/GPU packages)
+# DexGuardDz initial dependencies (CPU only, no CUDA/GPU packages)
 # Recommended Python: 3.12 or 3.13 (64-bit)
 
 # Data handling

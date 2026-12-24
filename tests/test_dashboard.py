@@ -135,7 +135,7 @@ def test_the_demo_list_shows_the_v14_verdict_and_tells_the_truth():
     s = v14["summary"]
     assert n == {"added": s["thefts_added"], "seen": s["thefts_found"], "false": s["false_alarm_hosts"]}
     shown = html.unescape(text(simple("Accueil")))
-    assert f"{s['thefts_added']} vols ont été ajoutés exprès. DEXAI en voit {s['thefts_found']}." in shown
+    assert f"{s['thefts_added']} vols ont été ajoutés exprès. DexGuardDz en voit {s['thefts_found']}." in shown
     assert f"Il donne aussi l'alerte sur {s['false_alarm_hosts']} postes où rien n'a été ajouté : ce sont de fausses alertes." in shown
     assert "Les autres postes signalés sont à vérifier" not in shown              # the old sentence contradicted the list
 

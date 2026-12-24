@@ -7,7 +7,7 @@ from dashboard.study import table
 
 
 def page_overview():
-    ui.hero("DEXAI", "Attackers can hide stolen data inside DNS; DEXAI watches the names computers look up, flags the hidden channels, explains each alert and says when it is unsure.")
+    ui.hero("DexGuardDz", "Attackers can hide stolen data inside DNS; DexGuardDz watches the names computers look up, flags the hidden channels, explains each alert and says when it is unsure.")
     ui.guide("The final system is **v14** = **v3** (fast tunnels) + **v6** (slow tunnels) + a **query-type layer** (the mix of record types). All frozen; this is a dry-run and nothing is ever blocked.",
              "Background colour follows the latest decisions: ▲ **ATTAQUE DÉTECTÉE** (a MALICIOUS decision) > ◆ **À VÉRIFIER** (unsure) > ● **NORMAL** (no alert) > ○ **AUCUNE DÉCISION**.",
              "**Found** is the share of hidden channels (tunnels) that raised at least one alert. Higher is better.",
@@ -37,7 +37,7 @@ def page_overview():
              ("v6 false alarms", f"{v6fp['fpr']:.2%}", f"{bel}, real ISP traffic", "How often v6 alerted on a day of harmless traffic from a real network, never seen before. Lower is better."),
              ("Lab tunnel flagged", "100%", f"{bel}, counting REVIEW", "The one laboratory tunnel hidden in the real-ISP traffic was flagged every day, once unsure decisions are counted.")])
     ui.steps([("Watch", "Read the names that computers ask DNS for, and when."), ("Judge", "Two frozen detectors look for hidden data: v3 fast, v6 slow."),
-              ("A person decides", "DEXAI explains and suggests. It blocks nothing.")])
+              ("A person decides", "DexGuardDz explains and suggests. It blocks nothing.")])
     with ui.glass("tests"):
         st.subheader("False alarms in the blind tests", help="The final detectors only (v3, v6) on the two blind datasets. Each bar is the share of harmless traffic that raised an alert.")
         d = b[b["dataset"].isin(["GraphTunnel", "Belgrade ISP"]) & b["fpr"].notna() & b["detector"].str.startswith(("v3", "v6"))]
@@ -57,7 +57,7 @@ def page_about():
     a, b = st.columns(2)
     with a, ui.glass("about"):
         st.subheader("Purpose")
-        st.markdown("DEXAI studies DNS exfiltration detection when the tool, the encoding or the network changes. The contribution is the method: "
+        st.markdown("DexGuardDz studies DNS exfiltration detection when the tool, the encoding or the network changes. The contribution is the method: "
                     "protocols and expectations written before each test, and failures reported like successes. This dashboard is only a window on it.\n\n"
                     "It is a research prototype, not a product. It does not replace a security team.")
         st.subheader("Privacy")

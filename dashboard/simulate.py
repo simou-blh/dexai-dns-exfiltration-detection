@@ -81,7 +81,7 @@ def fast_short(rng=None, minutes=5):
 
 
 # a real clean baseline (>= 2 h) so the full v14 runs -- the Patient layer then has a baseline, and these
-# scenarios go through Gardien DEXAI in full rather than the under-two-hours fallback.
+# scenarios go through DexGuardDz in full rather than the under-two-hours fallback.
 BASE_HOURS = 6
 
 
@@ -230,7 +230,7 @@ def page_simulation():
              "Les résultats restent dans cette session. Ils ne sont jamais mêlés aux alertes en direct ni aux résultats scientifiques.")
     cache = st.session_state.setdefault("sim", {})
 
-    # the one scene of the page (background.mount) follows the scenario: PCs -> Firewall -> Gardien DEXAI -> attaquant/Internet
+    # the one scene of the page (background.mount) follows the scenario: PCs -> Firewall -> DexGuardDz -> attaquant/Internet
     st.caption(f"La scène derrière la page suit le scénario choisi : **PC → Firewall** (laisse passer, ne bloque pas) **→ {names.GARDIEN}** "
                f"({names.RAPIDE}, {names.DEGUISEMENT}, {names.PATIENT}) **→ Internet / attaquant**. "
                "Seul un détecteur qui s'allume vraiment passe au rouge.")
@@ -243,7 +243,9 @@ def page_simulation():
             st.rerun()
 
     primary = _group("primary")
-    cols = st.columns(len(primary) + 1)
+    per_row = 3                                            # two rows of three: six in one row cut "Tout en même temps" at 1366 px
+    n = len(primary) + 1
+    cols = [c for start in range(0, n, per_row) for c in st.columns(per_row)][:n]
     for col, (key, meta) in zip(cols, primary.items()):
         run_button(col, key, meta[0])
     if cols[-1].button("Réinitialiser", key="sim_reset", width="stretch"):

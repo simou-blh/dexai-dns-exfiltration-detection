@@ -3,14 +3,14 @@
 The live monitor used to show v3 OR v6 (their union). v14 is more than that union: it adds
 the raw-name scope filter and the v6 plain-uniqueness floor (which can *lower* a v6 alert),
 and the query-type layer (which can *add* a detection). This module calls the FROZEN v14
-(src.v14.final.FinalV14) so the dashboard shows the real v14 decision -- Gardien DEXAI --
+(src.v14.final.FinalV14) so the dashboard shows the real v14 decision -- DexGuardDz --
 on the same events, exactly as the committed offline scorer does
 (src/experiments/score_v14_lab.py, _score_stream): same src factorisation, same baseline,
 same which="main" general model, same frozen decide(). Nothing here is fitted or tuned.
 
 The three layers, in the order they watch: Rapide (v3, each minute), Déguisement (query-type,
 every 10 minutes), Patient (v6, over hours). Déguisement needs the query type; when the
-traffic carries none it is inactive and Gardien DEXAI decides with Rapide and Patient only.
+traffic carries none it is inactive and DexGuardDz decides with Rapide and Patient only.
 """
 import numpy as np
 import pandas as pd
@@ -44,7 +44,7 @@ def score(ev, det, fv14, which="main"):
     """Per-unit v14 decisions for events (ts, src, name[, qtype]).
 
     Returns (units, info). `units` is a frame with host, domain, hour, one column per layer
-    (Rapide/Patient/Déguisement, each "—"/"doute"/"alerte") and `decision` (the Gardien DEXAI
+    (Rapide/Patient/Déguisement, each "—"/"doute"/"alerte") and `decision` (the DexGuardDz
     verdict: BENIGN/REVIEW/MALICIOUS). `info` says which layers are active and gives the counts.
     """
     active = has_qtype(ev)
@@ -60,7 +60,7 @@ def score(ev, det, fv14, which="main"):
         # Patient (v6) needs a clean baseline of hours; the frozen live engine reports "no baseline yet"
         # for a stream under two hours. v14 cannot score such a stream, so we say so rather than crash
         # inside the frozen v6 limit (np.quantile on an empty baseline). Callers fall back to engine.score.
-        raise ValueError("Gardien DEXAI needs at least two hours of traffic for its Patient layer (no baseline).")
+        raise ValueError("DexGuardDz needs at least two hours of traffic for its Patient layer (no baseline).")
     u, L, _, _ = fv14.levels(evf, t0, det, which=which, baseline=base)
     L = np.asarray(L).copy()
     if not active:

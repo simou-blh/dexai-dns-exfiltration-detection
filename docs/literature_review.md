@@ -34,7 +34,7 @@ derived from CIC-Bell-DNS-EXF-2021 according to its page, so it would **not** be
 an independent test set for this project.
 
 ## 2. What this rules out
-DEXAI must not claim to be the first to:
+DexGuardDz must not claim to be the first to:
 - use a three-way decision for DNS exfiltration: the dataset's own authors have a
   "suspicious" class (1), and unknown-class rejection exists (6);
 - combine uncertainty with explainability for DNS tunnelling: conformal
@@ -69,7 +69,7 @@ The honest wording is "we did not find", never "we are the first".
 - Borges and Miani (11) warn that random splits do not show generalisation and
   ask for splits by tool. Our cross-dataset experiment does this.
 
-## 4b. CONFIDERAI and DEXAI policy C: what is the same, what differs
+## 4b. CONFIDERAI and DexGuardDz policy C: what is the same, what differs
 Source: arXiv 2309.01778 v3 (revised 5 June 2024), read in full. The arXiv page
 gives the journal reference Pattern Recognition 171 (2026) 112219; the HTML
 header names Engineering Applications of Artificial Intelligence. We cite the
@@ -91,11 +91,11 @@ What CONFIDERAI does (Narteni, Carlevaro, Dabbene, Muselli, Mongelli):
   sets are not stated.
 - No distribution shift: calibration and test points come from the same data.
 
-What is the same in DEXAI: split conformal prediction with a held-out
+What is the same in DexGuardDz: split conformal prediction with a held-out
 calibration set, the same finite-sample quantile, the same marginal guarantee,
 and empty or double sets read as uncertainty.
 
-What differs in DEXAI (`src/reliability/conformal.py`, `src/experiments/conformal.py`):
+What differs in DexGuardDz (`src/reliability/conformal.py`, `src/experiments/conformal.py`):
 - **Score:** the standard LAC score (1 minus the model's probability of the true
   label) on ordinary probabilistic models (Logistic Regression, Random Forest,
   XGBoost). It is not interpretable by design; explanations come separately from
@@ -115,7 +115,7 @@ What differs in DEXAI (`src/reliability/conformal.py`, `src/experiments/conforma
   then deliberately broken: synthetic feature perturbations and a real change of
   tool (CIC to UFU), with every quantity fitted on CIC validation only.
 
-DEXAI does not improve on CONFIDERAI's method. It asks a different question:
+DexGuardDz does not improve on CONFIDERAI's method. It asks a different question:
 what happens to a conformal REVIEW policy when the data stop being exchangeable.
 
 ## 5. Search log (2026-12-17, general web search)

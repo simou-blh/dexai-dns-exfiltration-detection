@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One command for the CLOSED DEXAI DNS-tunnel lab (lab/README.md). Does nothing until you run it.
+# One command for the CLOSED DexGuardDz DNS-tunnel lab (lab/README.md). Does nothing until you run it.
 #   build | up | down | score    (see scripts/lab.ps1 for the same actions on Windows)
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"

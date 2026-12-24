@@ -2,7 +2,7 @@
 
 Left to right, the scene tells the real story: the PCs send DNS, it crosses the network's
 ordinary FIREWALL (which lets DNS through and never blocks or detects), then it passes the
-three detectors of the final system -- the GARDIEN DEXAI frame: Rapide (each minute),
+three detectors of the final system -- the DexGuardDz frame: Rapide (each minute),
 Déguisement (every 10 minutes), Patient (over hours) -- and reaches the Internet, or an
 attacker when an attack is detected. Only a detector that really fired lights up red.
 Déguisement is grey (inactive) when the traffic carries no query type.
@@ -26,7 +26,7 @@ DEMO_LEVEL = {"SAFE": "idle", "ATTACK": "red", "REVIEW": "amber"}
 COLOURS = {"blue": ui.CYAN, "aqua": "#7fd3e3", "red": ui.STATUS["MALICIOUS"], "amber": ui.STATUS["REVIEW"], "orange": ui.ORANGE,
            "grey": "#737d8c", "ink": ui.INK, "muted": ui.MUTED, "surface": ui.SURFACE}   # blue: queries, aqua: answers, orange: the ordinary firewall, grey: inactive
 
-_scene = st.components.v2.component("dexai_network_background", html="<span hidden></span>",
+_scene = st.components.v2.component("dexguarddz_network_background", html="<span hidden></span>",
                                     js=(Path(__file__).parent / "assets" / "network_bg.js").read_text(encoding="utf-8"))
 
 

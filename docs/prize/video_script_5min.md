@@ -1,4 +1,4 @@
-# DEXAI — Script vidéo (5 minutes)
+# DexGuardDz — Script vidéo (5 minutes)
 
 **Prix du Président de la République pour le chercheur innovant — Défi 1, catégorie B**
 
@@ -30,7 +30,7 @@ laboratoire » à « autre réseau / autre outil ».
 tunnel du trafic normal à plus de 99,9 %. Mais ce chiffre ment. La vraie question n'est pas
 “sait-il reconnaître ce qu'il a déjà vu”, c'est “tient-il face à un trafic jamais vu” — un
 autre outil, un autre réseau, un autre encodage. C'est le changement de distribution. Et
-c'est là que presque tous les détecteurs s'écroulent. DEXAI est construit autour de cette
+c'est là que presque tous les détecteurs s'écroulent. DexGuardDz est construit autour de cette
 question. »
 
 ### Scène 3 — La règle d'honnêteté (1:15–1:55)
@@ -68,7 +68,7 @@ alertes sur 3 815 fenêtres, badge « OBJECTIF ATTEINT ».
 jamais vus. Modèle gelé, objectif fixé d'avance. Résultat : vingt-trois tunnels sur
 vingt-quatre détectés, pour seulement zéro virgule trente-huit pour cent de fausses
 alertes. Objectif atteint — à l'aveugle. C'est, à notre connaissance, ce qui distingue
-DEXAI : un détecteur qui tient encore quand le trafic change. »
+DexGuardDz : un détecteur qui tient encore quand le trafic change. »
 
 **À l'écran :** un second test, sur trafic réel — « jeu de données d'un FAI réel (Université
 de Belgrade) », 35 millions de requêtes, badge « FA v6 : 0,48 % ».
@@ -96,11 +96,11 @@ cachons pas. »
 
 ### Scène 7 — Conclusion (4:20–5:00)
 
-**À l'écran :** logo DEXAI ; trois mots : « À l'aveugle · Explicable · Honnête » ; mention
+**À l'écran :** logo DexGuardDz ; trois mots : « À l'aveugle · Explicable · Honnête » ; mention
 « tests sur trafic réel et en laboratoire fermé en cours ».
 
 **Narration :**
-« La vraie contribution de DEXAI n'est pas un score de plus. C'est une manière honnête de
+« La vraie contribution de DexGuardDz n'est pas un score de plus. C'est une manière honnête de
 mesurer la robustesse : des tests à l'aveugle, une séparation stricte entre réel et
 synthétique, la mesure de ce qu'un attaquant peut encore faire passer, et la publication
 intégrale des échecs. Le système final est simple, explicable, à très faible taux de

@@ -80,7 +80,7 @@ if (-not $me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
 }
 if (-not (Test-Path $python)) { Write-Host "Python environment not found: $python" -ForegroundColor Yellow; exit 1 }
 New-Item -ItemType Directory -Force -Path $tmp | Out-Null
-$lock = New-Object Threading.Mutex($false, "Global\DEXAI-own-capture")
+$lock = New-Object Threading.Mutex($false, "Global\DexGuardDz-own-capture")
 $mine = $false
 try { $mine = $lock.WaitOne(0) } catch [Threading.AbandonedMutexException] { $mine = $true }
 if (-not $mine) { Write-Host "A capture is already running." -ForegroundColor Yellow; exit 1 }
@@ -89,7 +89,7 @@ $etl = $null
 try {
     pktmon stop | Out-Null                       # a session left over from a crash
     pktmon filter remove | Out-Null
-    pktmon filter add DEXAI-DNS --port 53 | Out-Null
+    pktmon filter add DexGuardDz-DNS --port 53 | Out-Null
     Write-Host "Checking the capture..."
     if (-not (Test-Capture)) {
         Write-Host "The check FAILED: a test query was not seen. Nothing is being logged. Turn off any VPN and try again." -ForegroundColor Red
@@ -101,7 +101,7 @@ try {
     Get-ChildItem $tmp -Filter "*_*.etl" | Sort-Object Name | ForEach-Object { Save-Chunk $_.FullName }
     Remove-Item $flag -Force -ErrorAction SilentlyContinue
     if ($KeepAwake) {
-        $api = Add-Type -Name Power -Namespace Dexai -PassThru -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);'
+        $api = Add-Type -Name Power -Namespace DexGuardDz -PassThru -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);'
         $api::SetThreadExecutionState([uint32]2147483649) | Out-Null      # no automatic sleep while this window is open
     }
     Write-Host "Logging DNS times and names. Leave this window open. To end: own_capture.ps1 stop (or Ctrl+C here)."

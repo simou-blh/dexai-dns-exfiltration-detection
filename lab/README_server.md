@@ -1,11 +1,11 @@
 # Central DNS server demo (closed lab)
 
 > **Status: written, not yet run.** These files have never been built or started. No container has run,
-> and there are no results from this lab. What DEXAI would find here, misses and false alarms included,
+> and there are no results from this lab. What DexGuardDz would find here, misses and false alarms included,
 > is unknown until it is run.
 
-A demonstration of DEXAI's central DNS server mode (docs/DEPLOYMENT.md). **It is a demo, not a
-benchmark**: five scripted clients on one PC say whether the path works end to end, not how well DEXAI
+A demonstration of DexGuardDz's central DNS server mode (docs/DEPLOYMENT.md). **It is a demo, not a
+benchmark**: five scripted clients on one PC say whether the path works end to end, not how well DexGuardDz
 detects on a real network.
 
 ## What runs
@@ -13,7 +13,7 @@ detects on a real network.
 | Service | Address | Role |
 |---|---|---|
 | `dns` | 10.55.0.2 | BIND 9.18. It is authoritative for `.test`, has **no upstream** (`forwarders {};`) and writes its query log to a volume. |
-| `copier` | no network | It copies the query log every 30 s to `lab/out/server/copie/queries.log`: the **copy** DEXAI reads. |
+| `copier` | no network | It copies the query log every 30 s to `lab/out/server/copie/queries.log`: the **copy** DexGuardDz reads. |
 | `pc1` to `pc4` | 10.55.0.11 to .14 | Normal clients, each with its own `.test` sites. They make ordinary lookups and sometimes a burst of random-label probes (the normal traffic that looks most like a tunnel). |
 | `pc5` | 10.55.0.15 | The attacking client. It browses like the others and, at `FAST_AT` seconds, sends a fast emulated theft: dense base32 names under `exfil.test`. From `SLOW_AT` it sends a slow one: a few new names per hour. The data is `os.urandom` bytes. The ground truth is in `lab/out/server/attacker.jsonl`. |
 
@@ -36,5 +36,5 @@ docker compose -f lab/docker-compose.server.yml down -v
 `dnsutils` and `python3`. This is the only time Internet access is used; the lab itself has no route out.
 
 **Each PC learns for 24 hours.** During that time only Rapide decides. A short run (`RUN_SECONDS=4500`)
-therefore shows the learning state and Rapide only. To see Patient and the full Gardien DEXAI, the lab
+therefore shows the learning state and Rapide only. To see Patient and the full DexGuardDz, the lab
 must run more than 25 hours (`RUN_SECONDS=93600`).

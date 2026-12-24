@@ -1,1 +1,1 @@
-"""DEXAI package: src.models."""
+"""DexGuardDz package: src.models."""

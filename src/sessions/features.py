@@ -3,7 +3,7 @@
 A session is all queries one source sends within one fixed time window of one
 capture. The source address and the timestamp are used ONLY to build that key;
 they are never features. No registered-domain grouping is used (in both labs the
-tunnel names show no registered domain, see docs/DEXAI_report.md).
+tunnel names show no registered domain, see docs/dexguarddz_report.md).
 
 Features of a session (names cut to VISIBLE characters first, as everywhere):
   log_unique_names     log(1 + number of distinct names)

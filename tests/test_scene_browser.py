@@ -2,7 +2,7 @@
 bug where it was invisible (a JS error left the canvas unsized, so only a blank gradient showed).
 
 It launches the real dashboard, opens it in Microsoft Edge (headless) at 1920x1080, and fails if:
-  - a page does not draw exactly ONE scene, the fixed full-page layer #dexai-net-bg: full strength on Accueil and
+  - a page does not draw exactly ONE scene, the fixed full-page layer #dexguarddz-net-bg: full strength on Accueil and
     Simulation (headline in a clear band, no page text over a PC, the firewall, a detector or the attacker), dimmed on
     Aide and the expert pages (text on a solid panel), and the same layer kept when the page changes,
   - the scene does not follow the simulation just run,
@@ -88,18 +88,18 @@ def test_scene_renders_in_a_real_browser(server):
         page.on("console", lambda m: errors.append(f"{m.type}: {m.text}") if m.type == "error" else None)
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         page.goto(server, wait_until="networkidle")
-        scene = "() => window.__dexaiNetworkBackground"
-        layer_ok = "() => { const l = document.getElementById('dexai-net-bg'); const c = l && l.querySelector('canvas'); return c && c.width > 1000; }"
+        scene = "() => window.__dexguarddzNetworkBackground"
+        layer_ok = "() => { const l = document.getElementById('dexguarddz-net-bg'); const c = l && l.querySelector('canvas'); return c && c.width > 1000; }"
         page.wait_for_function(layer_ok, timeout=30000)
         page.wait_for_timeout(2500)
 
         def one_scene(mode):
-            got = page.evaluate("""() => ({layers: document.querySelectorAll('#dexai-net-bg').length, canvases: document.querySelectorAll('#dexai-net-bg canvas').length,
-                                         pos: getComputedStyle(document.getElementById('dexai-net-bg')).position, mode: window.__dexaiNetworkBackground.mode})""")
+            got = page.evaluate("""() => ({layers: document.querySelectorAll('#dexguarddz-net-bg').length, canvases: document.querySelectorAll('#dexguarddz-net-bg canvas').length,
+                                         pos: getComputedStyle(document.getElementById('dexguarddz-net-bg')).position, mode: window.__dexguarddzNetworkBackground.mode})""")
             assert got == {"layers": 1, "canvases": 1, "pos": "fixed", "mode": mode}, got
 
         def nothing_covered():
-            hits = page.evaluate("""() => { const api = window.__dexaiNetworkBackground, H = innerHeight, out = []
+            hits = page.evaluate("""() => { const api = window.__dexguarddzNetworkBackground, H = innerHeight, out = []
               for (const e of document.querySelectorAll('[data-testid="stMain"] :is(.dx-big, .dx-say, button)')) {
                 const r = e.getBoundingClientRect(); if (!r.width || r.top >= H) continue
                 for (const o of api.objects) if (r.left < o.x + o.w && o.x < r.right && r.top < o.y + o.h && o.y < r.bottom) out.push(o.what) }
@@ -111,12 +111,12 @@ def test_scene_renders_in_a_real_browser(server):
         assert page.get_by_text("Attaque détectée sur client-029").count() >= 1
         assert page.evaluate(scene + ".top") > 100, "no clear band for the headline"
         nothing_covered()
-        page.evaluate("() => { document.getElementById('dexai-net-bg').dataset.kept = 'yes' }")     # the same scene must survive a change of page
+        page.evaluate("() => { document.getElementById('dexguarddz-net-bg').dataset.kept = 'yes' }")     # the same scene must survive a change of page
 
         # Simulation: four large buttons; the scene follows the scenario
         page.locator('[data-testid="stSidebar"]').get_by_text("Simulation", exact=True).click()
         page.get_by_role("button", name="Vol rapide").click()
-        page.wait_for_function("() => (window.__dexaiNetworkBackground.fired || []).join() === 'Rapide'", timeout=120000)
+        page.wait_for_function("() => (window.__dexguarddzNetworkBackground.fired || []).join() === 'Rapide'", timeout=120000)
         page.wait_for_timeout(1500)
         one_scene("full")
         nothing_covered()
@@ -130,7 +130,7 @@ def test_scene_renders_in_a_real_browser(server):
         page.locator('[data-testid="stSidebar"]').get_by_text("Live Monitor", exact=True).click()
         page.wait_for_timeout(3500)
         one_scene("dim")
-        assert page.evaluate("() => document.getElementById('dexai-net-bg').dataset.kept") == "yes", "the scene was rebuilt on a change of page"
+        assert page.evaluate("() => document.getElementById('dexguarddz-net-bg').dataset.kept") == "yes", "the scene was rebuilt on a change of page"
         # no panel over the whole page: only the blocks of text, tables and charts have their own panel; Deploy is hidden
         look = page.evaluate("""() => ({page: getComputedStyle(document.querySelector('[data-testid="stMainBlockContainer"]')).backgroundColor,
             text: getComputedStyle([...document.querySelectorAll('[data-testid="stMain"] [data-testid="stMarkdown"]')].find(e => e.innerText.trim().length > 40 && !e.closest('[class*="st-key-glass"], [data-testid="stExpander"]') && !e.querySelector('[class*="dx-"], style'))).backgroundColor,
@@ -140,7 +140,7 @@ def test_scene_renders_in_a_real_browser(server):
         assert look["deploy"] == 0, "Streamlit's Deploy button is visible"
 
         # the frame advances (the animation is running), unless reduced motion is on
-        frames = "() => (window.__dexaiNetworkBackground && window.__dexaiNetworkBackground.frames) || 0"
+        frames = "() => (window.__dexguarddzNetworkBackground && window.__dexguarddzNetworkBackground.frames) || 0"
         f1 = page.evaluate(frames)
         page.wait_for_timeout(1200)
         assert page.evaluate(frames) >= f1, "the scene frame counter went backwards"

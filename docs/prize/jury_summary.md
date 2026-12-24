@@ -1,20 +1,20 @@
-# DEXAI — Synthèse pour le jury
+# DexGuardDz — Synthèse pour le jury
 
 **Prix du Président de la République pour le chercheur innovant — Défi 1, catégorie B.**
 Détection d'exfiltration de données par DNS, robuste au changement de trafic. 23 décembre 2026.
 
 > Tous les chiffres viennent des tables de résultats du dépôt. « SYNTHÉTIQUE » = noms générés, jamais
 > du trafic capturé. Aucune donnée tierce n'est redistribuée. Le détail est dans `resume_10p.md`
-> (dossier) et `DEXAI_report.md` (rapport).
+> (dossier) et `dexguarddz_report.md` (rapport).
 
 ## Le problème
 
 Le DNS sert à faire sortir discrètement des données d'un réseau (tunnel DNS). Les détecteurs entraînés
-sur un jeu de données s'effondrent souvent sur un trafic différent. DEXAI cherche un détecteur **honnête
+sur un jeu de données s'effondrent souvent sur un trafic différent. DexGuardDz cherche un détecteur **honnête
 sous changement de trafic** : chaque test à l'aveugle est gelé et son objectif écrit **avant** de voir
 les données, et le résultat est publié **quel qu'il soit**.
 
-## Le système final : Gardien DEXAI (v14), trois détecteurs qui se complètent
+## Le système final : DexGuardDz (v14), trois détecteurs qui se complètent
 
 Une alerte d'un seul détecteur suffit ; chacun voit ce que les autres ne voient pas.
 
@@ -25,7 +25,7 @@ Une alerte d'un seul détecteur suffit ; chacun voit ce que les autres ne voient
 - **Patient (v6) — la persistance, sur plusieurs heures.** N'alerte que si plusieurs heures anormales
   persistent ; une seule heure étrange vaut au plus REVIEW. Attrape les tunnels lents, fausses alertes basses.
 
-Gardien DEXAI = **v13 gelé avec un seul changement** (un REVIEW n'est levé que si deux fenêtres de 10 min
+DexGuardDz = **v13 gelé avec un seul changement** (un REVIEW n'est levé que si deux fenêtres de 10 min
 doutent). Trois décisions : **MALVEILLANT** (canal caché), **REVIEW** (incertain, jamais une alerte),
 **BÉNIN** (rien trouvé, pas une preuve). Le système **recommande seulement** ; il ne bloque rien.
 C'est la **quatorzième version numérotée** du détecteur, adoptée après plusieurs tentatives non retenues
@@ -42,7 +42,7 @@ C'est la **quatorzième version numérotée** du détecteur, adoptée après plu
 
 ## Les limites, dites franchement
 
-Gardien DEXAI a été **adopté malgré une porte de développement non satisfaite** (D1 : ≤ 3 REVIEW/source/jour,
+DexGuardDz a été **adopté malgré une porte de développement non satisfaite** (D1 : ≤ 3 REVIEW/source/jour,
 échouée à 7 sur Windows7AD par la couche Patient) et gelé comme **déviation déclarée** ; v13 avait déjà
 échoué son propre test. Les **règles 3–4 reposent sur notre seul laboratoire fermé** (tunnels de mots
 SYNTHÉTIQUES, chaque exécution jugée sans trafic autour), et deux outils (dns2tcp, OzymanDNS) n'ont rien
@@ -53,7 +53,7 @@ réelle, et la charge REVIEW de Patient reste élevée sur GraphTunnel (236/sour
 
 ## Ce qui est montré au jury
 
-Un **tableau de bord** présente Gardien DEXAI comme système final et explique ses trois détecteurs en
+Un **tableau de bord** présente DexGuardDz comme système final et explique ses trois détecteurs en
 français simple. Il montre clairement **quand le type de requête manque** (Déguisement devient alors
 inactif) et offre une **simulation locale** qui fait juger un trafic fabriqué par le vrai moteur gelé.
 Le code, les protocoles gelés et les tables de résultats sont versionnés et reproductibles ; les données

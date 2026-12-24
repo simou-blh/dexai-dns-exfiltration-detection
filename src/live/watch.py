@@ -2,7 +2,7 @@
 
 The first 24 recorded hours are the baseline of v6 (Patient): until they are complete only v3 (Rapide)
 decides, and the status is marked "learning". Then the limits are kept in baseline.json. Once the baseline
-is complete the full Gardien DEXAI (v14) is scored too -- so the Déguisement layer runs when the log has
+is complete the full DexGuardDz (v14) is scored too -- so the Déguisement layer runs when the log has
 the query type -- and its per-detector verdict is stored for the dashboard scene. Decisions cover the last
 72 hours.
 
@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 
-from dashboard import names, verdict                    # the v14 verdict (Gardien DEXAI); light, pulls no Streamlit
+from dashboard import names, verdict                    # the v14 verdict (DexGuardDz); light, pulls no Streamlit
 from src.data.build_v6_tables import benign_units
 from src.live import engine, log
 from src.live.reader import clean
@@ -75,7 +75,7 @@ def run_once(d, det, fv14=None, dedupe=True):
 
     v3 (Rapide) decides from the first query. v6 (Patient) decides only once its 24 h baseline is complete;
     until then the status is "learning". When the baseline is complete and the frozen v14 is available, the
-    full Gardien DEXAI is scored too (verdict.score): its per-detector levels drive the dashboard scene and
+    full DexGuardDz is scored too (verdict.score): its per-detector levels drive the dashboard scene and
     its Déguisement units become incidents. The Déguisement layer stays off while the log has no query type.
     dedupe=False for the client logs of a central DNS server (one line per query, see src.live.server)."""
     ev = clean(log.read(d, dedupe).assign(src=d.name))
@@ -100,7 +100,7 @@ def run_once(d, det, fv14=None, dedupe=True):
                    "per_detector": by_detector(rows), "v6": info["v6"],
                    # the scene shows the state NOW (decisions of the last hour); the pages keep the whole window
                    "now": {"hours": NOW_HOURS, "per_detector": by_detector(recent), "v14": None}}
-        if fv14 is not None and base is not None:                           # the full Gardien DEXAI, once the baseline is ready
+        if fv14 is not None and base is not None:                           # the full DexGuardDz, once the baseline is ready
             try:
                 units, v14info = verdict.score(ev, det, fv14)
                 shift = (float(ev["ts"].min()) - t0) / HOUR                 # v14 counts hours from the window start; the pages from t0
@@ -112,7 +112,7 @@ def run_once(d, det, fv14=None, dedupe=True):
                 found["v14_units"] = json.loads(units[["domain", "hour", names.RAPIDE, names.DEGUISEMENT, names.PATIENT,
                                                        "decision"]].to_json(orient="records"))   # every v14 unit, as decided
             except Exception:                                              # never let the scene break the scorer
-                logging.getLogger(__name__).warning("Gardien DEXAI (v14) could not score this log", exc_info=True)
+                logging.getLogger(__name__).warning("DexGuardDz (v14) could not score this log", exc_info=True)
                 status["v14"] = None
     write(d / "decisions.json", found)
     write(d / "status.json", status)

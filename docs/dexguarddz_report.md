@@ -1,4 +1,4 @@
-# DEXAI: Confidence-Aware and Explainable AI for DNS Exfiltration Detection Under Traffic Distribution Shifts
+# DexGuardDz: Confidence-Aware and Explainable AI for DNS Exfiltration Detection Under Traffic Distribution Shifts
 
 Research prototype report. Results come from the scripts in `src/experiments/` and the tables in `results/tables/`. Every number below can be regenerated with the commands in the README.
 
@@ -534,7 +534,7 @@ How to read these tables:
 Source: `results/tables/final_blind_tests.csv` and `final_v3_tools.csv`, written by `python -m src.experiments.final_summary`.
 
 ### 5.19 Detector v4: a long-window layer for low-and-slow tunnels (target missed)
-The user reopened the work for one question: can DEXAI notice a slow tunnel that uses ordinary words? Plan, expectations, generator and selection were committed before the single outer test (`docs/v4_plan.md`). v3 is unchanged. **This is not a blind test, and all slow and word-based tunnels are SYNTHETIC.**
+The user reopened the work for one question: can DexGuardDz notice a slow tunnel that uses ordinary words? Plan, expectations, generator and selection were committed before the single outer test (`docs/v4_plan.md`). v3 is unchanged. **This is not a blind test, and all slow and word-based tunnels are SYNTHETIC.**
 
 **Method.** v4 adds a layer that looks at one source and one registered domain over the last 1, 6 and 24 hours: new subdomains, total subdomain bytes, repeat ratio, and how many other clients use the domain. v4 alerts if the two short layers of v3 (threshold for 0.5% false positives instead of 1%) or the long layer (0.5%) alert. The unit for false positives is one source, one domain and one active hour, so these rates cannot be compared with the 60-second windows of section 5.16. The short layers reproduced the v3 outer test exactly in all 120 runs.
 

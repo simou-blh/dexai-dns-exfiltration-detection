@@ -32,7 +32,7 @@ def iso(ts):
 
 def firewall_examples(src, dst):
     """Example rules as plain strings. They are never run by this project."""
-    name = f"DEXAI-review-{dst}"
+    name = f"DexGuardDz-review-{dst}"
     return {
         "status": NOT_EXECUTED,
         "windows_netsh": [

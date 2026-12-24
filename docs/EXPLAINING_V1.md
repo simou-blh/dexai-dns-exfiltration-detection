@@ -1,6 +1,6 @@
-# DEXAI explained (version 1)
+# DexGuardDz explained (version 1)
 
-This guide explains the whole DEXAI project from scratch: what DNS exfiltration is, how it can be detected, what this project built, every step taken and why, what each piece of code does, how to use it, and what the results really mean. It is written to be read from top to bottom by someone who wants to understand the project, not only run it.
+This guide explains the whole DexGuardDz project from scratch: what DNS exfiltration is, how it can be detected, what this project built, every step taken and why, what each piece of code does, how to use it, and what the results really mean. It is written to be read from top to bottom by someone who wants to understand the project, not only run it.
 
 Every number in this guide comes from a file in `results/tables/` or from the project report; the file is named next to the number. Where something is uncertain or limited, this guide says so.
 
@@ -9,7 +9,7 @@ Contents
 1. DNS in two minutes
 2. How DNS exfiltration works
 3. How DNS exfiltration can be detected
-4. What DEXAI is trying to answer
+4. What DexGuardDz is trying to answer
 5. The story of the project, step by step
 6. How the model works: the journey of one query
 7. Calibration, REVIEW and SHAP, in plain words
@@ -18,7 +18,7 @@ Contents
 10. What every part of the code does
 11. How to use the project
 12. The rules the project follows
-13. Limits: what DEXAI does not show
+13. Limits: what DexGuardDz does not show
 14. Glossary
 
 ---
@@ -53,8 +53,8 @@ A related idea is a **DNS tunnel**: a two-way channel inside DNS queries and ans
 There are three broad ways:
 
 - **Rules and signatures.** Look for a known domain (`cicresearch.ca`) or a known pattern (`dnscat.` at the start). Exact and cheap, but useless against a new domain or a new tool.
-- **Statistics of one query name.** Names that carry encoded data look random: many different characters, many digits, few vowels. Normal names (`mail.yahoo.com`) look like words. A machine-learning model can learn this difference from examples. **This is what DEXAI does.**
-- **Behaviour over time.** One computer sending thousands of queries to the same unusual domain within minutes is suspicious even if each name looks innocent. DEXAI adds a small layer of this kind at the end (section 5, phase 7).
+- **Statistics of one query name.** Names that carry encoded data look random: many different characters, many digits, few vowels. Normal names (`mail.yahoo.com`) look like words. A machine-learning model can learn this difference from examples. **This is what DexGuardDz does.**
+- **Behaviour over time.** One computer sending thousands of queries to the same unusual domain within minutes is suspicious even if each name looks innocent. DexGuardDz adds a small layer of this kind at the end (section 5, phase 7).
 
 The project computes six numbers for every name. Here they are for three names, computed with the project's own function `lexical()` in `src/data/build_features.py` (dots removed, lowercase):
 
@@ -66,13 +66,13 @@ The project computes six numbers for every name. Here they are for three names, 
 
 **Entropy** measures how unpredictable the characters are (higher = more random). The encoded name has much higher entropy and far fewer vowels. The sixth feature, the special-character ratio, is 0 for all three.
 
-## 4. What DEXAI is trying to answer
+## 4. What DexGuardDz is trying to answer
 
-Many published detectors report accuracy close to 100% on public datasets. DEXAI asks a different question:
+Many published detectors report accuracy close to 100% on public datasets. DexGuardDz asks a different question:
 
 > When the traffic changes (another tool, another day, another kind of file), can we still trust the detector's decisions, and does the detector know when it is unsure?
 
-To answer it, DEXAI combines four things:
+To answer it, DexGuardDz combines four things:
 
 1. **A detector**: a machine-learning model that gives each query a probability of being exfiltration.
 2. **Calibration**: making that probability honest, so "90% sure" is right about 90% of the time.
@@ -81,7 +81,7 @@ To answer it, DEXAI combines four things:
 
 Five hypotheses were tested (H1 to H5): performance can drop under change (H1), calibration improves probabilities (H2), abstaining reduces accepted errors (H3), some features stay informative (H4), and the cost is acceptable (H5). Section 9 gives the verdicts.
 
-DEXAI does not claim to be the first to use any of these ideas. A "suspicious" class, conformal prediction for DNS tunnelling (CONFIDERAI), SHAP on this dataset and cross-dataset failure (GraphTunnel) all exist already (`docs/literature_review.md`).
+DexGuardDz does not claim to be the first to use any of these ideas. A "suspicious" class, conformal prediction for DNS tunnelling (CONFIDERAI), SHAP on this dataset and cross-dataset failure (GraphTunnel) all exist already (`docs/literature_review.md`).
 
 ## 5. The story of the project, step by step
 
@@ -176,7 +176,7 @@ If no threshold reaches the 0.5% target, the code uses the largest value in the 
 
 ## 8. How the settings were chosen (and why "optimal" needs care)
 
-DEXAI does not chase the highest possible score. Inside CIC every model is already near 100%, so "optimal" there means little. What the project does is choose every setting in a way that cannot cheat:
+DexGuardDz does not chase the highest possible score. Inside CIC every model is already near 100%, so "optimal" there means little. What the project does is choose every setting in a way that cannot cheat:
 
 1. **Three separate sets.** Models learn from the training set; calibrators and thresholds are fitted on the validation set; the test set is used once, at the end. The test set never influences any choice.
 2. **No shortcuts as features.** Timestamps, IP addresses, capture file names, visible length and the truncation flag are never model inputs, because they describe how the lab was recorded rather than what an attack looks like. The ablation shows that these artefacts alone would also give about 1.0 (`docs/HANDOFF.md`, section 7).
@@ -208,9 +208,9 @@ Why: dnscat2 writes hexadecimal, so its names have lower entropy (3.881 against 
 
 **Calibration** helps only for the change it was fitted on: under synthetic mimicry it cuts the XGBoost Brier score from 0.1612 to 0.0039 (`seed_stability_summary.csv`), but on dnscat2 it raises it from 0.0863 to 0.3236 and the false-positive rate from 0.0391 to 0.5211 (`cross_dataset_seeds_report.txt`).
 
-**Alert layer, test sessions** (`alerts_summary.csv`): all 6 attack sessions flagged, mean delay 6.6 s (max 9.3 s), 0 false-alert windows in 17.2 hours of benign traffic (grouping by sender). One benign window of Japanese site names in "xn--" form had 11 of 14 queries flagged (share 0.79) and stayed quiet only because of the 90% rule (`docs/DEXAI_report.md`, section 5.8). 60% of names in the alert test were also in the training data; on unseen names only, the mean delay is 11.2 s.
+**Alert layer, test sessions** (`alerts_summary.csv`): all 6 attack sessions flagged, mean delay 6.6 s (max 9.3 s), 0 false-alert windows in 17.2 hours of benign traffic (grouping by sender). One benign window of Japanese site names in "xn--" form had 11 of 14 queries flagged (share 0.79) and stayed quiet only because of the 90% rule (`docs/dexguarddz_report.md`, section 5.8). 60% of names in the alert test were also in the training data; on unseen names only, the mean delay is 11.2 s.
 
-**Hypotheses** (`docs/DEXAI_report.md`, section 6): H1 supported (on another tool, not inside CIC); H2 conditional; H3 supported but costly; H4 partly; H5 supported except SHAP.
+**Hypotheses** (`docs/dexguarddz_report.md`, section 6): H1 supported (on another tool, not inside CIC); H2 conditional; H3 supported but costly; H4 partly; H5 supported except SHAP.
 
 ## 10. What every part of the code does
 
@@ -254,8 +254,8 @@ Not in Git (too large or not ours to share): `data/raw` (datasets), `data/proces
 **1. Install** (Windows PowerShell, Python 3.13):
 
 ```powershell
-git clone https://github.com/simou-blh/dexai-dns-exfiltration-detection.git
-cd dexai-dns-exfiltration-detection
+git clone https://github.com/simou-blh/DexGuardDz-dns-exfiltration-detection.git
+cd DexGuardDz-dns-exfiltration-detection
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -264,7 +264,7 @@ python -m pytest -q
 
 The tests need no data (71 should pass).
 
-**2. Look at the results without any data.** All tables are in `results/tables/`, the figures in `docs/figures/`, and the full write-up in `docs/DEXAI_report.md`. The dashboard also starts without data and shows what it can:
+**2. Look at the results without any data.** All tables are in `results/tables/`, the figures in `docs/figures/`, and the full write-up in `docs/dexguarddz_report.md`. The dashboard also starts without data and shows what it can:
 
 ```powershell
 python -m streamlit run dashboard/app.py
@@ -291,7 +291,7 @@ python -m streamlit run dashboard/app.py
 - REVIEW and alerts are for humans; recommendations are text only, and a test forbids code that runs commands or uses the network in `src/response`.
 - Raw data, processed data and model files are never committed to Git.
 
-## 13. Limits: what DEXAI does not show
+## 13. Limits: what DexGuardDz does not show
 
 - Only two tools (DNSExfiltrator and dnscat2), both in laboratory conditions, and the dnscat2 tunnel was idle.
 - One computer in the CIC lab, and the destination separates the classes, so the alert results are a demonstration, not an estimate for a real network.

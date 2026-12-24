@@ -1,5 +1,5 @@
 <#
-One command for the CLOSED DEXAI DNS-tunnel lab (lab/README.md). This script PREPARES and controls the
+One command for the CLOSED DexGuardDz DNS-tunnel lab (lab/README.md). This script PREPARES and controls the
 lab; it does nothing until you run it. The lab network is internal-only and publishes no port.
 
   build    docker compose build         (pull/build images; needs the tools installed per lab/README.md)

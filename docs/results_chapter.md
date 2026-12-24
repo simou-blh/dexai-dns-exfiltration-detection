@@ -1,6 +1,6 @@
 # Results: detecting DNS exfiltration under traffic shift
 
-This chapter reports what DEXAI detects, how it was tested, and where it fails. Every
+This chapter reports what DexGuardDz detects, how it was tested, and where it fails. Every
 number here is already in the repository; its source table is named next to it. The
 final detector v3+v6 is frozen (2026-12-19); no detector is tuned, scored or changed in
 this chapter. SYNTHETIC marks generated names, never captured traffic. The final system

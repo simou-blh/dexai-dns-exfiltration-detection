@@ -1,4 +1,4 @@
-"""SHAP explanations for the DEXAI detectors (global and local).
+"""SHAP explanations for the DexGuardDz detectors (global and local).
 
 - Tree models (Random Forest, XGBoost): shap.TreeExplainer, positive class.
   XGBoost values are log-odds; Random Forest values are probability units.

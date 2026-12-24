@@ -2,6 +2,10 @@
 
 One section per step of the work plan of 2026-12-18 (events, alerts, dry-run response). Numbers come from the files named in each section.
 
+## Rename to DexGuardDz (2026-12-24)
+- The project and its GitHub repository are now named DexGuardDz (`https://github.com/simou-blh/DexGuardDz-dns-exfiltration-detection.git`). Everything a user sees, the docs, comments and code identifiers were renamed; `docs/DEXAI_report.md` became `docs/dexguarddz_report.md`. Detector logic, thresholds and numbers did not change.
+- Kept with the old name on purpose: the entries below (dated), frozen protocols, files in `results/`, the hash-pinned `docs/prize/dexai_background.html`, and the saved model `models/dexai_artifacts.joblib`.
+
 ## Step 0: sync (2026-12-18)
 - Committed and pushed the pending work of 2026-12-17 in logical commits: c5c2a5e (five-seed stability), 09c7ad9 (UFU-Do53-EXF table and dnscat2 payload audit), 26ae16c (cross-dataset CIC -> UFU), 8b692f1 (phase 2 host audit), 3025534 (dashboard tab), 91a6fc6 (report, literature review, README, figures), 008ff72 (handoff).
 - Host audit (`results/tables/phase2_hosts_report.txt`): one client, 192.168.20.38, sends all 425,141 queries; all 251,568 rule matches go to 192.168.20.72 and all 173,573 other queries to 8.8.8.8.

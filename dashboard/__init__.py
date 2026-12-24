@@ -1,1 +1,1 @@
-"""DEXAI package: dashboard."""
+"""DexGuardDz package: dashboard."""

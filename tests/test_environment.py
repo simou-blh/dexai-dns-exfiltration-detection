@@ -1,4 +1,4 @@
-"""Environment sanity checks for DEXAI initialization."""
+"""Environment sanity checks for DexGuardDz initialization."""
 import importlib
 import sys
 from pathlib import Path
@@ -48,7 +48,7 @@ def config():
 
 
 def test_config_loads(config):
-    assert config["project"]["name"] == "DEXAI"
+    assert config["project"]["name"] == "DexGuardDz"
     assert isinstance(config["random_seed"], int)
     assert set(config["selective_classification"]["decision_labels"]) == {
         "BENIGN", "MALICIOUS", "REVIEW"

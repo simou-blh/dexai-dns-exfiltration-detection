@@ -26,7 +26,7 @@ powershell -ExecutionPolicy Bypass -File scripts\\live_capture.ps1 start -OwnCap
 powershell -ExecutionPolicy Bypass -File scripts\\live_capture.ps1 stop"""
 SERVER = """# A central DNS server you are allowed to monitor (docs/DEPLOYMENT.md): turn its query log on, copy the log
 # here (read-only), then follow the copy. Every PC is judged on its own: source "Central DNS server".
-.venv\\Scripts\\python.exe -m src.live.server C:\\dexai\\copie\\queries.log --label my-server --kind bind --tz Africa/Algiers
+.venv\\Scripts\\python.exe -m src.live.server C:\\dexguarddz\\copie\\queries.log --label my-server --kind bind --tz Africa/Algiers
 
 # Or, without a query log: capture queries only, one file an hour
 tcpdump -i any -s 400 -G 3600 -w dns_%Y%m%d%H.pcap 'udp dst port 53 or tcp dst port 53'
@@ -43,7 +43,7 @@ def frozen():
 
 @st.cache_resource(show_spinner="Loading the final system v14")
 def v14_model():
-    """The frozen final system v14 (Gardien DEXAI). Loaded on demand; None when its weights are not on this computer."""
+    """The frozen final system v14 (DexGuardDz). Loaded on demand; None when its weights are not on this computer."""
     try:
         from src.v14.final import FinalV14
         return FinalV14()
@@ -51,7 +51,7 @@ def v14_model():
         return None
 
 
-# the Gardien DEXAI panel: the three detectors in the order they watch, with the overall v14 verdict
+# the DexGuardDz panel: the three detectors in the order they watch, with the overall v14 verdict
 DET_ORDER = (names.RAPIDE, names.DEGUISEMENT, names.PATIENT)
 LEVEL_COLOR = {"alerte": ui.STATUS["MALICIOUS"], "doute": ui.STATUS["REVIEW"], "—": "#737d8c"}
 LEVEL_FR = {"alerte": "alerte", "doute": "doute", "—": "rien"}
@@ -73,7 +73,7 @@ def _det_card(name, info):
 
 
 def gardien_panel(info, when=""):
-    """The final system v14 (Gardien DEXAI) verdict: overall decision + its three detectors. `when` names the
+    """The final system v14 (DexGuardDz) verdict: overall decision + its three detectors. `when` names the
     time span when it is not the whole traffic (a live log shows the last hour, like the scene)."""
     word, color = VERDICT_FR[info.get("decision")]
     st.markdown(
@@ -163,7 +163,7 @@ def live(label, d=None, note=None):
              pd.DataFrame(x["rows"], columns=[*engine.COLUMNS, "window"]), shap, {"queries": status["queries"], "hours": x["info"]["hours"], "limit": x["info"]["limit"], "v6": x["info"]["v6"]}, rule)
     v["learning"] = status.get("learning", False)
     info = status.get("v14")
-    if info is not None:                                   # the full Gardien DEXAI (v14) ran: show it and add Déguisement incidents
+    if info is not None:                                   # the full DexGuardDz (v14) ran: show it and add Déguisement incidents
         now = (status.get("now") or {}).get("v14")
         v["v14"], v["v14_window"] = (now, info) if now is not None else (info, None)   # the panel agrees with the scene: NOW
         extra = deguisement_incidents(x.get("deg_units") or [], v["incidents"])
@@ -190,7 +190,7 @@ def upload():
             rows, shap, info = engine.score(aliased, frozen())
             v = view(UPLOAD, "Offline analysis of one file. It stays in the memory of this session and is not saved.", rows, shap, info, frozen()["rule"])
             fv14 = v14_model()
-            if fv14 is not None:                     # the real final system v14 on the raw events (Gardien DEXAI)
+            if fv14 is not None:                     # the real final system v14 on the raw events (DexGuardDz)
                 try:
                     _, v["v14"] = verdict.score(aliased, frozen(), fv14)
                 except Exception:                    # the verdict panel is a view: never let it break the page
@@ -286,7 +286,7 @@ def _det(name, level, note=None):
 
 def scene_counts(v):
     """The decision counts that set the scene STATE, so the badge agrees with the lit detectors: the real
-    Gardien DEXAI (v14) verdict when present -- it alone sees the Déguisement layer, which v3/v6 cannot --
+    DexGuardDz (v14) verdict when present -- it alone sees the Déguisement layer, which v3/v6 cannot --
     otherwise the per-detector engine output (v3, v6)."""
     info = v.get("v14") if v else None
     if info is not None:

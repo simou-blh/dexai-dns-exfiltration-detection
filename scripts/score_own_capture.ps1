@@ -77,4 +77,4 @@ Save-Stage 'own blind test: verdict summary' @('summary', 'summary_tunnels')
 
 Write-Host ""
 Write-Host "Done. The own-capture blind test is complete. Fill the numbers into" -ForegroundColor Green
-Write-Host "docs/results_chapter.md (section 7) and docs/DEXAI_report.md (section 5.22)." -ForegroundColor Green
+Write-Host "docs/results_chapter.md (section 7) and docs/dexguarddz_report.md (section 5.22)." -ForegroundColor Green

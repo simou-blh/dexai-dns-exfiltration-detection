@@ -7,7 +7,7 @@ not been verified or read by the project team. Do not cite them as support for
 any claim until the "Answers" table is filled in from the papers themselves.
 
 ## 1. Novelty decision rule
-DEXAI may claim a gap only if no prior DNS-exfiltration or DNS-tunnelling paper
+DexGuardDz may claim a gap only if no prior DNS-exfiltration or DNS-tunnelling paper
 combines ALL of:
 - (a) evaluation under held-out or shifted traffic (not only a random split);
 - (b) confidence calibration of the detector;
@@ -58,5 +58,5 @@ For each: open the paper, confirm it exists, and fill the table below.
 - Which papers evaluate on a second dataset, and how did performance change?
 
 ## 6. Output
-After filling the table, replace section 2 of docs/DEXAI_report.md with a short
+After filling the table, replace section 2 of docs/dexguarddz_report.md with a short
 related-work section and a precise statement of what is and is not new.

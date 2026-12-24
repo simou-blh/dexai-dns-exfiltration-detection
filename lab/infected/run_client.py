@@ -1,4 +1,4 @@
-"""Infected-client driver for the CLOSED DEXAI lab (lab/README.md). Runs nothing on its own; it is the
+"""Infected-client driver for the CLOSED DexGuardDz lab (lab/README.md). Runs nothing on its own; it is the
 entrypoint of each `infected` container, started only by `docker compose up`, in the lab-v2 parallel design.
 
 Each container is one CLIENT_ID (client1..client4) with its own source IP. It reads its OWN run list from

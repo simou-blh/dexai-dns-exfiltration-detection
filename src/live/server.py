@@ -1,12 +1,12 @@
 """Central DNS server mode: follow a COPY of a DNS server's query log and judge every client PC on its own.
 
-DEXAI never talks to the DNS server, never blocks and never answers. It reads a copy of the query log
+DexGuardDz never talks to the DNS server, never blocks and never answers. It reads a copy of the query log
 (BIND first; dnsmasq and Unbound too, see src.live.dnslog) and keeps only the time, the client address,
 the name and the query type of each query. The queries are grouped by client address, and each client
 gets its own rotating log, exactly the log a "Ce poste" source has (time, name, query type: the address
 is not in it). Each client log then goes through the very same scorer as a "Ce poste" source
 (src.live.watch.run_once): frozen v3 (Rapide) from the first query, its own 24-hour baseline for v6
-(Patient), then the frozen v14 (Gardien DEXAI). No retraining, no threshold change, no new feature.
+(Patient), then the frozen v14 (DexGuardDz). No retraining, no threshold change, no new feature.
 
 The client address is only the name of a group. The scorer sees a folder label (poste-001, ...) as the
 source, and the only place the address is written is clients.json, so that the dashboard can say which

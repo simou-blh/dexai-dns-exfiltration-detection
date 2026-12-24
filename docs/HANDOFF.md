@@ -1,19 +1,19 @@
-# DEXAI: handoff document for the next agent
+# DexGuardDz: handoff document for the next agent
 
-Read this file first. It summarises everything done from project creation to 2026-12-18 (sections 12 to 20 are the newest work and override older statements), the decisions behind it, the numbers, the traps, and what remains. Source of truth for the research design: the v2.0 specification (not in the repo). Source of truth for results: `results/tables/*` and `docs/DEXAI_report.md`.
+Read this file first. It summarises everything done from project creation to 2026-12-18 (sections 12 to 20 are the newest work and override older statements), the decisions behind it, the numbers, the traps, and what remains. Source of truth for the research design: the v2.0 specification (not in the repo). Source of truth for results: `results/tables/*` and `docs/dexguarddz_report.md`.
 
 ## 1. Project and user context
-- Project: DEXAI, "Confidence-Aware and Explainable AI for Reliable DNS Data Exfiltration Detection Under Traffic Distribution Shifts". Research prototype, defensive security only.
+- Project: DexGuardDz, "Confidence-Aware and Explainable AI for Reliable DNS Data Exfiltration Detection Under Traffic Distribution Shifts". Research prototype, defensive security only.
 - User: Windows 10/11, PowerShell, VS Code, Git. Project root: `D:\projects\algerian president award\DEXAI` (path contains spaces; always quote paths).
 - Python 3.13.18 (Astral/uv build) in `.venv`. Python 3.14 is installed but NOT used (dependency wheels risk). Activate with `.\.venv\Scripts\Activate.ps1`.
-- Remote: https://github.com/simou-blh/dexai-dns-exfiltration-detection.git (branch `main`). The repository was renamed from `dexai` on GitHub; the local remote was updated on 2026-12-18 with `git remote set-url origin https://github.com/simou-blh/dexai-dns-exfiltration-detection.git`. A GitHub-created LICENSE was merged in.
+- Remote: https://github.com/simou-blh/DexGuardDz-dns-exfiltration-detection.git (branch `main`). The project was named DEXAI until 2026-12-24 (repository `dexai-dns-exfiltration-detection`); it is now DexGuardDz, and the local remote was updated with `git remote set-url` the same day. A GitHub-created LICENSE was merged in.
 - The user replies in Algerian Darija; ask/answer to them in Darija written in ARABIC letters. Code, docs and reports stay in English.
 
 ## 2. How the user wants you to work (important)
 - Every command must be valid Windows PowerShell, copy-paste ready. No bash, `touch`, `mkdir -p`, `source`.
 - Give ONE command per line/block. The user once pasted two commands on one line and broke a run. Put `git add`, `git commit`, `git push` as separate blocks, and only after the experiment has finished.
 - Response format that works: first "Analysis" of the output the user pasted (facts only, no speculation presented as fact), then "What to do" with ready commands, then the next step. The user explicitly asked to stop padding and to analyse the pasted output.
-- Helper functions are lost when a new PowerShell window opens. `New-DexaiFile` never overwrites (used at project creation); `Write-DexaiFile` overwrites (used later). Redefine the helper at the top of any block that needs it.
+- Helper functions are lost when a new PowerShell window opens. `New-DexGuardDzFile` never overwrites (used at project creation); `Write-DexGuardDzFile` overwrites (used later). Redefine the helper at the top of any block that needs it.
 - Here-strings: `@'` must end its line, and `'@` must start its own line.
 - Do not state numbers from memory; use the tables. One earlier claim ("RF SHAP 36x slower") was corrected to 24x from the benchmark.
 - Never claim novelty. The spec says originality stays provisional until a literature review is done.
@@ -42,7 +42,7 @@ src/robust/ features.py (bigram score, shortcut check, synthetic hex/base32 trai
 src/data/build_events_table.py -> data/processed/dns_events.parquet (one row per query, with IPs)
 dashboard/app.py Streamlit, 10 pages (new: Robust detectors, Conformal (policy C), Session detector, each with its caveat)
 tests/ 45 tests (environment, reliability, explainability, performance, cross-dataset)
-docs/ DEXAI_report.md, dataset_cic_bell_dns_exf_2021.md, dataset_ufu_do53_exf.md,
+docs/ dexguarddz_report.md, dataset_cic_bell_dns_exf_2021.md, dataset_ufu_do53_exf.md,
                        literature_review.md (literature_review_plan.md is superseded), HANDOFF.md
 docs/figures/ versioned copies of the result figures (referenced by README and report)
 results/tables/ all result CSV/TXT (versioned); results/figures/ (PNG, NOT versioned)
@@ -283,12 +283,12 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 ## 34. New network scene (2026-12-20)
 - The scene was redrawn after the owner's reference page (isometric racks, small workstations, brick wall, hooded attacker). The reference was not at `dashboard/assets/network_bg_reference.html`; it was found as `cyber-network-v2.html` in the owner's downloads folder. It is not in the repository.
 - Its shapes are drawn on the existing canvas, not as SVG: the still parts are painted once for each state and only packets, lights and labels move. 30 frames a second, the pause of a hidden tab and the still picture with reduced motion are as before.
-- Story: hosts > switches > DNS resolver (three racks) > DEXAI > firewall > attacker. In the reference the attacker sends and the wall stops the packets. Here the data leaves and passes through the wall, because DEXAI is dry-run; the wall says "blocks nothing".
+- Story: hosts > switches > DNS resolver (three racks) > DexGuardDz > firewall > attacker. In the reference the attacker sends and the wall stops the packets. Here the data leaves and passes through the wall, because DexGuardDz is dry-run; the wall says "blocks nothing".
 - Places (`plan`): since the owner's correction of the same day, one composition fills the whole window, like the reference: a large server hub with workstations all around it, switches, a second server cluster, three brick walls on a dotted perimeter and three attackers outside. The first version, with everything in the margins, was rejected (commit a21cd3f). All places are shares of the window beside the menu, so nothing is cut.
-- The nodes with a name (DNS resolver, DEXAI, firewall, attacker, infected host) stand beside the title and in the side margins, where no page has a card. Labels stand above the top row, because on some pages the cards start at 220 px.
+- The nodes with a name (DNS resolver, DexGuardDz, firewall, attacker, infected host) stand beside the title and in the side margins, where no page has a card. Labels stand above the top row, because on some pages the cards start at 220 px.
 - The picture is mirrored: the reference has the attacker on the left, here the story reads from left to right.
 - `INTENSITY = 0.55` is the strength of the still parts. Packets and labels are stronger. `HOSTS = 72` workstations (the reference allows 90). There is no panel and no dimming behind the page.
-- The browser check can read `labels` and `count()` from `window.__dexaiNetworkBackground`.
+- The browser check can read `labels` and `count()` from `window.__dexguarddzNetworkBackground`.
 
 ## 35. Detector v7 (2026-12-20): does not beat v3+v6
 - **v3+v6 stays final.** v7 (burst layer, conformal limits, REVIEW on disagreement) detects 45% on average against 60%, with 1.36% false positives on GraphTunnel. Report 5.23, plan and result in `docs/v7_plan.md`, misses of v3 and v6 in `docs/v7_error_analysis.md`.

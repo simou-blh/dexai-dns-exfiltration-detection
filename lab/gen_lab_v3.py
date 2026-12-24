@@ -67,7 +67,7 @@ def named_conf():
 };
 logging {
     channel qlog {
-        file "/var/log/dexai/queries.log" versions 3 size 100m;
+        file "/var/log/dexguarddz/queries.log" versions 3 size 100m;
         print-time yes;
         severity info;
     };
@@ -113,19 +113,19 @@ def compose(s, tool_domains, benign):
     # ONE shared image per role (server / infected / benign), built once and reused, to keep the disk small.
     svc = {}
     svc["resolver"] = {"build": {"context": "./resolver", "dockerfile": "Dockerfile.v3"},
-                       "image": "dexai-lab-v3-resolver", "container_name": "dexai-lab-resolver",
+                       "image": "dexguarddz-lab-v3-resolver", "container_name": "dexguarddz-lab-resolver",
                        "networks": {"labnet": {"ipv4_address": "10.53.0.2"}}, "logging": LOG,
-                       "volumes": ["labdata:/var/log/dexai"]}
-    svc["collector"] = {"build": "./collector", "image": "dexai-lab-v3-collector",
-                        "container_name": "dexai-lab-collector",
+                       "volumes": ["labdata:/var/log/dexguarddz"]}
+    svc["collector"] = {"build": "./collector", "image": "dexguarddz-lab-v3-collector",
+                        "container_name": "dexguarddz-lab-collector",
                         "networks": {"labnet": {"ipv4_address": "10.53.0.4"}}, "logging": LOG,
-                        "volumes": ["labdata:/var/log/dexai", "./out:/out"], "depends_on": ["resolver"]}
+                        "volumes": ["labdata:/var/log/dexguarddz", "./out:/out"], "depends_on": ["resolver"]}
     servers = []
     for i, (tool, dom) in enumerate(tool_domains):
         name = f"srv-{dom[:-5]}"
         servers.append(name)
-        svc[name] = {"image": "dexai-lab-v3-server",          # one shared server image for all 12 containers
-                     "container_name": f"dexai-lab-{name}", "entrypoint": ["/opt/serve_one.sh"],
+        svc[name] = {"image": "dexguarddz-lab-v3-server",          # one shared server image for all 12 containers
+                     "container_name": f"dexguarddz-lab-{name}", "entrypoint": ["/opt/serve_one.sh"],
                      "environment": [f"TOOL={tool}", f"DOMAIN={dom}"],
                      "cap_add": ["NET_ADMIN"], "devices": ["/dev/net/tun"], "logging": LOG,
                      "networks": {"labnet": {"ipv4_address": server_ip(i)}}, "depends_on": ["resolver"]}
@@ -135,8 +135,8 @@ def compose(s, tool_domains, benign):
             svc[name]["stdin_open"] = True
             svc[name]["tty"] = True
     for j, (cid, c) in enumerate(s["clients"].items()):
-        svc[cid] = {"image": "dexai-lab-v3-infected",         # one shared infected image for all 4 clients
-                    "container_name": f"dexai-lab-{cid}",
+        svc[cid] = {"image": "dexguarddz-lab-v3-infected",         # one shared infected image for all 4 clients
+                    "container_name": f"dexguarddz-lab-{cid}",
                     "networks": {"labnet": {"ipv4_address": c["source_ip"]}},
                     "cap_add": ["NET_ADMIN"], "devices": ["/dev/net/tun"], "dns": ["10.53.0.2"], "logging": LOG,
                     "volumes": ["./infected/schedule_v3.yml:/opt/schedule_v3.yml:ro", "./out:/out"],
@@ -148,8 +148,8 @@ def compose(s, tool_domains, benign):
     for bn, b in s["benign"].items():
         if bn == "note":
             continue
-        svc[bn] = {"image": "dexai-lab-v3-benign",            # one shared benign image for both benign clients
-                   "container_name": f"dexai-lab-{bn}",
+        svc[bn] = {"image": "dexguarddz-lab-v3-benign",            # one shared benign image for both benign clients
+                   "container_name": f"dexguarddz-lab-{bn}",
                    "networks": {"labnet": {"ipv4_address": b["source_ip"]}}, "dns": ["10.53.0.2"], "logging": LOG,
                    "environment": [f"DOMAINS={','.join(b['domains'])}", f"QTYPES={','.join(b['qtypes'])}",
                                    f"RUN_SECONDS={s['meta']['expected_makespan_seconds']}"],
@@ -157,7 +157,7 @@ def compose(s, tool_domains, benign):
         if first_benign:                                      # build the shared benign image once, here
             svc[bn]["build"] = "./benign"
             first_benign = False
-    doc = {"name": "dexai-lab-v3",
+    doc = {"name": "dexguarddz-lab-v3",
            "networks": {"labnet": {"internal": True, "ipam": {"config": [{"subnet": NET}]}}},
            "services": svc, "volumes": {"labdata": None}}
     return doc
@@ -170,7 +170,7 @@ def main():
     (LAB / "resolver" / "Dockerfile.v3").write_text(
         "FROM internetsystemsconsortium/bind9:9.18\n"
         "COPY named_v3.conf /etc/bind/named.conf\nCOPY db.test /etc/bind/db.test\n"
-        "RUN mkdir -p /var/log/dexai && chmod 0777 /var/log/dexai /var/cache/bind\n", encoding="utf-8")
+        "RUN mkdir -p /var/log/dexguarddz && chmod 0777 /var/log/dexguarddz /var/cache/bind\n", encoding="utf-8")
     sh = LAB / "c2" / "serve_one.sh"
     sh.write_text(serve_one(), encoding="utf-8", newline="\n")      # LF only: a CRLF shebang breaks exec
     doc = compose(s, tool_domains, benign_domains)

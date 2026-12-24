@@ -1,4 +1,4 @@
-# DEXAI — Détection d'exfiltration de données par DNS, robuste au changement de trafic
+# DexGuardDz — Détection d'exfiltration de données par DNS, robuste au changement de trafic
 
 **Prix du Président de la République pour le chercheur innovant — Défi 1, catégorie B**
 Résumé scientifique et technique (≈ 10 pages)
@@ -26,7 +26,7 @@ Le problème scientifique n'est **pas** de séparer, dans un même laboratoire, 
 trafic normal : tous les modèles y réussissent à plus de 99,9 %. Le vrai problème est la
 **généralisation sous changement de distribution** (*distribution shift*) : un détecteur
 entraîné sur le trafic dont on dispose fonctionne-t-il encore sur un trafic jamais vu —
-un autre outil, un autre réseau, un autre encodage ? C'est la question que DEXAI pose et
+un autre outil, un autre réseau, un autre encodage ? C'est la question que DexGuardDz pose et
 mesure honnêtement.
 
 ## 2. Objectifs
@@ -406,7 +406,7 @@ confiance**.
 
 ## 13. Originalité et contribution
 
-La contribution de DEXAI n'est pas un énième score de laboratoire, mais une **méthodologie
+La contribution de DexGuardDz n'est pas un énième score de laboratoire, mais une **méthodologie
 d'évaluation honnête de la robustesse** : tests à l'aveugle pré-enregistrés, distinction
 stricte entre données réelles et synthétiques, mesure explicite de la **capacité
 d'exfiltration résiduelle**, et publication intégrale des **échecs** (v2, v4, v5, v7–v10)

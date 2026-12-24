@@ -1,8 +1,8 @@
-# DEXAI closed DNS-tunnel testbed
+# DexGuardDz closed DNS-tunnel testbed
 
 A small, **air-gapped** Docker lab that makes the kinds of DNS-tunnel traffic the recorded datasets do
 not contain — slow tunnels, 5-to-10 minute bursts, repeated-name tunnels — plus a benign client with a
-wildcard-style probe. It exists only to test the DEXAI detectors. It is prepared here; **nothing runs
+wildcard-style probe. It exists only to test the DexGuardDz detectors. It is prepared here; **nothing runs
 until you choose to run it.** See the rules it must obey in `docs/blind_test_protocol_v11.md`.
 
 ## It is closed by design

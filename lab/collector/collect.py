@@ -1,4 +1,4 @@
-"""Collector for the CLOSED DEXAI lab (lab/README.md). Entrypoint of the `collector` container; runs only
+"""Collector for the CLOSED DexGuardDz lab (lab/README.md). Entrypoint of the `collector` container; runs only
 under `docker compose up`. It follows the resolver's query log and writes ONE ROW PER QUERY to
 /out/collector.csv: epoch time, source container IP, query name, query type, response code, response size
 in bytes. It never writes payload or answer content. bind's `queries` category logs the question and the
@@ -10,7 +10,7 @@ import re
 import time
 from pathlib import Path
 
-LOG = Path("/var/log/dexai/queries.log")
+LOG = Path("/var/log/dexguarddz/queries.log")
 OUT = Path("/out/collector.csv")
 # bind 9 "queries" log line, e.g.:
 #   01-Jan-2026 00:00:00.000 client @0x.. 10.53.0.11#1234 (a.io.lab.test): query: a.io.lab.test IN TXT +E(0)K (10.53.0.2)

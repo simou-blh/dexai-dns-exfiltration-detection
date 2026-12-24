@@ -1,4 +1,4 @@
-"""Benign client for the CLOSED DEXAI lab (lab/README.md). Entrypoint of a `benign` container; runs only
+"""Benign client for the CLOSED DexGuardDz lab (lab/README.md). Entrypoint of a `benign` container; runs only
 under `docker compose up`. Lab-v2 parallel design: each benign client has its OWN DISJOINT domain pool
 (DOMAINS env) so no full query name is ever shared with another source. It makes ordinary-looking
 lookups (common hostnames, varied query types from QTYPES) at a human pace, plus an occasional burst of

@@ -23,7 +23,7 @@ def test_unscored_dataset_has_no_number():
 
 def test_documents_show_the_same_v3_numbers():
     v = pd.read_csv(ROOT / "results" / "tables" / "final_v3_tools.csv")
-    for doc in ("README.md", "docs/FINDINGS.md", "docs/DEXAI_report.md"):
+    for doc in ("README.md", "docs/FINDINGS.md", "docs/dexguarddz_report.md"):
         text = (ROOT / doc).read_text(encoding="utf-8")
         for r in v.itertuples():
             row = next(x for x in text.splitlines() if x.startswith(f"| {r.held_out} ({r.tunnels}) |") and "met" in x + "met")

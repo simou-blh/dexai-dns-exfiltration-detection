@@ -26,7 +26,7 @@ CSS = """
 :root { --dx-accent: #1a9fba; --dx-line: rgba(255,255,255,.085); --dx-card: rgba(11,14,20,.66); --dx-pill: rgba(7,9,14,.62); --dx-soft: #bec7d4; --dx-radius: 14px; --dx-gap: 14px; }
 html[data-dx-state="ATTACK"] { --dx-accent: #dc3c3d; }
 html[data-dx-state="REVIEW"] { --dx-accent: #fbb315; }
-[data-testid="stAppViewContainer"], #dexai-net-bg { background: linear-gradient(180deg, #0a0d14, #05070b); }
+[data-testid="stAppViewContainer"], #dexguarddz-net-bg { background: linear-gradient(180deg, #0a0d14, #05070b); }
 /* With the animated scene mounted, the app is transparent and the scene carries the same background. */
 html.dx-net .stApp, html.dx-net [data-testid="stAppViewContainer"], html.dx-net [data-testid="stMain"] { background: transparent; }
 [data-testid="stHeader"] { background: transparent; }

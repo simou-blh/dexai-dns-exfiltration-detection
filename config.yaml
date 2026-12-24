@@ -1,9 +1,9 @@
-# DEXAI central configuration.
+# DexGuardDz central configuration.
 # Values set to null are intentionally undefined until Phase 1 (dataset inspection).
 # Do not invent feature names or label columns here.
 
 project:
-  name: "DEXAI"
+  name: "DexGuardDz"
   full_title: "Confidence-Aware and Explainable Artificial Intelligence for Reliable DNS Data Exfiltration Detection Under Traffic Distribution Shifts"
   version: "2.0"
   status: "Experiments, dashboard and report draft complete"
@@ -86,5 +86,5 @@ explainability:
   shap_explain_samples: 1000
 
 dashboard:
-  title: "DEXAI - Reliable DNS Exfiltration Detection"
+  title: "DexGuardDz - Reliable DNS Exfiltration Detection"
   port: 8501

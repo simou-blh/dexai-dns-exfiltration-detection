@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛡️ DEXAI
+# 🛡️ DexGuardDz
 
 ### Confidence-Aware & Explainable AI for Reliable DNS Data Exfiltration Detection Under Traffic Distribution Shifts
 
@@ -16,6 +16,8 @@
 
 **Status (2026-12-18):** research prototype complete: detection, calibration, REVIEW, SHAP, cross-dataset test, alert layer and dry-run recommendations. 71 tests pass, also in a fresh clone. Not a production system; it blocks nothing.
 
+DexGuardDz was previously named DEXAI; dated protocols and results keep the old name.
+
 [Overview](#-overview) · [Findings](#-key-findings) · [The Problem](#-the-problem) · [Approach](#-approach) · [Architecture](#-architecture) · [Datasets](#-datasets) · [Experiments](#-experiments) · [Dashboard](#-dashboard) · [Quick Start](#-quick-start) · [Roadmap](#-roadmap) · [Limitations](#-scope-limitations--ethics)
 
 </div>
@@ -24,9 +26,9 @@
 
 ## 📌 Overview
 
-**DEXAI** is a research-oriented cybersecurity prototype that investigates whether **confidence-aware** and **explainable** machine learning can make DNS data exfiltration detection more **transparent, reliable, and responsible**.
+**DexGuardDz** is a research-oriented cybersecurity prototype that investigates whether **confidence-aware** and **explainable** machine learning can make DNS data exfiltration detection more **transparent, reliable, and responsible**.
 
-Instead of forcing every DNS observation into *benign* or *malicious*, DEXAI adds a third outcome, **REVIEW**, and measures how trustworthy its predictions remain when traffic conditions differ from the training data.
+Instead of forcing every DNS observation into *benign* or *malicious*, DexGuardDz adds a third outcome, **REVIEW**, and measures how trustworthy its predictions remain when traffic conditions differ from the training data.
 
 | Pillar | Question it answers | Technique |
 | --- | --- | --- |
@@ -35,7 +37,7 @@ Instead of forcing every DNS observation into *benign* or *malicious*, DEXAI add
 | 🔍 **Explainability** | *Which DNS features drove this decision?* | SHAP (global + local) |
 | 🌊 **Distribution Shift** | *Does it still work on traffic it has not seen?* | Cross-condition / cross-dataset evaluation |
 
-> **Scientific positioning.** DEXAI does **not** claim to be the first to use calibration, selective prediction, or SHAP in cybersecurity. Its contribution is the **experimental study of these mechanisms together, for DNS exfiltration, under changing traffic conditions**. Our scoping review found earlier work on each mechanism separately ([details](docs/literature_review.md)).
+> **Scientific positioning.** DexGuardDz does **not** claim to be the first to use calibration, selective prediction, or SHAP in cybersecurity. Its contribution is the **experimental study of these mechanisms together, for DNS exfiltration, under changing traffic conditions**. Our scoping review found earlier work on each mechanism separately ([details](docs/literature_review.md)).
 
 ---
 
@@ -124,7 +126,7 @@ Detector v5, SYNTHETIC word-based tunnels of 24 hours (target: 95% alerted, fals
 
 ![Alert layer on test sessions](docs/figures/alerts_timeline.png)
 
-Full results, limits and evidence: [docs/DEXAI_report.md](docs/DEXAI_report.md).
+Full results, limits and evidence: [docs/dexguarddz_report.md](docs/dexguarddz_report.md).
 Key findings with sources: [docs/FINDINGS.md](docs/FINDINGS.md). Blind-test protocol, fixed before the download: [docs/blind_test_protocol.md](docs/blind_test_protocol.md).
 
 ![Current vs robust models](docs/figures/robust_tradeoff.png)
@@ -330,7 +332,7 @@ A Streamlit interface for inspecting results and analyzing DNS observations. **T
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ 🛡️ DEXAI     Model: [XGBoost ▾]  Calibration: [Isotonic ▾]  Dataset: [..▾]  │
+│ 🛡️ DexGuardDz     Model: [XGBoost ▾]  Calibration: [Isotonic ▾]  Dataset: [..▾]  │
 ├───────────────┬───────────────────────────────────────┬──────────────────────┤
 │ ▣ Overview    │  KPI CARDS                            │  REVIEW QUEUE        │
 │ ◉ Detection   │  Accuracy · Recall · FPR · ECE        │  ──────────────────  │
@@ -364,8 +366,8 @@ A Streamlit interface for inspecting results and analyzing DNS observations. **T
 
 ```powershell
 # 1. Clone
-git clone https://github.com/simou-blh/dexai-dns-exfiltration-detection.git
-cd dexai-dns-exfiltration-detection
+git clone https://github.com/simou-blh/DexGuardDz-dns-exfiltration-detection.git
+cd DexGuardDz-dns-exfiltration-detection
 
 # 2. Virtual environment
 python -m venv .venv
@@ -454,7 +456,7 @@ python -m streamlit run dashboard/app.py
 
 The Live Monitor scores DNS names and times with the frozen detectors v3 and v6: a recorded demonstration, an uploaded CSV or PCAP, or a live log of a PC or server you own (`scripts/live_capture.ps1` and `python -m src.live.watch <label>`). It never blocks anything, and its recommendations are text. The dashboard listens on this computer only.
 
-Behind every page, an animated DNS scene (hosts, switches, DNS resolver, DEXAI, firewall, attacker) shows the worst decision of the traffic chosen on Live Monitor or Alerts & Hosts: SAFE, REVIEW NEEDED or UNDER ATTACK. It is decoration: nothing is measured or blocked by it. Each page opens with a plain description and a closed "How to read this", and the question marks explain the numbers. The sidebar switch "DEMO background" forces a state for presentations, and the badge then says DEMO. Pictures: `docs/figures/dashboard_safe.png`, `dashboard_attack.png`, `dashboard_review.png`.
+Behind every page, an animated DNS scene (hosts, switches, DNS resolver, DexGuardDz, firewall, attacker) shows the worst decision of the traffic chosen on Live Monitor or Alerts & Hosts: SAFE, REVIEW NEEDED or UNDER ATTACK. It is decoration: nothing is measured or blocked by it. Each page opens with a plain description and a closed "How to read this", and the question marks explain the numbers. The sidebar switch "DEMO background" forces a state for presentations, and the badge then says DEMO. Pictures: `docs/figures/dashboard_safe.png`, `dashboard_attack.png`, `dashboard_review.png`.
 
 On a fresh clone without the data, the dashboard still starts: the versioned tables and figures are shown, and pages that need the processed data or the fitted models say which command to run.
 
@@ -496,7 +498,7 @@ Paths and experiment parameters live in [`config.yaml`](config.yaml).
 ## 📁 Repository Structure
 
 ```
-dexai-dns-exfiltration-detection/
+DexGuardDz-dns-exfiltration-detection/
 ├── config.yaml                  # paths & experiment parameters
 ├── requirements.txt             # direct dependencies
 ├── requirements.lock.txt        # pinned versions
@@ -557,13 +559,13 @@ dexai-dns-exfiltration-detection/
 
 ## 📄 License
 
-DEXAI's own code and documents are released under the [MIT License](LICENSE), © 2026 BOULOUH Ahmed Ouassim.
+DexGuardDz's own code and documents are released under the [MIT License](LICENSE), © 2026 BOULOUH Ahmed Ouassim.
 
 **Third-party datasets are not covered by this licence and are not redistributed.** They keep their own licences (or have none). This repository holds no copy of them: each user downloads them from the original source with the scripts in `src/data/` and cites that source. Only counts and rates computed from them are committed.
 
 <div align="center">
 
-**DEXAI** · Reliability-oriented AI cybersecurity research · Built by [@simou-blh](https://github.com/simou-blh)
+**DexGuardDz** · Reliability-oriented AI cybersecurity research · Built by [@simou-blh](https://github.com/simou-blh)
 
 *Research prototype, not a production monitor.*
 

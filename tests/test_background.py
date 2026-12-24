@@ -99,12 +99,12 @@ def test_the_layer_cannot_take_clicks_or_run_text_from_outside():
 
 def test_the_scene_tells_the_dry_run_story():
     drawn = JS.split('"')[1::2]
-    # PCs -> ordinary firewall (lets DNS through, never blocks) -> Gardien DEXAI frame with three detectors -> Internet or attacker
-    assert {"Gardien DEXAI", "Firewall", "laisse tout passer · ne bloque pas", "Internet", "attaquant",
+    # PCs -> ordinary firewall (lets DNS through, never blocks) -> DexGuardDz frame with three detectors -> Internet or attacker
+    assert {"DexGuardDz", "Firewall", "laisse tout passer · ne bloque pas", "Internet", "attaquant",
             "PC infecté", "▲ alerte", "◆ à vérifier", "inactif"} <= set(drawn)
     # why a detector is grey comes from the real data (no query type, or a baseline still being learned)
     assert "d.note ||" in JS and "pas possible sur ce trafic" in (ROOT / "dashboard" / "monitor.py").read_text(encoding="utf-8")
-    assert "firewall" in JS and "blocks nothing" not in JS        # the firewall is the ordinary network firewall, separate from DEXAI; nothing claims to block
+    assert "firewall" in JS and "blocks nothing" not in JS        # the firewall is the ordinary network firewall, separate from DexGuardDz; nothing claims to block
     assert "Under attack" not in JS and "keydown" not in JS       # the badge is a part of the page, and the scene has no controls
     used = set(re.findall(r"\bcol\.(\w+)", JS))
     assert used <= set(background.COLOURS), "a colour is missing"

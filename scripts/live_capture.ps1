@@ -38,10 +38,10 @@ if (-not $OwnCaptureStopped) {
 $lock = $null
 $mine = $false
 try {
-    $lock = New-Object Threading.Mutex($false, "Global\DEXAI-own-capture")
+    $lock = New-Object Threading.Mutex($false, "Global\DexGuardDz-own-capture")
     $mine = $lock.WaitOne(0)
 } catch [Threading.AbandonedMutexException] { $mine = $true } catch { $mine = $false }
-if (-not $mine) { Write-Host "Not started: another DEXAI capture is running." -ForegroundColor Yellow; exit 1 }
+if (-not $mine) { Write-Host "Not started: another DexGuardDz capture is running." -ForegroundColor Yellow; exit 1 }
 
 $started = $false
 try {
@@ -55,7 +55,7 @@ try {
     $started = $true
     pktmon stop | Out-Null
     pktmon filter remove | Out-Null
-    pktmon filter add DEXAI-DNS --port 53 | Out-Null
+    pktmon filter add DexGuardDz-DNS --port 53 | Out-Null
     $etl = Join-Path $tmp "chunk.etl"
     $pcap = Join-Path $tmp "chunk.pcapng"
     $name = "selftest-" + [guid]::NewGuid().ToString("N").Substring(0, 8) + ".example.com"

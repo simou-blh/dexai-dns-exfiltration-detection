@@ -1,15 +1,15 @@
 // Animated DNS scene behind the dashboard. Decoration only: it receives the real state, the verdict and the
 // three detector levels, and reads nothing else.
 // Left to right: PCs > the network's ordinary FIREWALL (one long vertical wall that lets DNS through and never
-// blocks or detects) > the GARDIEN DEXAI frame with its three detectors, ordered by the window they watch
+// blocks or detects) > the DexGuardDz frame with its three detectors, ordered by the window they watch
 // (Rapide each minute, Déguisement every 10 minutes, Patient over hours) > the Internet, or an attacker when an
 // attack is detected. Traffic crosses all three detectors; only a detector that really fired lights up red;
-// Déguisement is grey when the traffic has no query type. Nothing is ever drawn as blocked: DEXAI is dry-run only.
+// Déguisement is grey when the traffic has no query type. Nothing is ever drawn as blocked: DexGuardDz is dry-run only.
 // One layer per page (window[KEY]); Streamlit calls the default export again when the state changes.
 // Two strengths: "full" (Accueil, Simulation: the scene is the page, the headline sits in a clear band above it,
 // measured from the element .st-key-dx-top) and "dim" (every other page: the same scene under one black layer at 10%,
 // each text block, card, table and chart on its own semi-transparent panel, ui.CSS).
-const KEY = "__dexaiNetworkBackground"
+const KEY = "__dexguarddzNetworkBackground"
 const FRAME_MS = 1000 / 30
 const FADE_S = 0.9                       // time constant of the change between two states
 const STILL_T = 3.1                      // the moment shown when the user prefers reduced motion
@@ -216,7 +216,7 @@ function plan(W, Hall, left, top = 0) {
   const dns = xy(0.47, 0.5)
   // MIDDLE: the network's ordinary firewall, one long vertical wall with a gap where DNS passes
   const fwX = left + 0.585 * w, fwTop = Y(0.13), fwBot = Y(0.87), gate = [fwX, Y(0.5)]
-  // RIGHT: the Gardien DEXAI frame with its three detectors, ordered top->bottom by the window they watch
+  // RIGHT: the DexGuardDz frame with its three detectors, ordered top->bottom by the window they watch
   const fx0 = left + 0.64 * w, fx1 = left + 0.88 * w, fy0 = Y(0.14), fy1 = Y(0.86), cx = (fx0 + fx1) / 2
   const dets = [{ p: [cx, Y(0.30)] }, { p: [cx, Y(0.50)] }, { p: [cx, Y(0.70)] }]
   const frame = { x0: fx0, y0: fy0, x1: fx1, y1: fy1, cx }
@@ -261,7 +261,7 @@ function plan(W, Hall, left, top = 0) {
 
 function create() {
   const layer = document.createElement("div")
-  layer.id = "dexai-net-bg"
+  layer.id = "dexguarddz-net-bg"
   layer.setAttribute("aria-hidden", "true")
   layer.style.cssText = "position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden"
   const canvas = document.createElement("canvas")
@@ -321,7 +321,7 @@ function create() {
   }
 
   // Everything that does not move or change colour: the PCs and their network, the DNS resolver, the
-  // ordinary firewall and the empty Gardien DEXAI frame. Drawn once, reused every frame (low CPU).
+  // ordinary firewall and the empty DexGuardDz frame. Drawn once, reused every frame (low CPU).
   function picture() {
     if (base) return base
     const c = (base = document.createElement("canvas"))
@@ -352,7 +352,7 @@ function create() {
     halo(g, N.dns, 90 * K, col.aqua, 0.5)
     hexagon(g, qx, qy, 30 * K, css(col.aqua), css(DARK, 0.96), 2.4)
     firewall(g, N.fwX, N.fwTop, N.fwBot, col.orange, N.gate[1], 64 * K)   // the ordinary firewall: one long vertical wall, never red
-    const f = N.frame                                            // the Gardien DEXAI frame, drawn empty here; the detectors are coloured live
+    const f = N.frame                                            // the DexGuardDz frame, drawn empty here; the detectors are coloured live
     g.strokeStyle = css(col.aqua, 0.5)
     g.lineWidth = 1.6
     g.setLineDash([6, 7])
@@ -428,7 +428,7 @@ function create() {
       legs.forEach((leg, j) => { for (let i = 0; i < 16; i++) { const k = (t / 14 + i / 16 + j / 32) % 1; packet(along(leg, k), col.red, 0.95 * Math.min(1, k * 20, (1 - k) * 20), r0 * 1.1) } })
     }
 
-    // The three detectors inside the Gardien DEXAI frame. Only a detector that really fired is red; Déguisement greys out when inactive.
+    // The three detectors inside the DexGuardDz frame. Only a detector that really fired is red; Déguisement greys out when inactive.
     dets.forEach((d, i) => {
       if (!N.dets[i]) return
       const [x, y] = N.dets[i].p, lvl = d.level, c = col[LEVEL[lvl]] || col.blue, grey = lvl === "grey", on = lvl === "red" || lvl === "amber"
@@ -449,7 +449,7 @@ function create() {
 
     // The frame: its name above, the overall decision below.
     const f = N.frame, vcol = attack ? col.red : review ? col.amber : st8 === "NONE" ? col.muted : col.blue
-    words("Gardien DEXAI", f.cx, f.y0 - px, bright(col.aqua), 0.95, small ? 12 : 14, 700)
+    words("DexGuardDz", f.cx, f.y0 - px, bright(col.aqua), 0.95, small ? 12 : 14, 700)
     words((data && data.verdict) || "", f.cx, f.y1 + px + 2, bright(vcol), 0.95, small ? 12 : 14, 700)
 
     // The far right: the attacker only during a detected attack, otherwise a neutral Internet.

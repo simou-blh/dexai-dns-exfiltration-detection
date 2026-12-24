@@ -3,4 +3,4 @@ FROM internetsystemsconsortium/bind9:9.18
 # for the lab subnet only, query logging on. Also used as the "copier" (it has sh and cp).
 COPY named_server.conf /etc/bind/named.conf
 COPY db.server.test /etc/bind/db.server.test
-RUN mkdir -p /var/log/dexai && chmod 0777 /var/log/dexai /var/cache/bind
+RUN mkdir -p /var/log/dexguarddz && chmod 0777 /var/log/dexguarddz /var/cache/bind
