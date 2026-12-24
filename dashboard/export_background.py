@@ -4,9 +4,10 @@ offline, single-file illustration.
 The scene is the dashboard's OWN assets/network_bg.js, inlined unchanged except that its ES-module
 `export default` is turned into a global function so a plain <script> can call it -- so the standalone
 file and the dashboard draw byte-for-byte the same scene. The colours, detector names, subtitles and
-the state/verdict words are injected from the dashboard modules, so nothing drifts. A test regenerates
-this file and fails if the committed copy differs; re-run `python -m dashboard.export_background` after
-changing the scene.
+the state/verdict words are injected from the dashboard modules, so nothing drifts. The committed file is
+pinned by its sha256 (tests/test_export_background.py); after changing the scene on purpose, re-run
+`python -m dashboard.export_background` and update that hash. The older docs/prize/dexai_background.html
+(name DEXAI) stays frozen as it is.
 
 This is a VISUAL ILLUSTRATION: in the standalone file the state and which detectors light up are chosen
 by hand (buttons / URL), not decided by the detector. The real, engine-driven scene is in the dashboard.
@@ -171,7 +172,7 @@ def build_html():
 
 def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(build_html(), encoding="utf-8")
+    OUT.write_text(build_html(), encoding="utf-8", newline="\n")         # LF everywhere: one hash on every OS
     print(OUT)
 
 

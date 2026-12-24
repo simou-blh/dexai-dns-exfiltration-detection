@@ -50,3 +50,43 @@ def test_it_offers_the_three_states_and_the_controls():
     # marked as a hand-chosen illustration, not a detector decision
     assert "ILLUSTRATION ONLY" in html
     assert "chosen" in html.lower() and "by hand" in html.lower()
+
+
+# ---- the new illustration under the new name ------------------------------------------------------------
+# docs/prize/dexguarddz_background.html: exported on 2026-12-24 from the current scene (dashboard/export_background.py),
+# same three states and layout, with the name DexGuardDz. Pinned the same way. The hash is taken with LF line
+# endings so a Windows checkout (CRLF) and a Linux one give the same value.
+NEW_HTML = ROOT / "docs" / "prize" / "dexguarddz_background.html"
+NEW_SHA256 = "eab62c0017dd544a06169b3eb2485e8549782acf7d584326611131dee0407540"
+
+
+def test_the_new_standalone_html_is_pinned():
+    """If this fails the new illustration changed. Restore it from git, or, if the scene changed on purpose,
+    re-run `python -m dashboard.export_background` and update NEW_SHA256."""
+    assert NEW_HTML.exists(), "docs/prize/dexguarddz_background.html is missing"
+    assert hashlib.sha256(NEW_HTML.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == NEW_SHA256
+
+
+def test_the_new_html_is_self_contained_and_offline():
+    html = NEW_HTML.read_text(encoding="utf-8")
+    assert "http://" not in html and "https://" not in html, "an external URL would break offline use"
+    assert "googleapis" not in html and "cdn" not in html.lower().replace("dexguarddz", "")
+    assert "<link" not in html and 'src="http' not in html
+    assert "@import" not in html
+
+
+def test_the_new_html_is_the_current_scene_with_the_new_name():
+    from dashboard import export_background
+    html = NEW_HTML.read_text(encoding="utf-8").replace("\r\n", "\n")
+    assert export_background.scene_code() in html, "the new file must embed the dashboard's current scene verbatim"
+    assert "export default" not in html and "window.__dexguarddzMountScene = function" in html
+    assert "DexGuardDz" in html and "dexai" not in html.lower(), "the old name must not appear in the new file"
+
+
+def test_the_new_html_offers_the_three_states_and_the_controls():
+    html = NEW_HTML.read_text(encoding="utf-8")
+    assert "NORMAL" in html and "\u00c0 V\u00c9RIFIER" in html and "ATTAQUE D\u00c9TECT\u00c9E" in html
+    assert "state     = normal | review | attack" in html and "detectors" in html
+    for token in ('"1"', '"2"', '"3"', '"h"'):
+        assert token in html, f"missing key handler {token}"
+    assert "ILLUSTRATION ONLY" in html and "by hand" in html.lower()
